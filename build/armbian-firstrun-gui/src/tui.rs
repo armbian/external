@@ -154,6 +154,51 @@ enum ApplyMsg {
     End(Result<bool, String>),
 }
 
+/// The lock of armbian-firstlogin. The text wizard holds it for its whole session: one
+/// console asks at a time. The file names the tty, as armbian-firstlogin writes it.
+const LOCK: &str = "/run/armbian-firstlogin.lock";
+/// "pid tty state" of the session, state "asking" or "applying". Another console can take
+/// over an asking session (SIGTERM), never an applying one.
+const SESSION: &str = "/run/armbian-firstrun-gui.text-pid";
+/// The tty of a console that takes the setup over, until its wizard holds the lock.
+const TAKEOVER: &str = "/run/armbian-firstrun-gui.takeover";
+/// Exit codes: another console holds the setup, or took it over.
+pub const BUSY: i32 = 3;
+pub const TAKEN: i32 = 4;
+
+struct Session {
+    _lock: std::fs::File,
+    tty: String,
+}
+
+impl Session {
+    /// The lock for this console. None: another console holds the setup.
+    fn take(tty: &str) -> Option<Session> {
+        use std::os::fd::AsRawFd;
+        let lock = std::fs::OpenOptions::new().read(true).write(true).create(true).truncate(false).open(LOCK).ok()?;
+        // SAFETY: flock on an open file descriptor.
+        if unsafe { nix::libc::flock(lock.as_raw_fd(), nix::libc::LOCK_EX | nix::libc::LOCK_NB) } != 0 {
+            return None;
+        }
+        let _ = std::fs::write(LOCK, format!("{tty}\n"));
+        // A takeover reserved this session (armbian-firstlogin): it holds now.
+        let _ = std::fs::remove_file(TAKEOVER);
+        let s = Session { _lock: lock, tty: tty.to_string() };
+        s.state("asking");
+        Some(s)
+    }
+
+    fn state(&self, state: &str) {
+        let _ = std::fs::write(SESSION, format!("{} {} {state}\n", std::process::id(), self.tty));
+    }
+}
+
+impl Drop for Session {
+    fn drop(&mut self) {
+        let _ = std::fs::remove_file(SESSION);
+    }
+}
+
 /// SIGTERM or SIGHUP: the wizard ends, and the terminal comes back as it was.
 static QUIT: AtomicBool = AtomicBool::new(false);
 
@@ -212,6 +257,8 @@ struct App {
     demo: Option<usize>,
     /// Run armbian-config, then come back (Done, key c).
     run_config: bool,
+    /// A notice in place of the screen: another console took the setup over.
+    notice: String,
     exit: Option<i32>,
 }
 
@@ -226,6 +273,16 @@ pub fn run(preset: &BTreeMap<String, String>, preset_path: &str, firstlogin: &st
         p.to_string_lossy().strip_prefix("/dev/tty").is_some_and(|n| !n.is_empty() && n.bytes().all(|b| b.is_ascii_digit()))
     });
     let linux = console && std::env::var("TERM").is_ok_and(|t| t == "linux");
+    // One console at a time asks. The session ends with this function.
+    let tty = std::fs::read_link("/proc/self/fd/0").map(|p| p.to_string_lossy().into_owned()).unwrap_or_default();
+    let session = if dry_run || demo {
+        None
+    } else {
+        match Session::take(&tty) {
+            Some(s) => Some(s),
+            None => return BUSY,
+        }
+    };
     let font = if console { bigger_font() } else { None };
     size_serial_line();
     let (tx, rx): (Sender<Msg>, Receiver<Msg>) = channel();
@@ -265,6 +322,7 @@ pub fn run(preset: &BTreeMap<String, String>, preset_path: &str, firstlogin: &st
         relanguage: false,
         demo: demo.then_some(0),
         run_config: false,
+        notice: String::new(),
         exit: None,
     };
     // Kernel messages on the console would scroll the screen: only emergencies show.
@@ -291,7 +349,18 @@ pub fn run(preset: &BTreeMap<String, String>, preset_path: &str, firstlogin: &st
     let mut last_check = Instant::now();
     let code = loop {
         if QUIT.load(Ordering::SeqCst) {
-            break app.wait_for_setup();
+            // A running setup ends first. Else another console took the setup over: this
+            // screen says where it continues.
+            if app.apply_rx.is_some() {
+                break app.wait_for_setup();
+            }
+            if let Ok(holder) = std::fs::read_to_string(TAKEOVER) {
+                app.notice = fill(&tr("The setup continues on {}."), &[holder.trim()]);
+                let _ = term.clear();
+                let _ = term.draw(|f| app.draw(f));
+                std::thread::sleep(Duration::from_secs(3));
+            }
+            break TAKEN;
         }
         // The language follows the locale. On the Linux console, the font follows the language.
         if app.w.locale.value != locale || app.relanguage {
@@ -360,6 +429,7 @@ pub fn run(preset: &BTreeMap<String, String>, preset_path: &str, firstlogin: &st
         }
     };
     ratatui::restore();
+    drop(session);
     // The Linux console keeps the screen from before the wizard (boot messages), and
     // getty does not clear it (--noclear): the next login prompt starts on a clean screen.
     if console {
@@ -1125,11 +1195,15 @@ impl App {
         }
         self.apply = Apply::Running;
         self.progress = 0.05;
+        // Another console must not take over now.
+        if let Ok(s) = std::fs::read_to_string(SESSION) {
+            let _ = std::fs::write(SESSION, s.replace(" asking", " applying"));
+        }
         let (tx, rx) = channel();
         self.apply_rx = Some(rx);
         let firstlogin = self.firstlogin.clone();
         std::thread::spawn(move || {
-            let r = wizard::run_firstlogin(&firstlogin, |p, l| {
+            let r = wizard::run_firstlogin(&firstlogin, true, |p, l| {
                 let _ = tx.send(ApplyMsg::Line(p, l.to_string()));
             });
             let _ = tx.send(ApplyMsg::End(r));
@@ -1275,6 +1349,7 @@ impl App {
     /// Key hints: the key in normal text, the action dim, 3 spaces between the pairs.
     fn hints(&self) -> Vec<Span<'static>> {
         let pairs: Vec<(String, String)> = match self.screen {
+            _ if !self.notice.is_empty() => vec![],
             _ if self.demo.is_some() => vec![("n".into(), tr("next")), ("p".into(), tr("back")), ("q".into(), tr("quit"))],
             Screen::User => {
                 let mut v = vec![("enter".into(), tr("next")), ("tab".into(), tr("customize"))];
@@ -1348,6 +1423,9 @@ impl App {
         let p = self.pal;
         let mut b: Vec<Option<Vec<Span<'static>>>> = vec![];
         let more = self.g.more;
+        if !self.notice.is_empty() {
+            return self.para(&self.notice, p.text, max).into_iter().map(Some).collect();
+        }
         match self.screen {
             Screen::Check => {
                 // A short check shows nothing: the screen would only flash.
@@ -1631,7 +1709,9 @@ impl App {
             }
         };
         // Header: the step (or a green check mark when done).
-        let step = if self.screen == Screen::Done {
+        let step = if !self.notice.is_empty() {
+            None
+        } else if self.screen == Screen::Done {
             Some(Span::styled(self.g.check.to_string(), self.st(p.ok)))
         } else {
             self.step().map(|s| Span::styled(s, self.st(p.faint)))
@@ -1644,7 +1724,7 @@ impl App {
         let fy = area.height - 2;
         let keys = self.hints();
         let kw = width(&keys) as u16;
-        let show_defaults = !matches!(self.screen, Screen::Customize | Screen::Done | Screen::Check | Screen::Apply | Screen::Edit(_) | Screen::Pick) && w >= 80 && h >= 24;
+        let show_defaults = self.notice.is_empty() && !matches!(self.screen, Screen::Customize | Screen::Done | Screen::Check | Screen::Apply | Screen::Edit(_) | Screen::Pick) && w >= 80 && h >= 24;
         if show_defaults {
             let d = self.defaults();
             if d.width() as u16 + kw + 2 * side + 3 <= area.width {

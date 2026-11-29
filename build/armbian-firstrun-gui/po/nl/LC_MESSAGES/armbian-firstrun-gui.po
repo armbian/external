@@ -328,233 +328,238 @@ msgstr "Controleer het netwerk, of verwijder de @ voor een lokaal account."
 msgid "Cannot save the answers: {}"
 msgstr "Kan de antwoorden niet opslaan: {}"
 
-#: src/main.rs:296 src/tui.rs:623
+#: src/main.rs:296 src/tui.rs:708
 msgid "Searching for networks…"
 msgstr "Netwerken zoeken…"
 
-#: src/main.rs:323 src/tui.rs:648
+#: src/main.rs:323 src/tui.rs:735
 msgid "No networks found."
 msgstr "Geen netwerken gevonden."
 
-#: src/main.rs:780 src/tui.rs:1039
+#: src/main.rs:787 src/tui.rs:1129
 msgid "Enter the password of the network."
 msgstr "Voer het wachtwoord van het netwerk in."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:785 src/tui.rs:1044 src/tui.rs:1208
+#: src/main.rs:792 src/tui.rs:1134 src/tui.rs:1306
 msgid "Connecting to {}…"
 msgstr "Verbinden met {}…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:863 src/tui.rs:1087
+#: src/main.rs:870 src/tui.rs:1177
 msgid "Dry run. Written to {}:"
 msgstr "Proefrun. Geschreven naar {}:"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:864 src/main.rs:868 src/tui.rs:1090 src/tui.rs:1098 src/wifi.rs:320 src/wifi.rs:338
+#: src/main.rs:871 src/main.rs:875 src/tui.rs:1181 src/tui.rs:1192 src/wifi.rs:320 src/wifi.rs:338
 msgid "Cannot write {}: {}"
 msgstr "Kan {} niet schrijven: {}"
 
-#: src/main.rs:957 src/tui.rs:1330
+#: src/main.rs:964 src/tui.rs:1432
 msgid "Checking the network…"
 msgstr "Netwerk controleren…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1538
+#: src/tui.rs:1643
 msgid "{n} key from {} · user {}"
 msgid_plural "{n} keys from {} · user {}"
 msgstr[0] "{n} sleutel van {} · gebruiker {}"
 msgstr[1] "{n} sleutels van {} · gebruiker {}"
 
-#: src/tui.rs:848 src/wizard.rs:850
+#. Keep the {} and {n} places: the program fills them.
+#: src/tui.rs:358
+msgid "The setup continues on {}."
+msgstr "De installatie gaat verder op {}."
+
+#: src/tui.rs:938 src/wizard.rs:853
 msgid "Enter a password."
 msgstr "Voer een wachtwoord in."
 
-#: src/tui.rs:871 src/tui.rs:1177
+#: src/tui.rs:961 src/tui.rs:1275
 msgid "the passwords do not match"
 msgstr "de wachtwoorden komen niet overeen"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1069
+#: src/tui.rs:1159
 msgid "Cannot load the keyboard layout {}. The keyboard stays as it is."
 msgstr "Kan de toetsenbordindeling {} niet laden. Het toetsenbord blijft ongewijzigd."
 
-#: src/tui.rs:1215 src/wizard.rs:391
+#: src/tui.rs:1313 src/wizard.rs:394
 msgid "Setting the language"
 msgstr "Taal instellen"
 
-#: src/tui.rs:1254 src/tui.rs:1256 src/tui.rs:1262
+#: src/tui.rs:1352 src/tui.rs:1354 src/tui.rs:1360
 msgid "next"
 msgstr "volgende"
 
-#: src/tui.rs:1254 src/tui.rs:1262 src/tui.rs:1263 src/tui.rs:1264 src/tui.rs:1265 src/tui.rs:1266 src/tui.rs:1274
+#: src/tui.rs:1352 src/tui.rs:1360 src/tui.rs:1361 src/tui.rs:1362 src/tui.rs:1363 src/tui.rs:1364 src/tui.rs:1372
 msgid "back"
 msgstr "terug"
 
-#: src/tui.rs:1254
+#: src/tui.rs:1352
 msgid "quit"
 msgstr "afsluiten"
 
-#: src/tui.rs:1256
+#: src/tui.rs:1354
 msgid "customize"
 msgstr "aanpassen"
 
-#: src/tui.rs:1263 src/tui.rs:1277
+#: src/tui.rs:1361 src/tui.rs:1375
 msgid "finish"
 msgstr "voltooien"
 
-#: src/tui.rs:1264 src/tui.rs:1265 src/tui.rs:1268
+#: src/tui.rs:1362 src/tui.rs:1363 src/tui.rs:1366
 msgid "choose"
 msgstr "kiezen"
 
-#: src/tui.rs:1264
+#: src/tui.rs:1362
 msgid "change"
 msgstr "wijzigen"
 
-#: src/tui.rs:1265
+#: src/tui.rs:1363
 msgid "select"
 msgstr "selecteren"
 
-#: src/tui.rs:1266
+#: src/tui.rs:1364
 msgid "save"
 msgstr "opslaan"
 
-#: src/tui.rs:1269 src/tui.rs:1274
+#: src/tui.rs:1367 src/tui.rs:1372
 msgid "connect"
 msgstr "verbinden"
 
-#: src/tui.rs:1270
+#: src/tui.rs:1368
 msgid "scan"
 msgstr "zoeken"
 
-#: src/tui.rs:1271 src/tui.rs:1417 src/tui.rs:1567
+#: src/tui.rs:1369 src/tui.rs:1519 src/tui.rs:1672
 msgid "keyboard"
 msgstr "toetsenbord"
 
-#: src/tui.rs:1272
+#: src/tui.rs:1370
 msgid "skip"
 msgstr "overslaan"
 
-#: src/tui.rs:1275
+#: src/tui.rs:1373
 msgid "text setup"
 msgstr "tekstmodus"
 
-#: src/tui.rs:1276
+#: src/tui.rs:1374
 msgid "login"
 msgstr "inloggen"
 
-#: src/tui.rs:1342
+#: src/tui.rs:1444
 msgid "Welcome to Armbian."
 msgstr "Welkom bij Armbian."
 
-#: src/tui.rs:1346
+#: src/tui.rs:1448
 msgid "@name"
 msgstr "@naam"
 
-#: src/tui.rs:1347
+#: src/tui.rs:1449
 msgid "Create a new account – or type @name and I look up your GitHub."
 msgstr "Maak een nieuw account – of typ @naam en ik zoek je GitHub op."
 
-#: src/tui.rs:1360
+#: src/tui.rs:1462
 msgid "username"
 msgstr "gebruikersnaam"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1367 src/tui.rs:1474
+#: src/tui.rs:1469 src/tui.rs:1579
 msgid "password for {}"
 msgstr "wachtwoord voor {}"
 
-#: src/tui.rs:1370
+#: src/tui.rs:1472
 msgid "also for root"
 msgstr "ook voor root"
 
-#: src/tui.rs:1374
+#: src/tui.rs:1476
 msgid "repeat the password"
 msgstr "herhaal het wachtwoord"
 
-#: src/tui.rs:1406 src/tui.rs:1568
+#: src/tui.rs:1508 src/tui.rs:1673
 msgid "name"
 msgstr "volledige naam"
 
-#: src/tui.rs:1407 src/tui.rs:1569
+#: src/tui.rs:1509 src/tui.rs:1674
 msgid "local username"
 msgstr "lokale gebruikersnaam"
 
-#: src/tui.rs:1417 src/tui.rs:1566
+#: src/tui.rs:1519 src/tui.rs:1671
 msgid "time zone"
 msgstr "tijdzone"
 
-#: src/tui.rs:1417 src/tui.rs:1565
+#: src/tui.rs:1519 src/tui.rs:1670
 msgid "language"
 msgstr "taal"
 
-#: src/tui.rs:1429
+#: src/tui.rs:1531
 msgid "Nothing found."
 msgstr "Niets gevonden."
 
-#: src/tui.rs:1447
+#: src/tui.rs:1551
 msgid "Wi-Fi network"
 msgstr "wifi-netwerk"
 
-#: src/tui.rs:1459 src/tui.rs:1460
+#: src/tui.rs:1564 src/tui.rs:1565
 msgid "open"
 msgstr "open"
 
-#: src/tui.rs:1484
+#: src/tui.rs:1589
 msgid "Setup failed"
 msgstr "Instellen mislukt"
 
-#: src/tui.rs:1491
+#: src/tui.rs:1596
 msgid "setting up…"
 msgstr "instellen…"
 
-#: src/tui.rs:1507
+#: src/tui.rs:1612
 msgid "ready"
 msgstr "klaar"
 
-#: src/tui.rs:1520
+#: src/tui.rs:1625
 msgid "Dry run: nothing changed."
 msgstr "Proefrun: niets gewijzigd."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1540
+#: src/tui.rs:1645
 msgid "found on {} · user {}"
 msgstr "gevonden op {} · gebruiker {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1551
+#: src/tui.rs:1656
 msgid "enter looks up the account on {}"
 msgstr "enter zoekt het account op {}"
 
-#: src/tui.rs:1556
+#: src/tui.rs:1661
 msgid "only lowercase letters, digits, - and _"
 msgstr "alleen kleine letters, cijfers, - en _"
 
-#: src/tui.rs:1559
+#: src/tui.rs:1664
 msgid "e.g. linus · @torvalds"
 msgstr "bijv. linus · @torvalds"
 
-#: src/tui.rs:1564
+#: src/tui.rs:1669
 msgid "shell"
 msgstr "shell"
 
-#: src/tui.rs:1570
+#: src/tui.rs:1675
 msgid "SSH keys"
 msgstr "SSH-sleutels"
 
-#: src/tui.rs:1571
+#: src/tui.rs:1676
 msgid "dotfiles"
 msgstr "dotfiles"
 
-#: src/tui.rs:1577
+#: src/tui.rs:1682
 msgid "yes"
 msgstr "ja"
 
-#: src/tui.rs:1577
+#: src/tui.rs:1682
 msgid "no"
 msgstr "nee"
 
-#: src/tui.rs:1595
+#: src/tui.rs:1700
 msgid "The terminal is too small: 60x16 or more."
 msgstr "De terminal is te klein: 60x16 of groter."
 
@@ -575,67 +580,67 @@ msgid "This username exists already."
 msgstr "Deze gebruikersnaam bestaat al."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/wizard.rs:282
+#: src/wizard.rs:285
 msgid "Cannot start {}: {}"
 msgstr "Kan {} niet starten: {}"
 
-#: src/wizard.rs:386
+#: src/wizard.rs:389
 msgid "Waiting for the system to start"
 msgstr "Wachten tot het systeem is gestart"
 
-#: src/wizard.rs:387
+#: src/wizard.rs:390
 msgid "Waiting for the network"
 msgstr "Wachten op het netwerk"
 
-#: src/wizard.rs:388
+#: src/wizard.rs:391
 msgid "Setting the shell"
 msgstr "Shell instellen"
 
-#: src/wizard.rs:389
+#: src/wizard.rs:392
 msgid "Account created"
 msgstr "Account aangemaakt"
 
-#: src/wizard.rs:390
+#: src/wizard.rs:393
 msgid "Setting the time zone"
 msgstr "Tijdzone instellen"
 
-#: src/wizard.rs:392
+#: src/wizard.rs:395
 msgid "Setting the keyboard"
 msgstr "Toetsenbord instellen"
 
-#: src/wizard.rs:393
+#: src/wizard.rs:396
 msgid "Applying dotfiles"
 msgstr "Dotfiles toepassen"
 
-#: src/wizard.rs:394
+#: src/wizard.rs:397
 msgid "Starting the desktop"
 msgstr "Bureaublad starten"
 
-#: src/wizard.rs:710
+#: src/wizard.rs:713
 msgid "A git account needs a network connection"
 msgstr "Een git-account heeft een netwerkverbinding nodig"
 
-#: src/wizard.rs:710
+#: src/wizard.rs:713
 msgid "Remove the @ to create a local account."
 msgstr "Verwijder de @ om een lokaal account te maken."
 
-#: src/wizard.rs:715
+#: src/wizard.rs:718
 msgid "Type your GitHub username"
 msgstr "Typ je GitHub-gebruikersnaam"
 
-#: src/wizard.rs:715
+#: src/wizard.rs:718
 msgid "For another server: @user@server"
 msgstr "Voor een andere server: @user@server"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/wizard.rs:733
+#: src/wizard.rs:736
 msgid "Looking up {} on {}…"
 msgstr "{} zoeken op {}…"
 
-#: src/wizard.rs:838
+#: src/wizard.rs:841
 msgid "Wait for the git account, or remove the @ for a local account."
 msgstr "Wacht op het git-account, of verwijder de @ voor een lokaal account."
 
-#: src/wizard.rs:853
+#: src/wizard.rs:856
 msgid "The passwords are not the same."
 msgstr "De wachtwoorden komen niet overeen."

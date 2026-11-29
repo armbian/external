@@ -207,7 +207,7 @@ fn run_firstlogin(ui: &AppWindow, firstlogin: &str) {
         let start = std::time::Instant::now();
         let _ = weak.upgrade_in_event_loop(move |ui| ui.set_progress(0.05));
         let mut lines: Vec<String> = Vec::new();
-        let result = wizard::run_firstlogin(&firstlogin, |progress, line| {
+        let result = wizard::run_firstlogin(&firstlogin, false, |progress, line| {
             lines.push(line.to_string());
             // The log shows only after a failure.
             let text = lines[lines.len().saturating_sub(12)..].join("\n");
@@ -546,7 +546,8 @@ fn main() {
         }
         let title = conf.get("TITLE").filter(|t| !t.is_empty()).cloned();
         let code = tui::run(&preset, &a.preset, &a.firstlogin, title, a.dry_run, a.demo);
-        if a.service && code != 0 {
+        // 1: the text prompts on the login. 3 and 4: another console has the setup.
+        if a.service && code == 1 {
             let _ = fs::write(TEXT_LEFT, "");
         }
         std::process::exit(code);

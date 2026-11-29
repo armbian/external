@@ -270,12 +270,15 @@ pub fn setup_progress(line: &str, current: f32) -> f32 {
 
 /// Run armbian-firstlogin and wait for it. `line` gets the progress and each line of the
 /// output, without escape sequences. Ok(true): the setup worked.
-pub fn run_firstlogin(firstlogin: &str, mut line: impl FnMut(f32, &str)) -> Result<bool, String> {
+/// `locked`: the caller holds the lock of armbian-firstlogin (the text wizard): the child
+/// must not take it again (ARMBIAN_FIRSTLOGIN_LOCKED).
+pub fn run_firstlogin(firstlogin: &str, locked: bool, mut line: impl FnMut(f32, &str)) -> Result<bool, String> {
     // armbian-firstlogin needs a terminal (tty -s): run it in one with script(1).
     // One stream keeps the order of the lines.
     let mut child = Command::new("script")
         .args(["-q", "-e", "-c", &format!("bash {}", shell_quote(firstlogin)), "/dev/null"])
         .env("TERM", "dumb")
+        .env("ARMBIAN_FIRSTLOGIN_LOCKED", if locked { "1" } else { "" })
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
         .spawn()

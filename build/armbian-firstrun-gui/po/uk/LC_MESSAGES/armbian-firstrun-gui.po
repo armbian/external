@@ -330,234 +330,239 @@ msgstr "Перевірте мережу або приберіть @ для ло�
 msgid "Cannot save the answers: {}"
 msgstr "Не вдалося зберегти відповіді: {}"
 
-#: src/main.rs:296 src/tui.rs:623
+#: src/main.rs:296 src/tui.rs:708
 msgid "Searching for networks…"
 msgstr "Пошук мереж…"
 
-#: src/main.rs:323 src/tui.rs:648
+#: src/main.rs:323 src/tui.rs:735
 msgid "No networks found."
 msgstr "Мережі не знайдено."
 
-#: src/main.rs:780 src/tui.rs:1039
+#: src/main.rs:787 src/tui.rs:1129
 msgid "Enter the password of the network."
 msgstr "Введіть пароль мережі."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:785 src/tui.rs:1044 src/tui.rs:1208
+#: src/main.rs:792 src/tui.rs:1134 src/tui.rs:1306
 msgid "Connecting to {}…"
 msgstr "Підключення до {}…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:863 src/tui.rs:1087
+#: src/main.rs:870 src/tui.rs:1177
 msgid "Dry run. Written to {}:"
 msgstr "Пробний запуск. Записано в {}:"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:864 src/main.rs:868 src/tui.rs:1090 src/tui.rs:1098 src/wifi.rs:320 src/wifi.rs:338
+#: src/main.rs:871 src/main.rs:875 src/tui.rs:1181 src/tui.rs:1192 src/wifi.rs:320 src/wifi.rs:338
 msgid "Cannot write {}: {}"
 msgstr "Не вдалося записати {}: {}"
 
-#: src/main.rs:957 src/tui.rs:1330
+#: src/main.rs:964 src/tui.rs:1432
 msgid "Checking the network…"
 msgstr "Перевірка мережі…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1538
+#: src/tui.rs:1643
 msgid "{n} key from {} · user {}"
 msgid_plural "{n} keys from {} · user {}"
 msgstr[0] "{n} ключ з {} · користувач {}"
 msgstr[1] "{n} ключі з {} · користувач {}"
 msgstr[2] "{n} ключів з {} · користувач {}"
 
-#: src/tui.rs:848 src/wizard.rs:850
+#. Keep the {} and {n} places: the program fills them.
+#: src/tui.rs:358
+msgid "The setup continues on {}."
+msgstr "Налаштування продовжується на {}."
+
+#: src/tui.rs:938 src/wizard.rs:853
 msgid "Enter a password."
 msgstr "Введіть пароль."
 
-#: src/tui.rs:871 src/tui.rs:1177
+#: src/tui.rs:961 src/tui.rs:1275
 msgid "the passwords do not match"
 msgstr "паролі не збігаються"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1069
+#: src/tui.rs:1159
 msgid "Cannot load the keyboard layout {}. The keyboard stays as it is."
 msgstr "Не вдалося завантажити розкладку {}. Розкладка не зміниться."
 
-#: src/tui.rs:1215 src/wizard.rs:391
+#: src/tui.rs:1313 src/wizard.rs:394
 msgid "Setting the language"
 msgstr "Налаштування мови"
 
-#: src/tui.rs:1254 src/tui.rs:1256 src/tui.rs:1262
+#: src/tui.rs:1352 src/tui.rs:1354 src/tui.rs:1360
 msgid "next"
 msgstr "далі"
 
-#: src/tui.rs:1254 src/tui.rs:1262 src/tui.rs:1263 src/tui.rs:1264 src/tui.rs:1265 src/tui.rs:1266 src/tui.rs:1274
+#: src/tui.rs:1352 src/tui.rs:1360 src/tui.rs:1361 src/tui.rs:1362 src/tui.rs:1363 src/tui.rs:1364 src/tui.rs:1372
 msgid "back"
 msgstr "назад"
 
-#: src/tui.rs:1254
+#: src/tui.rs:1352
 msgid "quit"
 msgstr "вихід"
 
-#: src/tui.rs:1256
+#: src/tui.rs:1354
 msgid "customize"
 msgstr "налаштувати"
 
-#: src/tui.rs:1263 src/tui.rs:1277
+#: src/tui.rs:1361 src/tui.rs:1375
 msgid "finish"
 msgstr "завершити"
 
-#: src/tui.rs:1264 src/tui.rs:1265 src/tui.rs:1268
+#: src/tui.rs:1362 src/tui.rs:1363 src/tui.rs:1366
 msgid "choose"
 msgstr "вибрати"
 
-#: src/tui.rs:1264
+#: src/tui.rs:1362
 msgid "change"
 msgstr "змінити"
 
-#: src/tui.rs:1265
+#: src/tui.rs:1363
 msgid "select"
 msgstr "позначити"
 
-#: src/tui.rs:1266
+#: src/tui.rs:1364
 msgid "save"
 msgstr "зберегти"
 
-#: src/tui.rs:1269 src/tui.rs:1274
+#: src/tui.rs:1367 src/tui.rs:1372
 msgid "connect"
 msgstr "підключити"
 
-#: src/tui.rs:1270
+#: src/tui.rs:1368
 msgid "scan"
 msgstr "пошук"
 
-#: src/tui.rs:1271 src/tui.rs:1417 src/tui.rs:1567
+#: src/tui.rs:1369 src/tui.rs:1519 src/tui.rs:1672
 msgid "keyboard"
 msgstr "клавіатура"
 
-#: src/tui.rs:1272
+#: src/tui.rs:1370
 msgid "skip"
 msgstr "пропустити"
 
-#: src/tui.rs:1275
+#: src/tui.rs:1373
 msgid "text setup"
 msgstr "текстовий режим"
 
-#: src/tui.rs:1276
+#: src/tui.rs:1374
 msgid "login"
 msgstr "вхід"
 
-#: src/tui.rs:1342
+#: src/tui.rs:1444
 msgid "Welcome to Armbian."
 msgstr "Ласкаво просимо до Armbian."
 
-#: src/tui.rs:1346
+#: src/tui.rs:1448
 msgid "@name"
 msgstr "@ім'я"
 
-#: src/tui.rs:1347
+#: src/tui.rs:1449
 msgid "Create a new account – or type @name and I look up your GitHub."
 msgstr "Створи новий обліковий запис – або введи @ім'я, і я знайду твій GitHub."
 
-#: src/tui.rs:1360
+#: src/tui.rs:1462
 msgid "username"
 msgstr "ім'я користувача"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1367 src/tui.rs:1474
+#: src/tui.rs:1469 src/tui.rs:1579
 msgid "password for {}"
 msgstr "пароль для {}"
 
-#: src/tui.rs:1370
+#: src/tui.rs:1472
 msgid "also for root"
 msgstr "також для root"
 
-#: src/tui.rs:1374
+#: src/tui.rs:1476
 msgid "repeat the password"
 msgstr "повтори пароль"
 
-#: src/tui.rs:1406 src/tui.rs:1568
+#: src/tui.rs:1508 src/tui.rs:1673
 msgid "name"
 msgstr "повне ім'я"
 
-#: src/tui.rs:1407 src/tui.rs:1569
+#: src/tui.rs:1509 src/tui.rs:1674
 msgid "local username"
 msgstr "локальне ім'я користувача"
 
-#: src/tui.rs:1417 src/tui.rs:1566
+#: src/tui.rs:1519 src/tui.rs:1671
 msgid "time zone"
 msgstr "часовий пояс"
 
-#: src/tui.rs:1417 src/tui.rs:1565
+#: src/tui.rs:1519 src/tui.rs:1670
 msgid "language"
 msgstr "мова"
 
-#: src/tui.rs:1429
+#: src/tui.rs:1531
 msgid "Nothing found."
 msgstr "Нічого не знайдено."
 
-#: src/tui.rs:1447
+#: src/tui.rs:1551
 msgid "Wi-Fi network"
 msgstr "мережа Wi-Fi"
 
-#: src/tui.rs:1459 src/tui.rs:1460
+#: src/tui.rs:1564 src/tui.rs:1565
 msgid "open"
 msgstr "відкрита"
 
-#: src/tui.rs:1484
+#: src/tui.rs:1589
 msgid "Setup failed"
 msgstr "Помилка налаштування"
 
-#: src/tui.rs:1491
+#: src/tui.rs:1596
 msgid "setting up…"
 msgstr "налаштування…"
 
-#: src/tui.rs:1507
+#: src/tui.rs:1612
 msgid "ready"
 msgstr "готово"
 
-#: src/tui.rs:1520
+#: src/tui.rs:1625
 msgid "Dry run: nothing changed."
 msgstr "Пробний запуск: нічого не змінено."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1540
+#: src/tui.rs:1645
 msgid "found on {} · user {}"
 msgstr "знайдено на {} · користувач {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1551
+#: src/tui.rs:1656
 msgid "enter looks up the account on {}"
 msgstr "enter шукає обліковий запис на {}"
 
-#: src/tui.rs:1556
+#: src/tui.rs:1661
 msgid "only lowercase letters, digits, - and _"
 msgstr "лише малі літери, цифри, - і _"
 
-#: src/tui.rs:1559
+#: src/tui.rs:1664
 msgid "e.g. linus · @torvalds"
 msgstr "напр. linus · @torvalds"
 
-#: src/tui.rs:1564
+#: src/tui.rs:1669
 msgid "shell"
 msgstr "оболонка"
 
-#: src/tui.rs:1570
+#: src/tui.rs:1675
 msgid "SSH keys"
 msgstr "ключі SSH"
 
-#: src/tui.rs:1571
+#: src/tui.rs:1676
 msgid "dotfiles"
 msgstr "dotfiles"
 
-#: src/tui.rs:1577
+#: src/tui.rs:1682
 msgid "yes"
 msgstr "так"
 
-#: src/tui.rs:1577
+#: src/tui.rs:1682
 msgid "no"
 msgstr "ні"
 
-#: src/tui.rs:1595
+#: src/tui.rs:1700
 msgid "The terminal is too small: 60x16 or more."
 msgstr "Термінал замалий: потрібно 60x16 або більше."
 
@@ -578,67 +583,67 @@ msgid "This username exists already."
 msgstr "Таке ім'я користувача вже існує."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/wizard.rs:282
+#: src/wizard.rs:285
 msgid "Cannot start {}: {}"
 msgstr "Не вдалося запустити {}: {}"
 
-#: src/wizard.rs:386
+#: src/wizard.rs:389
 msgid "Waiting for the system to start"
 msgstr "Очікування запуску системи"
 
-#: src/wizard.rs:387
+#: src/wizard.rs:390
 msgid "Waiting for the network"
 msgstr "Очікування мережі"
 
-#: src/wizard.rs:388
+#: src/wizard.rs:391
 msgid "Setting the shell"
 msgstr "Налаштування оболонки"
 
-#: src/wizard.rs:389
+#: src/wizard.rs:392
 msgid "Account created"
 msgstr "Обліковий запис створено"
 
-#: src/wizard.rs:390
+#: src/wizard.rs:393
 msgid "Setting the time zone"
 msgstr "Налаштування часового поясу"
 
-#: src/wizard.rs:392
+#: src/wizard.rs:395
 msgid "Setting the keyboard"
 msgstr "Налаштування клавіатури"
 
-#: src/wizard.rs:393
+#: src/wizard.rs:396
 msgid "Applying dotfiles"
 msgstr "Застосування dotfiles"
 
-#: src/wizard.rs:394
+#: src/wizard.rs:397
 msgid "Starting the desktop"
 msgstr "Запуск робочого столу"
 
-#: src/wizard.rs:710
+#: src/wizard.rs:713
 msgid "A git account needs a network connection"
 msgstr "Для облікового запису git потрібне підключення до мережі"
 
-#: src/wizard.rs:710
+#: src/wizard.rs:713
 msgid "Remove the @ to create a local account."
 msgstr "Приберіть @, щоб створити локальний обліковий запис."
 
-#: src/wizard.rs:715
+#: src/wizard.rs:718
 msgid "Type your GitHub username"
 msgstr "Введіть ім'я користувача GitHub"
 
-#: src/wizard.rs:715
+#: src/wizard.rs:718
 msgid "For another server: @user@server"
 msgstr "Для іншого сервера: @user@server"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/wizard.rs:733
+#: src/wizard.rs:736
 msgid "Looking up {} on {}…"
 msgstr "Пошук {} на {}…"
 
-#: src/wizard.rs:838
+#: src/wizard.rs:841
 msgid "Wait for the git account, or remove the @ for a local account."
 msgstr "Дочекайтеся облікового запису git або приберіть @ для локального облікового запису."
 
-#: src/wizard.rs:853
+#: src/wizard.rs:856
 msgid "The passwords are not the same."
 msgstr "Паролі не збігаються."

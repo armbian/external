@@ -330,234 +330,239 @@ msgstr "Provjerite mrežu ili uklonite @ za lokalni račun."
 msgid "Cannot save the answers: {}"
 msgstr "Nije moguće spremiti odgovore: {}"
 
-#: src/main.rs:296 src/tui.rs:623
+#: src/main.rs:296 src/tui.rs:708
 msgid "Searching for networks…"
 msgstr "Traženje mreža…"
 
-#: src/main.rs:323 src/tui.rs:648
+#: src/main.rs:323 src/tui.rs:735
 msgid "No networks found."
 msgstr "Nije pronađena nijedna mreža."
 
-#: src/main.rs:780 src/tui.rs:1039
+#: src/main.rs:787 src/tui.rs:1129
 msgid "Enter the password of the network."
 msgstr "Unesite lozinku mreže."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:785 src/tui.rs:1044 src/tui.rs:1208
+#: src/main.rs:792 src/tui.rs:1134 src/tui.rs:1306
 msgid "Connecting to {}…"
 msgstr "Spajanje na {}…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:863 src/tui.rs:1087
+#: src/main.rs:870 src/tui.rs:1177
 msgid "Dry run. Written to {}:"
 msgstr "Probno pokretanje. Zapisano u {}:"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:864 src/main.rs:868 src/tui.rs:1090 src/tui.rs:1098 src/wifi.rs:320 src/wifi.rs:338
+#: src/main.rs:871 src/main.rs:875 src/tui.rs:1181 src/tui.rs:1192 src/wifi.rs:320 src/wifi.rs:338
 msgid "Cannot write {}: {}"
 msgstr "Nije moguće zapisati {}: {}"
 
-#: src/main.rs:957 src/tui.rs:1330
+#: src/main.rs:964 src/tui.rs:1432
 msgid "Checking the network…"
 msgstr "Provjera mreže…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1538
+#: src/tui.rs:1643
 msgid "{n} key from {} · user {}"
 msgid_plural "{n} keys from {} · user {}"
 msgstr[0] "{n} ključ s {} · korisnik {}"
 msgstr[1] "{n} ključa s {} · korisnik {}"
 msgstr[2] "{n} ključeva s {} · korisnik {}"
 
-#: src/tui.rs:848 src/wizard.rs:850
+#. Keep the {} and {n} places: the program fills them.
+#: src/tui.rs:358
+msgid "The setup continues on {}."
+msgstr "Postavljanje se nastavlja na {}."
+
+#: src/tui.rs:938 src/wizard.rs:853
 msgid "Enter a password."
 msgstr "Unesite lozinku."
 
-#: src/tui.rs:871 src/tui.rs:1177
+#: src/tui.rs:961 src/tui.rs:1275
 msgid "the passwords do not match"
 msgstr "lozinke se ne podudaraju"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1069
+#: src/tui.rs:1159
 msgid "Cannot load the keyboard layout {}. The keyboard stays as it is."
 msgstr "Nije moguće učitati raspored tipkovnice {}. Tipkovnica ostaje nepromijenjena."
 
-#: src/tui.rs:1215 src/wizard.rs:391
+#: src/tui.rs:1313 src/wizard.rs:394
 msgid "Setting the language"
 msgstr "Postavljanje jezika"
 
-#: src/tui.rs:1254 src/tui.rs:1256 src/tui.rs:1262
+#: src/tui.rs:1352 src/tui.rs:1354 src/tui.rs:1360
 msgid "next"
 msgstr "dalje"
 
-#: src/tui.rs:1254 src/tui.rs:1262 src/tui.rs:1263 src/tui.rs:1264 src/tui.rs:1265 src/tui.rs:1266 src/tui.rs:1274
+#: src/tui.rs:1352 src/tui.rs:1360 src/tui.rs:1361 src/tui.rs:1362 src/tui.rs:1363 src/tui.rs:1364 src/tui.rs:1372
 msgid "back"
 msgstr "natrag"
 
-#: src/tui.rs:1254
+#: src/tui.rs:1352
 msgid "quit"
 msgstr "izlaz"
 
-#: src/tui.rs:1256
+#: src/tui.rs:1354
 msgid "customize"
 msgstr "prilagodi"
 
-#: src/tui.rs:1263 src/tui.rs:1277
+#: src/tui.rs:1361 src/tui.rs:1375
 msgid "finish"
 msgstr "završi"
 
-#: src/tui.rs:1264 src/tui.rs:1265 src/tui.rs:1268
+#: src/tui.rs:1362 src/tui.rs:1363 src/tui.rs:1366
 msgid "choose"
 msgstr "odaberi"
 
-#: src/tui.rs:1264
+#: src/tui.rs:1362
 msgid "change"
 msgstr "promijeni"
 
-#: src/tui.rs:1265
+#: src/tui.rs:1363
 msgid "select"
 msgstr "izaberi"
 
-#: src/tui.rs:1266
+#: src/tui.rs:1364
 msgid "save"
 msgstr "spremi"
 
-#: src/tui.rs:1269 src/tui.rs:1274
+#: src/tui.rs:1367 src/tui.rs:1372
 msgid "connect"
 msgstr "poveži"
 
-#: src/tui.rs:1270
+#: src/tui.rs:1368
 msgid "scan"
 msgstr "traži"
 
-#: src/tui.rs:1271 src/tui.rs:1417 src/tui.rs:1567
+#: src/tui.rs:1369 src/tui.rs:1519 src/tui.rs:1672
 msgid "keyboard"
 msgstr "tipkovnica"
 
-#: src/tui.rs:1272
+#: src/tui.rs:1370
 msgid "skip"
 msgstr "preskoči"
 
-#: src/tui.rs:1275
+#: src/tui.rs:1373
 msgid "text setup"
 msgstr "tekstno postavljanje"
 
-#: src/tui.rs:1276
+#: src/tui.rs:1374
 msgid "login"
 msgstr "prijava"
 
-#: src/tui.rs:1342
+#: src/tui.rs:1444
 msgid "Welcome to Armbian."
 msgstr "Dobro došli u Armbian."
 
-#: src/tui.rs:1346
+#: src/tui.rs:1448
 msgid "@name"
 msgstr "@ime"
 
-#: src/tui.rs:1347
+#: src/tui.rs:1449
 msgid "Create a new account – or type @name and I look up your GitHub."
 msgstr "Izradi novi račun – ili upiši @ime i pronaći ću tvoj GitHub."
 
-#: src/tui.rs:1360
+#: src/tui.rs:1462
 msgid "username"
 msgstr "korisničko ime"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1367 src/tui.rs:1474
+#: src/tui.rs:1469 src/tui.rs:1579
 msgid "password for {}"
 msgstr "lozinka za {}"
 
-#: src/tui.rs:1370
+#: src/tui.rs:1472
 msgid "also for root"
 msgstr "vrijedi i za root"
 
-#: src/tui.rs:1374
+#: src/tui.rs:1476
 msgid "repeat the password"
 msgstr "ponovi lozinku"
 
-#: src/tui.rs:1406 src/tui.rs:1568
+#: src/tui.rs:1508 src/tui.rs:1673
 msgid "name"
 msgstr "ime i prezime"
 
-#: src/tui.rs:1407 src/tui.rs:1569
+#: src/tui.rs:1509 src/tui.rs:1674
 msgid "local username"
 msgstr "lokalno korisničko ime"
 
-#: src/tui.rs:1417 src/tui.rs:1566
+#: src/tui.rs:1519 src/tui.rs:1671
 msgid "time zone"
 msgstr "vremenska zona"
 
-#: src/tui.rs:1417 src/tui.rs:1565
+#: src/tui.rs:1519 src/tui.rs:1670
 msgid "language"
 msgstr "jezik"
 
-#: src/tui.rs:1429
+#: src/tui.rs:1531
 msgid "Nothing found."
 msgstr "Ništa nije pronađeno."
 
-#: src/tui.rs:1447
+#: src/tui.rs:1551
 msgid "Wi-Fi network"
 msgstr "Wi-Fi mreža"
 
-#: src/tui.rs:1459 src/tui.rs:1460
+#: src/tui.rs:1564 src/tui.rs:1565
 msgid "open"
 msgstr "otvorena"
 
-#: src/tui.rs:1484
+#: src/tui.rs:1589
 msgid "Setup failed"
 msgstr "Postavljanje nije uspjelo"
 
-#: src/tui.rs:1491
+#: src/tui.rs:1596
 msgid "setting up…"
 msgstr "postavljam…"
 
-#: src/tui.rs:1507
+#: src/tui.rs:1612
 msgid "ready"
 msgstr "spremno"
 
-#: src/tui.rs:1520
+#: src/tui.rs:1625
 msgid "Dry run: nothing changed."
 msgstr "Probno pokretanje: ništa nije promijenjeno."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1540
+#: src/tui.rs:1645
 msgid "found on {} · user {}"
 msgstr "pronađen na {} · korisnik {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1551
+#: src/tui.rs:1656
 msgid "enter looks up the account on {}"
 msgstr "enter traži račun na {}"
 
-#: src/tui.rs:1556
+#: src/tui.rs:1661
 msgid "only lowercase letters, digits, - and _"
 msgstr "samo mala slova, znamenke, - i _"
 
-#: src/tui.rs:1559
+#: src/tui.rs:1664
 msgid "e.g. linus · @torvalds"
 msgstr "npr. linus · @torvalds"
 
-#: src/tui.rs:1564
+#: src/tui.rs:1669
 msgid "shell"
 msgstr "ljuska"
 
-#: src/tui.rs:1570
+#: src/tui.rs:1675
 msgid "SSH keys"
 msgstr "SSH ključevi"
 
-#: src/tui.rs:1571
+#: src/tui.rs:1676
 msgid "dotfiles"
 msgstr "dotfiles"
 
-#: src/tui.rs:1577
+#: src/tui.rs:1682
 msgid "yes"
 msgstr "da"
 
-#: src/tui.rs:1577
+#: src/tui.rs:1682
 msgid "no"
 msgstr "ne"
 
-#: src/tui.rs:1595
+#: src/tui.rs:1700
 msgid "The terminal is too small: 60x16 or more."
 msgstr "Terminal je premalen: potrebno je 60x16 ili više."
 
@@ -578,67 +583,67 @@ msgid "This username exists already."
 msgstr "Ovo korisničko ime već postoji."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/wizard.rs:282
+#: src/wizard.rs:285
 msgid "Cannot start {}: {}"
 msgstr "Nije moguće pokrenuti {}: {}"
 
-#: src/wizard.rs:386
+#: src/wizard.rs:389
 msgid "Waiting for the system to start"
 msgstr "Čekanje na pokretanje sustava"
 
-#: src/wizard.rs:387
+#: src/wizard.rs:390
 msgid "Waiting for the network"
 msgstr "Čekanje na mrežu"
 
-#: src/wizard.rs:388
+#: src/wizard.rs:391
 msgid "Setting the shell"
 msgstr "Postavljanje ljuske"
 
-#: src/wizard.rs:389
+#: src/wizard.rs:392
 msgid "Account created"
 msgstr "Račun je stvoren"
 
-#: src/wizard.rs:390
+#: src/wizard.rs:393
 msgid "Setting the time zone"
 msgstr "Postavljanje vremenske zone"
 
-#: src/wizard.rs:392
+#: src/wizard.rs:395
 msgid "Setting the keyboard"
 msgstr "Postavljanje tipkovnice"
 
-#: src/wizard.rs:393
+#: src/wizard.rs:396
 msgid "Applying dotfiles"
 msgstr "Primjena dotfiles"
 
-#: src/wizard.rs:394
+#: src/wizard.rs:397
 msgid "Starting the desktop"
 msgstr "Pokretanje radne površine"
 
-#: src/wizard.rs:710
+#: src/wizard.rs:713
 msgid "A git account needs a network connection"
 msgstr "Git račun treba mrežnu vezu"
 
-#: src/wizard.rs:710
+#: src/wizard.rs:713
 msgid "Remove the @ to create a local account."
 msgstr "Uklonite @ za stvaranje lokalnog računa."
 
-#: src/wizard.rs:715
+#: src/wizard.rs:718
 msgid "Type your GitHub username"
 msgstr "Upišite svoje GitHub korisničko ime"
 
-#: src/wizard.rs:715
+#: src/wizard.rs:718
 msgid "For another server: @user@server"
 msgstr "Za drugi poslužitelj: @user@server"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/wizard.rs:733
+#: src/wizard.rs:736
 msgid "Looking up {} on {}…"
 msgstr "Traženje {} na {}…"
 
-#: src/wizard.rs:838
+#: src/wizard.rs:841
 msgid "Wait for the git account, or remove the @ for a local account."
 msgstr "Pričekajte git račun ili uklonite @ za lokalni račun."
 
-#: src/wizard.rs:853
+#: src/wizard.rs:856
 msgid "The passwords are not the same."
 msgstr "Lozinke se ne podudaraju."

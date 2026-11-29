@@ -330,234 +330,239 @@ msgstr "Zkontrolujte síť, nebo odstraňte @ pro místní účet."
 msgid "Cannot save the answers: {}"
 msgstr "Nelze uložit odpovědi: {}"
 
-#: src/main.rs:296 src/tui.rs:623
+#: src/main.rs:296 src/tui.rs:708
 msgid "Searching for networks…"
 msgstr "Hledání sítí…"
 
-#: src/main.rs:323 src/tui.rs:648
+#: src/main.rs:323 src/tui.rs:735
 msgid "No networks found."
 msgstr "Nenalezeny žádné sítě."
 
-#: src/main.rs:780 src/tui.rs:1039
+#: src/main.rs:787 src/tui.rs:1129
 msgid "Enter the password of the network."
 msgstr "Zadejte heslo sítě."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:785 src/tui.rs:1044 src/tui.rs:1208
+#: src/main.rs:792 src/tui.rs:1134 src/tui.rs:1306
 msgid "Connecting to {}…"
 msgstr "Připojování k {}…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:863 src/tui.rs:1087
+#: src/main.rs:870 src/tui.rs:1177
 msgid "Dry run. Written to {}:"
 msgstr "Zkušební běh. Zapsáno do {}:"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:864 src/main.rs:868 src/tui.rs:1090 src/tui.rs:1098 src/wifi.rs:320 src/wifi.rs:338
+#: src/main.rs:871 src/main.rs:875 src/tui.rs:1181 src/tui.rs:1192 src/wifi.rs:320 src/wifi.rs:338
 msgid "Cannot write {}: {}"
 msgstr "Nelze zapsat {}: {}"
 
-#: src/main.rs:957 src/tui.rs:1330
+#: src/main.rs:964 src/tui.rs:1432
 msgid "Checking the network…"
 msgstr "Kontrola sítě…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1538
+#: src/tui.rs:1643
 msgid "{n} key from {} · user {}"
 msgid_plural "{n} keys from {} · user {}"
 msgstr[0] "{n} klíč z {} · uživatel {}"
 msgstr[1] "{n} klíče z {} · uživatel {}"
 msgstr[2] "{n} klíčů z {} · uživatel {}"
 
-#: src/tui.rs:848 src/wizard.rs:850
+#. Keep the {} and {n} places: the program fills them.
+#: src/tui.rs:358
+msgid "The setup continues on {}."
+msgstr "Nastavení pokračuje na {}."
+
+#: src/tui.rs:938 src/wizard.rs:853
 msgid "Enter a password."
 msgstr "Zadejte heslo."
 
-#: src/tui.rs:871 src/tui.rs:1177
+#: src/tui.rs:961 src/tui.rs:1275
 msgid "the passwords do not match"
 msgstr "hesla se neshodují"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1069
+#: src/tui.rs:1159
 msgid "Cannot load the keyboard layout {}. The keyboard stays as it is."
 msgstr "Nelze načíst rozložení klávesnice {}. Klávesnice zůstane beze změny."
 
-#: src/tui.rs:1215 src/wizard.rs:391
+#: src/tui.rs:1313 src/wizard.rs:394
 msgid "Setting the language"
 msgstr "Nastavení jazyka"
 
-#: src/tui.rs:1254 src/tui.rs:1256 src/tui.rs:1262
+#: src/tui.rs:1352 src/tui.rs:1354 src/tui.rs:1360
 msgid "next"
 msgstr "další"
 
-#: src/tui.rs:1254 src/tui.rs:1262 src/tui.rs:1263 src/tui.rs:1264 src/tui.rs:1265 src/tui.rs:1266 src/tui.rs:1274
+#: src/tui.rs:1352 src/tui.rs:1360 src/tui.rs:1361 src/tui.rs:1362 src/tui.rs:1363 src/tui.rs:1364 src/tui.rs:1372
 msgid "back"
 msgstr "zpět"
 
-#: src/tui.rs:1254
+#: src/tui.rs:1352
 msgid "quit"
 msgstr "konec"
 
-#: src/tui.rs:1256
+#: src/tui.rs:1354
 msgid "customize"
 msgstr "přizpůsobit"
 
-#: src/tui.rs:1263 src/tui.rs:1277
+#: src/tui.rs:1361 src/tui.rs:1375
 msgid "finish"
 msgstr "dokončit"
 
-#: src/tui.rs:1264 src/tui.rs:1265 src/tui.rs:1268
+#: src/tui.rs:1362 src/tui.rs:1363 src/tui.rs:1366
 msgid "choose"
 msgstr "vybrat"
 
-#: src/tui.rs:1264
+#: src/tui.rs:1362
 msgid "change"
 msgstr "změnit"
 
-#: src/tui.rs:1265
+#: src/tui.rs:1363
 msgid "select"
 msgstr "zvolit"
 
-#: src/tui.rs:1266
+#: src/tui.rs:1364
 msgid "save"
 msgstr "uložit"
 
-#: src/tui.rs:1269 src/tui.rs:1274
+#: src/tui.rs:1367 src/tui.rs:1372
 msgid "connect"
 msgstr "připojit"
 
-#: src/tui.rs:1270
+#: src/tui.rs:1368
 msgid "scan"
 msgstr "hledat"
 
-#: src/tui.rs:1271 src/tui.rs:1417 src/tui.rs:1567
+#: src/tui.rs:1369 src/tui.rs:1519 src/tui.rs:1672
 msgid "keyboard"
 msgstr "klávesnice"
 
-#: src/tui.rs:1272
+#: src/tui.rs:1370
 msgid "skip"
 msgstr "přeskočit"
 
-#: src/tui.rs:1275
+#: src/tui.rs:1373
 msgid "text setup"
 msgstr "textové nastavení"
 
-#: src/tui.rs:1276
+#: src/tui.rs:1374
 msgid "login"
 msgstr "přihlášení"
 
-#: src/tui.rs:1342
+#: src/tui.rs:1444
 msgid "Welcome to Armbian."
 msgstr "Vítejte v Armbianu."
 
-#: src/tui.rs:1346
+#: src/tui.rs:1448
 msgid "@name"
 msgstr "@jméno"
 
-#: src/tui.rs:1347
+#: src/tui.rs:1449
 msgid "Create a new account – or type @name and I look up your GitHub."
 msgstr "Vytvoř nový účet – nebo napiš @jméno a vyhledám tvůj GitHub."
 
-#: src/tui.rs:1360
+#: src/tui.rs:1462
 msgid "username"
 msgstr "uživatelské jméno"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1367 src/tui.rs:1474
+#: src/tui.rs:1469 src/tui.rs:1579
 msgid "password for {}"
 msgstr "heslo pro {}"
 
-#: src/tui.rs:1370
+#: src/tui.rs:1472
 msgid "also for root"
 msgstr "platí i pro root"
 
-#: src/tui.rs:1374
+#: src/tui.rs:1476
 msgid "repeat the password"
 msgstr "zopakuj heslo"
 
-#: src/tui.rs:1406 src/tui.rs:1568
+#: src/tui.rs:1508 src/tui.rs:1673
 msgid "name"
 msgstr "celé jméno"
 
-#: src/tui.rs:1407 src/tui.rs:1569
+#: src/tui.rs:1509 src/tui.rs:1674
 msgid "local username"
 msgstr "místní uživatelské jméno"
 
-#: src/tui.rs:1417 src/tui.rs:1566
+#: src/tui.rs:1519 src/tui.rs:1671
 msgid "time zone"
 msgstr "časové pásmo"
 
-#: src/tui.rs:1417 src/tui.rs:1565
+#: src/tui.rs:1519 src/tui.rs:1670
 msgid "language"
 msgstr "jazyk"
 
-#: src/tui.rs:1429
+#: src/tui.rs:1531
 msgid "Nothing found."
 msgstr "Nic nenalezeno."
 
-#: src/tui.rs:1447
+#: src/tui.rs:1551
 msgid "Wi-Fi network"
 msgstr "síť Wi-Fi"
 
-#: src/tui.rs:1459 src/tui.rs:1460
+#: src/tui.rs:1564 src/tui.rs:1565
 msgid "open"
 msgstr "otevřená"
 
-#: src/tui.rs:1484
+#: src/tui.rs:1589
 msgid "Setup failed"
 msgstr "Nastavení selhalo"
 
-#: src/tui.rs:1491
+#: src/tui.rs:1596
 msgid "setting up…"
 msgstr "nastavuji…"
 
-#: src/tui.rs:1507
+#: src/tui.rs:1612
 msgid "ready"
 msgstr "připraveno"
 
-#: src/tui.rs:1520
+#: src/tui.rs:1625
 msgid "Dry run: nothing changed."
 msgstr "Zkušební běh: nic se nezměnilo."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1540
+#: src/tui.rs:1645
 msgid "found on {} · user {}"
 msgstr "nalezen na {} · uživatel {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1551
+#: src/tui.rs:1656
 msgid "enter looks up the account on {}"
 msgstr "enter vyhledá účet na {}"
 
-#: src/tui.rs:1556
+#: src/tui.rs:1661
 msgid "only lowercase letters, digits, - and _"
 msgstr "jen malá písmena, číslice, - a _"
 
-#: src/tui.rs:1559
+#: src/tui.rs:1664
 msgid "e.g. linus · @torvalds"
 msgstr "např. linus · @torvalds"
 
-#: src/tui.rs:1564
+#: src/tui.rs:1669
 msgid "shell"
 msgstr "shell"
 
-#: src/tui.rs:1570
+#: src/tui.rs:1675
 msgid "SSH keys"
 msgstr "klíče SSH"
 
-#: src/tui.rs:1571
+#: src/tui.rs:1676
 msgid "dotfiles"
 msgstr "dotfiles"
 
-#: src/tui.rs:1577
+#: src/tui.rs:1682
 msgid "yes"
 msgstr "ano"
 
-#: src/tui.rs:1577
+#: src/tui.rs:1682
 msgid "no"
 msgstr "ne"
 
-#: src/tui.rs:1595
+#: src/tui.rs:1700
 msgid "The terminal is too small: 60x16 or more."
 msgstr "Terminál je příliš malý: potřeba 60x16 nebo více."
 
@@ -578,67 +583,67 @@ msgid "This username exists already."
 msgstr "Toto uživatelské jméno již existuje."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/wizard.rs:282
+#: src/wizard.rs:285
 msgid "Cannot start {}: {}"
 msgstr "Nelze spustit {}: {}"
 
-#: src/wizard.rs:386
+#: src/wizard.rs:389
 msgid "Waiting for the system to start"
 msgstr "Čekání na spuštění systému"
 
-#: src/wizard.rs:387
+#: src/wizard.rs:390
 msgid "Waiting for the network"
 msgstr "Čekání na síť"
 
-#: src/wizard.rs:388
+#: src/wizard.rs:391
 msgid "Setting the shell"
 msgstr "Nastavení shellu"
 
-#: src/wizard.rs:389
+#: src/wizard.rs:392
 msgid "Account created"
 msgstr "Účet vytvořen"
 
-#: src/wizard.rs:390
+#: src/wizard.rs:393
 msgid "Setting the time zone"
 msgstr "Nastavení časového pásma"
 
-#: src/wizard.rs:392
+#: src/wizard.rs:395
 msgid "Setting the keyboard"
 msgstr "Nastavení klávesnice"
 
-#: src/wizard.rs:393
+#: src/wizard.rs:396
 msgid "Applying dotfiles"
 msgstr "Použití dotfiles"
 
-#: src/wizard.rs:394
+#: src/wizard.rs:397
 msgid "Starting the desktop"
 msgstr "Spouštění plochy"
 
-#: src/wizard.rs:710
+#: src/wizard.rs:713
 msgid "A git account needs a network connection"
 msgstr "Účet git vyžaduje připojení k síti"
 
-#: src/wizard.rs:710
+#: src/wizard.rs:713
 msgid "Remove the @ to create a local account."
 msgstr "Odstraňte @ pro vytvoření místního účtu."
 
-#: src/wizard.rs:715
+#: src/wizard.rs:718
 msgid "Type your GitHub username"
 msgstr "Zadejte uživatelské jméno GitHub"
 
-#: src/wizard.rs:715
+#: src/wizard.rs:718
 msgid "For another server: @user@server"
 msgstr "Jiný server: @user@server"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/wizard.rs:733
+#: src/wizard.rs:736
 msgid "Looking up {} on {}…"
 msgstr "Hledání {} na {}…"
 
-#: src/wizard.rs:838
+#: src/wizard.rs:841
 msgid "Wait for the git account, or remove the @ for a local account."
 msgstr "Počkejte na účet git, nebo odstraňte @ pro místní účet."
 
-#: src/wizard.rs:853
+#: src/wizard.rs:856
 msgid "The passwords are not the same."
 msgstr "Hesla se neshodují."
