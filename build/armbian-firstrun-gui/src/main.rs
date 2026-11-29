@@ -40,23 +40,26 @@ struct Args {
     dry_run: bool,
     /// The wizard in the terminal, not on the screen.
     text: bool,
-    /// Only answer: does the graphical wizard start? Exit code 0: yes.
+    /// Only answer: does the service start a wizard? Exit code 0: yes.
     should_run: bool,
+    /// The service: the graphical wizard, or the text wizard on tty1 (see decide()).
+    service: bool,
 }
 
 fn args() -> Args {
-    let mut a = Args { preset: wizard::PRESET.into(), config: wizard::CONFIG.into(), firstlogin: wizard::FIRSTLOGIN.into(), dry_run: false, text: false, should_run: false };
+    let mut a = Args { preset: wizard::PRESET.into(), config: wizard::CONFIG.into(), firstlogin: wizard::FIRSTLOGIN.into(), dry_run: false, text: false, should_run: false, service: false };
     let mut it = std::env::args().skip(1);
     while let Some(arg) = it.next() {
         match arg.as_str() {
             "--dry-run" => a.dry_run = true,
             "--text" => a.text = true,
             "--should-run" => a.should_run = true,
+            "--service" => a.service = true,
             "--preset" => a.preset = it.next().unwrap_or_default(),
             "--config" => a.config = it.next().unwrap_or_default(),
             "--firstlogin" => a.firstlogin = it.next().unwrap_or_default(),
             _ => {
-                eprintln!("Usage: armbian-firstrun-gui [--text | --should-run] [--dry-run] [--preset FILE] [--config FILE] [--firstlogin FILE]");
+                eprintln!("Usage: armbian-firstrun-gui [--text | --service | --should-run] [--dry-run] [--preset FILE] [--config FILE] [--firstlogin FILE]");
                 std::process::exit(2);
             }
         }
@@ -423,47 +426,93 @@ fn input_with(property: &str) -> bool {
     e.scan_devices().map(|mut d| d.any(|d| d.property_value("ID_SEAT").is_none_or(|s| s == "seat0"))).unwrap_or(false)
 }
 
-/// Does the graphical wizard start on the screen? Else tty1 starts, and the login runs the
-/// text wizard. Ok and Err carry the reason, for the journal.
+/// What the service runs at boot.
+#[derive(PartialEq)]
+enum Mode {
+    Graphical,
+    /// The text wizard on tty1, in place of the login.
+    Text,
+    /// Nothing: tty1 starts with its login, which runs armbian-firstlogin.
+    Login,
+}
+
+/// /root/provisioning.sh: armbian-firstlogin runs it at its end, in the login on the console.
+const PROVISIONING: &str = "/root/provisioning.sh";
+/// The text wizard of the service ended without a setup (Ctrl-C, an error). The login on
+/// tty1 then asks with the text prompts of armbian-firstlogin, not with the wizard again.
+const TEXT_LEFT: &str = "/run/armbian-firstrun-gui.text-left";
+
+/// What the service runs, and why (for the journal).
+/// - Presets that answer everything, or no screen: the login (armbian-firstlogin).
 /// - The kernel option armbian.firstrun=graphical|text, then MODE= of the configuration.
-/// - No screen (DRM or framebuffer): text.
-/// - auto: a desktop image (a display manager), or a touchscreen without a keyboard: graphical.
-///   A CLI image: text, also with a screen.
-fn should_run(conf: &std::collections::BTreeMap<String, String>) -> Result<&'static str, &'static str> {
+/// - auto: a desktop image (a display manager), or a touchscreen without a keyboard:
+///   graphical. A CLI image: the text wizard on tty1, also with a screen.
+/// - /root/provisioning.sh: the login, also for text. The script needs the console session.
+fn decide(conf: &std::collections::BTreeMap<String, String>, preset: &std::collections::BTreeMap<String, String>) -> (Mode, &'static str) {
+    let has = |k: &str| preset.get(k).is_some_and(|v| !v.is_empty());
+    if has("PRESET_ROOT_PASSWORD") || has("PRESET_USER_NAME") {
+        return (Mode::Login, "presets: armbian-firstlogin applies them");
+    }
     let screen = fs::read_dir("/dev/dri").map(|d| d.flatten().any(|e| e.file_name().to_string_lossy().starts_with("card"))).unwrap_or(false)
         || std::path::Path::new("/dev/fb0").exists();
     if !screen {
-        return Err("no screen");
+        return (Mode::Login, "no screen");
     }
+    let text = |why| if std::path::Path::new(PROVISIONING).exists() { (Mode::Login, "a provisioning script: it runs in the login") } else { (Mode::Text, why) };
     let cmdline = fs::read_to_string("/proc/cmdline").unwrap_or_default();
     let forced = cmdline.split_whitespace().find_map(|w| w.strip_prefix("armbian.firstrun=")).map(str::to_string);
     match forced.as_deref().or(conf.get("MODE").map(|m| m.as_str())).unwrap_or("auto") {
-        "graphical" => return Ok("graphical mode is set"),
-        "text" => return Err("text mode is set"),
+        "graphical" => return (Mode::Graphical, "graphical mode is set"),
+        "text" => return text("text mode is set"),
         _ => {}
     }
     if DISPLAY_MANAGERS.iter().any(|p| std::path::Path::new(p).exists()) {
-        return Ok("desktop image");
+        return (Mode::Graphical, "desktop image");
     }
     if input_with("ID_INPUT_TOUCHSCREEN") && !input_with("ID_INPUT_KEYBOARD") {
-        return Ok("touchscreen without a keyboard");
+        return (Mode::Graphical, "touchscreen without a keyboard");
     }
-    Err("CLI image: the text setup runs on the console")
+    text("CLI image")
+}
+
+/// The text wizard of the service: tty1 is its terminal, as a getty would set it up.
+fn attach_tty1() -> std::io::Result<()> {
+    use std::os::fd::AsRawFd;
+    let tty = fs::OpenOptions::new().read(true).write(true).open("/dev/tty1")?;
+    let fd = tty.as_raw_fd();
+    // SAFETY: plain setsid, ioctl and dup2 on a file descriptor that stays open (forget below).
+    unsafe {
+        // systemd starts the service in a new session without a terminal: take tty1.
+        nix::libc::setsid();
+        nix::libc::ioctl(fd, nix::libc::TIOCSCTTY, 1);
+        for target in 0..3 {
+            if nix::libc::dup2(fd, target) < 0 {
+                return Err(std::io::Error::last_os_error());
+            }
+        }
+    }
+    std::mem::forget(tty);
+    if std::env::var("TERM").map_or(true, |t| t.is_empty() || t == "dumb") {
+        std::env::set_var("TERM", "linux");
+    }
+    Ok(())
 }
 
 fn main() {
     let a = args();
     if a.should_run {
-        let conf = wizard::read_vars(&a.config);
-        match should_run(&conf) {
-            Ok(why) => println!("graphical first-run wizard: {why}"),
-            Err(why) => {
-                println!("no graphical first-run wizard: {why}");
+        let (mode, why) = decide(&wizard::read_vars(&a.config), &wizard::read_vars(&a.preset));
+        match mode {
+            Mode::Graphical => println!("first-run wizard: graphical ({why})"),
+            Mode::Text => println!("first-run wizard: text on tty1 ({why})"),
+            Mode::Login => {
+                println!("no first-run wizard at boot: {why}");
                 std::process::exit(1);
             }
         }
         return;
     }
+    let text = a.text || (a.service && decide(&wizard::read_vars(&a.config), &wizard::read_vars(&a.preset)).0 == Mode::Text);
     wifi::init();
 
     // Presets that answer everything: armbian-firstlogin runs unattended without the wizard.
@@ -474,9 +523,20 @@ fn main() {
         return;
     }
     let conf = wizard::read_vars(&a.config);
-    if a.text {
+    if text {
+        if a.service {
+            if let Err(e) = attach_tty1() {
+                eprintln!("Cannot use tty1: {e}");
+                let _ = fs::write(TEXT_LEFT, "");
+                std::process::exit(1);
+            }
+        }
         let title = conf.get("TITLE").filter(|t| !t.is_empty()).cloned();
-        std::process::exit(tui::run(&preset, &a.preset, &a.firstlogin, title, a.dry_run));
+        let code = tui::run(&preset, &a.preset, &a.firstlogin, title, a.dry_run);
+        if a.service && code != 0 {
+            let _ = fs::write(TEXT_LEFT, "");
+        }
+        std::process::exit(code);
     }
 
     // Theme. FONT is a font file or a font family. Default: DejaVu Sans, which has the password bullet.

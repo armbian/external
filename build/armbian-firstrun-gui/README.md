@@ -2,7 +2,7 @@
 
 First-run wizard, graphical or in a terminal. The graphical wizard runs on the screen at the first boot, without X11 or Wayland (DRM/KMS, else `/dev/fb0`). The text wizard (`--text`) shows the same pages in a terminal: the Linux console or a serial console.
 
-Which one: the graphical wizard on desktop images (a display manager is installed) and on a touchscreen without a keyboard. CLI images use the text wizard, also with a screen: tty1 starts, and `armbian-firstlogin` starts the text wizard on the console login. `MODE=auto|graphical|text` in the configuration and the kernel option `armbian.firstrun=graphical|text` override it. `armbian-firstrun-gui --should-run` prints the decision.
+Which one: the service runs the graphical wizard on desktop images (a display manager is installed) and on a touchscreen without a keyboard. On CLI images it runs the text wizard on tty1, also with a screen, in place of the login: no automatic root login shows on the screen, and after the setup tty1 shows the login prompt. Presets that answer everything, no screen, or `/root/provisioning.sh` (it needs the console session) keep the login: `armbian-firstlogin` runs there, and starts the text wizard itself. A serial console or SSH login also gets the text wizard. `MODE=auto|graphical|text` in the configuration and the kernel option `armbian.firstrun=graphical|text` override it. `armbian-firstrun-gui --should-run` prints the decision.
 
 It asks for a wireless network (only without a connection), the user account and shell (zsh when it is installed, else bash), and the time zone, locale and keyboard. The wizard shows the IP address, for SSH. The location preselects the time zone, locale and keyboard. Without a network, the image defaults stay.
 

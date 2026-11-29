@@ -182,6 +182,8 @@ struct App {
     console: bool,
     /// English instead of the language of the locale (F2).
     english: bool,
+    /// The console font that the wizard loaded, and the columns it gives.
+    font_file: Option<(String, u16)>,
     start: Instant,
     /// The setup is complete: the wizard ends a moment later, without a key.
     done_at: Option<Instant>,
@@ -240,6 +242,7 @@ pub fn run(preset: &BTreeMap<String, String>, preset_path: &str, firstlogin: &st
         firstlogin: firstlogin.into(),
         console,
         english: false,
+        font_file: None,
         start: Instant::now(),
         done_at: None,
         redraw: false,
@@ -303,6 +306,13 @@ pub fn run(preset: &BTreeMap<String, String>, preset_path: &str, firstlogin: &st
                 app.lookup_later(acc);
             }
         }
+        // fbcon loads its default font again when it takes the screen back from Plymouth,
+        // also after the wizard set its font: the console then has more columns. Set it again.
+        if let Some((file, cols)) = app.font_file.clone() {
+            if terminal::size().is_ok_and(|(c, _)| c > cols + 2) && setfont(&[&file]) {
+                app.redraw = true;
+            }
+        }
         if last_check.elapsed() >= Duration::from_secs(5) {
             last_check = Instant::now();
             if app.page == PAGE_WIFI && !app.wifi_busy {
@@ -351,7 +361,7 @@ fn setfont(args: &[&str]) -> bool {
     Command::new("setfont").args(args).stdin(Stdio::inherit()).stdout(Stdio::null()).stderr(Stdio::null()).status().is_ok_and(|s| s.success())
 }
 
-/// A Linux console on a large screen: a larger font, for about 90x28 characters.
+/// A Linux console on a large screen: a larger font, for about 100 to 120 columns.
 /// Fonts of console-setup (Terminus). Returns the font without its character set, for
 /// example "TerminusBold28x14". None: the font did not change.
 fn bigger_font() -> Option<&'static str> {
@@ -359,7 +369,7 @@ fn bigger_font() -> Option<&'static str> {
     let Some((w, h)) = size.trim().split_once(',').and_then(|(w, h)| Some((w.parse::<u32>().ok()?, h.parse::<u32>().ok()?))) else { return None };
     const FONTS: [(u32, u32, &str); 5] =
         [(16, 32, "TerminusBold32x16"), (14, 28, "TerminusBold28x14"), (12, 24, "TerminusBold24x12"), (11, 22, "TerminusBold22x11"), (10, 20, "TerminusBold20x10")];
-    let Some(&(_, _, name)) = FONTS.iter().find(|(fw, fh, _)| w / fw >= 90 && h / fh >= 28) else { return None };
+    let Some(&(_, _, name)) = FONTS.iter().find(|(fw, fh, _)| w / fw >= 100 && h / fh >= 30) else { return None };
     // Lat15 has 256 characters: the console keeps its 16 colors. Uni2 has 512: 8 colors.
     let file = ["Lat15", "Uni2"].iter().map(|set| format!("/usr/share/consolefonts/{set}-{name}.psf.gz")).find(|f| std::path::Path::new(f).exists());
     // Only a font that can be put back changes.
@@ -543,8 +553,14 @@ impl App {
         self.w.relabel_keyboards();
         if let (true, Some(font), Some(set)) = (self.console, font, set) {
             let file = format!("/usr/share/consolefonts/{set}-{font}.psf.gz");
-            if std::path::Path::new(&file).exists() {
-                setfont(&[&file]);
+            if std::path::Path::new(&file).exists() && setfont(&[&file]) {
+                // "TerminusBold24x12": 12 pixels wide.
+                let fw: u16 = font.rsplit('x').next().and_then(|n| n.parse().ok()).unwrap_or(8);
+                let w: u16 = std::fs::read_to_string("/sys/class/graphics/fb0/virtual_size")
+                    .ok()
+                    .and_then(|s| s.trim().split(',').next().and_then(|w| w.parse().ok()))
+                    .unwrap_or(0);
+                self.font_file = Some((file, w / fw.max(1)));
             }
         }
         self.redraw = true;

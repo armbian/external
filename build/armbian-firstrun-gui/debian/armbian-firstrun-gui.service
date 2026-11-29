@@ -3,19 +3,22 @@ Description=Armbian first-run wizard
 Documentation=https://github.com/armbian/external/tree/main/build/armbian-firstrun-gui
 # First boot only. armbian-firstlogin removes the file when the setup is done.
 ConditionPathExists=/root/.not_logged_in_yet
-After=systemd-udevd.service systemd-user-sessions.service plymouth-quit-wait.service
+# console-setup loads the console font and keymap: the text wizard sets its own after it.
+After=systemd-udevd.service systemd-user-sessions.service plymouth-quit-wait.service console-setup.service
 Before=getty@tty1.service
 
 [Service]
 Type=simple
-# A screen and a desktop image (or MODE=graphical, armbian.firstrun=graphical, or a
-# touchscreen without a keyboard). Else tty1 starts and the text setup runs.
+# With a screen: the graphical wizard on desktop images (or a touchscreen without a
+# keyboard), the text wizard on tty1 on CLI images. Presets, no screen, or
+# /root/provisioning.sh: no wizard here; tty1 starts with its login and the setup.
+# MODE= in firstrun-gui.conf and armbian.firstrun= on the kernel command line override it.
 ExecCondition=/usr/bin/armbian-firstrun-gui --should-run
 # getty@tty1 does not start while this file exists (drop-in of this package).
 ExecStartPre=/usr/bin/touch /run/armbian-firstrun-gui.active
-ExecStart=/usr/bin/armbian-firstrun-gui
-# tty1 starts after the wizard: after a failure for the text setup, after a
-# success for the login prompt. On a desktop image armbian-firstlogin starts the
+ExecStart=/usr/bin/armbian-firstrun-gui --service
+# tty1 starts after the wizard: after a failure or Ctrl-C for the text setup, after a
+# success for the login prompt (armbian-firstlogin removed the automatic login). On a desktop image armbian-firstlogin starts the
 # display manager and links display-manager.service: getty@tty1 must not start
 # then, because it would stop the display manager (Conflicts= of gdm3 and sddm).
 ExecStopPost=/bin/rm -f /run/armbian-firstrun-gui.active
