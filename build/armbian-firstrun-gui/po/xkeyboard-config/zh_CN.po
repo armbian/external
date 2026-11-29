@@ -1,0 +1,1789 @@
+# Keyboard names from xkeyboard-config (https://gitlab.freedesktop.org/xkeyboard-config/xkeyboard-config/-/raw/master/po/zh_CN.po), MIT license.
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "A user-defined custom Layout"
+msgstr "用户自定义布局"
+
+msgid "Abkhazian (Russia)"
+msgstr "阿布哈兹语（俄罗斯）"
+
+msgid "Akan"
+msgstr "阿肯语"
+
+msgid "Albanian"
+msgstr "阿尔巴尼亚语"
+
+msgid "Albanian (Plisi)"
+msgstr "阿尔巴尼亚语（Plisi）"
+
+msgid "Albanian (Veqilharxhi)"
+msgstr "阿尔巴尼亚语（Veqilharxhi）"
+
+msgid "Amharic"
+msgstr "阿姆哈拉语"
+
+msgid "Arabic"
+msgstr "阿拉伯语"
+
+msgid "Arabic (AZERTY)"
+msgstr "阿拉伯语（AZERTY）"
+
+msgid "Arabic (AZERTY, Eastern Arabic numerals)"
+msgstr "阿拉伯语（AZERTY，东阿拉伯语数字）"
+
+msgid "Arabic (Algeria)"
+msgstr "阿拉伯语（阿尔及利亚）"
+
+msgid "Arabic (Buckwalter)"
+msgstr "阿拉伯语（Buckwalter）"
+
+msgid "Arabic (Eastern Arabic numerals)"
+msgstr "阿拉伯语（东阿拉伯语数字）"
+
+msgid "Arabic (Egypt)"
+msgstr "阿拉伯语（埃及）"
+
+msgid "Arabic (Iraq)"
+msgstr "阿拉伯语（伊拉克）"
+
+msgid "Arabic (Macintosh)"
+msgstr "阿拉伯语（Macintosh）"
+
+msgid "Arabic (Macintosh, phonetic)"
+msgstr "阿拉伯语（Macintosh，语音助记）"
+
+msgid "Arabic (Morocco)"
+msgstr "阿拉伯语（摩洛哥）"
+
+msgid "Arabic (OLPC)"
+msgstr "阿拉伯语（OLPC）"
+
+msgid "Arabic (Pakistan)"
+msgstr "阿拉伯语（巴基斯坦）"
+
+msgid "Arabic (Syria)"
+msgstr "阿拉伯语（叙利亚）"
+
+msgid "Armenian"
+msgstr "亚美尼亚语"
+
+msgid "Armenian (alt. eastern)"
+msgstr "亚美尼亚语（替代，东部）"
+
+msgid "Armenian (alt. phonetic)"
+msgstr "亚美尼亚语（替代，语音助记）"
+
+msgid "Armenian (eastern)"
+msgstr "亚美尼亚语（东部）"
+
+msgid "Armenian (phonetic)"
+msgstr "亚美尼亚语（语音助记）"
+
+msgid "Armenian (western)"
+msgstr "亚美尼亚语（西部）"
+
+msgid "Assamese (KaGaPa, phonetic)"
+msgstr "阿萨姆语（KaGaPa，语音助记）"
+
+msgid "Asturian (Spain, with bottom-dot H and L)"
+msgstr "阿斯图里亚斯语（西班牙，带底部加点的 H 和 L）"
+
+msgid "Avatime"
+msgstr "Avatime"
+
+msgid "Azerbaijani"
+msgstr "阿塞拜疆语"
+
+msgid "Azerbaijani (Cyrillic)"
+msgstr "阿塞拜疆语（西里尔）"
+
+msgid "Azerbaijani (Iran)"
+msgstr "阿塞拜疆语（伊朗）"
+
+msgid "Bambara"
+msgstr "班巴拉语"
+
+msgid "Bangla"
+msgstr "孟加拉语"
+
+msgid "Bangla (India)"
+msgstr "孟加拉语（印度）"
+
+msgid "Bangla (India, Baishakhi InScript)"
+msgstr "孟加拉语（印度，Baishakhi InScript）"
+
+msgid "Bangla (India, Baishakhi)"
+msgstr "孟加拉语（印度，Baishakhi）"
+
+msgid "Bangla (India, Bornona)"
+msgstr "孟加拉语（印度，Bornona）"
+
+msgid "Bangla (India, Gitanjali)"
+msgstr "孟加拉语（印度，Gitanjali）"
+
+msgid "Bangla (India, KaGaPa, phonetic)"
+msgstr "孟加拉语（印度，KaGaPa，语音助记）"
+
+msgid "Bangla (India, Probhat)"
+msgstr "孟加拉语（印度，Probhat）"
+
+msgid "Bangla (Probhat)"
+msgstr "孟加拉语（Probhat）"
+
+msgid "Bashkirian"
+msgstr "巴什基尔语"
+
+msgid "Belarusian"
+msgstr "白俄罗斯语"
+
+msgid "Belarusian (Latin)"
+msgstr "白俄罗斯语（拉丁）"
+
+msgid "Belarusian (intl.)"
+msgstr "白俄罗斯语（国际）"
+
+msgid "Belarusian (legacy)"
+msgstr "白俄罗斯语（传统）"
+
+msgid "Belarusian (phonetic)"
+msgstr "白俄罗斯语（语音助记）"
+
+msgid "Belgian"
+msgstr "比利时语"
+
+msgid "Belgian (ISO, alt.)"
+msgstr "比利时语（ISO，替代）"
+
+msgid "Belgian (Latin-9 only, alt.)"
+msgstr "比利时语（只包含拉丁-9 字符，替代）"
+
+msgid "Belgian (Wang 724 AZERTY)"
+msgstr "比利时语（王安 724 型 AZERTY）"
+
+msgid "Belgian (alt.)"
+msgstr "比利时语（替代）"
+
+msgid "Belgian (no dead keys)"
+msgstr "比利时语（无死键）"
+
+msgid "Berber (Algeria, Latin)"
+msgstr "柏柏尔语（阿尔及利亚，拉丁）"
+
+msgid "Berber (Algeria, Tifinagh)"
+msgstr "柏柏尔语（阿尔及利亚，提非纳）"
+
+msgid "Berber (Morocco, Tifinagh alt.)"
+msgstr "柏柏尔语（摩洛哥，提非纳，替代）"
+
+msgid "Berber (Morocco, Tifinagh extended phonetic)"
+msgstr "柏柏尔语（摩洛哥，提非纳扩展语音助记）"
+
+msgid "Berber (Morocco, Tifinagh extended)"
+msgstr "柏柏尔语（摩洛哥，提非纳扩展）"
+
+msgid "Berber (Morocco, Tifinagh phonetic)"
+msgstr "柏柏尔语（摩洛哥，提非纳语音助记）"
+
+msgid "Berber (Morocco, Tifinagh phonetic, alt.)"
+msgstr "柏柏尔语（摩洛哥，提非纳语音助记，替代）"
+
+msgid "Berber (Morocco, Tifinagh)"
+msgstr "柏柏尔语（摩洛哥，提非纳）"
+
+msgid "Bosnian"
+msgstr "波斯尼亚语"
+
+msgid "Bosnian (US)"
+msgstr "波斯尼亚语（美国）"
+
+msgid "Bosnian (US, with Bosnian digraphs)"
+msgstr "波斯尼亚语（美国，带罗马尼亚二重字）"
+
+msgid "Bosnian (with Bosnian digraphs)"
+msgstr "波斯尼亚语（带波斯尼亚二重字）"
+
+msgid "Bosnian (with guillemets)"
+msgstr "波斯尼亚语（带书名号引号）"
+
+msgid "Braille"
+msgstr "盲文"
+
+msgid "Braille (one-handed, left)"
+msgstr "盲文（单手，左手）"
+
+msgid "Braille (one-handed, left, inverted thumb)"
+msgstr "盲文（单手，左手，大拇指反转）"
+
+msgid "Braille (one-handed, right)"
+msgstr "盲文（单手，右手）"
+
+msgid "Braille (one-handed, right, inverted thumb)"
+msgstr "盲文（单手，右手，大拇指反转）"
+
+msgid "Breton (France)"
+msgstr "布列塔尼语（法国）"
+
+msgid "Bulgarian"
+msgstr "保加利亚语"
+
+msgid "Bulgarian (enhanced)"
+msgstr "保加利亚语（改进）"
+
+msgid "Bulgarian (new phonetic)"
+msgstr "保加利亚语（语音助记，新）"
+
+msgid "Bulgarian (traditional phonetic)"
+msgstr "保加利亚语（语音助记，传统）"
+
+msgid "Burmese"
+msgstr "缅甸语"
+
+msgid "Burmese (Zawgyi)"
+msgstr "缅甸语（Zawgyi）"
+
+msgid "Cameroon (AZERTY, intl.)"
+msgstr "喀麦隆（AZERTY，国际）"
+
+msgid "Cameroon (Dvorak, intl.)"
+msgstr "喀麦隆（Dvorak，国际）"
+
+msgid "Cameroon Multilingual (QWERTY, intl.)"
+msgstr "喀麦隆多语言（QWERTY，国际）"
+
+msgid "Canadian (CSA)"
+msgstr "加拿大（CSA）"
+
+msgid "Catalan (Spain, with middle-dot L)"
+msgstr "加泰罗尼亚语（西班牙，带中间加点的 L）"
+
+msgid "Cherokee"
+msgstr "切罗基语"
+
+msgid "Chinese"
+msgstr "汉语"
+
+msgid "Chuvash"
+msgstr "楚瓦什语"
+
+msgid "Chuvash (Latin)"
+msgstr "楚瓦什语（拉丁）"
+
+msgid "CloGaelach"
+msgstr "CloGaelach"
+
+msgid "Crimean Tatar (Turkish Alt-Q)"
+msgstr "克里米亚鞑靼语（土耳其 Alt-Q）"
+
+msgid "Crimean Tatar (Turkish F)"
+msgstr "克里米亚鞑靼语（土耳其 F）"
+
+msgid "Crimean Tatar (Turkish Q)"
+msgstr "克里米亚鞑靼语（土耳其 Q）"
+
+msgid "Croatian"
+msgstr "克罗地亚语"
+
+msgid "Croatian (US)"
+msgstr "克罗地亚语（美国）"
+
+msgid "Croatian (US, with Croatian digraphs)"
+msgstr "克罗地亚语（美国，带克罗地亚语二重字）"
+
+msgid "Croatian (with Croatian digraphs)"
+msgstr "克罗地亚语（带克罗地亚语二重字）"
+
+msgid "Croatian (with guillemets)"
+msgstr "克罗地亚语（带书名号引号）"
+
+msgid "Czech"
+msgstr "捷克语"
+
+msgid "Czech (QWERTY)"
+msgstr "捷克语（QWERTY）"
+
+msgid "Czech (QWERTY, Macintosh)"
+msgstr "捷克语（QWERTY，Macintosh）"
+
+msgid "Czech (QWERTY, Windows)"
+msgstr "捷克语（QWERTY，Windows）"
+
+msgid "Czech (QWERTY, extra backslash)"
+msgstr "捷克语（QWERTY，额外的反斜杠）"
+
+msgid "Czech (QWERTZ, Windows)"
+msgstr "捷克语（QWERTZ，Windows）"
+
+msgid "Czech (UCW, only accented letters)"
+msgstr "捷克语（UCW，只有重音字母）"
+
+msgid "Czech (US, Dvorak, UCW support)"
+msgstr "捷克语（美国，Dvorak，支持 UCW）"
+
+msgid "Czech (extra backslash)"
+msgstr "捷克语（额外的反斜杠）"
+
+msgid "Danish"
+msgstr "丹麦语"
+
+msgid "Danish (Dvorak)"
+msgstr "丹麦语（Dvorak）"
+
+msgid "Danish (Macintosh)"
+msgstr "丹麦语（Macintosh）"
+
+msgid "Danish (Macintosh, no dead keys)"
+msgstr "丹麦语（Macintosh，无死键）"
+
+msgid "Danish (Windows)"
+msgstr "丹麦语（Windows）"
+
+msgid "Danish (no dead keys)"
+msgstr "丹麦语（无死键）"
+
+msgid "Dari"
+msgstr "达里语"
+
+msgid "Dari (Afghanistan, OLPC)"
+msgstr "达里语（阿富汗，OLPC）"
+
+msgid "Dhivehi"
+msgstr "迪维希语"
+
+msgid "Dutch"
+msgstr "荷兰语"
+
+msgid "Dutch (Macintosh)"
+msgstr "荷兰语（Macintosh）"
+
+msgid "Dutch (US)"
+msgstr "荷兰语（美国）"
+
+msgid "Dutch (standard)"
+msgstr "荷兰语（标准）"
+
+msgid "Dzongkha"
+msgstr "不丹语"
+
+msgid "English (Australia)"
+msgstr "英语（澳大利亚）"
+
+msgid "English (Cameroon)"
+msgstr "英语（喀麦隆）"
+
+msgid "English (Canada)"
+msgstr "英语（加拿大）"
+
+msgid "English (Colemak)"
+msgstr "英语（Colemak）"
+
+msgid "English (Colemak-DH ISO)"
+msgstr "英语（Colemak-DH ISO）"
+
+msgid "English (Colemak-DH Ortholinear)"
+msgstr "英语（Colemak-DH 正交）"
+
+msgid "English (Colemak-DH Wide ISO)"
+msgstr "英语（Colemak-DH 宽版 ISO）"
+
+msgid "English (Colemak-DH Wide)"
+msgstr "英语（Colemak-DH 宽版）"
+
+msgid "English (Colemak-DH)"
+msgstr "英语（Colemak-DH）"
+
+msgid "English (Dvorak)"
+msgstr "英语（Dvorak）"
+
+msgid "English (Dvorak, Macintosh, ANSI)"
+msgstr "英语（Dvorak，Macintosh，ANSI）"
+
+msgid "English (Dvorak, Macintosh, ISO)"
+msgstr "英语（Dvorak，Macintosh，ISO）"
+
+msgid "English (Dvorak, alt. intl.)"
+msgstr "英语（Dvorak，替代，国际）"
+
+msgid "English (Dvorak, intl., with dead keys)"
+msgstr "英语（Dvorak，国际，带死键）"
+
+msgid "English (Dvorak, one-handed, left)"
+msgstr "英语（Dvorak，单手，左手）"
+
+msgid "English (Dvorak, one-handed, right)"
+msgstr "英语（Dvorak，单手，右手）"
+
+msgid "English (Ghana)"
+msgstr "英语（加纳）"
+
+msgid "English (Ghana, GILLBT)"
+msgstr "英语（加纳，GILLBT）"
+
+msgid "English (Ghana, multilingual)"
+msgstr "英语（加纳，多语言）"
+
+msgid "English (India, with rupee)"
+msgstr "英语（印度，带卢比符号）"
+
+msgid "English (Macintosh, ABC, ANSI)"
+msgstr "英语（Macintosh，ABC，ANSI）"
+
+msgid "English (Macintosh, ABC, ISO)"
+msgstr "英语（Macintosh，ABC，ISO）"
+
+msgid "English (Mali, US, Macintosh)"
+msgstr "英语（马里，美国，Macintosh）"
+
+msgid "English (Mali, US, intl.)"
+msgstr "英语（马里，美国，国际）"
+
+msgid "English (New Zealand)"
+msgstr "英语（新西兰）"
+
+msgid "English (Nigeria)"
+msgstr "英语（尼日利亚）"
+
+msgid "English (Norman)"
+msgstr "英语（Norman）"
+
+msgid "English (South Africa)"
+msgstr "英语（南非）"
+
+msgid "English (UK)"
+msgstr "英语（英国）"
+
+msgid "English (UK, Colemak)"
+msgstr "英语（英国，Colemak）"
+
+msgid "English (UK, Colemak-DH)"
+msgstr "英语（英国，Colemak-DH）"
+
+msgid "English (UK, Dvorak)"
+msgstr "英语（英国，Dvorak）"
+
+msgid "English (UK, Dvorak, with UK punctuation)"
+msgstr "英语（英国，Dvorak，带英国标点）"
+
+msgid "English (UK, Macintosh)"
+msgstr "英语（英国，Macintosh）"
+
+msgid "English (UK, Macintosh, intl.)"
+msgstr "英语（英国，Macintosh，国际）"
+
+msgid "English (UK, extended, Windows)"
+msgstr "英语（英国，扩展，Windows）"
+
+msgid "English (UK, intl., with dead keys)"
+msgstr "英语（英国，国际，带死键）"
+
+msgid "English (US)"
+msgstr "英语（美国）"
+
+msgid "English (US, Symbolic)"
+msgstr "英语（美国，符号）"
+
+msgid "English (US, alt. intl.)"
+msgstr "英语（美国，替代，国际）"
+
+msgid "English (US, euro on 5)"
+msgstr "英语（美国，5 键上是欧元符号）"
+
+msgid "English (US, intl., with dead keys)"
+msgstr "英语（美国，国际，带死键）"
+
+msgid "English (Workman)"
+msgstr "英语（Workman）"
+
+msgid "English (Workman, intl., with dead keys)"
+msgstr "英语（Workman，国际，带死键）"
+
+msgid "English (classic Dvorak)"
+msgstr "英语（经典 Dvorak）"
+
+msgid "English (intl., with AltGr dead keys)"
+msgstr "英语（国际，带 AltGr 死键）"
+
+msgid "English (programmer Dvorak)"
+msgstr "英语（适合程序员的 Dvorak）"
+
+msgid "English (the divide/multiply toggle the layout)"
+msgstr "英语（除/乘键切换布局）"
+
+msgid "Esperanto"
+msgstr "世界语"
+
+msgid "Esperanto (Brazil, Nativo)"
+msgstr "世界语（巴西，Nativo）"
+
+msgid "Esperanto (Portugal, Nativo)"
+msgstr "世界语（葡萄牙，Nativo）"
+
+msgid "Esperanto (legacy)"
+msgstr "世界语（传统）"
+
+msgid "Estonian"
+msgstr "爱沙尼亚语"
+
+msgid "Estonian (Dvorak)"
+msgstr "爱沙尼亚语（Dvorak）"
+
+msgid "Estonian (US)"
+msgstr "爱沙尼亚语（美国）"
+
+msgid "Estonian (no dead keys)"
+msgstr "爱沙尼亚语（无死键）"
+
+msgid "Ewe"
+msgstr "埃维语"
+
+msgid "Faroese"
+msgstr "法罗语"
+
+msgid "Faroese (no dead keys)"
+msgstr "法罗语（无死键）"
+
+msgid "Filipino"
+msgstr "菲律宾语"
+
+msgid "Filipino (Capewell-Dvorak, Baybayin)"
+msgstr "菲律宾语（Capewell-Dvorak，Baybayin）"
+
+msgid "Filipino (Capewell-Dvorak, Latin)"
+msgstr "菲律宾语（Capewell-Dvorak，拉丁）"
+
+msgid "Filipino (Capewell-QWERF 2006, Baybayin)"
+msgstr "菲律宾语（Capewell-QWERF 2006，Baybayin）"
+
+msgid "Filipino (Capewell-QWERF 2006, Latin)"
+msgstr "菲律宾语（Capewell-QWERF 2006，拉丁）"
+
+msgid "Filipino (Colemak, Baybayin)"
+msgstr "菲律宾语（Colemak，Baybayin）"
+
+msgid "Filipino (Colemak, Latin)"
+msgstr "菲律宾语（Colemak，拉丁）"
+
+msgid "Filipino (Dvorak, Baybayin)"
+msgstr "菲律宾语（Dvorak，Baybayin）"
+
+msgid "Filipino (Dvorak, Latin)"
+msgstr "菲律宾语（Dvorak，拉丁）"
+
+msgid "Filipino (QWERTY, Baybayin)"
+msgstr "菲律宾语（QWERTY，Baybayin）"
+
+msgid "Finnish"
+msgstr "芬兰语"
+
+msgid "Finnish (Macintosh)"
+msgstr "芬兰语（Macintosh）"
+
+msgid "Finnish (Windows)"
+msgstr "芬兰语（Windows）"
+
+msgid "Finnish (classic)"
+msgstr "芬兰语（经典）"
+
+msgid "Finnish (classic, no dead keys)"
+msgstr "芬兰语（经典，无死键）"
+
+msgid "French"
+msgstr "法语"
+
+msgid "French (AZERTY)"
+msgstr "法语（AZERTY）"
+
+msgid "French (AZERTY, AFNOR)"
+msgstr "法语（AZERTY，AFNOR）"
+
+msgid "French (BEPO)"
+msgstr "法语（BEPO）"
+
+msgid "French (BEPO, AFNOR)"
+msgstr "法语（BEPO，AFNOR）"
+
+msgid "French (BEPO, Latin-9 only)"
+msgstr "法语（BEPO，只包含拉丁-9 字符）"
+
+msgid "French (Cameroon)"
+msgstr "法语（喀麦隆）"
+
+msgid "French (Canada)"
+msgstr "法语（加拿大）"
+
+msgid "French (Canada, Dvorak)"
+msgstr "法语（加拿大，Dvorak）"
+
+msgid "French (Canada, legacy)"
+msgstr "法语（加拿大，传统）"
+
+msgid "French (Democratic Republic of the Congo)"
+msgstr "法语（刚果民主共和国）"
+
+msgid "French (Dvorak)"
+msgstr "法语（Dvorak）"
+
+msgid "French (Ergo‑L)"
+msgstr "法语（Ergo-L）"
+
+msgid "French (Ergo‑L, ISO variant)"
+msgstr "法语（Ergo-L，ISO 变种）"
+
+msgid "French (Macintosh)"
+msgstr "法语（Macintosh）"
+
+msgid "French (Mali, alt.)"
+msgstr "法语（马里，替代）"
+
+msgid "French (Morocco)"
+msgstr "法语（摩洛哥）"
+
+msgid "French (Switzerland)"
+msgstr "法语（瑞士）"
+
+msgid "French (Switzerland, Macintosh)"
+msgstr "法语（瑞士，Macintosh）"
+
+msgid "French (Switzerland, no dead keys)"
+msgstr "法语（瑞士，无死键）"
+
+msgid "French (Togo)"
+msgstr "法语（多哥）"
+
+msgid "French (US)"
+msgstr "法语（美国）"
+
+msgid "French (alt.)"
+msgstr "法语（替代）"
+
+msgid "French (alt., Latin-9 only)"
+msgstr "法语（替代，只包含拉丁-9 字符）"
+
+msgid "French (alt., no dead keys)"
+msgstr "法语（替代，无死键）"
+
+msgid "French (legacy, alt.)"
+msgstr "法语（传统，替代）"
+
+msgid "French (legacy, alt., no dead keys)"
+msgstr "法语（传统，替代，无死键）"
+
+msgid "French (no dead keys)"
+msgstr "法语（无死键）"
+
+msgid "Friulian (Italy)"
+msgstr "弗留利语（意大利）"
+
+msgid "Fula"
+msgstr "富拉语"
+
+msgid "Ga"
+msgstr "Ga 语"
+
+msgid "Gagauz (Moldova)"
+msgstr "加告兹语（摩尔多瓦）"
+
+msgid "Georgian"
+msgstr "格鲁吉亚语"
+
+msgid "Georgian (France, AZERTY Tskapo)"
+msgstr "格鲁吉亚语（法国，AZERTY Tskapo）"
+
+msgid "Georgian (Italy)"
+msgstr "格鲁吉亚语（意大利）"
+
+msgid "Georgian (MESS)"
+msgstr "格鲁吉亚语（MESS）"
+
+msgid "Georgian (ergonomic)"
+msgstr "格鲁吉亚语（人体工学）"
+
+msgid "German"
+msgstr "德语"
+
+msgid "German (Austria)"
+msgstr "德语（奥地利）"
+
+msgid "German (Austria, Macintosh)"
+msgstr "德语（奥地利，Macintosh）"
+
+msgid "German (Austria, no dead keys)"
+msgstr "德语（奥地利，无死键）"
+
+msgid "German (Dvorak)"
+msgstr "德语（Dvorak）"
+
+msgid "German (E1)"
+msgstr "德语（E1）"
+
+msgid "German (E2)"
+msgstr "德语（E2）"
+
+msgid "German (Macintosh)"
+msgstr "德语（Macintosh）"
+
+msgid "German (Macintosh, no dead keys)"
+msgstr "德语（Macintosh，无死键）"
+
+msgid "German (Neo 2)"
+msgstr "德语（Neo 2）"
+
+msgid "German (QWERTY)"
+msgstr "德语（QWERTY）"
+
+msgid "German (Switzerland)"
+msgstr "德语（瑞士）"
+
+msgid "German (Switzerland, Macintosh)"
+msgstr "德语（瑞士，Macintosh）"
+
+msgid "German (Switzerland, legacy)"
+msgstr "德语（瑞士，传统）"
+
+msgid "German (Switzerland, no dead keys)"
+msgstr "德语（瑞士，无死键）"
+
+msgid "German (T3)"
+msgstr "德语（T3）"
+
+msgid "German (US)"
+msgstr "德语（美国）"
+
+msgid "German (dead acute)"
+msgstr "德语（尖音符号为死键）"
+
+msgid "German (dead grave acute)"
+msgstr "德语（重音符号和尖音符号为死键）"
+
+msgid "German (dead tilde)"
+msgstr "德语（波浪号为死键）"
+
+msgid "German (no dead keys)"
+msgstr "德语（无死键）"
+
+msgid "Greek"
+msgstr "希腊语"
+
+msgid "Greek (no dead keys)"
+msgstr "希腊语（无死键）"
+
+msgid "Greek (polytonic)"
+msgstr "希腊语（变音符号）"
+
+msgid "Greek (simple)"
+msgstr "希腊语（简易）"
+
+msgid "Gujarati"
+msgstr "古吉拉特语"
+
+msgid "Gujarati (KaGaPa, phonetic)"
+msgstr "古吉拉特语（KaGaPa，语音助记）"
+
+msgid "Hanyu Pinyin Letters (with AltGr dead keys)"
+msgstr "汉语拼音字母（带 AltGr 死键）"
+
+msgid "Hausa (Ghana)"
+msgstr "豪萨语（加纳）"
+
+msgid "Hausa (Nigeria)"
+msgstr "豪萨语（尼日利亚）"
+
+msgid "Hawaiian"
+msgstr "夏威夷语"
+
+msgid "Hebrew"
+msgstr "希伯来语"
+
+msgid "Hebrew (Biblical, Tiro)"
+msgstr "希伯来语（圣经，Tiro）"
+
+msgid "Hebrew (SI-1452-2)"
+msgstr "希伯来语（SI-1452-2）"
+
+msgid "Hebrew (lyx)"
+msgstr "希伯来语（lyx）"
+
+msgid "Hebrew (phonetic)"
+msgstr "希伯来语（语音助记）"
+
+msgid "Hindi (Bolnagri)"
+msgstr "印地语（Bolnagri）"
+
+msgid "Hindi (KaGaPa, phonetic)"
+msgstr "印地语（KaGaPa，语音助记）"
+
+msgid "Hindi (Wx)"
+msgstr "印地语（Wx）"
+
+msgid "Hungarian"
+msgstr "匈牙利语"
+
+msgid "Hungarian (QWERTY)"
+msgstr "匈牙利语（QWERTY）"
+
+msgid "Hungarian (QWERTY, 101-key, comma, dead keys)"
+msgstr "匈牙利语（QWERTY，101 键，逗号，死键）"
+
+msgid "Hungarian (QWERTY, 101-key, comma, no dead keys)"
+msgstr "匈牙利语（QWERTY，101 键，逗号，无死键）"
+
+msgid "Hungarian (QWERTY, 101-key, dot, dead keys)"
+msgstr "匈牙利语（QWERTY，101 键，点，死键）"
+
+msgid "Hungarian (QWERTY, 101-key, dot, no dead keys)"
+msgstr "匈牙利语（QWERTY，101 键，点，无死键）"
+
+msgid "Hungarian (QWERTY, 102-key, comma, dead keys)"
+msgstr "匈牙利语（QWERTY，102 键，逗号，死键）"
+
+msgid "Hungarian (QWERTY, 102-key, comma, no dead keys)"
+msgstr "匈牙利语（QWERTY，102 键，逗号，无死键）"
+
+msgid "Hungarian (QWERTY, 102-key, dot, dead keys)"
+msgstr "匈牙利语（QWERTY，102 键，点，死键）"
+
+msgid "Hungarian (QWERTY, 102-key, dot, no dead keys)"
+msgstr "匈牙利语（QWERTY，102 键，点，无死键）"
+
+msgid "Hungarian (QWERTZ, 101-key, comma, dead keys)"
+msgstr "匈牙利语（QWERTZ，101 键，逗号，死键）"
+
+msgid "Hungarian (QWERTZ, 101-key, comma, no dead keys)"
+msgstr "匈牙利语（QWERTZ，101 键，逗号，无死键）"
+
+msgid "Hungarian (QWERTZ, 101-key, dot, dead keys)"
+msgstr "匈牙利语（QWERTZ，101 键，点，死键）"
+
+msgid "Hungarian (QWERTZ, 101-key, dot, no dead keys)"
+msgstr "匈牙利语（QWERTZ，101 键，点，无死键）"
+
+msgid "Hungarian (QWERTZ, 102-key, comma, dead keys)"
+msgstr "匈牙利语（QWERTZ，102 键，逗号，死键）"
+
+msgid "Hungarian (QWERTZ, 102-key, comma, no dead keys)"
+msgstr "匈牙利语（QWERTZ，102 键，逗号，无死键）"
+
+msgid "Hungarian (QWERTZ, 102-key, dot, dead keys)"
+msgstr "匈牙利语（QWERTZ，102 键，点，死键）"
+
+msgid "Hungarian (QWERTZ, 102-key, dot, no dead keys)"
+msgstr "匈牙利语（QWERTZ，102 键，点，无死键）"
+
+msgid "Hungarian (no dead keys)"
+msgstr "匈牙利语（无死键）"
+
+msgid "Hungarian (standard)"
+msgstr "匈牙利语（标准）"
+
+msgid "Icelandic"
+msgstr "冰岛语"
+
+msgid "Icelandic (Dvorak)"
+msgstr "冰岛语（Dvorak）"
+
+msgid "Icelandic (Macintosh)"
+msgstr "冰岛语（Macintosh）"
+
+msgid "Icelandic (Macintosh, legacy)"
+msgstr "冰岛语（Macintosh，传统）"
+
+msgid "Igbo"
+msgstr "伊博语"
+
+msgid "Indian"
+msgstr "印度语言"
+
+msgid "Indic IPA"
+msgstr "印度语支 IPA"
+
+msgid "Indonesian (Arab Melayu, extended phonetic)"
+msgstr "印尼语（Arab Melayu，扩展语音助记）"
+
+msgid "Indonesian (Arab Melayu, phonetic)"
+msgstr "印尼语（Arab Melayu，语音助记）"
+
+msgid "Indonesian (Arab Pegon, phonetic)"
+msgstr "印尼语（Arab Pegon，语音助记）"
+
+msgid "Indonesian (Latin)"
+msgstr "印尼语（拉丁）"
+
+msgid "Inuktitut"
+msgstr "因纽特语"
+
+msgid "Irish"
+msgstr "爱尔兰语"
+
+msgid "Irish (UnicodeExpert)"
+msgstr "爱尔兰语（UnicodeExpert）"
+
+msgid "Italian"
+msgstr "意大利语"
+
+msgid "Italian (IBM 142)"
+msgstr "意大利语（IBM 142）"
+
+msgid "Italian (Macintosh)"
+msgstr "意大利语（Macintosh）"
+
+msgid "Italian (US)"
+msgstr "意大利语（美国）"
+
+msgid "Italian (Windows)"
+msgstr "意大利语（Windows）"
+
+msgid "Italian (no dead keys)"
+msgstr "意大利语（无死键）"
+
+msgid "Japanese"
+msgstr "日语"
+
+msgid "Japanese (Dvorak)"
+msgstr "日语（Dvorak）"
+
+msgid "Japanese (Kana)"
+msgstr "日语（Kana）"
+
+msgid "Japanese (Macintosh)"
+msgstr "日语（Macintosh）"
+
+msgid "Japanese (OADG 109A)"
+msgstr "日语（OADG 109A）"
+
+msgid "Javanese"
+msgstr "爪哇语"
+
+msgid "Kabyle (AZERTY, with dead keys)"
+msgstr "卡拜尔语（AZERTY，带死键）"
+
+msgid "Kabyle (QWERTY, UK, with dead keys)"
+msgstr "卡拜尔语（QWERTY，英国，带死键）"
+
+msgid "Kabyle (QWERTY, US, with dead keys)"
+msgstr "卡拜尔语（QWERTY，美国，带死键）"
+
+msgid "Kalmyk"
+msgstr "卡尔梅克卫拉特语"
+
+msgid "Kannada"
+msgstr "卡纳达语"
+
+msgid "Kannada (KaGaPa, phonetic)"
+msgstr "卡纳达语（KaGaPa，语音助记）"
+
+msgid "Kashubian"
+msgstr "卡舒比语"
+
+msgid "Kazakh"
+msgstr "哈萨克语"
+
+msgid "Kazakh (Latin)"
+msgstr "哈萨克语（拉丁）"
+
+msgid "Kazakh (extended)"
+msgstr "哈萨克语（扩展）"
+
+msgid "Kazakh (with Russian)"
+msgstr "哈萨克语（带俄语）"
+
+msgid "Khmer (Cambodia)"
+msgstr "高棉语（柬埔寨）"
+
+msgid "Kikuyu"
+msgstr "基库尤语"
+
+msgid "Komi"
+msgstr "科米语"
+
+msgid "Korean"
+msgstr "朝鲜语"
+
+msgid "Korean (101/104-key compatible)"
+msgstr "朝鲜语（兼容 101/104 键）"
+
+msgid "Kurdish (Iran, Arabic-Latin)"
+msgstr "库尔德语（伊朗，阿拉伯-拉丁）"
+
+msgid "Kurdish (Iran, F)"
+msgstr "库尔德语（伊朗，F）"
+
+msgid "Kurdish (Iran, Latin Alt-Q)"
+msgstr "库尔德语（伊朗，拉丁 Alt-Q）"
+
+msgid "Kurdish (Iran, Latin Q)"
+msgstr "库尔德语（伊朗，拉丁 Q）"
+
+msgid "Kurdish (Iraq, Arabic-Latin)"
+msgstr "库尔德语（伊拉克，阿拉伯-拉丁）"
+
+msgid "Kurdish (Iraq, F)"
+msgstr "库尔德语（伊拉克，F）"
+
+msgid "Kurdish (Iraq, Latin Alt-Q)"
+msgstr "库尔德语（伊拉克，拉丁 Alt-Q）"
+
+msgid "Kurdish (Iraq, Latin Q)"
+msgstr "库尔德语（伊拉克，拉丁 Q）"
+
+msgid "Kurdish (Syria, F)"
+msgstr "库尔德语（叙利亚，F）"
+
+msgid "Kurdish (Syria, Latin Alt-Q)"
+msgstr "库尔德语（叙利亚，拉丁 Alt-Q）"
+
+msgid "Kurdish (Syria, Latin Q)"
+msgstr "库尔德语（叙利亚，拉丁 Q）"
+
+msgid "Kurdish (Turkey, F)"
+msgstr "库尔德语（土耳其，F）"
+
+msgid "Kurdish (Turkey, Latin Alt-Q)"
+msgstr "库尔德语（土耳其，拉丁 Alt-Q）"
+
+msgid "Kurdish (Turkey, Latin Q)"
+msgstr "库尔德语（土耳其，拉丁 Q）"
+
+msgid "Kyrgyz"
+msgstr "柯尔克孜语（吉尔吉斯语）"
+
+msgid "Kyrgyz (phonetic)"
+msgstr "柯尔克孜语（吉尔吉斯语，语音助记）"
+
+msgid "Lao"
+msgstr "老挝语"
+
+msgid "Lao (STEA)"
+msgstr "老挝语（STEA）"
+
+msgid "Latvian"
+msgstr "拉脱维亚语"
+
+msgid "Latvian (F)"
+msgstr "拉脱维亚语（F）"
+
+msgid "Latvian (Modern Cyrillic)"
+msgstr "拉脱维亚语（现代西里尔）"
+
+msgid "Latvian (Modern Latin)"
+msgstr "拉脱维亚语（现代拉丁）"
+
+msgid "Latvian (adapted)"
+msgstr "拉脱维亚语（改良）"
+
+msgid "Latvian (apostrophe)"
+msgstr "拉脱维亚语（撇号）"
+
+msgid "Latvian (ergonomic, ŪGJRMV)"
+msgstr "拉脱维亚语（人体工学，ŪGJRMV）"
+
+msgid "Latvian (tilde)"
+msgstr "拉脱维亚语（波浪号）"
+
+msgid "Lithuanian"
+msgstr "立陶宛语"
+
+msgid "Lithuanian (IBM)"
+msgstr "立陶宛语（IBM）"
+
+msgid "Lithuanian (LEKP)"
+msgstr "立陶宛语（LEKP）"
+
+msgid "Lithuanian (LEKPa)"
+msgstr "立陶宛语（LEKPa）"
+
+msgid "Lithuanian (Ratise)"
+msgstr "立陶宛语（Ratise）"
+
+msgid "Lithuanian (US)"
+msgstr "立陶宛语（美国）"
+
+msgid "Lithuanian (standard)"
+msgstr "立陶宛语（标准）"
+
+msgid "Lower Sorbian"
+msgstr "下索布语"
+
+msgid "Lower Sorbian (QWERTZ)"
+msgstr "下索布语（QWERTZ）"
+
+msgid "Macedonian"
+msgstr "马其顿语"
+
+msgid "Macedonian (no dead keys)"
+msgstr "马其顿语（无死键）"
+
+msgid "Malay (Jawi, Arabic Keyboard)"
+msgstr "马来语（爪夷，阿拉伯键盘）"
+
+msgid "Malay (Jawi, phonetic)"
+msgstr "马来语（爪夷，语音助记）"
+
+msgid "Malayalam"
+msgstr "马拉雅拉姆语"
+
+msgid "Malayalam (Lalitha)"
+msgstr "马拉雅拉姆语（Lalitha）"
+
+msgid "Malayalam (Poorna, extended InScript)"
+msgstr "马拉雅拉姆语（Poorna，扩展 InScript）"
+
+msgid "Malayalam (enhanced InScript, with rupee)"
+msgstr "马拉雅拉姆语（改进的 InScript，带卢比符号）"
+
+msgid "Maltese"
+msgstr "马耳他语"
+
+msgid "Maltese (UK, with AltGr overrides)"
+msgstr "马耳他语（英国，带 AltGr 覆盖）"
+
+msgid "Maltese (US)"
+msgstr "马耳他语（美国）"
+
+msgid "Maltese (US, with AltGr overrides)"
+msgstr "马耳他语（美国，带 AltGr 覆盖）"
+
+msgid "Manipuri (Meitei)"
+msgstr "曼尼普尔语（梅泰）"
+
+msgid "Maori"
+msgstr "毛利语"
+
+msgid "Marathi (KaGaPa, phonetic)"
+msgstr "马拉地语（KaGaPa，语音助记）"
+
+msgid "Marathi (enhanced InScript)"
+msgstr "马拉地语（改进的 InScript）"
+
+msgid "Mari"
+msgstr "Mari"
+
+msgid "Mmuock"
+msgstr "喀麦隆（Mmuock）"
+
+msgid "Moldavian"
+msgstr "摩尔多瓦语"
+
+msgid "Mon"
+msgstr "孟语"
+
+msgid "Mon (A1)"
+msgstr "孟语（A1）"
+
+msgid "Mongolian"
+msgstr "蒙古语"
+
+msgid "Mongolian (Bichig)"
+msgstr "蒙古语（Bichig）"
+
+msgid "Mongolian (Galik)"
+msgstr "蒙古语（Galik）"
+
+msgid "Mongolian (Manchu Galik)"
+msgstr "蒙古语（Manchu Galik）"
+
+msgid "Mongolian (Manchu)"
+msgstr "蒙古语（Manchu）"
+
+msgid "Mongolian (Todo Galik)"
+msgstr "蒙古语（Todo Galik）"
+
+msgid "Mongolian (Todo)"
+msgstr "蒙古语（Todo）"
+
+msgid "Mongolian (Xibe)"
+msgstr "蒙古语（Xibe）"
+
+msgid "Montenegrin"
+msgstr "黑山语"
+
+msgid "Montenegrin (Cyrillic)"
+msgstr "黑山语（西里尔）"
+
+msgid "Montenegrin (Cyrillic, ZE and ZHE swapped)"
+msgstr "黑山语（西里尔，交换 ZE 和 ZHE）"
+
+msgid "Montenegrin (Cyrillic, with guillemets)"
+msgstr "黑山语（西里尔，带书名号引号）"
+
+msgid "Montenegrin (Latin, QWERTY)"
+msgstr "黑山语（拉丁，QWERTY）"
+
+msgid "Montenegrin (Latin, Unicode)"
+msgstr "黑山语（拉丁，Unicode）"
+
+msgid "Montenegrin (Latin, Unicode, QWERTY)"
+msgstr "黑山语（拉丁，Unicode，QWERTY）"
+
+msgid "Montenegrin (Latin, with guillemets)"
+msgstr "黑山语（拉丁，带书名号引号）"
+
+msgid "N'Ko (AZERTY)"
+msgstr "西非书面字母（AZERTY）"
+
+msgid "Nepali"
+msgstr "尼泊尔语"
+
+msgid "Northern Saami (Finland)"
+msgstr "北萨米语（芬兰）"
+
+msgid "Northern Saami (Norway)"
+msgstr "北萨米语（挪威）"
+
+msgid "Northern Saami (Norway, no dead keys)"
+msgstr "北萨米语（挪威，无死键）"
+
+msgid "Northern Saami (Sweden)"
+msgstr "北萨米语（瑞典）"
+
+msgid "Norwegian"
+msgstr "挪威语"
+
+msgid "Norwegian (Colemak)"
+msgstr "挪威语（Colemak）"
+
+msgid "Norwegian (Colemak-DH Wide)"
+msgstr "挪威语（Colemak-DH 宽版）"
+
+msgid "Norwegian (Colemak-DH)"
+msgstr "挪威语（Colemak-DH）"
+
+msgid "Norwegian (Dvorak)"
+msgstr "挪威语（Dvorak）"
+
+msgid "Norwegian (Macintosh)"
+msgstr "挪威语（Macintosh）"
+
+msgid "Norwegian (Macintosh, no dead keys)"
+msgstr "挪威语（Macintosh，无死键）"
+
+msgid "Norwegian (Windows)"
+msgstr "挪威语（Windows）"
+
+msgid "Norwegian (no dead keys)"
+msgstr "挪威语（无死键）"
+
+msgid "Occitan"
+msgstr "奥克语"
+
+msgid "Ogham"
+msgstr "欧甘语"
+
+msgid "Ogham (IS434)"
+msgstr "欧甘语（IS434）"
+
+msgid "Oriya"
+msgstr "奥里亚语"
+
+msgid "Oriya (Bolnagri)"
+msgstr "奥里亚语（Bolnagri）"
+
+msgid "Oriya (Wx)"
+msgstr "奥里亚语（Wx）"
+
+msgid "Ossetian (Georgia)"
+msgstr "奥塞梯语（格鲁吉亚）"
+
+msgid "Ossetian (Windows)"
+msgstr "奥塞梯语（Windows）"
+
+msgid "Ossetian (legacy)"
+msgstr "奥塞梯语（传统）"
+
+msgid "Pannonian Rusyn"
+msgstr "潘诺尼亚卢森尼亚语"
+
+msgid "Pashto"
+msgstr "普什图语"
+
+msgid "Pashto (Afghanistan, OLPC)"
+msgstr "普什图语（阿富汗，OLPC）"
+
+msgid "Persian"
+msgstr "波斯语"
+
+msgid "Persian (Windows)"
+msgstr "波斯语（Windows）"
+
+msgid "Persian (with Persian keypad)"
+msgstr "波斯语（带波斯语小键盘）"
+
+msgid "Polish"
+msgstr "波兰语"
+
+msgid "Polish (British keyboard)"
+msgstr "波兰语（英式键盘）"
+
+msgid "Polish (Dvorak)"
+msgstr "波兰语（Dvorak）"
+
+msgid "Polish (Dvorak, with Polish quotes on key 1)"
+msgstr "波兰语（Dvorak，波兰语引号在 1 键上）"
+
+msgid "Polish (Dvorak, with Polish quotes on quotemark key)"
+msgstr "波兰语（Dvorak，波兰语引号在引号键上）"
+
+msgid "Polish (QWERTZ)"
+msgstr "波兰语（QWERTZ）"
+
+msgid "Polish (legacy)"
+msgstr "瑞士语（传统）"
+
+msgid "Polish (programmer Dvorak)"
+msgstr "波兰语（适合程序员的 Dvorak）"
+
+msgid "Portuguese"
+msgstr "葡萄牙语"
+
+msgid "Portuguese (Brazil)"
+msgstr "葡萄牙语（巴西）"
+
+msgid "Portuguese (Brazil, Dvorak)"
+msgstr "葡萄牙语（巴西，Dvorak）"
+
+msgid "Portuguese (Brazil, IBM/Lenovo ThinkPad)"
+msgstr "葡萄牙语（巴西，IBM/联想 ThinkPad）"
+
+msgid "Portuguese (Brazil, Nativo for US keyboards)"
+msgstr "葡萄牙语（巴西，用于美式键盘的 Nativo）"
+
+msgid "Portuguese (Brazil, Nativo)"
+msgstr "葡萄牙语（巴西，Nativo）"
+
+msgid "Portuguese (Brazil, no dead keys)"
+msgstr "葡萄牙语（巴西，无死键）"
+
+msgid "Portuguese (Macintosh)"
+msgstr "葡萄牙语（Macintosh）"
+
+msgid "Portuguese (Macintosh, no dead keys)"
+msgstr "葡萄牙语（Macintosh，无死键）"
+
+msgid "Portuguese (Nativo for US keyboards)"
+msgstr "葡萄牙语（用于美式键盘的 Nativo）"
+
+msgid "Portuguese (Nativo)"
+msgstr "葡萄牙语（Nativo）"
+
+msgid "Portuguese (no dead keys)"
+msgstr "葡萄牙语（无死键）"
+
+msgid "Punjabi (Gurmukhi Jhelum)"
+msgstr "旁遮普语（Gurmukhi Jhelum）"
+
+msgid "Punjabi (Gurmukhi)"
+msgstr "旁遮普语（Gurmukhi）"
+
+msgid "Romanian"
+msgstr "罗马尼亚语"
+
+msgid "Romanian (Germany)"
+msgstr "罗马尼亚语（德国）"
+
+msgid "Romanian (Germany, no dead keys)"
+msgstr "罗马尼亚语（德国，无死键）"
+
+msgid "Romanian (Windows)"
+msgstr "罗马尼亚语（Windows）"
+
+msgid "Romanian (standard)"
+msgstr "罗马尼亚语（标准）"
+
+msgid "Russian"
+msgstr "俄语"
+
+msgid "Russian (Belarus)"
+msgstr "俄语（白俄罗斯）"
+
+msgid "Russian (Brazil, phonetic)"
+msgstr "俄语（巴西，语音助记）"
+
+msgid "Russian (Czechia, phonetic)"
+msgstr "俄语（捷克语，语音助记）"
+
+msgid "Russian (DOS)"
+msgstr "俄语（DOS）"
+
+msgid "Russian (Georgia)"
+msgstr "俄语（格鲁吉亚）"
+
+msgid "Russian (Germany, phonetic)"
+msgstr "俄语（德国，语音助记）"
+
+msgid "Russian (Kazakhstan, with Kazakh)"
+msgstr "俄语（哈萨克斯坦，带哈萨克语）"
+
+msgid "Russian (Macintosh)"
+msgstr "俄语（Macintosh）"
+
+msgid "Russian (Poland, phonetic Dvorak)"
+msgstr "俄语（波兰，语音助记 Dvorak）"
+
+msgid "Russian (Sweden, phonetic)"
+msgstr "俄语（瑞典，语音助记）"
+
+msgid "Russian (US, phonetic)"
+msgstr "俄语（美国，语音助记）"
+
+msgid "Russian (engineering, EN)"
+msgstr "俄语（工程，EN）"
+
+msgid "Russian (engineering, RU)"
+msgstr "俄语（工程，RU）"
+
+msgid "Russian (legacy)"
+msgstr "俄语（传统）"
+
+msgid "Russian (phonetic)"
+msgstr "俄语（语音助记）"
+
+msgid "Russian (phonetic, AZERTY)"
+msgstr "俄语（语音助记，AZERTY）"
+
+msgid "Russian (phonetic, Dvorak)"
+msgstr "俄语（语音助记，Dvorak）"
+
+msgid "Russian (phonetic, Windows)"
+msgstr "俄语（语音助记，Windows）"
+
+msgid "Russian (phonetic, YAZHERTY)"
+msgstr "俄语（语音助记，YAZHERTY）"
+
+msgid "Russian (typewriter)"
+msgstr "俄语（打字机）"
+
+msgid "Russian (typewriter, legacy)"
+msgstr "俄语（打字机，传统）"
+
+msgid "Saisiyat (Taiwan)"
+msgstr "赛夏语（台湾）"
+
+msgid "Samogitian"
+msgstr "萨莫吉提亚语"
+
+msgid "Sanskrit (KaGaPa, phonetic)"
+msgstr "梵语（KaGaPa，语音助记）"
+
+msgid "Santali (Ol Chiki)"
+msgstr "桑塔利语（桑塔利文）"
+
+msgid "Scottish Gaelic"
+msgstr "苏格兰盖尔语"
+
+msgid "Serbian"
+msgstr "塞尔维亚语"
+
+msgid "Serbian (Cyrillic, ZE and ZHE swapped)"
+msgstr "塞尔维亚语（西里尔，交换 ZE 和 ZHE）"
+
+msgid "Serbian (Cyrillic, with guillemets)"
+msgstr "塞尔维亚语（西里尔，带书名号引号）"
+
+msgid "Serbian (Latin)"
+msgstr "塞尔维亚语（拉丁）"
+
+msgid "Serbian (Latin, QWERTY)"
+msgstr "塞尔维亚（拉丁，QWERTY）"
+
+msgid "Serbian (Latin, Unicode)"
+msgstr "塞尔维亚语（拉丁，Unicode）"
+
+msgid "Serbian (Latin, Unicode, QWERTY)"
+msgstr "塞尔维亚（拉丁，Unicode，QWERTY）"
+
+msgid "Serbian (Latin, with guillemets)"
+msgstr "塞尔维亚语（拉丁，带书名号引号）"
+
+msgid "Serbian (Russia)"
+msgstr "塞尔维亚语（俄罗斯）"
+
+msgid "Serbo-Croatian (US)"
+msgstr "塞尔维亚-克罗地亚语（美国）"
+
+msgid "Shan"
+msgstr "掸语"
+
+msgid "Shan (Zawgyi)"
+msgstr "掸语（Zawgyi）"
+
+msgid "Sicilian"
+msgstr "西西里语"
+
+msgid "Silesian"
+msgstr "西里西亚语"
+
+msgid "Sindhi"
+msgstr "信德语"
+
+msgid "Sinhala (US)"
+msgstr "僧伽罗语（美国）"
+
+msgid "Sinhala (phonetic)"
+msgstr "僧伽罗语（语音助记）"
+
+msgid "Slovak"
+msgstr "斯洛伐克语"
+
+msgid "Slovak (QWERTY)"
+msgstr "斯洛伐克语（QWERTY）"
+
+msgid "Slovak (QWERTY, extra backslash)"
+msgstr "斯洛伐克语（QWERTY，额外的反斜杠）"
+
+msgid "Slovak (extra backslash)"
+msgstr "斯洛伐克语（额外的反斜杠）"
+
+msgid "Slovenian"
+msgstr "斯洛文尼亚语"
+
+msgid "Slovenian (US)"
+msgstr "斯洛文尼亚语（美国）"
+
+msgid "Slovenian (with guillemets)"
+msgstr "斯洛文尼亚语（带书名号引号）"
+
+msgid "Spanish"
+msgstr "西班牙语"
+
+msgid "Spanish (Dvorak)"
+msgstr "西班牙语（Dvorak）"
+
+msgid "Spanish (Latin American)"
+msgstr "西班牙语（拉丁美洲）"
+
+msgid "Spanish (Latin American, Colemak)"
+msgstr "西班牙语（拉丁美洲，Colemak）"
+
+msgid "Spanish (Latin American, Dvorak)"
+msgstr "西班牙语（拉丁美洲，Dvorak）"
+
+msgid "Spanish (Latin American, dead tilde)"
+msgstr "西班牙语（拉丁美洲，波浪号为死键）"
+
+msgid "Spanish (Latin American, no dead keys)"
+msgstr "西班牙语（拉丁美洲，无死键）"
+
+msgid "Spanish (Windows)"
+msgstr "西班牙语（Windows）"
+
+msgid "Spanish (dead tilde)"
+msgstr "西班牙语（波浪号为死键）"
+
+msgid "Spanish (no dead keys)"
+msgstr "西班牙语（无死键）"
+
+msgid "Swahili (Kenya)"
+msgstr "斯瓦希里语（肯尼亚）"
+
+msgid "Swahili (Tanzania)"
+msgstr "斯瓦希里语（坦桑尼亚）"
+
+msgid "Swedish"
+msgstr "瑞典语"
+
+msgid "Swedish (Colemak)"
+msgstr "瑞典语（Colemak）"
+
+msgid "Swedish (Dvorak)"
+msgstr "瑞典语（Dvorak）"
+
+msgid "Swedish (Dvorak, intl.)"
+msgstr "瑞典语（Dvorak，国际）"
+
+msgid "Swedish (Macintosh)"
+msgstr "瑞典语（Macintosh）"
+
+msgid "Swedish (Svdvorak)"
+msgstr "瑞典语（Svdvorak）"
+
+msgid "Swedish (US)"
+msgstr "瑞典语（美国）"
+
+msgid "Swedish (no dead keys)"
+msgstr "瑞典语（无死键）"
+
+msgid "Swedish Sign Language"
+msgstr "瑞典手语"
+
+msgid "Syriac"
+msgstr "叙利亚语"
+
+msgid "Syriac (phonetic)"
+msgstr "叙利亚语（语音助记）"
+
+msgid "Taiwanese"
+msgstr "台语"
+
+msgid "Taiwanese (indigenous)"
+msgstr "台语（原住民）"
+
+msgid "Tajik"
+msgstr "塔吉克语"
+
+msgid "Tajik (legacy)"
+msgstr "塔吉克语（传统）"
+
+msgid "Tamil (InScript, with Arabic numerals)"
+msgstr "泰米尔语（InScript，带阿拉伯数字）"
+
+msgid "Tamil (InScript, with Tamil numerals)"
+msgstr "泰米尔语（InScript，带泰米尔数字）"
+
+msgid "Tamil (Sri Lanka, TamilNet '99)"
+msgstr "泰米尔语（斯里兰卡，TamilNet '99）"
+
+msgid "Tamil (Sri Lanka, TamilNet '99, TAB encoding)"
+msgstr "泰米尔语（斯里兰卡，TamilNet '99，TAB 编码）"
+
+msgid "Tamil (TamilNet '99 with Tamil numerals)"
+msgstr "泰米尔语（TamilNet '99，带泰米尔数字）"
+
+msgid "Tamil (TamilNet '99)"
+msgstr "泰米尔语（TamilNet '99）"
+
+msgid "Tamil (TamilNet '99, TAB encoding)"
+msgstr "泰米尔语（TamilNet '99，TAB 编码）"
+
+msgid "Tamil (TamilNet '99, TSCII encoding)"
+msgstr "泰米尔语（TamilNet '99，TSCII 编码）"
+
+msgid "Tarifit"
+msgstr "里夫语"
+
+msgid "Tatar"
+msgstr "鞑靼语"
+
+msgid "Telugu"
+msgstr "泰卢固语"
+
+msgid "Telugu (KaGaPa, phonetic)"
+msgstr "泰卢固语（KaGaPa，语音助记）"
+
+msgid "Telugu (Sarala)"
+msgstr "泰卢固语（Sarala）"
+
+msgid "Thai"
+msgstr "泰语"
+
+msgid "Thai (Manoonchai)"
+msgstr "泰语（Manoonchai）"
+
+msgid "Thai (Pattachote)"
+msgstr "泰语（Pattachote）"
+
+msgid "Thai (TIS-820.2538)"
+msgstr "泰语（TIS-820.2538）"
+
+msgid "Tibetan"
+msgstr "藏语"
+
+msgid "Tibetan (with ASCII numerals)"
+msgstr "藏语（带 ASCII 数字）"
+
+msgid "Tswana"
+msgstr "茨瓦纳语"
+
+msgid "Turkish"
+msgstr "土耳其语"
+
+msgid "Turkish (Alt-Q)"
+msgstr "土耳其语（Alt-Q）"
+
+msgid "Turkish (E)"
+msgstr "土耳其语（E）"
+
+msgid "Turkish (F)"
+msgstr "土耳其语（F）"
+
+msgid "Turkish (Germany)"
+msgstr "土耳其语（德国）"
+
+msgid "Turkish (intl., with dead keys)"
+msgstr "土耳其语（国际，带死键）"
+
+msgid "Turkmen"
+msgstr "土库曼语"
+
+msgid "Turkmen (Alt-Q)"
+msgstr "土库曼语（Alt-Q）"
+
+msgid "Udmurt"
+msgstr "乌德穆尔特语"
+
+msgid "Ukrainian"
+msgstr "乌克兰语"
+
+msgid "Ukrainian (Windows Enhanced)"
+msgstr "乌克兰语（Windows 增强）"
+
+msgid "Ukrainian (Windows)"
+msgstr "乌克兰语（Windows）"
+
+msgid "Ukrainian (homophonic)"
+msgstr "乌克兰语（同音）"
+
+msgid "Ukrainian (legacy)"
+msgstr "乌克兰语（传统）"
+
+msgid "Ukrainian (macOS)"
+msgstr "乌克兰语（macOS）"
+
+msgid "Ukrainian (phonetic)"
+msgstr "乌克兰语（语音助记）"
+
+msgid "Ukrainian (typewriter)"
+msgstr "乌克兰语（打字机）"
+
+msgid "Urdu (Pak Urdu Phonetic)"
+msgstr "乌尔都语（Pak Urdu 语音助记）"
+
+msgid "Urdu (Pakistan)"
+msgstr "乌尔都语（巴基斯坦）"
+
+msgid "Urdu (Pakistan, CRULP)"
+msgstr "乌尔都语（巴基斯坦，CRULP）"
+
+msgid "Urdu (Pakistan, NLA)"
+msgstr "乌尔都语（巴基斯坦，NLA）"
+
+msgid "Urdu (Windows)"
+msgstr "乌尔都语（Windows）"
+
+msgid "Urdu (alt. phonetic)"
+msgstr "乌尔都语（替代，语音助记）"
+
+msgid "Urdu (phonetic)"
+msgstr "乌尔都语（语音助记）"
+
+msgid "Uyghur"
+msgstr "维吾尔语"
+
+msgid "Uzbek"
+msgstr "乌兹别克语"
+
+msgid "Uzbek (Afghanistan)"
+msgstr "乌兹别克语（阿富汗）"
+
+msgid "Uzbek (Afghanistan, OLPC)"
+msgstr "乌兹别克语（阿富汗，OLPC）"
+
+msgid "Uzbek (Latin)"
+msgstr "乌兹别克语（拉丁）"
+
+msgid "Vietnamese"
+msgstr "越南语"
+
+msgid "Vietnamese (France)"
+msgstr "越南语（法国）"
+
+msgid "Vietnamese (US)"
+msgstr "越南语（美国）"
+
+msgid "Wolof"
+msgstr "沃洛夫语"
+
+msgid "Yakut"
+msgstr "雅库特语"
+
+msgid "Yoruba"
+msgstr "约鲁巴语"
+

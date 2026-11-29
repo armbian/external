@@ -1,3 +1,16 @@
+armbian-firstrun-gui (0.1.10) unstable; urgency=medium
+
+  * Text wizard (--text): the same pages in a terminal, also on a serial
+    console. armbian-firstlogin starts it on a console login.
+  * The graphical wizard runs on desktop images and on a touchscreen
+    without a keyboard. CLI images use the text wizard, also with a
+    screen. MODE= in firstrun-gui.conf and armbian.firstrun= override it.
+  * Translations in 18 languages. The language follows the locale. F2
+    switches to English and back. Keyboard names from xkeyboard-config.
+  * The wizard logic is in src/wizard.rs, without Slint.
+
+ -- Armbian <info@armbian.com>  Sun, 29 Nov 2026 18:00:00 +0100
+
 armbian-firstrun-gui (0.1.9) unstable; urgency=medium
 
   * The on-screen keyboard follows the keyboard layout. A non-Latin layout

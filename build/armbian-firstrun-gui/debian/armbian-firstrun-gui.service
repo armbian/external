@@ -8,8 +8,9 @@ Before=getty@tty1.service
 
 [Service]
 Type=simple
-# A screen is necessary. Else tty1 starts and the text setup runs.
-ExecCondition=/bin/sh -c 'ls /dev/dri/card* > /dev/null 2>&1 || test -e /dev/fb0'
+# A screen and a desktop image (or MODE=graphical, armbian.firstrun=graphical, or a
+# touchscreen without a keyboard). Else tty1 starts and the text setup runs.
+ExecCondition=/usr/bin/armbian-firstrun-gui --should-run
 # getty@tty1 does not start while this file exists (drop-in of this package).
 ExecStartPre=/usr/bin/touch /run/armbian-firstrun-gui.active
 ExecStart=/usr/bin/armbian-firstrun-gui

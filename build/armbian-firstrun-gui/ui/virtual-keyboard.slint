@@ -17,7 +17,7 @@ component KeyboardKey inherits Rectangle {
     callback clicked();
     min-width: 0px;
     accessible-role: button;
-    accessible-label: root.label == "⌫" ? "Backspace" : root.label;
+    accessible-label: root.label == "⌫" ? @tr("Backspace") : root.label;
     border-radius: 6 * root.px;
     background: touch.pressed ? root.accent.darker(0.2) : root.active ? root.accent.mix(#1b1b1e, 0.3) : #1b1b1e;
     border-width: 1px;
@@ -105,7 +105,7 @@ export component VirtualKeyboard inherits Rectangle {
                 width: root.key-width * 1.5 + root.gap / 2;
                 px: root.px;
                 accent: root.accent;
-                label: "Shift";
+                label: @tr("Shift");
                 active: root.shift;
                 clicked => { root.shift = !root.shift; }
             }
@@ -144,14 +144,14 @@ export component VirtualKeyboard inherits Rectangle {
                 width: root.key-width;
                 px: root.px;
                 accent: root.accent;
-                label: "Next";
+                label: @tr("Next");
                 clicked => { root.key-pressed(Key.Tab); }
             }
             KeyboardKey {
                 horizontal-stretch: 1;
                 px: root.px;
                 accent: root.accent;
-                label: "Space";
+                label: @tr("Space");
                 clicked => { root.key-pressed(" "); }
             }
             for key in [{ text: Key.LeftArrow, label: "←" }, { text: Key.RightArrow, label: "→" }]: KeyboardKey {
@@ -165,14 +165,14 @@ export component VirtualKeyboard inherits Rectangle {
                 width: root.key-width * 1.5;
                 px: root.px;
                 accent: root.accent;
-                label: "Enter";
+                label: @tr("Enter");
                 clicked => { root.key-pressed(Key.Return); }
             }
             KeyboardKey {
                 width: root.key-width;
                 px: root.px;
                 accent: root.accent;
-                label: "Hide";
+                label: @tr("Hide");
                 clicked => { root.dismissed(); }
             }
         }

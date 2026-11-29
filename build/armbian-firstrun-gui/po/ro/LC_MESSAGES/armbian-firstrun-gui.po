@@ -1,0 +1,691 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: armbian-firstrun-gui\n"
+"POT-Creation-Date: 2026-11-29 00:00+0000\n"
+"PO-Revision-Date: 2026-11-29 00:00+0000\n"
+"Last-Translator: Armbian <info@armbian.com>\n"
+"Language-Team: Armbian\n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < 20)) ? 1 : 2);\n"
+
+#: ui/app.slint:728
+msgctxt "NetStatus"
+msgid "Connected"
+msgstr "Conectat"
+
+#: ui/app.slint:728
+msgctxt "NetStatus"
+msgid "Not connected"
+msgstr "Neconectat"
+
+#: ui/app.slint:1094
+msgctxt "AppWindow"
+msgid "Armbian setup"
+msgstr "Configurare Armbian"
+
+#: ui/app.slint:1225
+msgctxt "AppWindow"
+msgid "Setup failed"
+msgstr "Configurarea a eșuat"
+
+#: ui/app.slint:1225
+msgctxt "AppWindow"
+msgid "Dry run complete"
+msgstr "Rulare de probă încheiată"
+
+#: ui/app.slint:1225
+msgctxt "AppWindow"
+msgid "Applying settings…"
+msgstr "Se aplică setările…"
+
+#: ui/app.slint:1226
+msgctxt "AppWindow"
+msgid "The text setup asks the same questions on this screen."
+msgstr "Configurarea text pune aceleași întrebări pe acest ecran."
+
+#: ui/app.slint:1226
+msgctxt "AppWindow"
+msgid "Press Enter to close."
+msgstr "Apăsați Enter pentru a închide."
+
+#: ui/app.slint:1418
+msgctxt "AppWindow"
+msgid "Connect to Wi-Fi"
+msgstr "Conectare la Wi-Fi"
+
+#: ui/app.slint:1419
+msgctxt "AppWindow"
+msgid "Choose a network and enter the password."
+msgstr "Alegeți o rețea și introduceți parola."
+
+#: ui/app.slint:1428 ui/app.slint:1869 ui/app.slint:2045
+msgctxt "AppWindow"
+msgid "Keyboard"
+msgstr "Tastatură"
+
+#: ui/app.slint:1449
+msgctxt "AppWindow"
+msgid "Change"
+msgstr "Schimbă"
+
+#: ui/app.slint:1462
+msgctxt "AppWindow"
+msgid "Scan"
+msgstr "Scanează"
+
+#: ui/app.slint:1520
+msgctxt "AppWindow"
+msgid "Open"
+msgstr "Deschisă"
+
+#: ui/app.slint:1581 ui/app.slint:1727
+msgctxt "AppWindow"
+msgid "Password"
+msgstr "Parolă"
+
+#. Keep the {} and {n} places: the program fills them.
+#: ui/app.slint:1585
+msgctxt "AppWindow"
+msgid "Password for {}"
+msgstr "Parola pentru {}"
+
+#: ui/app.slint:1619
+msgctxt "AppWindow"
+msgid "Connect  →"
+msgstr "Conectează  →"
+
+#: ui/app.slint:1633
+msgctxt "AppWindow"
+msgid "Skip for now"
+msgstr "Omite deocamdată"
+
+#: ui/app.slint:1680
+msgctxt "AppWindow"
+msgid "Quick setup"
+msgstr "Configurare rapidă"
+
+#: ui/app.slint:1681
+msgctxt "AppWindow"
+msgid "Create your account and finish the setup."
+msgstr "Creați contul și finalizați configurarea."
+
+#: ui/app.slint:1696
+msgctxt "AppWindow"
+msgid "Username"
+msgstr "Nume de utilizator"
+
+#: ui/app.slint:1697
+msgctxt "AppWindow"
+msgid "username or @github-user"
+msgstr "nume de utilizator sau @github-user"
+
+#: ui/app.slint:1697
+msgctxt "AppWindow"
+msgid "username"
+msgstr "nume de utilizator"
+
+#: ui/app.slint:1743
+msgctxt "AppWindow"
+msgid "Confirm password"
+msgstr "Confirmare parolă"
+
+#: ui/app.slint:1749
+msgctxt "AppWindow"
+msgid "The passwords are not the same."
+msgstr "Parolele nu coincid."
+
+#: ui/app.slint:1750
+msgctxt "AppWindow"
+msgid "This password is also the root password."
+msgstr "Această parolă este și parola pentru root."
+
+#: ui/app.slint:1766
+msgctxt "AppWindow"
+msgid "Customize"
+msgstr "Personalizare"
+
+#: ui/app.slint:1778
+msgctxt "AppWindow"
+msgid "Full name"
+msgstr "Nume complet"
+
+#. Keep the {} and {n} places: the program fills them.
+#: ui/app.slint:1779 ui/app.slint:1797
+msgctxt "AppWindow"
+msgid "from {}"
+msgstr "din {}"
+
+#: ui/app.slint:1796
+msgctxt "AppWindow"
+msgid "Local username"
+msgstr "Utilizator local"
+
+#: ui/app.slint:1819 ui/app.slint:2011
+msgctxt "AppWindow"
+msgid "Time zone"
+msgstr "Fus orar"
+
+#: ui/app.slint:1832 ui/app.slint:2028
+msgctxt "AppWindow"
+msgid "Language"
+msgstr "Limbă"
+
+#: ui/app.slint:1849
+msgctxt "AppWindow"
+msgid "Shell"
+msgstr "Shell"
+
+#. Keep the {} and {n} places: the program fills them.
+#: ui/app.slint:1885
+msgctxt "AppWindow"
+msgid "Import {n} SSH key"
+msgid_plural "Import {n} SSH keys"
+msgstr[0] "Importă {n} cheie SSH"
+msgstr[1] "Importă {n} chei SSH"
+msgstr[2] "Importă {n} de chei SSH"
+
+#: ui/app.slint:1894
+msgctxt "AppWindow"
+msgid "Apply armbian-dotfiles"
+msgstr "Aplică armbian-dotfiles"
+
+#: ui/app.slint:1905
+msgctxt "AppWindow"
+msgid "Dry run: the settings go to a file only."
+msgstr "Rulare de probă: setările se scriu doar într-un fișier."
+
+#: ui/app.slint:1915
+msgctxt "AppWindow"
+msgid "Set up  →"
+msgstr "Configurează  →"
+
+#: ui/app.slint:1930
+msgctxt "AppWindow"
+msgid "Choose your keyboard"
+msgstr "Alegeți tastatura"
+
+#: ui/app.slint:1930
+msgctxt "AppWindow"
+msgid "Region and keyboard"
+msgstr "Regiune și tastatură"
+
+#: ui/app.slint:1931
+msgctxt "AppWindow"
+msgid "You type the Wi-Fi password with this keyboard."
+msgstr "Cu această tastatură introduceți parola Wi-Fi."
+
+#: ui/app.slint:2063
+msgctxt "AppWindow"
+msgid "Search a time zone"
+msgstr "Caută un fus orar"
+
+#: ui/app.slint:2080
+msgctxt "AppWindow"
+msgid "Search a language"
+msgstr "Caută o limbă"
+
+#: ui/app.slint:2097
+msgctxt "AppWindow"
+msgid "Search a keyboard"
+msgstr "Caută o tastatură"
+
+#: ui/app.slint:2126
+msgctxt "AppWindow"
+msgid "Cancel"
+msgstr "Anulează"
+
+#: ui/app.slint:2138
+msgctxt "AppWindow"
+msgid "Done"
+msgstr "Gata"
+
+#: ui/app.slint:2209
+msgctxt "AppWindow"
+msgid "Continue in text mode"
+msgstr "Continuă în mod text"
+
+#: ui/virtual-keyboard.slint:20
+msgctxt "KeyboardKey"
+msgid "Backspace"
+msgstr "Backspace"
+
+#: ui/virtual-keyboard.slint:108
+msgctxt "VirtualKeyboard"
+msgid "Shift"
+msgstr "Shift"
+
+#: ui/virtual-keyboard.slint:147
+msgctxt "VirtualKeyboard"
+msgid "Next"
+msgstr "Înainte"
+
+#: ui/virtual-keyboard.slint:154
+msgctxt "VirtualKeyboard"
+msgid "Space"
+msgstr "Spațiu"
+
+#: ui/virtual-keyboard.slint:168
+msgctxt "VirtualKeyboard"
+msgid "Enter"
+msgstr "Enter"
+
+#: ui/virtual-keyboard.slint:175
+msgctxt "VirtualKeyboard"
+msgid "Hide"
+msgstr "Ascunde"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/git.rs:326
+msgid "{n} SSH key"
+msgid_plural "{n} SSH keys"
+msgstr[0] "{n} cheie SSH"
+msgstr[1] "{n} chei SSH"
+msgstr[2] "{n} de chei SSH"
+
+#: src/git.rs:115
+msgid "Not a valid username"
+msgstr "Nume de utilizator invalid"
+
+#: src/git.rs:121
+msgid "Not a valid server"
+msgstr "Server invalid"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/git.rs:315
+msgid "{} profile found"
+msgstr "Profil {} găsit"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/git.rs:316
+msgid "No account {} on {}"
+msgstr "Niciun cont {} pe {}"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/git.rs:317
+msgid "Could not reach {}"
+msgstr "{} nu poate fi accesat"
+
+#: src/git.rs:326
+msgid "no SSH keys"
+msgstr "nicio cheie SSH"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/git.rs:327
+msgid "no {}"
+msgstr "fără {}"
+
+#: src/git.rs:330
+msgid "Check the username, or remove the @ for a local account."
+msgstr "Verificați numele de utilizator sau eliminați @ pentru un cont local."
+
+#: src/git.rs:331
+msgid "Check the network, or remove the @ for a local account."
+msgstr "Verificați rețeaua sau eliminați @ pentru un cont local."
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/main.rs:241
+msgid "Cannot save the answers: {}"
+msgstr "Nu se pot salva răspunsurile: {}"
+
+#: src/main.rs:286 src/tui.rs:627
+msgid "Searching for networks…"
+msgstr "Se caută rețele…"
+
+#: src/main.rs:313 src/tui.rs:647
+msgid "No networks found."
+msgstr "Nu s-a găsit nicio rețea."
+
+#: src/main.rs:713 src/tui.rs:979
+msgid "Enter the password of the network."
+msgstr "Introduceți parola rețelei."
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/main.rs:718 src/tui.rs:985
+msgid "Connecting to {}…"
+msgstr "Conectare la {}…"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/main.rs:796 src/tui.rs:1070
+msgid "Dry run. Written to {}:"
+msgstr "Rulare de probă. Scris în {}:"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/main.rs:797 src/main.rs:801 src/tui.rs:1073 src/tui.rs:1080 src/wifi.rs:320 src/wifi.rs:338
+msgid "Cannot write {}: {}"
+msgstr "Nu se poate scrie {}: {}"
+
+#: src/main.rs:890 src/tui.rs:1237
+msgid "Checking the network…"
+msgstr "Se verifică rețeaua…"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/tui.rs:1390
+msgid "Import {n} SSH key from {}"
+msgid_plural "Import {n} SSH keys from {}"
+msgstr[0] "Importă {n} cheie SSH din {}"
+msgstr[1] "Importă {n} chei SSH din {}"
+msgstr[2] "Importă {n} de chei SSH din {}"
+
+#: src/tui.rs:896 src/wizard.rs:850
+msgid "Enter a password."
+msgstr "Introduceți o parolă."
+
+#: src/tui.rs:911
+msgid "The passwords are not the same. Type the password again."
+msgstr "Parolele nu coincid. Introduceți din nou parola."
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/tui.rs:1054
+msgid "Cannot load the keyboard layout {}. The keyboard stays as it is."
+msgstr "Nu se poate încărca aspectul de tastatură {}. Tastatura rămâne neschimbată."
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/tui.rs:1113
+msgid "Welcome to {} {} for {}"
+msgstr "Bun venit în {} {} pentru {}"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/tui.rs:1114
+msgid "Welcome to {}"
+msgstr "Bun venit în {}"
+
+#: src/tui.rs:1120
+msgid "Connect to Wi-Fi"
+msgstr "Conectare la Wi-Fi"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/tui.rs:1121
+msgid "Quick setup {}/{}"
+msgstr "Configurare rapidă {}/{}"
+
+#: src/tui.rs:1124
+msgid "Applying settings"
+msgstr "Se aplică setările"
+
+#: src/tui.rs:1125
+msgid "Dry run complete"
+msgstr "Rulare de probă încheiată"
+
+#: src/tui.rs:1126
+msgid "Setup is complete"
+msgstr "Configurarea este încheiată"
+
+#: src/tui.rs:1127
+msgid "Setup failed"
+msgstr "Configurarea a eșuat"
+
+#: src/tui.rs:1129
+msgid "Getting ready"
+msgstr "Pregătire"
+
+#: src/tui.rs:1136
+msgid "The terminal is too small: 60x16 or more."
+msgstr "Terminalul este prea mic: minimum 60x16."
+
+#: src/tui.rs:1142
+msgid "No network"
+msgstr "Fără rețea"
+
+#: src/tui.rs:1144
+msgid "Connected"
+msgstr "Conectat"
+
+#: src/tui.rs:1166
+msgid "Type to search"
+msgstr "Tastați pentru căutare"
+
+#: src/tui.rs:1167
+msgid "Up/Down choose"
+msgstr "Up/Down alege"
+
+#: src/tui.rs:1167 src/tui.rs:1177
+msgid "Enter select"
+msgstr "Enter selectează"
+
+#: src/tui.rs:1167
+msgid "Esc cancel"
+msgstr "Esc anulează"
+
+#: src/tui.rs:1171
+msgid "The setup runs. Do not turn the device off."
+msgstr "Configurarea rulează. Nu opriți dispozitivul."
+
+#: src/tui.rs:1172
+msgid "Enter: finish"
+msgstr "Enter: finalizează"
+
+#: src/tui.rs:1174
+msgid "Enter: the text setup asks the questions"
+msgstr "Enter: configurarea text pune întrebările"
+
+#: src/tui.rs:1176 src/tui.rs:1177
+msgid "Ctrl-C text setup"
+msgstr "Ctrl-C configurare text"
+
+#: src/tui.rs:1177
+msgid "Tab/Down next"
+msgstr "Tab/Down înainte"
+
+#: src/tui.rs:1177
+msgid "Up back"
+msgstr "Up înapoi"
+
+#: src/tui.rs:1245 src/tui.rs:1361
+msgid "Customize"
+msgstr "Personalizare"
+
+#: src/tui.rs:1331
+msgid "Create your account and finish the setup."
+msgstr "Creați contul și finalizați configurarea."
+
+#: src/tui.rs:1333
+msgid "Username"
+msgstr "Nume de utilizator"
+
+#: src/tui.rs:1333
+msgid "username or @github-user"
+msgstr "nume de utilizator sau @github-user"
+
+#: src/tui.rs:1354
+msgid "A name for a local account, or @user for GitHub."
+msgstr "Un nume pentru un cont local sau @user pentru GitHub."
+
+#: src/tui.rs:1366
+msgid "Full name"
+msgstr "Nume complet"
+
+#: src/tui.rs:1367
+msgid "Local username"
+msgstr "Utilizator local"
+
+#: src/tui.rs:1369
+msgid "Time zone"
+msgstr "Fus orar"
+
+#: src/tui.rs:1370
+msgid "Language"
+msgstr "Limbă"
+
+#: src/tui.rs:1373
+msgid "Shell"
+msgstr "Shell"
+
+#: src/tui.rs:1375 src/tui.rs:1462 src/tui.rs:1468
+msgid "Keyboard"
+msgstr "Tastatură"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/tui.rs:1393
+msgid "Apply dotfiles from {}"
+msgstr "Aplică dotfiles din {}"
+
+#: src/tui.rs:1397 src/tui.rs:1418
+msgid "Next"
+msgstr "Înainte"
+
+#: src/tui.rs:1409
+msgid "Choose a password."
+msgstr "Alegeți o parolă."
+
+#: src/tui.rs:1409 src/tui.rs:1452
+msgid "Password"
+msgstr "Parolă"
+
+#: src/tui.rs:1411
+msgid "Type the password again."
+msgstr "Introduceți din nou parola."
+
+#: src/tui.rs:1411
+msgid "Confirm password"
+msgstr "Confirmare parolă"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/tui.rs:1416
+msgid "For {} and root."
+msgstr "Pentru {} și root."
+
+#: src/tui.rs:1418
+msgid "Set up"
+msgstr "Configurează"
+
+#: src/tui.rs:1419
+msgid "Back"
+msgstr "Înapoi"
+
+#: src/tui.rs:1430
+msgid "No network cable found. Choose a wireless network."
+msgstr "Nu s-a găsit niciun cablu de rețea. Alegeți o rețea fără fir."
+
+#: src/tui.rs:1443
+msgid "Open"
+msgstr "Deschisă"
+
+#: src/tui.rs:1458
+msgid "Connect"
+msgstr "Conectează"
+
+#: src/tui.rs:1460
+msgid "Scan"
+msgstr "Scanează"
+
+#: src/tui.rs:1464
+msgid "Skip for now"
+msgstr "Omite deocamdată"
+
+#: src/tui.rs:1484
+msgid "Search"
+msgstr "Căutare"
+
+#: src/tui.rs:1484
+msgid "type a part of the name"
+msgstr "tastați o parte din nume"
+
+#: src/tui.rs:1490
+msgid "Nothing found."
+msgstr "Niciun rezultat."
+
+#: src/tui.rs:1508
+msgid "Nothing changed."
+msgstr "Nu s-a schimbat nimic."
+
+#: src/tui.rs:1510
+msgid "The text setup asks the same questions on this terminal."
+msgstr "Configurarea text pune aceleași întrebări în acest terminal."
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/tui.rs:1530
+msgid "Your account {} is ready."
+msgstr "Contul {} este gata."
+
+#: src/tui.rs:1531
+msgid "Use this account for your daily work."
+msgstr "Folosiți acest cont pentru munca de zi cu zi."
+
+#: src/wifi.rs:106
+msgid "Wireless is off: turn it on with the switch or key of the device."
+msgstr "Rețeaua fără fir este oprită: porniți-o din comutatorul sau tasta dispozitivului."
+
+#: src/wifi.rs:298
+msgid "Cannot connect: wrong password, or the network is out of range."
+msgstr "Nu se poate conecta: parolă greșită sau rețeaua este în afara razei."
+
+#: src/wizard.rs:154
+msgid "Username: start with a lower case letter. Use only a-z, 0-9, - and _."
+msgstr "Nume de utilizator: începeți cu o literă mică. Folosiți doar a-z, 0-9, - și _."
+
+#: src/wizard.rs:157
+msgid "This username exists already."
+msgstr "Acest nume de utilizator există deja."
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/wizard.rs:282
+msgid "Cannot start {}: {}"
+msgstr "Nu se poate porni {}: {}"
+
+#: src/wizard.rs:386
+msgid "Waiting for the system to start"
+msgstr "Se așteaptă pornirea sistemului"
+
+#: src/wizard.rs:387
+msgid "Waiting for the network"
+msgstr "Se așteaptă rețeaua"
+
+#: src/wizard.rs:388
+msgid "Setting the shell"
+msgstr "Se setează shell-ul"
+
+#: src/wizard.rs:389
+msgid "Account created"
+msgstr "Cont creat"
+
+#: src/wizard.rs:390
+msgid "Setting the time zone"
+msgstr "Se setează fusul orar"
+
+#: src/wizard.rs:391
+msgid "Setting the language"
+msgstr "Se setează limba"
+
+#: src/wizard.rs:392
+msgid "Setting the keyboard"
+msgstr "Se setează tastatura"
+
+#: src/wizard.rs:393
+msgid "Applying dotfiles"
+msgstr "Se aplică dotfiles"
+
+#: src/wizard.rs:394
+msgid "Starting the desktop"
+msgstr "Se pornește desktopul"
+
+#: src/wizard.rs:710
+msgid "A git account needs a network connection"
+msgstr "Un cont git necesită o conexiune la rețea"
+
+#: src/wizard.rs:710
+msgid "Remove the @ to create a local account."
+msgstr "Eliminați @ pentru a crea un cont local."
+
+#: src/wizard.rs:715
+msgid "Type your GitHub username"
+msgstr "Introduceți numele de utilizator GitHub"
+
+#: src/wizard.rs:715
+msgid "For another server: @user@server"
+msgstr "Pentru alt server: @user@server"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/wizard.rs:733
+msgid "Looking up {} on {}…"
+msgstr "Se caută {} pe {}…"
+
+#: src/wizard.rs:838
+msgid "Wait for the git account, or remove the @ for a local account."
+msgstr "Așteptați contul git sau eliminați @ pentru un cont local."
+
+#: src/wizard.rs:853
+msgid "The passwords are not the same."
+msgstr "Parolele nu coincid."

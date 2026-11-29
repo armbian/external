@@ -25,8 +25,10 @@ Depends: ${shlibs:Depends},
  libfontconfig1,
  tzdata,
  xkb-data
+Recommends: console-setup,
+ kbd
 Description: Armbian first-run wizard
- Graphical first-run setup on the screen: location, time zone, locale,
- keyboard and the user account, optionally with SSH keys and dotfiles from
- a git account. It writes the answers as presets for armbian-firstlogin,
+ First-run setup on the screen (graphical) or in a terminal (text):
+ location, time zone, locale, keyboard and the user account, optionally with
+ SSH keys and dotfiles from a git account. 18 languages. It writes the answers as presets for armbian-firstlogin,
  which applies them.

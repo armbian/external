@@ -1,0 +1,1074 @@
+//! The wizard without a user interface: the answers, the rules, the page order and the
+//! presets. A front end shows the state, passes the input here and runs the work that
+//! the methods ask for (a lookup, a page change).
+
+use crate::data::{self, Item, Location};
+use crate::i18n::{fill, n_, tr};
+use crate::{git, wifi};
+use std::collections::{BTreeMap, HashMap};
+use std::fs;
+use std::io::{BufRead, BufReader};
+use std::process::{Command, Stdio};
+use std::sync::mpsc::Sender;
+
+pub const PRESET: &str = "/root/.not_logged_in_yet";
+pub const CONFIG: &str = "/etc/armbian/firstrun-gui.conf";
+pub const FIRSTLOGIN: &str = "/usr/lib/armbian/armbian-firstlogin";
+/// Dry run: root-only /run, not the shared /tmp.
+pub const DRY_RUN_OUT: &str = "/run/armbian-firstrun-gui.preset";
+/// Answers kept over the restart that loads a new keyboard layout.
+pub const RESUME: &str = "/run/armbian-firstrun-gui.resume";
+
+pub const PAGE_CHECK: i32 = 0;
+pub const PAGE_WIFI: i32 = 1;
+pub const PAGE_ACCOUNT: i32 = 2;
+pub const PAGE_REGION: i32 = 3;
+pub const PAGE_APPLY: i32 = 4;
+
+/// Presets from the git account. The wizard writes them only after a successful lookup.
+pub const GIT_VARS: [&str; 3] = ["PRESET_USER_KEY", "PRESET_DOTFILES_URL", "PRESET_GIT_ACCOUNT"];
+/// Pause after the last key press in the git field, before the lookup.
+pub const GIT_DEBOUNCE: std::time::Duration = std::time::Duration::from_millis(600);
+
+/// KEY=value lines of a shell variables file. Quotes are removed.
+pub fn read_vars(path: &str) -> BTreeMap<String, String> {
+    let mut vars = BTreeMap::new();
+    for line in fs::read_to_string(path).unwrap_or_default().lines() {
+        let line = line.trim();
+        if line.starts_with('#') {
+            continue;
+        }
+        if let Some((k, v)) = line.split_once('=') {
+            let v = v.trim();
+            let v = v
+                .strip_prefix('\'')
+                .and_then(|v| v.strip_suffix('\''))
+                .or_else(|| v.strip_prefix('"').and_then(|v| v.strip_suffix('"')))
+                .unwrap_or(v);
+            vars.insert(k.trim().to_string(), v.to_string());
+        }
+    }
+    vars
+}
+
+pub fn shell_quote(s: &str) -> String {
+    format!("'{}'", s.replace('\'', "'\\''"))
+}
+
+/// A list with a search filter. `shown` holds indexes into `all`.
+pub struct List {
+    pub all: Vec<Item>,
+    pub shown: Vec<usize>,
+    pub value: String,
+    pub search: String,
+}
+
+impl List {
+    pub fn new(all: Vec<Item>, value: String) -> Self {
+        let shown = (0..all.len()).collect();
+        List { all, shown, value, search: String::new() }
+    }
+    pub fn filter(&mut self, text: &str) {
+        self.search = text.to_string();
+        let t = text.to_lowercase();
+        self.shown = (0..self.all.len()).filter(|&i| self.all[i].label.to_lowercase().contains(&t)).collect();
+    }
+    /// The labels of the shown rows.
+    pub fn rows(&self) -> Vec<&str> {
+        self.shown.iter().map(|&i| self.all[i].label.as_str()).collect()
+    }
+    pub fn current(&self) -> i32 {
+        self.shown.iter().position(|&i| self.all[i].value == self.value).map_or(-1, |p| p as i32)
+    }
+    pub fn pick(&mut self, row: i32) {
+        if let Some(&i) = usize::try_from(row).ok().and_then(|r| self.shown.get(r)) {
+            self.value = self.all[i].value.clone();
+        }
+    }
+    /// A search hides the value: take the best match. That is the shortest label
+    /// that starts with the search text ("german" gives "German (de)"), else the first one.
+    pub fn take_match(&mut self, text: &str) {
+        if self.shown.len() == self.all.len() || self.shown.iter().any(|&i| self.all[i].value == self.value) {
+            return;
+        }
+        let t = text.to_lowercase();
+        let best = self
+            .shown
+            .iter()
+            .filter(|&&i| self.all[i].label.to_lowercase().starts_with(&t))
+            .min_by_key(|&&i| self.all[i].label.len())
+            .or(self.shown.first());
+        if let Some(&i) = best {
+            self.value = self.all[i].value.clone();
+        }
+    }
+    pub fn label(&self) -> String {
+        self.all.iter().find(|i| i.value == self.value).map_or(self.value.clone(), |i| i.label.clone())
+    }
+}
+
+/// Messages from the worker threads.
+pub enum Msg {
+    /// Result of the network check. Online without a location: the location service failed.
+    Checked { id: u64, online: bool, loc: Option<Location>, quiet: bool },
+    Scanned(Result<Vec<wifi::Net>, String>),
+    Connected(Result<(), String>),
+    Git { acc: git::Account, result: git::Lookup },
+}
+
+/// Wi-Fi scan in a thread.
+pub fn spawn_scan(tx: &Sender<Msg>, iface: String) {
+    let tx = tx.clone();
+    std::thread::spawn(move || {
+        let _ = tx.send(Msg::Scanned(wifi::scan(&iface)));
+    });
+}
+
+/// Wi-Fi connection in a thread.
+pub fn spawn_connect(tx: &Sender<Msg>, iface: String, net: wifi::Net, password: String, dry_run: bool) {
+    let tx = tx.clone();
+    std::thread::spawn(move || {
+        let _ = tx.send(Msg::Connected(wifi::connect(&iface, &net, &password, dry_run)));
+    });
+}
+
+/// Git account lookup in a thread.
+pub fn spawn_lookup(tx: &Sender<Msg>, acc: git::Account) {
+    let tx = tx.clone();
+    std::thread::spawn(move || {
+        let result = git::lookup(&acc);
+        let _ = tx.send(Msg::Git { acc, result });
+    });
+}
+
+pub fn user_exists(name: &str) -> bool {
+    fs::read_to_string("/etc/passwd").unwrap_or_default().lines().any(|l| l.split(':').next() == Some(name))
+}
+
+pub fn username_error(user: &str) -> Option<&'static str> {
+    let valid = !user.is_empty()
+        && user.len() <= 32
+        && user.starts_with(|c: char| c.is_ascii_lowercase())
+        && user.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-' || c == '_');
+    if !valid {
+        return Some(n_("Username: start with a lower case letter. Use only a-z, 0-9, - and _."));
+    }
+    if user == "root" || user_exists(user) {
+        return Some(n_("This username exists already."));
+    }
+    None
+}
+
+/// True when /etc/shells lists zsh.
+pub fn has_zsh() -> bool {
+    fs::read_to_string("/etc/shells").unwrap_or_default().lines().any(|l| l.trim().ends_with("/zsh"))
+}
+
+/// IPv4 addresses of the network interfaces, without container and VM bridges.
+pub fn ip_addresses() -> String {
+    let out = Command::new("ip").args(["-o", "-4", "addr", "show", "scope", "global"]).output();
+    let text = out.map(|o| String::from_utf8_lossy(&o.stdout).into_owned()).unwrap_or_default();
+    parse_ip_addresses(&text)
+}
+
+/// Container and VM interfaces. Docker networks are "br-" and 12 hex digits;
+/// host bridges such as br-lan stay.
+fn is_container_iface(iface: &str) -> bool {
+    const SKIP: [&str; 5] = ["docker", "veth", "virbr", "lxc", "cni"];
+    let docker_net = iface.strip_prefix("br-").is_some_and(|id| id.len() == 12 && id.bytes().all(|b| b.is_ascii_hexdigit()));
+    docker_net || SKIP.iter().any(|p| iface.starts_with(p))
+}
+
+/// `ip -o -4 addr` lines: "2: eth0    inet 10.0.2.15/24 ...". Returns "10.0.2.15, ...".
+pub fn parse_ip_addresses(text: &str) -> String {
+    let mut addrs: Vec<&str> = vec![];
+    for line in text.lines() {
+        let f: Vec<&str> = line.split_whitespace().collect();
+        let (Some(iface), Some(addr)) = (f.get(1), f.iter().position(|w| *w == "inet").and_then(|i| f.get(i + 1))) else {
+            continue;
+        };
+        if is_container_iface(iface) {
+            continue;
+        }
+        let addr = addr.split('/').next().unwrap_or(addr);
+        if !addrs.contains(&addr) {
+            addrs.push(addr);
+        }
+    }
+    addrs.join(", ")
+}
+
+/// The full name is optional. Without one, armbian-firstlogin uses the username with
+/// a capital first letter: the wizard writes the same, so that no question comes.
+pub fn realname_or_username(realname: &str, username: &str) -> String {
+    let name = realname.trim();
+    if !name.is_empty() {
+        return name.to_string();
+    }
+    let mut c = username.chars();
+    c.next().map(|f| f.to_uppercase().collect::<String>() + c.as_str()).unwrap_or_default()
+}
+
+/// Keep the lines of the existing file. Replace the variables that the wizard sets.
+/// The git presets are always removed first: an earlier write must not leave them.
+pub fn write_preset(path: &str, vars: &[(&str, String)]) -> std::io::Result<()> {
+    let mut out = String::new();
+    for line in fs::read_to_string(path).unwrap_or_default().lines() {
+        let key = line.split('=').next().unwrap_or("").trim();
+        if !vars.iter().any(|(k, _)| *k == key) && !GIT_VARS.contains(&key) {
+            out.push_str(line);
+            out.push('\n');
+        }
+    }
+    for (k, v) in vars {
+        out.push_str(&format!("{k}={}\n", shell_quote(v)));
+    }
+    wifi::write_private(path, out.as_bytes())
+}
+
+/// The variables as lines for the dry run. Passwords are hidden.
+pub fn dry_run_lines(vars: &[(&str, String)]) -> Vec<String> {
+    vars.iter().map(|(k, v)| if k.contains("PASSWORD") { format!("{k}='********'") } else { format!("{k}={}", shell_quote(v)) }).collect()
+}
+
+/// Remove escape sequences (colors, clear screen) from firstlogin output.
+pub fn strip_ansi(s: &str) -> String {
+    let mut out = String::new();
+    let mut chars = s.chars().peekable();
+    while let Some(c) = chars.next() {
+        if c == '\x1b' {
+            if chars.peek() == Some(&'[') {
+                chars.next();
+                for n in chars.by_ref() {
+                    if n.is_ascii_alphabetic() {
+                        break;
+                    }
+                }
+            }
+        } else if c != '\r' {
+            out.push(c);
+        }
+    }
+    out
+}
+
+/// Progress of armbian-firstlogin from its output: known steps, else a small step per line.
+pub fn setup_progress(line: &str, current: f32) -> f32 {
+    const STEPS: [(&str, f32); 8] = [
+        ("Waiting for system to finish booting", 0.10),
+        ("Waiting for network startup", 0.20),
+        ("Welcome to", 0.30),
+        ("Shell:", 0.40),
+        ("has been created", 0.60),
+        ("Keyboard:", 0.85),
+        ("Applying dotfiles from", 0.88),
+        ("Now starting desktop", 0.95),
+    ];
+    let step = STEPS.iter().filter(|(s, _)| line.contains(s)).map(|(_, p)| *p).fold(0.0, f32::max);
+    step.max(current).max((current + 0.02).min(0.9))
+}
+
+/// Run armbian-firstlogin and wait for it. `line` gets the progress and each line of the
+/// output, without escape sequences. Ok(true): the setup worked.
+pub fn run_firstlogin(firstlogin: &str, mut line: impl FnMut(f32, &str)) -> Result<bool, String> {
+    // armbian-firstlogin needs a terminal (tty -s): run it in one with script(1).
+    // One stream keeps the order of the lines.
+    let mut child = Command::new("script")
+        .args(["-q", "-e", "-c", &format!("bash {}", shell_quote(firstlogin)), "/dev/null"])
+        .env("TERM", "dumb")
+        .stdin(Stdio::null())
+        .stdout(Stdio::piped())
+        .spawn()
+        .map_err(|e| fill(&tr("Cannot start {}: {}"), &[firstlogin, &e.to_string()]))?;
+    let mut progress = 0.05f32;
+    if let Some(out) = child.stdout.take() {
+        // Bytes, not lines(): a line that is not UTF-8 must not stop the reading.
+        let mut reader = BufReader::new(out);
+        let mut buf = Vec::new();
+        while reader.read_until(b'\n', &mut buf).is_ok_and(|n| n > 0) {
+            let text = strip_ansi(String::from_utf8_lossy(&buf).trim_end_matches('\n'));
+            buf.clear();
+            if text.trim().is_empty() {
+                continue;
+            }
+            progress = setup_progress(&text, progress);
+            line(progress, &text);
+        }
+    }
+    Ok(child.wait().map(|s| s.success()).unwrap_or(false))
+}
+
+/// The account form. The front end copies the input here.
+#[derive(Clone, Debug, Default)]
+pub struct Form {
+    /// A local username, or "@user" for a git account.
+    pub account: String,
+    pub realname: String,
+    pub username: String,
+    pub password: String,
+    pub password2: String,
+    /// "bash" or "zsh".
+    pub shell: String,
+    pub import_keys: bool,
+    pub import_dotfiles: bool,
+}
+
+/// What the git account line shows.
+#[derive(Clone, Debug, Default)]
+pub struct GitView {
+    pub title: String,
+    pub detail: String,
+    pub found: bool,
+    pub warn: bool,
+    pub checking: bool,
+    /// The values that the account filled.
+    pub name: String,
+    pub username: String,
+    pub source: String,
+    pub keys: i32,
+    pub keys_url: String,
+    pub dotfiles_url: String,
+    /// The profile picture file. None: no picture.
+    pub avatar: Option<Vec<u8>>,
+    /// Counts the accounts that filled the fields. The focus moves on each new one.
+    pub filled: i32,
+}
+
+pub struct Wizard {
+    pub form: Form,
+    pub git: GitView,
+    pub tz: List,
+    pub locale: List,
+    pub kb: List,
+    /// The user changed the value: detection must not replace it.
+    pub touched: [bool; 3],
+    /// The username follows the first field (or the git login) until the user edits it.
+    pub username_auto: bool,
+    /// The full name follows the git account until the user edits it.
+    pub name_auto: bool,
+    /// The "@user" account in the first field that a lookup runs for. None: no lookup.
+    git_current: Option<git::Account>,
+    /// The account that filled the fields, and what it has. Its presets go to the file.
+    pub git_result: Option<(git::Account, git::Found)>,
+    /// Results per account: the GitHub API allows 60 requests per hour without a sign-in.
+    git_cache: HashMap<git::Account, git::Lookup>,
+    /// The account whose import choices (SSH keys, dotfiles) the check boxes show.
+    git_choice: Option<git::Account>,
+    /// Git presets of the image (PRESET_USER_KEY). They stay when no account fills the fields.
+    git_keep: Vec<(&'static str, String)>,
+    pub has_zsh: bool,
+    /// The IPv4 addresses. Empty: no network.
+    pub ip: String,
+    /// The layout that the input uses now.
+    pub active_kb: String,
+    pub wifi_iface: Option<String>,
+    pub wifi_nets: Vec<wifi::Net>,
+    checking: bool,
+    /// Number of the newest network check: the results of older checks are ignored.
+    check_id: u64,
+    pub dry_run: bool,
+    /// Values before the region page opened: Cancel restores them.
+    saved: Option<([String; 3], [bool; 3])>,
+    /// The form can be sent.
+    pub can_apply: bool,
+    /// The username error to show. Empty: none.
+    pub account_error: String,
+    pub tx: Sender<Msg>,
+    /// The English keyboard names ("Slovenian (si)"), by value: the labels in the language
+    /// in use come from them.
+    kb_english: HashMap<String, String>,
+}
+
+/// The step of the setup that a line of armbian-firstlogin starts. The text for the
+/// progress, to translate with tr().
+pub fn setup_step(line: &str) -> Option<&'static str> {
+    const STEPS: [(&str, &str); 9] = [
+        ("Waiting for system to finish booting", n_("Waiting for the system to start")),
+        ("Waiting for network startup", n_("Waiting for the network")),
+        ("Shell:", n_("Setting the shell")),
+        ("has been created", n_("Account created")),
+        ("Detected timezone", n_("Setting the time zone")),
+        ("Generating locales", n_("Setting the language")),
+        ("Keyboard:", n_("Setting the keyboard")),
+        ("Applying dotfiles from", n_("Applying dotfiles")),
+        ("Now starting desktop", n_("Starting the desktop")),
+    ];
+    STEPS.iter().find(|(s, _)| line.contains(s)).map(|(_, t)| *t)
+}
+
+impl Wizard {
+    /// Start values: presets, else the answers before the restart, else the image defaults.
+    pub fn new(preset: &BTreeMap<String, String>, resume: &BTreeMap<String, String>, tx: Sender<Msg>, dry_run: bool) -> Self {
+        let has = |k: &str| preset.get(k).is_some_and(|v| !v.is_empty());
+        let (tz, locale, kb) = data::system_defaults();
+        let resumed = !resume.is_empty();
+        let start = |p: &str, r: &str, d: String| {
+            let some = |v: &&String| !v.is_empty();
+            preset.get(p).filter(some).or(resume.get(r).filter(some)).cloned().unwrap_or(d)
+        };
+        let kb_preset = preset.get("PRESET_KEYBOARD_LAYOUT").filter(|l| !l.is_empty()).map(|l| {
+            match preset.get("PRESET_KEYBOARD_VARIANT").filter(|v| !v.is_empty()) {
+                Some(v) => format!("{l}:{v}"),
+                None => l.clone(),
+            }
+        });
+        let active_kb = match (std::env::var("XKB_DEFAULT_LAYOUT"), std::env::var("XKB_DEFAULT_VARIANT")) {
+            (Ok(l), Ok(v)) if !v.is_empty() => format!("{l}:{v}"),
+            (Ok(l), _) => l,
+            _ => kb.clone(),
+        };
+        let zsh = has_zsh();
+        let get = |k: &str| resume.get(k).cloned().unwrap_or_default();
+        let form = Form {
+            account: get("ACCOUNT"),
+            realname: get("NAME"),
+            username: get("USER"),
+            shell: resume.get("SHELL").filter(|v| !v.is_empty()).cloned().unwrap_or_else(|| (if zsh { "zsh" } else { "bash" }).into()),
+            import_keys: resume.get("IMPORT_KEYS").is_none_or(|v| v != "0"),
+            import_dotfiles: resume.get("IMPORT_DOTFILES").is_none_or(|v| v != "0"),
+            ..Default::default()
+        };
+        let git_result = resume.get("GIT").map(|g| git::parse(g)).and_then(|i| match i {
+            git::Input::Ok(acc) => Some((
+                acc,
+                git::Found {
+                    name: resume.get("GIT_NAME").cloned(),
+                    keys: resume.get("GIT_KEYS").and_then(|k| k.parse().ok()).unwrap_or(0),
+                    dotfiles: resume.get("GIT_DOTFILES").is_some_and(|d| d == "1"),
+                    avatar: None,
+                },
+            )),
+            _ => None,
+        });
+        let mut w = Wizard {
+            form,
+            git: GitView { name: get("GIT_NAME"), username: get("GIT_USERNAME"), source: get("GIT_SOURCE"), ..Default::default() },
+            tz: {
+                let value = start("PRESET_TIMEZONE", "TZ", tz);
+                let mut all = data::timezones();
+                data::add_timezone(&mut all, &value);
+                List::new(all, value)
+            },
+            locale: List::new(data::locales(), start("PRESET_LOCALE", "LOCALE", locale)),
+            kb: List::new(data::keyboards(), kb_preset.clone().or_else(|| resume.get("KB").cloned()).unwrap_or(kb)),
+            touched: [has("PRESET_TIMEZONE") || resumed, has("PRESET_LOCALE") || resumed, kb_preset.is_some() || resumed],
+            // After a restart: the user edited a field when its flag is 0.
+            username_auto: resume.get("USER_AUTO").is_none_or(|v| v != "0"),
+            name_auto: resume.get("NAME_AUTO").is_none_or(|v| v != "0"),
+            git_current: None,
+            // A finished lookup keeps its import choices.
+            git_choice: git_result.as_ref().map(|(acc, _)| acc.clone()),
+            git_result,
+            git_cache: HashMap::new(),
+            git_keep: GIT_VARS.iter().filter_map(|&k| preset.get(k).filter(|v| !v.is_empty()).map(|v| (k, v.clone()))).collect(),
+            has_zsh: zsh,
+            ip: ip_addresses(),
+            active_kb,
+            wifi_iface: wifi::interface(),
+            wifi_nets: vec![],
+            checking: false,
+            check_id: 0,
+            dry_run,
+            saved: None,
+            can_apply: false,
+            account_error: String::new(),
+            tx,
+            kb_english: HashMap::new(),
+        };
+        w.kb_english = w.kb.all.iter().map(|i| (i.value.clone(), i.label.clone())).collect();
+        if let Some((acc, f)) = w.git_result.clone() {
+            let r = git::Lookup::Found(f.clone());
+            w.status(&git::title(&acc, &r), &git::detail(&acc, &r), true, false, false);
+            w.show_found(&acc, &f);
+        }
+        w.update_ready();
+        w
+    }
+
+    /// The keyboard names in the language in use (i18n). The list keeps its search.
+    pub fn relabel_keyboards(&mut self) {
+        for item in &mut self.kb.all {
+            if let Some(en) = self.kb_english.get(&item.value) {
+                // "Slovenian (si)": the name, then the layout in brackets.
+                item.label = match en.rsplit_once(" (") {
+                    Some((name, code)) => format!("{} ({code}", crate::i18n::tr_keyboard(name)),
+                    None => crate::i18n::tr_keyboard(en),
+                };
+            }
+        }
+        self.kb.all.sort_by(|a, b| a.label.to_lowercase().cmp(&b.label.to_lowercase()));
+        let search = self.kb.search.clone();
+        self.kb.filter(&search);
+    }
+
+    /// The first field starts with "@": a git account.
+    pub fn is_git(&self) -> bool {
+        self.form.account.trim_start().starts_with('@')
+    }
+
+    /// A new keyboard layout is chosen but not active yet.
+    pub fn layout_changed(&self) -> bool {
+        self.kb.value != self.active_kb
+    }
+
+    /// The keyboard as layout and variant.
+    pub fn kb_parts(&self) -> (&str, &str) {
+        self.kb.value.split_once(':').unwrap_or((&self.kb.value, ""))
+    }
+
+    /// Network check and location lookup in a thread. `quiet`: a background check on the Wi-Fi page.
+    /// A new check replaces a running one: only the newest result counts.
+    pub fn start_check(&mut self, quiet: bool) {
+        if quiet && self.checking {
+            return;
+        }
+        self.checking = true;
+        self.check_id += 1;
+        let id = self.check_id;
+        let tx = self.tx.clone();
+        std::thread::spawn(move || {
+            // A cable with a link: wait up to 20 s for the address (DHCP). Else check once:
+            // the Wi-Fi page checks again every 5 s, for a cable that comes later.
+            let start = std::time::Instant::now();
+            let (online, loc) = loop {
+                let r = if wifi::fake_offline() { (false, None) } else { data::detect() };
+                if r.0 || quiet || !wifi::wired_link() || start.elapsed().as_secs() >= 20 {
+                    break r;
+                }
+                std::thread::sleep(std::time::Duration::from_secs(2));
+            };
+            let _ = tx.send(Msg::Checked { id, online, loc, quiet });
+        });
+    }
+
+    /// The result of a network check, on `page`. Returns the page to go to.
+    pub fn checked(&mut self, page: i32, id: u64, online: bool, loc: Option<Location>, quiet: bool) -> Option<i32> {
+        // An older check.
+        if id != self.check_id {
+            return None;
+        }
+        self.checking = false;
+        if page == PAGE_ACCOUNT {
+            // The account page shows already (after Wi-Fi): the location comes late.
+            // Empty fields: all three values change, and a new keyboard layout restarts the
+            // wizard as usual. After the first typed character: the keyboard stays, because
+            // the user types the password with it.
+            let loc = loc?;
+            let f = &self.form;
+            let empty = f.account.is_empty() && f.realname.is_empty() && f.username.is_empty() && f.password.is_empty() && f.password2.is_empty();
+            self.apply_location(&loc, empty);
+            return empty.then_some(PAGE_ACCOUNT);
+        }
+        // The user is on another page now.
+        if ![PAGE_CHECK, PAGE_WIFI].contains(&page) {
+            return None;
+        }
+        if let Some(loc) = loc {
+            self.apply_location(&loc, true);
+        }
+        if online {
+            // Without a location: the image defaults.
+            Some(PAGE_ACCOUNT)
+        } else if quiet {
+            // Background check on the Wi-Fi page: still offline.
+            None
+        } else if self.wifi_iface.is_some() {
+            Some(PAGE_WIFI)
+        } else {
+            // No network and no Wi-Fi: the image defaults.
+            Some(PAGE_ACCOUNT)
+        }
+    }
+
+    /// Use the location for the values that the user did not change.
+    /// `keyboard`: false keeps the keyboard, when the user types with it already.
+    pub fn apply_location(&mut self, loc: &Location, keyboard: bool) {
+        if !self.touched[0] {
+            data::add_timezone(&mut self.tz.all, &loc.timezone);
+            if self.tz.all.iter().any(|i| i.value == loc.timezone) {
+                self.tz.value = loc.timezone.clone();
+                self.tz.filter("");
+            }
+        }
+        if !self.touched[1] {
+            if let Some(l) = data::locale_for(&self.locale.all, &loc.country_code) {
+                self.locale.value = l;
+            }
+        }
+        if keyboard && !self.touched[2] {
+            if let Some(k) = data::keyboard_for(&self.kb.all, &loc.country_code) {
+                self.kb.value = k;
+            }
+        }
+    }
+
+    /// Pick a row of a list: 0 time zone, 1 locale, 2 keyboard. True: the value changed.
+    pub fn pick(&mut self, n: usize, row: i32) -> bool {
+        let list = self.list(n);
+        let before = list.value.clone();
+        list.pick(row);
+        let changed = list.value != before;
+        if changed {
+            self.touched[n] = true;
+        }
+        changed
+    }
+
+    pub fn list(&mut self, n: usize) -> &mut List {
+        match n {
+            0 => &mut self.tz,
+            1 => &mut self.locale,
+            _ => &mut self.kb,
+        }
+    }
+
+    /// The region page opens: keep the values for Cancel.
+    pub fn region_open(&mut self) {
+        self.saved = Some(([self.tz.value.clone(), self.locale.value.clone(), self.kb.value.clone()], self.touched));
+    }
+
+    /// The region page closes with OK. A search that hides the value takes its best match.
+    /// `keyboard_only`: the keyboard step before the Wi-Fi page. The keyboard counts as chosen.
+    pub fn region_done(&mut self, keyboard_only: bool) {
+        for n in 0..3 {
+            let list = self.list(n);
+            let (before, text) = (list.value.clone(), list.search.clone());
+            list.take_match(&text);
+            let changed = list.value != before;
+            list.filter("");
+            if changed {
+                self.touched[n] = true;
+            }
+        }
+        if keyboard_only {
+            self.touched[2] = true;
+        }
+    }
+
+    /// The page after the region page shows. The values from before are not needed now.
+    /// The front end calls it only after the page changed: after a failed restart, Cancel
+    /// still restores the layout that is active.
+    pub fn region_closed(&mut self) {
+        self.saved = None;
+    }
+
+    /// Cancel on the region page: the values from before.
+    pub fn region_cancel(&mut self) {
+        if let Some(([tz, locale, kb], touched)) = self.saved.take() {
+            self.tz.value = tz;
+            self.locale.value = locale;
+            self.kb.value = kb;
+            self.touched = touched;
+        }
+        for n in 0..3 {
+            self.list(n).filter("");
+        }
+    }
+
+    /// The first field changed. A plain name is the local username. "@user" is a git account.
+    /// Returns the account to look up after a pause in the typing.
+    pub fn account_edited(&mut self, text: &str) -> Option<git::Account> {
+        self.form.account = text.to_string();
+        if !self.is_git() && self.username_auto {
+            self.form.username = text.trim().to_string();
+        }
+        let acc = self.git_changed();
+        self.update_ready();
+        acc
+    }
+
+    pub fn realname_edited(&mut self, text: &str) {
+        self.form.realname = text.to_string();
+        self.name_auto = false;
+    }
+
+    pub fn username_edited(&mut self, text: &str) {
+        self.form.username = text.to_string();
+        self.username_auto = false;
+        self.update_ready();
+    }
+
+    /// The network came or went. True: the git field must be looked up again.
+    pub fn set_ip(&mut self, ip: String) -> bool {
+        let changed = ip.is_empty() != self.ip.is_empty();
+        self.ip = ip;
+        changed && self.is_git()
+    }
+
+    /// The first field changed, or the network came or went. Returns the account to look
+    /// up after a pause in the typing. None: a local account, or the result is known.
+    pub fn git_changed(&mut self) -> Option<git::Account> {
+        self.git_current = None;
+        let acc = match git::parse(&self.form.account) {
+            // A local account.
+            git::Input::Name => {
+                self.git_drop();
+                None
+            }
+            _ if self.ip.is_empty() => {
+                self.git_drop();
+                self.status(&tr("A git account needs a network connection"), &tr("Remove the @ to create a local account."), false, true, false);
+                None
+            }
+            git::Input::Partial => {
+                self.git_drop();
+                self.status(&tr("Type your GitHub username"), &tr("For another server: @user@server"), false, false, false);
+                None
+            }
+            git::Input::Invalid(e) => {
+                self.git_drop();
+                self.status(&tr(e), "", false, true, false);
+                None
+            }
+            git::Input::Ok(acc) => Some(acc),
+        };
+        let acc = acc?;
+        self.git_drop();
+        self.git_current = Some(acc.clone());
+        if let Some(r) = self.git_cache.get(&acc).cloned() {
+            self.git_show(&acc, r);
+            self.update_ready();
+            return None;
+        }
+        self.status(&fill(&tr("Looking up {} on {}…"), &[&acc.user, &git::source_name(&acc.host)]), "", false, false, true);
+        self.update_ready();
+        Some(acc)
+    }
+
+    /// A lookup answered. False: the input changed in the meantime.
+    pub fn git_answer(&mut self, acc: git::Account, result: git::Lookup) -> bool {
+        // No answer is not kept: the next try can work.
+        if result != git::Lookup::Unreachable {
+            self.git_cache.insert(acc.clone(), result.clone());
+        }
+        if self.git_current.as_ref() != Some(&acc) {
+            return false;
+        }
+        self.git_show(&acc, result);
+        self.update_ready();
+        true
+    }
+
+    fn status(&mut self, title: &str, detail: &str, found: bool, warn: bool, checking: bool) {
+        let g = &mut self.git;
+        g.title = title.into();
+        g.detail = detail.into();
+        g.found = found;
+        g.warn = warn;
+        g.checking = checking;
+    }
+
+    /// Forget the account that filled the fields. The fields it filled are cleared again.
+    fn git_drop(&mut self) {
+        self.status("", "", false, false, false);
+        if self.git_result.take().is_none() {
+            return;
+        }
+        let g = &mut self.git;
+        g.name.clear();
+        g.username.clear();
+        g.keys = 0;
+        g.avatar = None;
+        g.keys_url.clear();
+        g.dotfiles_url.clear();
+        if self.name_auto {
+            self.form.realname.clear();
+        }
+        if self.username_auto {
+            self.form.username = if self.is_git() { String::new() } else { self.form.account.trim().to_string() };
+        }
+    }
+
+    fn show_found(&mut self, acc: &git::Account, f: &git::Found) {
+        let g = &mut self.git;
+        g.keys = f.keys as i32;
+        g.keys_url = if f.keys > 0 { acc.keys_url().trim_start_matches("https://").into() } else { String::new() };
+        g.dotfiles_url = if f.dotfiles { acc.dotfiles_page() } else { String::new() };
+    }
+
+    /// Show the result. A found account fills the full name and the username that the
+    /// user did not edit, and offers its SSH keys and dotfiles. The password is next.
+    fn git_show(&mut self, acc: &git::Account, r: git::Lookup) {
+        let found = matches!(r, git::Lookup::Found(_));
+        self.status(&git::title(acc, &r), &git::detail(acc, &r), found, !found, false);
+        let git::Lookup::Found(f) = r else { return };
+        self.git_current = None;
+        self.git.source = git::source_name(&acc.host);
+        let name = f.name.clone().unwrap_or_else(|| acc.user.clone());
+        if self.name_auto {
+            self.form.realname = name.clone();
+        }
+        self.git.name = name;
+        // The git login is the username too, when it is a valid Linux username.
+        if self.username_auto {
+            let user = git::linux_username(&acc.user);
+            self.form.username = user.clone();
+            self.git.username = user;
+        }
+        self.show_found(acc, &f);
+        self.git.avatar = f.avatar.clone();
+        // A new account offers everything again. The same account keeps the user's choices,
+        // also when a lookup repeats after the network comes back.
+        if self.git_choice.as_ref() != Some(acc) {
+            self.form.import_keys = true;
+            self.form.import_dotfiles = true;
+            self.git_choice = Some(acc.clone());
+        }
+        self.git_result = Some((acc.clone(), f));
+        self.git.filled += 1;
+    }
+
+    /// The form can be sent: a username without an error, and no "@user" that is still
+    /// open. The passwords are checked on apply.
+    pub fn update_ready(&mut self) {
+        let git = self.is_git();
+        let user = &self.form.username;
+        // The username that the setup uses, from the field, the git login or Customize.
+        let error = if user.is_empty() { None } else { username_error(user) };
+        // The error shows once there is a username to judge: not during a lookup.
+        let shown = if git && self.git_result.is_none() { None } else { error };
+        self.account_error = shown.map(tr).unwrap_or_default();
+        self.can_apply = !user.is_empty() && error.is_none() && (!git || self.git_result.is_some()) && !self.git.checking;
+    }
+
+    /// The account is complete and valid: the git account and the username. Else the error to show.
+    pub fn check_account(&self) -> Result<(), String> {
+        // "@user" that did not fill the fields yet.
+        if self.is_git() && self.git_result.is_none() {
+            return Err(if self.git.warn { self.git.title.clone() } else { tr("Wait for the git account, or remove the @ for a local account.") });
+        }
+        if let Some(e) = username_error(&self.form.username) {
+            return Err(tr(e));
+        }
+        Ok(())
+    }
+
+    /// All answers are complete and valid. Else the error to show.
+    pub fn check(&self) -> Result<(), String> {
+        self.check_account()?;
+        if self.form.password.is_empty() {
+            return Err(tr("Enter a password."));
+        }
+        if self.form.password != self.form.password2 {
+            return Err(tr("The passwords are not the same."));
+        }
+        Ok(())
+    }
+
+    /// The PRESET_* variables for armbian-firstlogin.
+    pub fn preset_vars(&self) -> Vec<(&'static str, String)> {
+        let (layout, variant) = self.kb_parts();
+        let f = &self.form;
+        let mut vars = vec![
+            ("PRESET_ROOT_PASSWORD", f.password.clone()),
+            ("PRESET_USER_NAME", f.username.clone()),
+            ("PRESET_USER_PASSWORD", f.password.clone()),
+            ("PRESET_DEFAULT_REALNAME", realname_or_username(&f.realname, &f.username)),
+            ("PRESET_TIMEZONE", self.tz.value.clone()),
+            ("PRESET_LOCALE", self.locale.value.clone()),
+            ("SET_LANG_BASED_ON_LOCATION", "y".into()),
+            ("PRESET_KEYBOARD_LAYOUT", layout.into()),
+            ("PRESET_KEYBOARD_VARIANT", variant.into()),
+            ("PRESET_USER_SHELL", if self.has_zsh && f.shell == "zsh" { "zsh".into() } else { "bash".into() }),
+        ];
+        vars.extend(self.git_vars());
+        vars
+    }
+
+    /// Presets from the git account that filled the fields, without the parts the user
+    /// turned off. Without an account: the ones of the image.
+    fn git_vars(&self) -> Vec<(&'static str, String)> {
+        let Some((acc, found)) = self.git_result.as_ref() else {
+            return self.git_keep.clone();
+        };
+        let mut vars = vec![];
+        if found.keys > 0 && self.form.import_keys {
+            vars.push(("PRESET_USER_KEY", acc.keys_url()));
+        }
+        if found.dotfiles && self.form.import_dotfiles {
+            vars.push(("PRESET_DOTFILES_URL", acc.dotfiles_url()));
+        }
+        vars.push(("PRESET_GIT_ACCOUNT", format!("{}/{}", acc.host, acc.user)));
+        vars
+    }
+
+    /// The answers for the restart with a new keyboard layout. `next`: the page after it.
+    /// Passwords are not kept.
+    pub fn resume_text(&self, next: i32) -> String {
+        let (git, keys, dotfiles) = match &self.git_result {
+            Some((acc, f)) => (format!("@{}@{}", acc.user, acc.host), f.keys, u8::from(f.dotfiles)),
+            None => (String::new(), 0, 0),
+        };
+        let one = |s: &str| s.replace('\n', " ");
+        let (f, g) = (&self.form, &self.git);
+        format!(
+            "NEXT={next}\nTZ={}\nLOCALE={}\nKB={}\nACCOUNT={}\nNAME_AUTO={}\nUSER_AUTO={}\nIMPORT_KEYS={}\nIMPORT_DOTFILES={}\nNAME={}\nUSER={}\nSHELL={}\nGIT={git}\nGIT_KEYS={keys}\nGIT_DOTFILES={dotfiles}\nGIT_NAME={}\nGIT_USERNAME={}\nGIT_SOURCE={}\n",
+            self.tz.value,
+            self.locale.value,
+            self.kb.value,
+            one(&f.account),
+            u8::from(self.name_auto),
+            u8::from(self.username_auto),
+            u8::from(f.import_keys),
+            u8::from(f.import_dotfiles),
+            one(&f.realname),
+            one(&f.username),
+            f.shell,
+            one(&g.name),
+            one(&g.username),
+            one(&g.source)
+        )
+    }
+
+    /// After a restart: a "@user" whose lookup ran during the restart starts again.
+    pub fn resume_lookup(&mut self) -> Option<git::Account> {
+        if self.git_result.is_none() && self.is_git() {
+            return self.git_changed();
+        }
+        None
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn wizard() -> Wizard {
+        let (tx, _rx) = std::sync::mpsc::channel();
+        let mut w = Wizard::new(&BTreeMap::new(), &BTreeMap::new(), tx, true);
+        w.ip = "10.0.2.15".into();
+        w
+    }
+
+    #[test]
+    fn realname_default() {
+        assert_eq!(realname_or_username("  Igor Pečovnik ", "igor"), "Igor Pečovnik");
+        assert_eq!(realname_or_username("", "igor"), "Igor");
+        assert_eq!(realname_or_username(" ", ""), "");
+    }
+
+    #[test]
+    fn quote() {
+        assert_eq!(shell_quote("it's"), "'it'\\''s'");
+    }
+
+    #[test]
+    fn list_filter() {
+        let mut l = List::new(
+            vec![
+                Item { value: "a".into(), label: "Alpha".into(), countries: vec![] },
+                Item { value: "b".into(), label: "Beta".into(), countries: vec![] },
+            ],
+            "b".into(),
+        );
+        assert_eq!(l.current(), 1);
+        l.filter("bet");
+        assert_eq!(l.current(), 0);
+        assert_eq!(l.rows(), ["Beta"]);
+        l.pick(0);
+        assert_eq!(l.value, "b");
+    }
+
+    #[test]
+    fn strip() {
+        assert_eq!(strip_ansi("\x1b[92mok\x1b[0m\r"), "ok");
+    }
+
+    #[test]
+    fn progress() {
+        let near = |a: f32, b: f32| (a - b).abs() < 1e-6;
+        assert!(near(setup_progress("Shell: BASH", 0.1), 0.4));
+        assert!(near(setup_progress("some line", 0.4), 0.42));
+        assert!(near(setup_progress("some line", 0.9), 0.9));
+        assert!(near(setup_progress("Now starting desktop environment via sddm...", 0.6), 0.95));
+        assert!(near(setup_progress("some line", 0.95), 0.95));
+    }
+
+    #[test]
+    fn preset_file() {
+        let path = std::env::temp_dir().join(format!("frg-preset-{}", std::process::id()));
+        let path = path.to_str().unwrap();
+        fs::write(path, "KEEP=1\nPRESET_USER_NAME='old'\nPRESET_USER_KEY='https://x/old.keys'\nPRESET_GIT_ACCOUNT='x/old'\n").unwrap();
+        write_preset(path, &[("PRESET_USER_NAME", "new".into())]).unwrap();
+        assert_eq!(fs::read_to_string(path).unwrap(), "KEEP=1\nPRESET_USER_NAME='new'\n");
+        let _ = fs::remove_file(path);
+    }
+
+    #[test]
+    fn dotfiles_progress() {
+        assert!((setup_progress("Applying dotfiles from https://github.com/u/armbian-dotfiles.git", 0.85) - 0.88).abs() < 1e-6);
+    }
+
+    #[test]
+    fn ip_list() {
+        let text = "2: enp1s0    inet 10.0.2.15/24 brd 10.0.2.255 scope global dynamic enp1s0\n\
+                    3: docker0    inet 172.17.0.1/16 brd 172.17.255.255 scope global docker0\n\
+                    4: wlan0    inet 192.168.1.20/24 brd 192.168.1.255 scope global wlan0\n\
+                    5: br-3f2a9c1d8e7b    inet 172.18.0.1/16 brd 172.18.255.255 scope global br-3f2a9c1d8e7b\n\
+                    6: br-lan    inet 192.168.2.1/24 brd 192.168.2.255 scope global br-lan\n";
+        assert_eq!(parse_ip_addresses(text), "10.0.2.15, 192.168.1.20, 192.168.2.1");
+        assert_eq!(parse_ip_addresses(""), "");
+    }
+
+    #[test]
+    fn local_account() {
+        let mut w = wizard();
+        assert!(w.account_edited("newuser").is_none());
+        assert_eq!(w.form.username, "newuser");
+        assert!(w.can_apply);
+        assert_eq!(w.check().unwrap_err(), "Enter a password.");
+        w.form.password = "a".into();
+        w.form.password2 = "b".into();
+        assert_eq!(w.check().unwrap_err(), "The passwords are not the same.");
+        w.form.password2 = "a".into();
+        assert!(w.check().is_ok());
+        let vars = w.preset_vars();
+        assert!(vars.contains(&("PRESET_USER_NAME", "newuser".into())));
+        assert!(vars.contains(&("PRESET_DEFAULT_REALNAME", "Newuser".into())));
+    }
+
+    #[test]
+    fn git_account_fills_and_drops() {
+        let mut w = wizard();
+        let acc = w.account_edited("@octo").expect("a lookup");
+        assert!(w.git.checking && !w.can_apply);
+        let found = git::Found { name: Some("Octo Cat".into()), keys: 2, dotfiles: true, avatar: None };
+        assert!(w.git_answer(acc.clone(), git::Lookup::Found(found)));
+        assert_eq!((w.form.username.as_str(), w.form.realname.as_str()), ("octo", "Octo Cat"));
+        assert!(w.can_apply && w.git.filled == 1);
+        w.form.import_dotfiles = false;
+        let vars = w.preset_vars();
+        assert!(vars.iter().any(|(k, _)| *k == "PRESET_USER_KEY"));
+        assert!(!vars.iter().any(|(k, _)| *k == "PRESET_DOTFILES_URL"));
+        // Back to a local name: the filled fields follow it again.
+        assert!(w.account_edited("local").is_none());
+        assert_eq!((w.form.username.as_str(), w.form.realname.as_str()), ("local", ""));
+        // The same account again: from the cache, with the earlier choices.
+        assert!(w.account_edited("@octo").is_none());
+        assert!(!w.form.import_dotfiles && w.git.filled == 2);
+    }
+
+    #[test]
+    fn git_needs_network() {
+        let mut w = wizard();
+        w.ip.clear();
+        assert!(w.account_edited("@octo").is_none());
+        assert!(w.git.warn && !w.can_apply);
+        assert!(w.set_ip("10.0.0.2".into()));
+    }
+
+    #[test]
+    fn resume_keeps_answers() {
+        let mut w = wizard();
+        let acc = w.account_edited("@octo").unwrap();
+        w.git_answer(acc, git::Lookup::Found(git::Found { name: Some("Octo".into()), keys: 1, dotfiles: false, avatar: None }));
+        w.username_edited("cat");
+        let resume: BTreeMap<String, String> =
+            w.resume_text(PAGE_ACCOUNT).lines().filter_map(|l| l.split_once('=')).map(|(k, v)| (k.into(), v.into())).collect();
+        let (tx, _rx) = std::sync::mpsc::channel();
+        let r = Wizard::new(&BTreeMap::new(), &resume, tx, true);
+        assert_eq!(r.form.username, "cat");
+        assert!(!r.username_auto && r.git_result.is_some() && r.git.found);
+        assert_eq!(r.git.keys, 1);
+    }
+}

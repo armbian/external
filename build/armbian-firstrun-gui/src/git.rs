@@ -4,6 +4,7 @@
 //! Public data only: no sign-in, no token. A sign-in step (OAuth device flow) would
 //! go before lookup() and add a token to the requests; private repositories need it.
 
+use crate::i18n::{fill, n_, tr, trn};
 use std::process::Command;
 
 /// Name of the dotfiles repository of the account.
@@ -111,13 +112,13 @@ pub fn parse(text: &str) -> Input {
         return Input::Partial;
     }
     if !valid_user(user) {
-        return Input::Invalid("Not a valid username");
+        return Input::Invalid(n_("Not a valid username"));
     }
     if host.is_empty() {
         return Input::Partial;
     }
     if !valid_host(&host) {
-        return Input::Invalid("Not a valid server");
+        return Input::Invalid(n_("Not a valid server"));
     }
     Input::Ok(Account { kind: kind_of(&host), host, user: user.to_string() })
 }
@@ -311,9 +312,9 @@ pub fn decide(prof: &Profile, reached: bool, keys_code: u16, dotfiles: bool) -> 
 pub fn title(acc: &Account, r: &Lookup) -> String {
     let service = source_name(&acc.host);
     match r {
-        Lookup::Found(_) => format!("{service} profile found"),
-        Lookup::NotFound => format!("No account {} on {service}", acc.user),
-        Lookup::Unreachable => format!("Could not reach {}", acc.host),
+        Lookup::Found(_) => fill(&tr("{} profile found"), &[&service]),
+        Lookup::NotFound => fill(&tr("No account {} on {}"), &[&acc.user, &service]),
+        Lookup::Unreachable => fill(&tr("Could not reach {}"), &[&acc.host]),
     }
 }
 
@@ -322,16 +323,12 @@ pub fn detail(acc: &Account, r: &Lookup) -> String {
     match r {
         Lookup::Found(f) => {
             let name = f.name.clone().unwrap_or_else(|| acc.user.clone());
-            let keys = match f.keys {
-                0 => "no SSH keys".to_string(),
-                1 => "1 SSH key".to_string(),
-                n => format!("{n} SSH keys"),
-            };
-            let repo = if f.dotfiles { acc.dotfiles_page() } else { format!("no {}", acc.dotfiles_page()) };
+            let keys = if f.keys == 0 { tr("no SSH keys") } else { trn("{n} SSH key", "{n} SSH keys", f.keys as u64) };
+            let repo = if f.dotfiles { acc.dotfiles_page() } else { fill(&tr("no {}"), &[&acc.dotfiles_page()]) };
             format!("{name} · {keys} · {repo}")
         }
-        Lookup::NotFound => "Check the username, or remove the @ for a local account.".to_string(),
-        Lookup::Unreachable => "Check the network, or remove the @ for a local account.".to_string(),
+        Lookup::NotFound => tr("Check the username, or remove the @ for a local account."),
+        Lookup::Unreachable => tr("Check the network, or remove the @ for a local account."),
     }
 }
 
@@ -365,9 +362,9 @@ mod tests {
         assert_eq!(parse("@some.one@GitLab.com"), acc(Kind::GitLab, "gitlab.com", "some.one"));
         assert_eq!(parse("@bob@https://git.example.org/"), acc(Kind::Unknown, "git.example.org", "bob"));
         assert_eq!(parse("@bob@git.example.org:3000"), acc(Kind::Unknown, "git.example.org:3000", "bob"));
-        assert_eq!(parse("@bob@git.example.org/path"), Input::Invalid("Not a valid server"));
-        assert_eq!(parse("@-bob"), Input::Invalid("Not a valid username"));
-        assert_eq!(parse("@bo b"), Input::Invalid("Not a valid username"));
+        assert_eq!(parse("@bob@git.example.org/path"), Input::Invalid(n_("Not a valid server")));
+        assert_eq!(parse("@-bob"), Input::Invalid(n_("Not a valid username")));
+        assert_eq!(parse("@bo b"), Input::Invalid(n_("Not a valid username")));
     }
 
     #[test]

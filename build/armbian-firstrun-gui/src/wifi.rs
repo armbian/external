@@ -103,7 +103,7 @@ fn unblock() -> Result<(), String> {
         }
     }
     if hard {
-        return Err("Wireless is off: turn it on with the switch or key of the device.".into());
+        return Err(crate::i18n::tr("Wireless is off: turn it on with the switch or key of the device."));
     }
     if changed {
         // The driver needs a moment before the interface can come up.
@@ -295,7 +295,7 @@ fn has_address(iface: &str) -> bool {
         .unwrap_or(false)
 }
 
-const WRONG: &str = "Cannot connect: wrong password, or the network is out of range.";
+const WRONG: &str = crate::i18n::n_("Cannot connect: wrong password, or the network is out of range.");
 
 /// Connect the interface to the network and wait for an address.
 /// Failure: remove the profile of the wizard again. Dry run: change nothing.
@@ -303,7 +303,7 @@ pub fn connect(iface: &str, net: &Net, password: &str, dry_run: bool) -> Result<
     if fake() || dry_run {
         std::thread::sleep(std::time::Duration::from_secs(2));
         if password == "wrong" {
-            return Err(WRONG.into());
+            return Err(crate::i18n::tr(WRONG));
         }
         if fake() && !dry_run {
             FAKE_OFFLINE.store(false, Ordering::Relaxed);
@@ -317,7 +317,7 @@ pub fn connect(iface: &str, net: &Net, password: &str, dry_run: bool) -> Result<
         let uuid = fs::read_to_string("/proc/sys/kernel/random/uuid").map_err(|e| format!("uuid: {e}"))?;
         let uuid = uuid.trim();
         write_private(&profile, nm_keyfile(iface, net, password, uuid).as_bytes())
-            .map_err(|e| format!("Cannot write {profile}: {e}"))?;
+            .map_err(|e| crate::i18n::fill(&crate::i18n::tr("Cannot write {}: {}"), &[&profile, &e.to_string()]))?;
         let _ = Command::new("nmcli").args(["connection", "load", &profile]).status();
         let ok = Command::new("nmcli")
             .args(["--wait", "45", "connection", "up", "uuid", uuid, "ifname", iface])
@@ -332,10 +332,10 @@ pub fn connect(iface: &str, net: &Net, password: &str, dry_run: bool) -> Result<
             let _ = write_private(&profile, &old);
             let _ = Command::new("nmcli").args(["connection", "load", &profile]).status();
         }
-        return Err(WRONG.into());
+        return Err(crate::i18n::tr(WRONG));
     }
     let old = fs::read(NETPLAN).ok();
-    write_private(NETPLAN, netplan_yaml(iface, net, password).as_bytes()).map_err(|e| format!("Cannot write {NETPLAN}: {e}"))?;
+    write_private(NETPLAN, netplan_yaml(iface, net, password).as_bytes()).map_err(|e| crate::i18n::fill(&crate::i18n::tr("Cannot write {}: {}"), &[NETPLAN, &e.to_string()]))?;
     let _ = Command::new("netplan").args(["apply"]).status();
     for _ in 0..20 {
         if has_address(iface) {
@@ -348,7 +348,7 @@ pub fn connect(iface: &str, net: &Net, password: &str, dry_run: bool) -> Result<
         None => drop(fs::remove_file(NETPLAN)),
     }
     let _ = Command::new("netplan").args(["apply"]).status();
-    Err(WRONG.into())
+    Err(crate::i18n::tr(WRONG))
 }
 
 /// A wired interface has a link: an address can still come (DHCP).

@@ -1,0 +1,688 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: armbian-firstrun-gui\n"
+"POT-Creation-Date: 2026-11-29 00:00+0000\n"
+"PO-Revision-Date: 2026-11-29 00:00+0000\n"
+"Last-Translator: Armbian <info@armbian.com>\n"
+"Language-Team: Armbian\n"
+"Language: pt\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: ui/app.slint:728
+msgctxt "NetStatus"
+msgid "Connected"
+msgstr "Ligado"
+
+#: ui/app.slint:728
+msgctxt "NetStatus"
+msgid "Not connected"
+msgstr "Não ligado"
+
+#: ui/app.slint:1094
+msgctxt "AppWindow"
+msgid "Armbian setup"
+msgstr "Configuração do Armbian"
+
+#: ui/app.slint:1225
+msgctxt "AppWindow"
+msgid "Setup failed"
+msgstr "A configuração falhou"
+
+#: ui/app.slint:1225
+msgctxt "AppWindow"
+msgid "Dry run complete"
+msgstr "Simulação concluída"
+
+#: ui/app.slint:1225
+msgctxt "AppWindow"
+msgid "Applying settings…"
+msgstr "A aplicar as definições…"
+
+#: ui/app.slint:1226
+msgctxt "AppWindow"
+msgid "The text setup asks the same questions on this screen."
+msgstr "A configuração em texto faz as mesmas perguntas neste ecrã."
+
+#: ui/app.slint:1226
+msgctxt "AppWindow"
+msgid "Press Enter to close."
+msgstr "Prima Enter para fechar."
+
+#: ui/app.slint:1418
+msgctxt "AppWindow"
+msgid "Connect to Wi-Fi"
+msgstr "Ligar à rede Wi-Fi"
+
+#: ui/app.slint:1419
+msgctxt "AppWindow"
+msgid "Choose a network and enter the password."
+msgstr "Escolha uma rede e introduza a palavra-passe."
+
+#: ui/app.slint:1428 ui/app.slint:1869 ui/app.slint:2045
+msgctxt "AppWindow"
+msgid "Keyboard"
+msgstr "Teclado"
+
+#: ui/app.slint:1449
+msgctxt "AppWindow"
+msgid "Change"
+msgstr "Alterar"
+
+#: ui/app.slint:1462
+msgctxt "AppWindow"
+msgid "Scan"
+msgstr "Procurar"
+
+#: ui/app.slint:1520
+msgctxt "AppWindow"
+msgid "Open"
+msgstr "Aberta"
+
+#: ui/app.slint:1581 ui/app.slint:1727
+msgctxt "AppWindow"
+msgid "Password"
+msgstr "Palavra-passe"
+
+#. Keep the {} and {n} places: the program fills them.
+#: ui/app.slint:1585
+msgctxt "AppWindow"
+msgid "Password for {}"
+msgstr "Palavra-passe de {}"
+
+#: ui/app.slint:1619
+msgctxt "AppWindow"
+msgid "Connect  →"
+msgstr "Ligar  →"
+
+#: ui/app.slint:1633
+msgctxt "AppWindow"
+msgid "Skip for now"
+msgstr "Ignorar por agora"
+
+#: ui/app.slint:1680
+msgctxt "AppWindow"
+msgid "Quick setup"
+msgstr "Configuração rápida"
+
+#: ui/app.slint:1681
+msgctxt "AppWindow"
+msgid "Create your account and finish the setup."
+msgstr "Crie a sua conta e conclua a configuração."
+
+#: ui/app.slint:1696
+msgctxt "AppWindow"
+msgid "Username"
+msgstr "Nome de utilizador"
+
+#: ui/app.slint:1697
+msgctxt "AppWindow"
+msgid "username or @github-user"
+msgstr "nome de utilizador ou @github-user"
+
+#: ui/app.slint:1697
+msgctxt "AppWindow"
+msgid "username"
+msgstr "nome de utilizador"
+
+#: ui/app.slint:1743
+msgctxt "AppWindow"
+msgid "Confirm password"
+msgstr "Confirmar senha"
+
+#: ui/app.slint:1749
+msgctxt "AppWindow"
+msgid "The passwords are not the same."
+msgstr "As palavras-passe não coincidem."
+
+#: ui/app.slint:1750
+msgctxt "AppWindow"
+msgid "This password is also the root password."
+msgstr "Esta palavra-passe é também a palavra-passe de root."
+
+#: ui/app.slint:1766
+msgctxt "AppWindow"
+msgid "Customize"
+msgstr "Personalizar"
+
+#: ui/app.slint:1778
+msgctxt "AppWindow"
+msgid "Full name"
+msgstr "Nome completo"
+
+#. Keep the {} and {n} places: the program fills them.
+#: ui/app.slint:1779 ui/app.slint:1797
+msgctxt "AppWindow"
+msgid "from {}"
+msgstr "de {}"
+
+#: ui/app.slint:1796
+msgctxt "AppWindow"
+msgid "Local username"
+msgstr "Utilizador local"
+
+#: ui/app.slint:1819 ui/app.slint:2011
+msgctxt "AppWindow"
+msgid "Time zone"
+msgstr "Fuso horário"
+
+#: ui/app.slint:1832 ui/app.slint:2028
+msgctxt "AppWindow"
+msgid "Language"
+msgstr "Idioma"
+
+#: ui/app.slint:1849
+msgctxt "AppWindow"
+msgid "Shell"
+msgstr "Shell"
+
+#. Keep the {} and {n} places: the program fills them.
+#: ui/app.slint:1885
+msgctxt "AppWindow"
+msgid "Import {n} SSH key"
+msgid_plural "Import {n} SSH keys"
+msgstr[0] "Importar {n} chave SSH"
+msgstr[1] "Importar {n} chaves SSH"
+
+#: ui/app.slint:1894
+msgctxt "AppWindow"
+msgid "Apply armbian-dotfiles"
+msgstr "Aplicar armbian-dotfiles"
+
+#: ui/app.slint:1905
+msgctxt "AppWindow"
+msgid "Dry run: the settings go to a file only."
+msgstr "Simulação: as definições vão apenas para um ficheiro."
+
+#: ui/app.slint:1915
+msgctxt "AppWindow"
+msgid "Set up  →"
+msgstr "Configurar  →"
+
+#: ui/app.slint:1930
+msgctxt "AppWindow"
+msgid "Choose your keyboard"
+msgstr "Escolha o teclado"
+
+#: ui/app.slint:1930
+msgctxt "AppWindow"
+msgid "Region and keyboard"
+msgstr "Região e teclado"
+
+#: ui/app.slint:1931
+msgctxt "AppWindow"
+msgid "You type the Wi-Fi password with this keyboard."
+msgstr "Vai escrever a palavra-passe do Wi-Fi com este teclado."
+
+#: ui/app.slint:2063
+msgctxt "AppWindow"
+msgid "Search a time zone"
+msgstr "Procurar um fuso horário"
+
+#: ui/app.slint:2080
+msgctxt "AppWindow"
+msgid "Search a language"
+msgstr "Procurar um idioma"
+
+#: ui/app.slint:2097
+msgctxt "AppWindow"
+msgid "Search a keyboard"
+msgstr "Procurar um teclado"
+
+#: ui/app.slint:2126
+msgctxt "AppWindow"
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: ui/app.slint:2138
+msgctxt "AppWindow"
+msgid "Done"
+msgstr "Concluído"
+
+#: ui/app.slint:2209
+msgctxt "AppWindow"
+msgid "Continue in text mode"
+msgstr "Continuar em modo de texto"
+
+#: ui/virtual-keyboard.slint:20
+msgctxt "KeyboardKey"
+msgid "Backspace"
+msgstr "Backspace"
+
+#: ui/virtual-keyboard.slint:108
+msgctxt "VirtualKeyboard"
+msgid "Shift"
+msgstr "Shift"
+
+#: ui/virtual-keyboard.slint:147
+msgctxt "VirtualKeyboard"
+msgid "Next"
+msgstr "Seguinte"
+
+#: ui/virtual-keyboard.slint:154
+msgctxt "VirtualKeyboard"
+msgid "Space"
+msgstr "Espaço"
+
+#: ui/virtual-keyboard.slint:168
+msgctxt "VirtualKeyboard"
+msgid "Enter"
+msgstr "Enter"
+
+#: ui/virtual-keyboard.slint:175
+msgctxt "VirtualKeyboard"
+msgid "Hide"
+msgstr "Ocultar"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/git.rs:326
+msgid "{n} SSH key"
+msgid_plural "{n} SSH keys"
+msgstr[0] "{n} chave SSH"
+msgstr[1] "{n} chaves SSH"
+
+#: src/git.rs:115
+msgid "Not a valid username"
+msgstr "Nome de utilizador inválido"
+
+#: src/git.rs:121
+msgid "Not a valid server"
+msgstr "Servidor inválido"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/git.rs:315
+msgid "{} profile found"
+msgstr "Perfil {} encontrado"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/git.rs:316
+msgid "No account {} on {}"
+msgstr "Nenhuma conta {} em {}"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/git.rs:317
+msgid "Could not reach {}"
+msgstr "Não foi possível contactar {}"
+
+#: src/git.rs:326
+msgid "no SSH keys"
+msgstr "sem chaves SSH"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/git.rs:327
+msgid "no {}"
+msgstr "sem {}"
+
+#: src/git.rs:330
+msgid "Check the username, or remove the @ for a local account."
+msgstr "Verifique o nome de utilizador ou remova o @ para uma conta local."
+
+#: src/git.rs:331
+msgid "Check the network, or remove the @ for a local account."
+msgstr "Verifique a rede ou remova o @ para uma conta local."
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/main.rs:241
+msgid "Cannot save the answers: {}"
+msgstr "Não é possível guardar as respostas: {}"
+
+#: src/main.rs:286 src/tui.rs:627
+msgid "Searching for networks…"
+msgstr "A procurar redes…"
+
+#: src/main.rs:313 src/tui.rs:647
+msgid "No networks found."
+msgstr "Nenhuma rede encontrada."
+
+#: src/main.rs:713 src/tui.rs:979
+msgid "Enter the password of the network."
+msgstr "Introduza a palavra-passe da rede."
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/main.rs:718 src/tui.rs:985
+msgid "Connecting to {}…"
+msgstr "A ligar a {}…"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/main.rs:796 src/tui.rs:1070
+msgid "Dry run. Written to {}:"
+msgstr "Simulação. Escrito em {}:"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/main.rs:797 src/main.rs:801 src/tui.rs:1073 src/tui.rs:1080 src/wifi.rs:320 src/wifi.rs:338
+msgid "Cannot write {}: {}"
+msgstr "Não é possível escrever {}: {}"
+
+#: src/main.rs:890 src/tui.rs:1237
+msgid "Checking the network…"
+msgstr "A verificar a rede…"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/tui.rs:1390
+msgid "Import {n} SSH key from {}"
+msgid_plural "Import {n} SSH keys from {}"
+msgstr[0] "Importar {n} chave SSH de {}"
+msgstr[1] "Importar {n} chaves SSH de {}"
+
+#: src/tui.rs:896 src/wizard.rs:850
+msgid "Enter a password."
+msgstr "Introduza uma palavra-passe."
+
+#: src/tui.rs:911
+msgid "The passwords are not the same. Type the password again."
+msgstr "As palavras-passe não coincidem. Escreva a palavra-passe novamente."
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/tui.rs:1054
+msgid "Cannot load the keyboard layout {}. The keyboard stays as it is."
+msgstr "Não é possível carregar o esquema de teclado {}. O teclado fica como está."
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/tui.rs:1113
+msgid "Welcome to {} {} for {}"
+msgstr "Bem-vindo ao {} {} para {}"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/tui.rs:1114
+msgid "Welcome to {}"
+msgstr "Bem-vindo a {}"
+
+#: src/tui.rs:1120
+msgid "Connect to Wi-Fi"
+msgstr "Ligar à rede Wi-Fi"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/tui.rs:1121
+msgid "Quick setup {}/{}"
+msgstr "Configuração rápida {}/{}"
+
+#: src/tui.rs:1124
+msgid "Applying settings"
+msgstr "A aplicar as definições"
+
+#: src/tui.rs:1125
+msgid "Dry run complete"
+msgstr "Simulação concluída"
+
+#: src/tui.rs:1126
+msgid "Setup is complete"
+msgstr "Configuração concluída"
+
+#: src/tui.rs:1127
+msgid "Setup failed"
+msgstr "A configuração falhou"
+
+#: src/tui.rs:1129
+msgid "Getting ready"
+msgstr "A preparar"
+
+#: src/tui.rs:1136
+msgid "The terminal is too small: 60x16 or more."
+msgstr "O terminal é demasiado pequeno: são precisos 60x16 ou mais."
+
+#: src/tui.rs:1142
+msgid "No network"
+msgstr "Sem rede"
+
+#: src/tui.rs:1144
+msgid "Connected"
+msgstr "Ligado"
+
+#: src/tui.rs:1166
+msgid "Type to search"
+msgstr "Escreva para procurar"
+
+#: src/tui.rs:1167
+msgid "Up/Down choose"
+msgstr "Up/Down escolher"
+
+#: src/tui.rs:1167 src/tui.rs:1177
+msgid "Enter select"
+msgstr "Enter selecionar"
+
+#: src/tui.rs:1167
+msgid "Esc cancel"
+msgstr "Esc cancelar"
+
+#: src/tui.rs:1171
+msgid "The setup runs. Do not turn the device off."
+msgstr "A configuração está em curso. Não desligue o dispositivo."
+
+#: src/tui.rs:1172
+msgid "Enter: finish"
+msgstr "Enter: terminar"
+
+#: src/tui.rs:1174
+msgid "Enter: the text setup asks the questions"
+msgstr "Enter: a configuração em texto faz as perguntas"
+
+#: src/tui.rs:1176 src/tui.rs:1177
+msgid "Ctrl-C text setup"
+msgstr "Ctrl-C configuração em texto"
+
+#: src/tui.rs:1177
+msgid "Tab/Down next"
+msgstr "Tab/Down seguinte"
+
+#: src/tui.rs:1177
+msgid "Up back"
+msgstr "Up voltar"
+
+#: src/tui.rs:1245 src/tui.rs:1361
+msgid "Customize"
+msgstr "Personalizar"
+
+#: src/tui.rs:1331
+msgid "Create your account and finish the setup."
+msgstr "Crie a sua conta e conclua a configuração."
+
+#: src/tui.rs:1333
+msgid "Username"
+msgstr "Nome de utilizador"
+
+#: src/tui.rs:1333
+msgid "username or @github-user"
+msgstr "nome de utilizador ou @github-user"
+
+#: src/tui.rs:1354
+msgid "A name for a local account, or @user for GitHub."
+msgstr "Um nome para uma conta local, ou @user para GitHub."
+
+#: src/tui.rs:1366
+msgid "Full name"
+msgstr "Nome completo"
+
+#: src/tui.rs:1367
+msgid "Local username"
+msgstr "Utilizador local"
+
+#: src/tui.rs:1369
+msgid "Time zone"
+msgstr "Fuso horário"
+
+#: src/tui.rs:1370
+msgid "Language"
+msgstr "Idioma"
+
+#: src/tui.rs:1373
+msgid "Shell"
+msgstr "Shell"
+
+#: src/tui.rs:1375 src/tui.rs:1462 src/tui.rs:1468
+msgid "Keyboard"
+msgstr "Teclado"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/tui.rs:1393
+msgid "Apply dotfiles from {}"
+msgstr "Aplicar dotfiles de {}"
+
+#: src/tui.rs:1397 src/tui.rs:1418
+msgid "Next"
+msgstr "Seguinte"
+
+#: src/tui.rs:1409
+msgid "Choose a password."
+msgstr "Escolha uma palavra-passe."
+
+#: src/tui.rs:1409 src/tui.rs:1452
+msgid "Password"
+msgstr "Palavra-passe"
+
+#: src/tui.rs:1411
+msgid "Type the password again."
+msgstr "Escreva a palavra-passe novamente."
+
+#: src/tui.rs:1411
+msgid "Confirm password"
+msgstr "Confirmar senha"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/tui.rs:1416
+msgid "For {} and root."
+msgstr "Para {} e root."
+
+#: src/tui.rs:1418
+msgid "Set up"
+msgstr "Configurar"
+
+#: src/tui.rs:1419
+msgid "Back"
+msgstr "Voltar"
+
+#: src/tui.rs:1430
+msgid "No network cable found. Choose a wireless network."
+msgstr "Nenhum cabo de rede encontrado. Escolha uma rede sem fios."
+
+#: src/tui.rs:1443
+msgid "Open"
+msgstr "Aberta"
+
+#: src/tui.rs:1458
+msgid "Connect"
+msgstr "Ligar"
+
+#: src/tui.rs:1460
+msgid "Scan"
+msgstr "Procurar"
+
+#: src/tui.rs:1464
+msgid "Skip for now"
+msgstr "Ignorar por agora"
+
+#: src/tui.rs:1484
+msgid "Search"
+msgstr "Procurar"
+
+#: src/tui.rs:1484
+msgid "type a part of the name"
+msgstr "escreva parte do nome"
+
+#: src/tui.rs:1490
+msgid "Nothing found."
+msgstr "Nada encontrado."
+
+#: src/tui.rs:1508
+msgid "Nothing changed."
+msgstr "Nada foi alterado."
+
+#: src/tui.rs:1510
+msgid "The text setup asks the same questions on this terminal."
+msgstr "A configuração em texto faz as mesmas perguntas neste terminal."
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/tui.rs:1530
+msgid "Your account {} is ready."
+msgstr "A sua conta {} está pronta."
+
+#: src/tui.rs:1531
+msgid "Use this account for your daily work."
+msgstr "Use esta conta no seu trabalho diário."
+
+#: src/wifi.rs:106
+msgid "Wireless is off: turn it on with the switch or key of the device."
+msgstr "A rede sem fios está desligada: ligue-a com o interruptor ou a tecla do dispositivo."
+
+#: src/wifi.rs:298
+msgid "Cannot connect: wrong password, or the network is out of range."
+msgstr "Não é possível ligar: palavra-passe errada ou rede fora de alcance."
+
+#: src/wizard.rs:154
+msgid "Username: start with a lower case letter. Use only a-z, 0-9, - and _."
+msgstr "Nome de utilizador: comece com uma letra minúscula. Use apenas a-z, 0-9, - e _."
+
+#: src/wizard.rs:157
+msgid "This username exists already."
+msgstr "Este nome de utilizador já existe."
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/wizard.rs:282
+msgid "Cannot start {}: {}"
+msgstr "Não é possível iniciar {}: {}"
+
+#: src/wizard.rs:386
+msgid "Waiting for the system to start"
+msgstr "A aguardar o arranque do sistema"
+
+#: src/wizard.rs:387
+msgid "Waiting for the network"
+msgstr "A aguardar a rede"
+
+#: src/wizard.rs:388
+msgid "Setting the shell"
+msgstr "A definir a shell"
+
+#: src/wizard.rs:389
+msgid "Account created"
+msgstr "Conta criada"
+
+#: src/wizard.rs:390
+msgid "Setting the time zone"
+msgstr "A definir o fuso horário"
+
+#: src/wizard.rs:391
+msgid "Setting the language"
+msgstr "A definir o idioma"
+
+#: src/wizard.rs:392
+msgid "Setting the keyboard"
+msgstr "A definir o teclado"
+
+#: src/wizard.rs:393
+msgid "Applying dotfiles"
+msgstr "A aplicar os dotfiles"
+
+#: src/wizard.rs:394
+msgid "Starting the desktop"
+msgstr "A iniciar o ambiente de trabalho"
+
+#: src/wizard.rs:710
+msgid "A git account needs a network connection"
+msgstr "Uma conta git precisa de uma ligação de rede"
+
+#: src/wizard.rs:710
+msgid "Remove the @ to create a local account."
+msgstr "Remova o @ para criar uma conta local."
+
+#: src/wizard.rs:715
+msgid "Type your GitHub username"
+msgstr "Escreva o seu nome de utilizador do GitHub"
+
+#: src/wizard.rs:715
+msgid "For another server: @user@server"
+msgstr "Para outro servidor: @user@server"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/wizard.rs:733
+msgid "Looking up {} on {}…"
+msgstr "A procurar {} em {}…"
+
+#: src/wizard.rs:838
+msgid "Wait for the git account, or remove the @ for a local account."
+msgstr "Aguarde pela conta git ou remova o @ para uma conta local."
+
+#: src/wizard.rs:853
+msgid "The passwords are not the same."
+msgstr "As palavras-passe não coincidem."

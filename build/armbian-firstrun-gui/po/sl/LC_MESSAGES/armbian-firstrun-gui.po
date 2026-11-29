@@ -1,0 +1,694 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: armbian-firstrun-gui\n"
+"POT-Creation-Date: 2026-11-29 00:00+0000\n"
+"PO-Revision-Date: 2026-11-29 00:00+0000\n"
+"Last-Translator: Armbian <info@armbian.com>\n"
+"Language-Team: Armbian\n"
+"Language: sl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n%100==1 ? 0 : n%100==2 ? 1 : n%100==3 || n%100==4 ? 2 : 3);\n"
+
+#: ui/app.slint:728
+msgctxt "NetStatus"
+msgid "Connected"
+msgstr "Povezano"
+
+#: ui/app.slint:728
+msgctxt "NetStatus"
+msgid "Not connected"
+msgstr "Ni povezave"
+
+#: ui/app.slint:1094
+msgctxt "AppWindow"
+msgid "Armbian setup"
+msgstr "Nastavitev Armbiana"
+
+#: ui/app.slint:1225
+msgctxt "AppWindow"
+msgid "Setup failed"
+msgstr "Nastavitev ni uspela"
+
+#: ui/app.slint:1225
+msgctxt "AppWindow"
+msgid "Dry run complete"
+msgstr "Preizkusni zagon je končan"
+
+#: ui/app.slint:1225
+msgctxt "AppWindow"
+msgid "Applying settings…"
+msgstr "Uveljavljanje nastavitev…"
+
+#: ui/app.slint:1226
+msgctxt "AppWindow"
+msgid "The text setup asks the same questions on this screen."
+msgstr "Besedilna nastavitev postavi enaka vprašanja na tem zaslonu."
+
+#: ui/app.slint:1226
+msgctxt "AppWindow"
+msgid "Press Enter to close."
+msgstr "Za zapiranje pritisnite Enter."
+
+#: ui/app.slint:1418
+msgctxt "AppWindow"
+msgid "Connect to Wi-Fi"
+msgstr "Povezava z omrežjem Wi-Fi"
+
+#: ui/app.slint:1419
+msgctxt "AppWindow"
+msgid "Choose a network and enter the password."
+msgstr "Izberite omrežje in vnesite geslo."
+
+#: ui/app.slint:1428 ui/app.slint:1869 ui/app.slint:2045
+msgctxt "AppWindow"
+msgid "Keyboard"
+msgstr "Tipkovnica"
+
+#: ui/app.slint:1449
+msgctxt "AppWindow"
+msgid "Change"
+msgstr "Spremeni"
+
+#: ui/app.slint:1462
+msgctxt "AppWindow"
+msgid "Scan"
+msgstr "Išči"
+
+#: ui/app.slint:1520
+msgctxt "AppWindow"
+msgid "Open"
+msgstr "Odprto"
+
+#: ui/app.slint:1581 ui/app.slint:1727
+msgctxt "AppWindow"
+msgid "Password"
+msgstr "Geslo"
+
+#. Keep the {} and {n} places: the program fills them.
+#: ui/app.slint:1585
+msgctxt "AppWindow"
+msgid "Password for {}"
+msgstr "Geslo za {}"
+
+#: ui/app.slint:1619
+msgctxt "AppWindow"
+msgid "Connect  →"
+msgstr "Poveži  →"
+
+#: ui/app.slint:1633
+msgctxt "AppWindow"
+msgid "Skip for now"
+msgstr "Preskoči za zdaj"
+
+#: ui/app.slint:1680
+msgctxt "AppWindow"
+msgid "Quick setup"
+msgstr "Hitra nastavitev"
+
+#: ui/app.slint:1681
+msgctxt "AppWindow"
+msgid "Create your account and finish the setup."
+msgstr "Ustvarite račun in dokončajte nastavitev."
+
+#: ui/app.slint:1696
+msgctxt "AppWindow"
+msgid "Username"
+msgstr "Uporabniško ime"
+
+#: ui/app.slint:1697
+msgctxt "AppWindow"
+msgid "username or @github-user"
+msgstr "uporabniško ime ali @github-user"
+
+#: ui/app.slint:1697
+msgctxt "AppWindow"
+msgid "username"
+msgstr "uporabniško ime"
+
+#: ui/app.slint:1743
+msgctxt "AppWindow"
+msgid "Confirm password"
+msgstr "Potrdite geslo"
+
+#: ui/app.slint:1749
+msgctxt "AppWindow"
+msgid "The passwords are not the same."
+msgstr "Gesli se ne ujemata."
+
+#: ui/app.slint:1750
+msgctxt "AppWindow"
+msgid "This password is also the root password."
+msgstr "To geslo je tudi geslo za root."
+
+#: ui/app.slint:1766
+msgctxt "AppWindow"
+msgid "Customize"
+msgstr "Prilagodi"
+
+#: ui/app.slint:1778
+msgctxt "AppWindow"
+msgid "Full name"
+msgstr "Polno ime"
+
+#. Keep the {} and {n} places: the program fills them.
+#: ui/app.slint:1779 ui/app.slint:1797
+msgctxt "AppWindow"
+msgid "from {}"
+msgstr "iz {}"
+
+#: ui/app.slint:1796
+msgctxt "AppWindow"
+msgid "Local username"
+msgstr "Lokalni uporabnik"
+
+#: ui/app.slint:1819 ui/app.slint:2011
+msgctxt "AppWindow"
+msgid "Time zone"
+msgstr "Časovni pas"
+
+#: ui/app.slint:1832 ui/app.slint:2028
+msgctxt "AppWindow"
+msgid "Language"
+msgstr "Jezik"
+
+#: ui/app.slint:1849
+msgctxt "AppWindow"
+msgid "Shell"
+msgstr "Lupina"
+
+#. Keep the {} and {n} places: the program fills them.
+#: ui/app.slint:1885
+msgctxt "AppWindow"
+msgid "Import {n} SSH key"
+msgid_plural "Import {n} SSH keys"
+msgstr[0] "Uvozi {n} ključ SSH"
+msgstr[1] "Uvozi {n} ključa SSH"
+msgstr[2] "Uvozi {n} ključe SSH"
+msgstr[3] "Uvozi {n} ključev SSH"
+
+#: ui/app.slint:1894
+msgctxt "AppWindow"
+msgid "Apply armbian-dotfiles"
+msgstr "Uporabi armbian-dotfiles"
+
+#: ui/app.slint:1905
+msgctxt "AppWindow"
+msgid "Dry run: the settings go to a file only."
+msgstr "Preizkusni zagon: nastavitve gredo samo v datoteko."
+
+#: ui/app.slint:1915
+msgctxt "AppWindow"
+msgid "Set up  →"
+msgstr "Nastavi  →"
+
+#: ui/app.slint:1930
+msgctxt "AppWindow"
+msgid "Choose your keyboard"
+msgstr "Izberite tipkovnico"
+
+#: ui/app.slint:1930
+msgctxt "AppWindow"
+msgid "Region and keyboard"
+msgstr "Regija in tipkovnica"
+
+#: ui/app.slint:1931
+msgctxt "AppWindow"
+msgid "You type the Wi-Fi password with this keyboard."
+msgstr "S to tipkovnico vnesete geslo za Wi-Fi."
+
+#: ui/app.slint:2063
+msgctxt "AppWindow"
+msgid "Search a time zone"
+msgstr "Poišči časovni pas"
+
+#: ui/app.slint:2080
+msgctxt "AppWindow"
+msgid "Search a language"
+msgstr "Poišči jezik"
+
+#: ui/app.slint:2097
+msgctxt "AppWindow"
+msgid "Search a keyboard"
+msgstr "Poišči tipkovnico"
+
+#: ui/app.slint:2126
+msgctxt "AppWindow"
+msgid "Cancel"
+msgstr "Prekliči"
+
+#: ui/app.slint:2138
+msgctxt "AppWindow"
+msgid "Done"
+msgstr "Končano"
+
+#: ui/app.slint:2209
+msgctxt "AppWindow"
+msgid "Continue in text mode"
+msgstr "Nadaljuj v besedilnem načinu"
+
+#: ui/virtual-keyboard.slint:20
+msgctxt "KeyboardKey"
+msgid "Backspace"
+msgstr "Backspace"
+
+#: ui/virtual-keyboard.slint:108
+msgctxt "VirtualKeyboard"
+msgid "Shift"
+msgstr "Shift"
+
+#: ui/virtual-keyboard.slint:147
+msgctxt "VirtualKeyboard"
+msgid "Next"
+msgstr "Naprej"
+
+#: ui/virtual-keyboard.slint:154
+msgctxt "VirtualKeyboard"
+msgid "Space"
+msgstr "Presledek"
+
+#: ui/virtual-keyboard.slint:168
+msgctxt "VirtualKeyboard"
+msgid "Enter"
+msgstr "Enter"
+
+#: ui/virtual-keyboard.slint:175
+msgctxt "VirtualKeyboard"
+msgid "Hide"
+msgstr "Skrij"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/git.rs:326
+msgid "{n} SSH key"
+msgid_plural "{n} SSH keys"
+msgstr[0] "{n} ključ SSH"
+msgstr[1] "{n} ključa SSH"
+msgstr[2] "{n} ključi SSH"
+msgstr[3] "{n} ključev SSH"
+
+#: src/git.rs:115
+msgid "Not a valid username"
+msgstr "Neveljavno uporabniško ime"
+
+#: src/git.rs:121
+msgid "Not a valid server"
+msgstr "Neveljaven strežnik"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/git.rs:315
+msgid "{} profile found"
+msgstr "Najden profil {}"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/git.rs:316
+msgid "No account {} on {}"
+msgstr "Računa {} ni na {}"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/git.rs:317
+msgid "Could not reach {}"
+msgstr "{} ni dosegljiv"
+
+#: src/git.rs:326
+msgid "no SSH keys"
+msgstr "brez ključev SSH"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/git.rs:327
+msgid "no {}"
+msgstr "brez {}"
+
+#: src/git.rs:330
+msgid "Check the username, or remove the @ for a local account."
+msgstr "Preverite uporabniško ime ali odstranite @ za lokalni račun."
+
+#: src/git.rs:331
+msgid "Check the network, or remove the @ for a local account."
+msgstr "Preverite omrežje ali odstranite @ za lokalni račun."
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/main.rs:241
+msgid "Cannot save the answers: {}"
+msgstr "Odgovorov ni mogoče shraniti: {}"
+
+#: src/main.rs:286 src/tui.rs:627
+msgid "Searching for networks…"
+msgstr "Iskanje omrežij…"
+
+#: src/main.rs:313 src/tui.rs:647
+msgid "No networks found."
+msgstr "Ni najdenih omrežij."
+
+#: src/main.rs:713 src/tui.rs:979
+msgid "Enter the password of the network."
+msgstr "Vnesite geslo omrežja."
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/main.rs:718 src/tui.rs:985
+msgid "Connecting to {}…"
+msgstr "Povezovanje z {}…"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/main.rs:796 src/tui.rs:1070
+msgid "Dry run. Written to {}:"
+msgstr "Preizkusni zagon. Zapisano v {}:"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/main.rs:797 src/main.rs:801 src/tui.rs:1073 src/tui.rs:1080 src/wifi.rs:320 src/wifi.rs:338
+msgid "Cannot write {}: {}"
+msgstr "Ni mogoče zapisati {}: {}"
+
+#: src/main.rs:890 src/tui.rs:1237
+msgid "Checking the network…"
+msgstr "Preverjanje omrežja…"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/tui.rs:1390
+msgid "Import {n} SSH key from {}"
+msgid_plural "Import {n} SSH keys from {}"
+msgstr[0] "Uvozi {n} ključ SSH iz {}"
+msgstr[1] "Uvozi {n} ključa SSH iz {}"
+msgstr[2] "Uvozi {n} ključe SSH iz {}"
+msgstr[3] "Uvozi {n} ključev SSH iz {}"
+
+#: src/tui.rs:896 src/wizard.rs:850
+msgid "Enter a password."
+msgstr "Vnesite geslo."
+
+#: src/tui.rs:911
+msgid "The passwords are not the same. Type the password again."
+msgstr "Gesli se ne ujemata. Znova vnesite geslo."
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/tui.rs:1054
+msgid "Cannot load the keyboard layout {}. The keyboard stays as it is."
+msgstr "Razporeditve tipkovnice {} ni mogoče naložiti. Tipkovnica ostane nespremenjena."
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/tui.rs:1113
+msgid "Welcome to {} {} for {}"
+msgstr "Dobrodošli v {} {} za {}"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/tui.rs:1114
+msgid "Welcome to {}"
+msgstr "Dobrodošli v {}"
+
+#: src/tui.rs:1120
+msgid "Connect to Wi-Fi"
+msgstr "Povezava z omrežjem Wi-Fi"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/tui.rs:1121
+msgid "Quick setup {}/{}"
+msgstr "Hitra nastavitev {}/{}"
+
+#: src/tui.rs:1124
+msgid "Applying settings"
+msgstr "Uveljavljanje nastavitev"
+
+#: src/tui.rs:1125
+msgid "Dry run complete"
+msgstr "Preizkusni zagon je končan"
+
+#: src/tui.rs:1126
+msgid "Setup is complete"
+msgstr "Nastavitev je končana"
+
+#: src/tui.rs:1127
+msgid "Setup failed"
+msgstr "Nastavitev ni uspela"
+
+#: src/tui.rs:1129
+msgid "Getting ready"
+msgstr "Priprava"
+
+#: src/tui.rs:1136
+msgid "The terminal is too small: 60x16 or more."
+msgstr "Terminal je premajhen: potrebno je 60x16 ali več."
+
+#: src/tui.rs:1142
+msgid "No network"
+msgstr "Ni omrežja"
+
+#: src/tui.rs:1144
+msgid "Connected"
+msgstr "Povezano"
+
+#: src/tui.rs:1166
+msgid "Type to search"
+msgstr "Tipkajte za iskanje"
+
+#: src/tui.rs:1167
+msgid "Up/Down choose"
+msgstr "Up/Down izberi"
+
+#: src/tui.rs:1167 src/tui.rs:1177
+msgid "Enter select"
+msgstr "Enter potrdi"
+
+#: src/tui.rs:1167
+msgid "Esc cancel"
+msgstr "Esc prekliči"
+
+#: src/tui.rs:1171
+msgid "The setup runs. Do not turn the device off."
+msgstr "Nastavitev poteka. Ne izklopite naprave."
+
+#: src/tui.rs:1172
+msgid "Enter: finish"
+msgstr "Enter: dokončaj"
+
+#: src/tui.rs:1174
+msgid "Enter: the text setup asks the questions"
+msgstr "Enter: vprašanja postavi besedilna nastavitev"
+
+#: src/tui.rs:1176 src/tui.rs:1177
+msgid "Ctrl-C text setup"
+msgstr "Ctrl-C besedilna nastavitev"
+
+#: src/tui.rs:1177
+msgid "Tab/Down next"
+msgstr "Tab/Down naprej"
+
+#: src/tui.rs:1177
+msgid "Up back"
+msgstr "Up nazaj"
+
+#: src/tui.rs:1245 src/tui.rs:1361
+msgid "Customize"
+msgstr "Prilagodi"
+
+#: src/tui.rs:1331
+msgid "Create your account and finish the setup."
+msgstr "Ustvarite račun in dokončajte nastavitev."
+
+#: src/tui.rs:1333
+msgid "Username"
+msgstr "Uporabniško ime"
+
+#: src/tui.rs:1333
+msgid "username or @github-user"
+msgstr "uporabniško ime ali @github-user"
+
+#: src/tui.rs:1354
+msgid "A name for a local account, or @user for GitHub."
+msgstr "Ime za lokalni račun ali @user za GitHub."
+
+#: src/tui.rs:1366
+msgid "Full name"
+msgstr "Polno ime"
+
+#: src/tui.rs:1367
+msgid "Local username"
+msgstr "Lokalni uporabnik"
+
+#: src/tui.rs:1369
+msgid "Time zone"
+msgstr "Časovni pas"
+
+#: src/tui.rs:1370
+msgid "Language"
+msgstr "Jezik"
+
+#: src/tui.rs:1373
+msgid "Shell"
+msgstr "Lupina"
+
+#: src/tui.rs:1375 src/tui.rs:1462 src/tui.rs:1468
+msgid "Keyboard"
+msgstr "Tipkovnica"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/tui.rs:1393
+msgid "Apply dotfiles from {}"
+msgstr "Uporabi dotfiles iz {}"
+
+#: src/tui.rs:1397 src/tui.rs:1418
+msgid "Next"
+msgstr "Naprej"
+
+#: src/tui.rs:1409
+msgid "Choose a password."
+msgstr "Izberite geslo."
+
+#: src/tui.rs:1409 src/tui.rs:1452
+msgid "Password"
+msgstr "Geslo"
+
+#: src/tui.rs:1411
+msgid "Type the password again."
+msgstr "Znova vnesite geslo."
+
+#: src/tui.rs:1411
+msgid "Confirm password"
+msgstr "Potrdite geslo"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/tui.rs:1416
+msgid "For {} and root."
+msgstr "Za {} in root."
+
+#: src/tui.rs:1418
+msgid "Set up"
+msgstr "Nastavi"
+
+#: src/tui.rs:1419
+msgid "Back"
+msgstr "Nazaj"
+
+#: src/tui.rs:1430
+msgid "No network cable found. Choose a wireless network."
+msgstr "Omrežnega kabla ni. Izberite brezžično omrežje."
+
+#: src/tui.rs:1443
+msgid "Open"
+msgstr "Odprto"
+
+#: src/tui.rs:1458
+msgid "Connect"
+msgstr "Poveži"
+
+#: src/tui.rs:1460
+msgid "Scan"
+msgstr "Išči"
+
+#: src/tui.rs:1464
+msgid "Skip for now"
+msgstr "Preskoči za zdaj"
+
+#: src/tui.rs:1484
+msgid "Search"
+msgstr "Iskanje"
+
+#: src/tui.rs:1484
+msgid "type a part of the name"
+msgstr "vnesite del imena"
+
+#: src/tui.rs:1490
+msgid "Nothing found."
+msgstr "Ni zadetkov."
+
+#: src/tui.rs:1508
+msgid "Nothing changed."
+msgstr "Nič se ni spremenilo."
+
+#: src/tui.rs:1510
+msgid "The text setup asks the same questions on this terminal."
+msgstr "Besedilna nastavitev postavi enaka vprašanja v tem terminalu."
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/tui.rs:1530
+msgid "Your account {} is ready."
+msgstr "Vaš račun {} je pripravljen."
+
+#: src/tui.rs:1531
+msgid "Use this account for your daily work."
+msgstr "Ta račun uporabljajte za vsakdanje delo."
+
+#: src/wifi.rs:106
+msgid "Wireless is off: turn it on with the switch or key of the device."
+msgstr "Brezžično omrežje je izklopljeno: vklopite ga s stikalom ali tipko na napravi."
+
+#: src/wifi.rs:298
+msgid "Cannot connect: wrong password, or the network is out of range."
+msgstr "Povezava ni mogoča: napačno geslo ali omrežje ni v dosegu."
+
+#: src/wizard.rs:154
+msgid "Username: start with a lower case letter. Use only a-z, 0-9, - and _."
+msgstr "Uporabniško ime: začnite z malo črko. Uporabite samo a-z, 0-9, - in _."
+
+#: src/wizard.rs:157
+msgid "This username exists already."
+msgstr "To uporabniško ime že obstaja."
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/wizard.rs:282
+msgid "Cannot start {}: {}"
+msgstr "Ni mogoče zagnati {}: {}"
+
+#: src/wizard.rs:386
+msgid "Waiting for the system to start"
+msgstr "Čakanje na zagon sistema"
+
+#: src/wizard.rs:387
+msgid "Waiting for the network"
+msgstr "Čakanje na omrežje"
+
+#: src/wizard.rs:388
+msgid "Setting the shell"
+msgstr "Nastavljanje lupine"
+
+#: src/wizard.rs:389
+msgid "Account created"
+msgstr "Račun je ustvarjen"
+
+#: src/wizard.rs:390
+msgid "Setting the time zone"
+msgstr "Nastavljanje časovnega pasu"
+
+#: src/wizard.rs:391
+msgid "Setting the language"
+msgstr "Nastavljanje jezika"
+
+#: src/wizard.rs:392
+msgid "Setting the keyboard"
+msgstr "Nastavljanje tipkovnice"
+
+#: src/wizard.rs:393
+msgid "Applying dotfiles"
+msgstr "Uveljavljanje dotfiles"
+
+#: src/wizard.rs:394
+msgid "Starting the desktop"
+msgstr "Zagon namizja"
+
+#: src/wizard.rs:710
+msgid "A git account needs a network connection"
+msgstr "Račun git potrebuje omrežno povezavo"
+
+#: src/wizard.rs:710
+msgid "Remove the @ to create a local account."
+msgstr "Odstranite @, da ustvarite lokalni račun."
+
+#: src/wizard.rs:715
+msgid "Type your GitHub username"
+msgstr "Vnesite uporabniško ime GitHub"
+
+#: src/wizard.rs:715
+msgid "For another server: @user@server"
+msgstr "Za drug strežnik: @user@server"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/wizard.rs:733
+msgid "Looking up {} on {}…"
+msgstr "Iskanje {} na {}…"
+
+#: src/wizard.rs:838
+msgid "Wait for the git account, or remove the @ for a local account."
+msgstr "Počakajte na račun git ali odstranite @ za lokalni račun."
+
+#: src/wizard.rs:853
+msgid "The passwords are not the same."
+msgstr "Gesli se ne ujemata."

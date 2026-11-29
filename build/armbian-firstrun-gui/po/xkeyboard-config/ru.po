@@ -1,0 +1,1768 @@
+# Keyboard names from xkeyboard-config (https://gitlab.freedesktop.org/xkeyboard-config/xkeyboard-config/-/raw/master/po/ru.po), MIT license.
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "A user-defined custom Layout"
+msgstr "Раскладка, созданная пользователем"
+
+msgid "Abkhazian (Russia)"
+msgstr "Абхазская (Россия)"
+
+msgid "Akan"
+msgstr "Аканская"
+
+msgid "Albanian"
+msgstr "Албанская"
+
+msgid "Albanian (Plisi)"
+msgstr "Албанская (Plisi)"
+
+msgid "Albanian (Veqilharxhi)"
+msgstr "Албанская (Veqilharxhi)"
+
+msgid "Amharic"
+msgstr "Амхарская"
+
+msgid "Arabic"
+msgstr "Арабская"
+
+msgid "Arabic (AZERTY)"
+msgstr "Арабская (AZERTY)"
+
+msgid "Arabic (AZERTY, Eastern Arabic numerals)"
+msgstr "Арабская (AZERTY с восточно-арабскими цифрами)"
+
+msgid "Arabic (Algeria)"
+msgstr "Арабская (Алжир)"
+
+msgid "Arabic (Buckwalter)"
+msgstr "Арабская (Buckwalter)"
+
+msgid "Arabic (Eastern Arabic numerals)"
+msgstr "Арабская (восточно-арабские цифры)"
+
+msgid "Arabic (Egypt)"
+msgstr "Арабская (Египет)"
+
+msgid "Arabic (Iraq)"
+msgstr "Арабская (Ирак)"
+
+msgid "Arabic (Macintosh)"
+msgstr "Арабская (Macintosh)"
+
+msgid "Arabic (Macintosh, phonetic)"
+msgstr "Арабская (Macintosh, фонетическая)"
+
+msgid "Arabic (Morocco)"
+msgstr "Арабская (Марокко)"
+
+msgid "Arabic (OLPC)"
+msgstr "Арабская (OLPC)"
+
+msgid "Arabic (Pakistan)"
+msgstr "Арабская (Пакистан)"
+
+msgid "Arabic (Syria)"
+msgstr "Арабская (Сирия)"
+
+msgid "Armenian"
+msgstr "Армянская"
+
+msgid "Armenian (alt. eastern)"
+msgstr "Армянская (альт. восточная)"
+
+msgid "Armenian (alt. phonetic)"
+msgstr "Армянская (альт. фонетическая)"
+
+msgid "Armenian (eastern)"
+msgstr "Армянская (восточная)"
+
+msgid "Armenian (phonetic)"
+msgstr "Армянская (фонетическая)"
+
+msgid "Armenian (western)"
+msgstr "Армянская (западная)"
+
+msgid "Assamese (KaGaPa, phonetic)"
+msgstr "Ассамская (KaGaPa, фонетическая)"
+
+msgid "Asturian (Spain, with bottom-dot H and L)"
+msgstr "Астурлеонская (испанская, с нижними точками у H и L)"
+
+msgid "Avatime"
+msgstr "Аватайм"
+
+msgid "Azerbaijani"
+msgstr "Азербайджанская"
+
+msgid "Azerbaijani (Cyrillic)"
+msgstr "Азербайджанская (кириллица)"
+
+msgid "Azerbaijani (Iran)"
+msgstr "Азербайджанская (Иран)"
+
+msgid "Bambara"
+msgstr "Баманская"
+
+msgid "Bangla"
+msgstr "Бенгальская"
+
+msgid "Bangla (India)"
+msgstr "Бенгальская (Индия)"
+
+msgid "Bangla (India, Baishakhi InScript)"
+msgstr "Бенгальская (Индия, байшакхи InScript)"
+
+msgid "Bangla (India, Baishakhi)"
+msgstr "Бенгальская (Индия, байшакхи)"
+
+msgid "Bangla (India, Bornona)"
+msgstr "Бенгальская (Индия, борона)"
+
+msgid "Bangla (India, Gitanjali)"
+msgstr "Бенгальская (Индия, гитанжали)"
+
+msgid "Bangla (India, KaGaPa, phonetic)"
+msgstr "Бенгальская (Индия, KaGaPa, фонетическая)"
+
+msgid "Bangla (India, Probhat)"
+msgstr "Бенгальская (Индия, пробхат)"
+
+msgid "Bangla (Probhat)"
+msgstr "Бенгальская (пробхат)"
+
+msgid "Bashkirian"
+msgstr "Башкирская"
+
+msgid "Belarusian"
+msgstr "Белорусская"
+
+msgid "Belarusian (Latin)"
+msgstr "Белорусская (латиница)"
+
+msgid "Belarusian (intl.)"
+msgstr "Белорусская (междунар.)"
+
+msgid "Belarusian (legacy)"
+msgstr "Белорусская (устаревшая)"
+
+msgid "Belarusian (phonetic)"
+msgstr "Белорусская (фонетическая)"
+
+msgid "Belgian"
+msgstr "Бельгийская"
+
+msgid "Belgian (ISO, alt.)"
+msgstr "Бельгийская (ISO, альт.)"
+
+msgid "Belgian (Latin-9 only, alt.)"
+msgstr "Бельгийская (только Latin-9, альт.)"
+
+msgid "Belgian (Wang 724 AZERTY)"
+msgstr "Бельгийская (Wang 724 AZERTY)"
+
+msgid "Belgian (alt.)"
+msgstr "Бельгийская (альт.)"
+
+msgid "Belgian (no dead keys)"
+msgstr "Бельгийская (без спецклавиш)"
+
+msgid "Berber (Algeria, Latin)"
+msgstr "Берберская (Алжир, латинский)"
+
+msgid "Berber (Algeria, Tifinagh)"
+msgstr "Берберская (Алжир, тифинагский)"
+
+msgid "Berber (Morocco, Tifinagh alt.)"
+msgstr "Берберская (Марокко, альт. тифинагская)"
+
+msgid "Berber (Morocco, Tifinagh extended phonetic)"
+msgstr "Берберская (Марокко, тифинагская расширенная фонетическая)"
+
+msgid "Berber (Morocco, Tifinagh extended)"
+msgstr "Берберская (Марокко, тифинагская расширенная)"
+
+msgid "Berber (Morocco, Tifinagh phonetic)"
+msgstr "Берберская (Марокко, тифинагская фонетическая)"
+
+msgid "Berber (Morocco, Tifinagh phonetic, alt.)"
+msgstr "Берберская (Марокко, тифинагская фонетическая, альт.)"
+
+msgid "Berber (Morocco, Tifinagh)"
+msgstr "Берберская (Марокко, тифинагская)"
+
+msgid "Bosnian"
+msgstr "Боснийская"
+
+msgid "Bosnian (US)"
+msgstr "Боснийская (США)"
+
+msgid "Bosnian (US, with Bosnian digraphs)"
+msgstr "Боснийская (США, с боснийскими диграфами)"
+
+msgid "Bosnian (with Bosnian digraphs)"
+msgstr "Боснийская (с боснийскими диграфами)"
+
+msgid "Bosnian (with guillemets)"
+msgstr "Боснийская (с кавычками ёлочками)"
+
+msgid "Braille"
+msgstr "Брайля"
+
+msgid "Braille (one-handed, left)"
+msgstr "Брайля (под левую руку)"
+
+msgid "Braille (one-handed, left, inverted thumb)"
+msgstr "Брайля (под левую руку с обратным большим пальцем)"
+
+msgid "Braille (one-handed, right)"
+msgstr "Брайля (под правую руку)"
+
+msgid "Braille (one-handed, right, inverted thumb)"
+msgstr "Брайля (под правую руку с обратным большим пальцем)"
+
+msgid "Breton (France)"
+msgstr "Бретонская (Франция)"
+
+msgid "Bulgarian"
+msgstr "Болгарская"
+
+msgid "Bulgarian (enhanced)"
+msgstr "Болгарская (расширенная)"
+
+msgid "Bulgarian (new phonetic)"
+msgstr "Болгарская (новая фонетическая)"
+
+msgid "Bulgarian (traditional phonetic)"
+msgstr "Болгарская (традиционная фонетическая)"
+
+msgid "Burmese"
+msgstr "Бирманская"
+
+msgid "Burmese (Zawgyi)"
+msgstr "Бирманская (Зоджи)"
+
+msgid "Cameroon (AZERTY, intl.)"
+msgstr "Камерунская многоязыковая (AZERTY, междунар.)"
+
+msgid "Cameroon (Dvorak, intl.)"
+msgstr "Английская (Дворак, междунар.)"
+
+msgid "Cameroon Multilingual (QWERTY, intl.)"
+msgstr "Камерунская многоязыковая (QWERTY, междунар.)"
+
+msgid "Canadian (CSA)"
+msgstr "Канадская (CSA)"
+
+msgid "Catalan (Spain, with middle-dot L)"
+msgstr "Каталонская (испанский вариант с точкой в L посередине)"
+
+msgid "Cherokee"
+msgstr "Черокская"
+
+msgid "Chinese"
+msgstr "Китайская"
+
+msgid "Chuvash"
+msgstr "Чувашия"
+
+msgid "Chuvash (Latin)"
+msgstr "Чувашская (латиница)"
+
+msgid "CloGaelach"
+msgstr "CloGaelach"
+
+msgid "Crimean Tatar (Turkish Alt-Q)"
+msgstr "Крымско-татарская (турецкая Alt-Q)"
+
+msgid "Crimean Tatar (Turkish F)"
+msgstr "Крымско-татарская (турецкая F)"
+
+msgid "Crimean Tatar (Turkish Q)"
+msgstr "Крымско-татарская (турецкая Q)"
+
+msgid "Croatian"
+msgstr "Хорватская"
+
+msgid "Croatian (US)"
+msgstr "Хорватская (США)"
+
+msgid "Croatian (US, with Croatian digraphs)"
+msgstr "Хорватская (США, с хорватскими диграфами)"
+
+msgid "Croatian (with Croatian digraphs)"
+msgstr "Хорватская (с хорватскими диграфами)"
+
+msgid "Croatian (with guillemets)"
+msgstr "Хорватская (с кавычками ёлочками)"
+
+msgid "Czech"
+msgstr "Чешская"
+
+msgid "Czech (QWERTY)"
+msgstr "Чешская (QWERTY)"
+
+msgid "Czech (QWERTY, Macintosh)"
+msgstr "Чешская (QWERTY, Macintosh)"
+
+msgid "Czech (QWERTY, Windows)"
+msgstr "Чешская (QWERTY, Windows)"
+
+msgid "Czech (QWERTY, extra backslash)"
+msgstr "Чешская (QWERTY, доп. backslash)"
+
+msgid "Czech (QWERTZ, Windows)"
+msgstr "Чешская (QWERTZ, Windows)"
+
+msgid "Czech (UCW, only accented letters)"
+msgstr "Чешская (UCW, только символы акцентов)"
+
+msgid "Czech (US, Dvorak, UCW support)"
+msgstr "Чешская (США, Дворак, с поддержкой UCW)"
+
+msgid "Czech (extra backslash)"
+msgstr "Чешская (доп. backslash)"
+
+msgid "Danish"
+msgstr "Датская"
+
+msgid "Danish (Dvorak)"
+msgstr "Датская (Дворак)"
+
+msgid "Danish (Macintosh)"
+msgstr "Датская (Macintosh)"
+
+msgid "Danish (Macintosh, no dead keys)"
+msgstr "Датская (Macintosh, без спецклавиш)"
+
+msgid "Danish (Windows)"
+msgstr "Датская (Windows)"
+
+msgid "Danish (no dead keys)"
+msgstr "Датская (без спецклавиш)"
+
+msgid "Dari"
+msgstr "Дари"
+
+msgid "Dari (Afghanistan, OLPC)"
+msgstr "Дари (Афганистан, OLPC)"
+
+msgid "Dhivehi"
+msgstr "Дивехи"
+
+msgid "Dutch"
+msgstr "Голландская"
+
+msgid "Dutch (Macintosh)"
+msgstr "Голландская (Macintosh)"
+
+msgid "Dutch (US)"
+msgstr "Голландская (США)"
+
+msgid "Dutch (standard)"
+msgstr "Голландская (стандартная)"
+
+msgid "Dzongkha"
+msgstr "Дзонг-кэ (dz"
+
+msgid "English (Australia)"
+msgstr "Английская (Австралия)"
+
+msgid "English (Cameroon)"
+msgstr "Английская (Камерун)"
+
+msgid "English (Canada)"
+msgstr "Английская (Канада)"
+
+msgid "English (Colemak)"
+msgstr "Английская (Коулмак)"
+
+msgid "English (Colemak-DH ISO)"
+msgstr "Английская (Коулмак-DH ISO)"
+
+msgid "English (Colemak-DH Ortholinear)"
+msgstr "Английская (ортолинейная Коулмак-DH)"
+
+msgid "English (Colemak-DH Wide ISO)"
+msgstr "Английская (широкая Коулмак-DH ISO)"
+
+msgid "English (Colemak-DH Wide)"
+msgstr "Английская (широкая Коулмак-DH)"
+
+msgid "English (Colemak-DH)"
+msgstr "Английская (Коулмак-DH)"
+
+msgid "English (Dvorak)"
+msgstr "Английская (Дворак)"
+
+msgid "English (Dvorak, alt. intl.)"
+msgstr "Английская (Дворак, альт. междунар.)"
+
+msgid "English (Dvorak, intl., with dead keys)"
+msgstr "Английская (Дворак, междунар., с спецклавишами)"
+
+msgid "English (Dvorak, one-handed, left)"
+msgstr "Английская (Дворак, под левую руку)"
+
+msgid "English (Dvorak, one-handed, right)"
+msgstr "Английская (Дворак, под правую руку)"
+
+msgid "English (Ghana)"
+msgstr "Английская (Гана)"
+
+msgid "English (Ghana, GILLBT)"
+msgstr "Английская (Гана, GILLBT)"
+
+msgid "English (Ghana, multilingual)"
+msgstr "Английская (Гана, многоязыковая)"
+
+msgid "English (India, with rupee)"
+msgstr "Английская (Индия, с рупией)"
+
+msgid "English (Mali, US, Macintosh)"
+msgstr "Английская (Мали, США, Macintosh)"
+
+msgid "English (Mali, US, intl.)"
+msgstr "Английская (Мали, США, междунар.)"
+
+msgid "English (New Zealand)"
+msgstr "Английская (Новая Зеландия)"
+
+msgid "English (Nigeria)"
+msgstr "Английская (Нигерия)"
+
+msgid "English (Norman)"
+msgstr "Английская (Норман)"
+
+msgid "English (South Africa)"
+msgstr "Английская (Южная Африка)"
+
+msgid "English (UK)"
+msgstr "Английская (Великобритания)"
+
+msgid "English (UK, Colemak)"
+msgstr "Английская (Великобритания, Коулмак)"
+
+msgid "English (UK, Colemak-DH)"
+msgstr "Английская (Великобритания, Коулмак-DH)"
+
+msgid "English (UK, Dvorak)"
+msgstr "Английская (Великобритания, Дворак)"
+
+msgid "English (UK, Dvorak, with UK punctuation)"
+msgstr "Английская (Великобритания, Дворак, с английской пунктуацией)"
+
+msgid "English (UK, Macintosh)"
+msgstr "Английская (Великобритания, Macintosh)"
+
+msgid "English (UK, Macintosh, intl.)"
+msgstr "Английская (Великобритания, Macintosh, междунар.)"
+
+msgid "English (UK, extended, Windows)"
+msgstr "Английская (Великобритания, расширенная, Windows)"
+
+msgid "English (UK, intl., with dead keys)"
+msgstr "Английская (Великобритания, междунар., с спецклавишами)"
+
+msgid "English (US)"
+msgstr "Английская (США)"
+
+msgid "English (US, Symbolic)"
+msgstr "Английская (США, символьная)"
+
+msgid "English (US, alt. intl.)"
+msgstr "Английская (США, альт. междунар.)"
+
+msgid "English (US, euro on 5)"
+msgstr "Английская (США, евро на клавише 5)"
+
+msgid "English (US, intl., with dead keys)"
+msgstr "Английская (США, с спецклавишами)"
+
+msgid "English (Workman)"
+msgstr "Английская (Воркман)"
+
+msgid "English (Workman, intl., with dead keys)"
+msgstr "Английская (Воркман, междунар., с спецклавишами)"
+
+msgid "English (classic Dvorak)"
+msgstr "Английская (Дворак, классическая)"
+
+msgid "English (intl., with AltGr dead keys)"
+msgstr "Английская (междунар. с спецклавишами (dead keys) AltGr)"
+
+msgid "English (programmer Dvorak)"
+msgstr "Английская (Дворак для программистов)"
+
+msgid "English (the divide/multiply toggle the layout)"
+msgstr "Английская (переключение раскладки клавишами умножения/деления)"
+
+msgid "Esperanto"
+msgstr "Эсперанто"
+
+msgid "Esperanto (Brazil, Nativo)"
+msgstr "Эсперанто (Бразилия, навито)"
+
+msgid "Esperanto (Portugal, Nativo)"
+msgstr "Эсперанто (Португалия, Nativo)"
+
+msgid "Esperanto (legacy)"
+msgstr "Эсперанто (устаревшая)"
+
+msgid "Estonian"
+msgstr "Эстонская"
+
+msgid "Estonian (Dvorak)"
+msgstr "Эстонская (Дворак)"
+
+msgid "Estonian (US)"
+msgstr "Эстонская (США)"
+
+msgid "Estonian (no dead keys)"
+msgstr "Эстонская (без спецклавиш)"
+
+msgid "Ewe"
+msgstr "Ewe"
+
+msgid "Faroese"
+msgstr "Фарерская"
+
+msgid "Faroese (no dead keys)"
+msgstr "Фарерская (без спецклавиш (dead keys))"
+
+msgid "Filipino"
+msgstr "Филиппинская"
+
+msgid "Filipino (Capewell-Dvorak, Baybayin)"
+msgstr "Филиппинская (Кэйпвелл-Дворак, байбайинcкая)"
+
+msgid "Filipino (Capewell-Dvorak, Latin)"
+msgstr "Филиппинская (Кэйпвелл-Дворак, латинская)"
+
+msgid "Filipino (Capewell-QWERF 2006, Baybayin)"
+msgstr "Филиппинская (Кэйпвелл-QWERF 2006, байбайинская)"
+
+msgid "Filipino (Capewell-QWERF 2006, Latin)"
+msgstr "Филиппинская (Кэйпвелл-QWERF 2006, латинская)"
+
+msgid "Filipino (Colemak, Baybayin)"
+msgstr "Филиппинская (Коулмак, байбайинская)"
+
+msgid "Filipino (Colemak, Latin)"
+msgstr "Филиппинская (Коулмак, латинская)"
+
+msgid "Filipino (Dvorak, Baybayin)"
+msgstr "Филиппинская (Дворак, байбайинcкая)"
+
+msgid "Filipino (Dvorak, Latin)"
+msgstr "Филиппинская (Дворак, латинская)"
+
+msgid "Filipino (QWERTY, Baybayin)"
+msgstr "Филиппинская (QWERTY, байбайинская)"
+
+msgid "Finnish"
+msgstr "Финская"
+
+msgid "Finnish (Macintosh)"
+msgstr "Финская (Macintosh)"
+
+msgid "Finnish (Windows)"
+msgstr "Финская (Windows)"
+
+msgid "Finnish (classic)"
+msgstr "Финская (классическая)"
+
+msgid "Finnish (classic, no dead keys)"
+msgstr "Финская (классическая, без спецклавиш (dead keys))"
+
+msgid "French"
+msgstr "Французская"
+
+msgid "French (AZERTY)"
+msgstr "Французская (AZERTY)"
+
+msgid "French (AZERTY, AFNOR)"
+msgstr "Французская (AZERTY, AFNOR)"
+
+msgid "French (BEPO)"
+msgstr "Французская (BEPO)"
+
+msgid "French (BEPO, AFNOR)"
+msgstr "Французская (BEPO, AFNOR)"
+
+msgid "French (BEPO, Latin-9 only)"
+msgstr "Французская (BEPO, только Latin-9)"
+
+msgid "French (Cameroon)"
+msgstr "Французская (Камерун)"
+
+msgid "French (Canada)"
+msgstr "Французская (Канада)"
+
+msgid "French (Canada, Dvorak)"
+msgstr "Французская (Канада, Дворак)"
+
+msgid "French (Canada, legacy)"
+msgstr "Французская (Канада, устаревшая)"
+
+msgid "French (Democratic Republic of the Congo)"
+msgstr "Французская (Демократическая республика Конго)"
+
+msgid "French (Dvorak)"
+msgstr "Французская (Дворак)"
+
+msgid "French (Ergo‑L)"
+msgstr "Французская (Ergo‑L)"
+
+msgid "French (Ergo‑L, ISO variant)"
+msgstr "Французская (Ergo‑L, вариант ISO)"
+
+msgid "French (Macintosh)"
+msgstr "Французская (Macintosh)"
+
+msgid "French (Mali, alt.)"
+msgstr "Французская (Мали, альт.)"
+
+msgid "French (Morocco)"
+msgstr "Французская (Марокко)"
+
+msgid "French (Switzerland)"
+msgstr "Французская (Швейцария)"
+
+msgid "French (Switzerland, Macintosh)"
+msgstr "Французская (Швейцария, Macintosh)"
+
+msgid "French (Switzerland, no dead keys)"
+msgstr "Французская (Швейцария, без спецклавиш)"
+
+msgid "French (Togo)"
+msgstr "Французская (Того)"
+
+msgid "French (US)"
+msgstr "Французская (США)"
+
+msgid "French (alt.)"
+msgstr "Французская (альт.)"
+
+msgid "French (alt., Latin-9 only)"
+msgstr "Французская (альт., только Latin-9)"
+
+msgid "French (alt., no dead keys)"
+msgstr "Французская (альт., без спецклавиш)"
+
+msgid "French (legacy, alt.)"
+msgstr "Французская (устаревшая, альт.)"
+
+msgid "French (legacy, alt., no dead keys)"
+msgstr "Французская (устаревшая, альт., без спецклавиш)"
+
+msgid "French (no dead keys)"
+msgstr "Французская (без спецклавиш)"
+
+msgid "Friulian (Italy)"
+msgstr "Фруильская (Италия)"
+
+msgid "Fula"
+msgstr "Фулайская"
+
+msgid "Ga"
+msgstr "Гайская"
+
+msgid "Gagauz (Moldova)"
+msgstr "Гагаузская (Молдавия)"
+
+msgid "Georgian"
+msgstr "Грузинская"
+
+msgid "Georgian (France, AZERTY Tskapo)"
+msgstr "Грузинская (Франция, AZERTY Tskapo)"
+
+msgid "Georgian (Italy)"
+msgstr "Грузинская (Италия)"
+
+msgid "Georgian (MESS)"
+msgstr "Грузинская (MESS)"
+
+msgid "Georgian (ergonomic)"
+msgstr "Georgian (эргономичная)"
+
+msgid "German"
+msgstr "Немецкая"
+
+msgid "German (Austria)"
+msgstr "Немецкая (Австрия)"
+
+msgid "German (Austria, Macintosh)"
+msgstr "Немецкая (Австрия, Macintosh)"
+
+msgid "German (Austria, no dead keys)"
+msgstr "Немецкая (Австрия, без спецклавиш)"
+
+msgid "German (Dvorak)"
+msgstr "Немецкая (Дворак)"
+
+msgid "German (E1)"
+msgstr "Немецкая (E1)"
+
+msgid "German (E2)"
+msgstr "Немецкая (E2)"
+
+msgid "German (Macintosh)"
+msgstr "Немецкая (Macintosh)"
+
+msgid "German (Macintosh, no dead keys)"
+msgstr "Немецкая (Macintosh, без спецклавиш (dead keys))"
+
+msgid "German (Neo 2)"
+msgstr "Немецкая (Neo 2)"
+
+msgid "German (QWERTY)"
+msgstr "Немецкая (QWERTZ)"
+
+msgid "German (Switzerland)"
+msgstr "Немецкая (Швейцария)"
+
+msgid "German (Switzerland, Macintosh)"
+msgstr "Немецкая (Швейцария, Macintosh)"
+
+msgid "German (Switzerland, legacy)"
+msgstr "Немецкая (Швейцария, устаревшая)"
+
+msgid "German (Switzerland, no dead keys)"
+msgstr "Немецкая (Швейцария, без спецклавиш)"
+
+msgid "German (T3)"
+msgstr "Немецкая (T3)"
+
+msgid "German (US)"
+msgstr "Немецкая (США)"
+
+msgid "German (dead acute)"
+msgstr "Немецкая (с акутом (dead acute))"
+
+msgid "German (dead grave acute)"
+msgstr "Немецкая (с dead grave acute)"
+
+msgid "German (dead tilde)"
+msgstr "Немецкая (с тильдой (dead tilde))"
+
+msgid "German (no dead keys)"
+msgstr "Немецкая (без спецклавиш)"
+
+msgid "Greek"
+msgstr "Греческая"
+
+msgid "Greek (no dead keys)"
+msgstr "Греческая (без спецклавиш (dead keys))"
+
+msgid "Greek (polytonic)"
+msgstr "Греческая (полифоническая)"
+
+msgid "Greek (simple)"
+msgstr "Греческая (простая)"
+
+msgid "Gujarati"
+msgstr "Гуджарати"
+
+msgid "Gujarati (KaGaPa, phonetic)"
+msgstr "Гуджарати (KaGaPa, фонетическая)"
+
+msgid "Hanyu Pinyin Letters (with AltGr dead keys)"
+msgstr "Ханьюй пиньинь алфавит (с спецклавишами AltGr)"
+
+msgid "Hausa (Ghana)"
+msgstr "Хауза (Гана)"
+
+msgid "Hausa (Nigeria)"
+msgstr "Хауза (Нигерия)"
+
+msgid "Hawaiian"
+msgstr "Гавайская"
+
+msgid "Hebrew"
+msgstr "Иврит"
+
+msgid "Hebrew (Biblical, Tiro)"
+msgstr "Иврит (библейский, Tiro)"
+
+msgid "Hebrew (SI-1452-2)"
+msgstr "Иврит (SI-1452-2)"
+
+msgid "Hebrew (lyx)"
+msgstr "Иврит (lyx)"
+
+msgid "Hebrew (phonetic)"
+msgstr "Иврит (фонетическая)"
+
+msgid "Hindi (Bolnagri)"
+msgstr "Хинди (Bolnagri)"
+
+msgid "Hindi (KaGaPa, phonetic)"
+msgstr "Хинди (KaGaPa, фонетическая)"
+
+msgid "Hindi (Wx)"
+msgstr "Хинди (Wx)"
+
+msgid "Hungarian"
+msgstr "Венгерская"
+
+msgid "Hungarian (QWERTY)"
+msgstr "Венгерская (QWERTZ)"
+
+msgid "Hungarian (QWERTY, 101-key, comma, dead keys)"
+msgstr "Венгерская (QWERTY, 101 клавиша, запятая, спецклавиши)"
+
+msgid "Hungarian (QWERTY, 101-key, comma, no dead keys)"
+msgstr "Венгерская (QWERTY, 101 клавиша, запятая, без спецклавиш)"
+
+msgid "Hungarian (QWERTY, 101-key, dot, dead keys)"
+msgstr "Венгерская (QWERTY, 101 клавиша, точка, спецклавиши)"
+
+msgid "Hungarian (QWERTY, 101-key, dot, no dead keys)"
+msgstr "Венгерская (QWERTY, 101 клавиша, точка, без спецклавиш)"
+
+msgid "Hungarian (QWERTY, 102-key, comma, dead keys)"
+msgstr "Венгерская (QWERTY, 102 клавиши, запятая, спецклавиши)"
+
+msgid "Hungarian (QWERTY, 102-key, comma, no dead keys)"
+msgstr "Венгерская (QWERTY, 102 клавиши, запятая, без спецклавиш)"
+
+msgid "Hungarian (QWERTY, 102-key, dot, dead keys)"
+msgstr "Венгерская (QWERTY, 102 клавиши, точка, спецклавиши)"
+
+msgid "Hungarian (QWERTY, 102-key, dot, no dead keys)"
+msgstr "Венгерская (QWERTY, 102 клавиши, точка, без спецклавиш)"
+
+msgid "Hungarian (QWERTZ, 101-key, comma, dead keys)"
+msgstr "Венгерская (QWERTZ, 101 клавиша, запятая, спецклавиши)"
+
+msgid "Hungarian (QWERTZ, 101-key, comma, no dead keys)"
+msgstr "Венгерская (QWERTZ, 101 клавиша, запятая, без спецклавиш)"
+
+msgid "Hungarian (QWERTZ, 101-key, dot, dead keys)"
+msgstr "Венгерская (QWERTZ, 101 клавиша, точка, спецклавиши)"
+
+msgid "Hungarian (QWERTZ, 101-key, dot, no dead keys)"
+msgstr "Венгерская (QWERTZ, 101 клавиша, точка, без спецклавиш)"
+
+msgid "Hungarian (QWERTZ, 102-key, comma, dead keys)"
+msgstr "Венгерская (QWERTZ, 102 клавиши, запятая, спецклавиши)"
+
+msgid "Hungarian (QWERTZ, 102-key, comma, no dead keys)"
+msgstr "Венгерская (QWERTZ, 102 клавиши, запятая, без спецклавиш)"
+
+msgid "Hungarian (QWERTZ, 102-key, dot, dead keys)"
+msgstr "Венгерская (QWERTZ, 102 клавиши, точка, спецклавиши)"
+
+msgid "Hungarian (QWERTZ, 102-key, dot, no dead keys)"
+msgstr "Венгерская (QWERTZ, 102 клавиши, точка, без спецклавиш)"
+
+msgid "Hungarian (no dead keys)"
+msgstr "Венгерская (без спецклавиш (dead keys))"
+
+msgid "Hungarian (standard)"
+msgstr "Венгерская (стандартная)"
+
+msgid "Icelandic"
+msgstr "Исландская"
+
+msgid "Icelandic (Dvorak)"
+msgstr "Исландская (Дворак)"
+
+msgid "Icelandic (Macintosh)"
+msgstr "Исландская (Macintosh)"
+
+msgid "Icelandic (Macintosh, legacy)"
+msgstr "Исландская (Macintosh, устаревшая)"
+
+msgid "Igbo"
+msgstr "Игбо"
+
+msgid "Indian"
+msgstr "Индийская"
+
+msgid "Indic IPA"
+msgstr "Индоарийская (МФА)"
+
+msgid "Indonesian (Arab Melayu, extended phonetic)"
+msgstr "Индонезийская (арабско-малайская, расширенная фонетическая)"
+
+msgid "Indonesian (Arab Melayu, phonetic)"
+msgstr "Индонезийская (арабско-малайская, фонетическая)"
+
+msgid "Indonesian (Arab Pegon, phonetic)"
+msgstr "Индонезийская (арабский пегон, фонетическая)"
+
+msgid "Indonesian (Latin)"
+msgstr "Индонезийская (латиница)"
+
+msgid "Inuktitut"
+msgstr "Иннуитская"
+
+msgid "Irish"
+msgstr "Ирландская"
+
+msgid "Irish (UnicodeExpert)"
+msgstr "Ирландская (UnicodeExpert)"
+
+msgid "Italian"
+msgstr "Итальянская"
+
+msgid "Italian (IBM 142)"
+msgstr "Итальянская (IBM 142)"
+
+msgid "Italian (Macintosh)"
+msgstr "Итальянская (Macintosh)"
+
+msgid "Italian (US)"
+msgstr "Итальянская (США)"
+
+msgid "Italian (Windows)"
+msgstr "Итальянская (Windows)"
+
+msgid "Italian (no dead keys)"
+msgstr "Итальянская (без спецклавиш (dead keys))"
+
+msgid "Japanese"
+msgstr "Японская"
+
+msgid "Japanese (Dvorak)"
+msgstr "Японская (Дворак)"
+
+msgid "Japanese (Kana)"
+msgstr "Японская (Кана)"
+
+msgid "Japanese (Macintosh)"
+msgstr "Японская (Macintosh)"
+
+msgid "Japanese (OADG 109A)"
+msgstr "Японская (OADG 109A)"
+
+msgid "Javanese"
+msgstr "Яванская"
+
+msgid "Kabyle (AZERTY, with dead keys)"
+msgstr "Кабильская (раскладка AZERTY, с спец. клавишами)"
+
+msgid "Kabyle (QWERTY, UK, with dead keys)"
+msgstr "Кабильская (раскладка QWERTY, Великобритания, с спец. клавишами)"
+
+msgid "Kabyle (QWERTY, US, with dead keys)"
+msgstr "Кабильская (раскладка QWERTY, США, с спец. клавишами)"
+
+msgid "Kalmyk"
+msgstr "Калмыцкая"
+
+msgid "Kannada"
+msgstr "Каннада"
+
+msgid "Kannada (KaGaPa, phonetic)"
+msgstr "Каннадакская (KaGaPa, фонетическая)"
+
+msgid "Kashubian"
+msgstr "Кашубская"
+
+msgid "Kazakh"
+msgstr "Казахская"
+
+msgid "Kazakh (Latin)"
+msgstr "Казахская (латинская)"
+
+msgid "Kazakh (extended)"
+msgstr "Казахская (расширенная)"
+
+msgid "Kazakh (with Russian)"
+msgstr "Казахская (с русским)"
+
+msgid "Khmer (Cambodia)"
+msgstr "Кхмерская (Камбоджа)"
+
+msgid "Kikuyu"
+msgstr "Кикуйу"
+
+msgid "Komi"
+msgstr "Коми"
+
+msgid "Korean"
+msgstr "Корейская"
+
+msgid "Korean (101/104-key compatible)"
+msgstr "Корейская (совместимая c 101/104 кнопочной)"
+
+msgid "Kurdish (Iran, Arabic-Latin)"
+msgstr "Курдская (Иран, арабо-латинская)"
+
+msgid "Kurdish (Iran, F)"
+msgstr "Курдская (Иран, F)"
+
+msgid "Kurdish (Iran, Latin Alt-Q)"
+msgstr "Курдская (Иран, латинская Alt-Q)"
+
+msgid "Kurdish (Iran, Latin Q)"
+msgstr "Курдская (Иран, латинская Q)"
+
+msgid "Kurdish (Iraq, Arabic-Latin)"
+msgstr "Курдская (Ирак, арабо-латинская)"
+
+msgid "Kurdish (Iraq, F)"
+msgstr "Курдская (Ирак, F)"
+
+msgid "Kurdish (Iraq, Latin Alt-Q)"
+msgstr "Курдская (Ирак, латинская alt-Q)"
+
+msgid "Kurdish (Iraq, Latin Q)"
+msgstr "Курдская (Ирак, латинская Q)"
+
+msgid "Kurdish (Syria, F)"
+msgstr "Курдская (Сирия, F)"
+
+msgid "Kurdish (Syria, Latin Alt-Q)"
+msgstr "Курдская (Сирия, латинская Alt-Q)"
+
+msgid "Kurdish (Syria, Latin Q)"
+msgstr "Курдская (Сирия, латинская Q)"
+
+msgid "Kurdish (Turkey, F)"
+msgstr "Курдская (Турция, F)"
+
+msgid "Kurdish (Turkey, Latin Alt-Q)"
+msgstr "Курдская (Турция, латинская Alt-Q)"
+
+msgid "Kurdish (Turkey, Latin Q)"
+msgstr "Курдская (Турция, латинская Q)"
+
+msgid "Kyrgyz"
+msgstr "Киргизская"
+
+msgid "Kyrgyz (phonetic)"
+msgstr "Киргизская (фонетическая)"
+
+msgid "Lao"
+msgstr "Лаосская"
+
+msgid "Lao (STEA)"
+msgstr "Лаосская (STEA)"
+
+msgid "Latvian"
+msgstr "Латышская"
+
+msgid "Latvian (F)"
+msgstr "Латышская (F)"
+
+msgid "Latvian (Modern Cyrillic)"
+msgstr "Латышская (современная кириллическая)"
+
+msgid "Latvian (Modern Latin)"
+msgstr "Латышская (современная латинская)"
+
+msgid "Latvian (adapted)"
+msgstr "Латышская (адаптированная)"
+
+msgid "Latvian (apostrophe)"
+msgstr "Латышская (апостроф)"
+
+msgid "Latvian (ergonomic, ŪGJRMV)"
+msgstr "Латышская (эргономичная, ŪGJRMV)"
+
+msgid "Latvian (tilde)"
+msgstr "Латышская (тильда)"
+
+msgid "Lithuanian"
+msgstr "Литовская"
+
+msgid "Lithuanian (IBM)"
+msgstr "Литовская (IBM)"
+
+msgid "Lithuanian (LEKP)"
+msgstr "Литовская (LEKP)"
+
+msgid "Lithuanian (LEKPa)"
+msgstr "Литовская (LEKPa)"
+
+msgid "Lithuanian (Ratise)"
+msgstr "Литовская (Ratise)"
+
+msgid "Lithuanian (US)"
+msgstr "Литовская (США)"
+
+msgid "Lithuanian (standard)"
+msgstr "Литовская (стандартная)"
+
+msgid "Lower Sorbian"
+msgstr "Нижнелужицкая"
+
+msgid "Lower Sorbian (QWERTZ)"
+msgstr "Нижнелужицкая (QWERTZ)"
+
+msgid "Macedonian"
+msgstr "Македонская"
+
+msgid "Macedonian (no dead keys)"
+msgstr "Македонская (без спецклавиш (dead keys))"
+
+msgid "Malay (Jawi, Arabic Keyboard)"
+msgstr "Малайская (джави, арабская клавиатура)"
+
+msgid "Malay (Jawi, phonetic)"
+msgstr "Малайская (джави, фонетическая)"
+
+msgid "Malayalam"
+msgstr "Малайaлам"
+
+msgid "Malayalam (Lalitha)"
+msgstr "Малайaламская (лалита)"
+
+msgid "Malayalam (Poorna, extended InScript)"
+msgstr "Малайaламская (Пурна, расширенный InScript)"
+
+msgid "Malayalam (enhanced InScript, with rupee)"
+msgstr "Малайaламская (улучшенная InScript, с символом рупии)"
+
+msgid "Maltese"
+msgstr "Мальтийская"
+
+msgid "Maltese (UK, with AltGr overrides)"
+msgstr "Мальтийская (Великобритания, с заменённым AltGr)"
+
+msgid "Maltese (US)"
+msgstr "Мальтийская (США)"
+
+msgid "Maltese (US, with AltGr overrides)"
+msgstr "Мальтийская (США, с заменённым AltGr)"
+
+msgid "Manipuri (Meitei)"
+msgstr "Манипури (Meitei)"
+
+msgid "Maori"
+msgstr "Маори"
+
+msgid "Marathi (KaGaPa, phonetic)"
+msgstr "Маратхийская (KaGaPa, фонетическая)"
+
+msgid "Marathi (enhanced InScript)"
+msgstr "Маратхи (улучшенная InScript)"
+
+msgid "Mari"
+msgstr "Марийская"
+
+msgid "Mmuock"
+msgstr "Mmuock"
+
+msgid "Moldavian"
+msgstr "Молдавская"
+
+msgid "Mon"
+msgstr "Mon"
+
+msgid "Mon (A1)"
+msgstr "Mon (A1)"
+
+msgid "Mongolian"
+msgstr "Монгольская"
+
+msgid "Mongolian (Bichig)"
+msgstr "Монгольская (бичиг)"
+
+msgid "Mongolian (Galik)"
+msgstr "Монгольская (галик)"
+
+msgid "Mongolian (Manchu Galik)"
+msgstr "Монгольская (маньчжурский галик)"
+
+msgid "Mongolian (Manchu)"
+msgstr "Монгольская (маньчжурский)"
+
+msgid "Mongolian (Todo Galik)"
+msgstr "Монгольская (тодо-галик)"
+
+msgid "Mongolian (Todo)"
+msgstr "Монгольская (тодо)"
+
+msgid "Mongolian (Xibe)"
+msgstr "Монгольская (сибинский)"
+
+msgid "Montenegrin"
+msgstr "Черногорская"
+
+msgid "Montenegrin (Cyrillic)"
+msgstr "Черногорская (кириллица)"
+
+msgid "Montenegrin (Cyrillic, ZE and ZHE swapped)"
+msgstr "Черногорская (кириллица, З и Ж переставлены местами)"
+
+msgid "Montenegrin (Cyrillic, with guillemets)"
+msgstr "Черногорская (кириллица, с кавычками ёлочками)"
+
+msgid "Montenegrin (Latin, QWERTY)"
+msgstr "Черногорская (латинская, QWERTY)"
+
+msgid "Montenegrin (Latin, Unicode)"
+msgstr "Черногорская (латинская, юникодная)"
+
+msgid "Montenegrin (Latin, Unicode, QWERTY)"
+msgstr "Черногорская (латинская, юникодная, QWERTY)"
+
+msgid "Montenegrin (Latin, with guillemets)"
+msgstr "Черногорская (латинская, с кавычками ёлочками)"
+
+msgid "N'Ko (AZERTY)"
+msgstr "Нко (AZERTY)"
+
+msgid "Nepali"
+msgstr "Непальская"
+
+msgid "Northern Saami (Finland)"
+msgstr "Северная Саамская (Финляндия)"
+
+msgid "Northern Saami (Norway)"
+msgstr "Северная Саамская (Норвегия)"
+
+msgid "Northern Saami (Norway, no dead keys)"
+msgstr "Северная Саамская (норвежская, без спецклавиш)"
+
+msgid "Northern Saami (Sweden)"
+msgstr "Северная Саамская (Швеция)"
+
+msgid "Norwegian"
+msgstr "Норвежская"
+
+msgid "Norwegian (Colemak)"
+msgstr "Норвежская (Коулмак)"
+
+msgid "Norwegian (Colemak-DH Wide)"
+msgstr "Норвежская (широкая Коулмак-DH)"
+
+msgid "Norwegian (Colemak-DH)"
+msgstr "Норвежская (Коулмак-DH)"
+
+msgid "Norwegian (Dvorak)"
+msgstr "Норвежская (Дворак)"
+
+msgid "Norwegian (Macintosh)"
+msgstr "Норвежская (Macintosh)"
+
+msgid "Norwegian (Macintosh, no dead keys)"
+msgstr "Норвежская (Macintosh, без спецклавиш (dead keys))"
+
+msgid "Norwegian (Windows)"
+msgstr "Норвежская (Windows)"
+
+msgid "Norwegian (no dead keys)"
+msgstr "Норвежская (без спецклавиш (dead keys))"
+
+msgid "Occitan"
+msgstr "Окситанский"
+
+msgid "Ogham"
+msgstr "Огхам"
+
+msgid "Ogham (IS434)"
+msgstr "Огхам (IS434)"
+
+msgid "Oriya"
+msgstr "Орийя"
+
+msgid "Oriya (Bolnagri)"
+msgstr "Орийя (Bolnagri)"
+
+msgid "Oriya (Wx)"
+msgstr "Орийя (Wx)"
+
+msgid "Ossetian (Georgia)"
+msgstr "Осетинская (Грузия)"
+
+msgid "Ossetian (Windows)"
+msgstr "Осетинская (Windows)"
+
+msgid "Ossetian (legacy)"
+msgstr "Осетинская (устаревшая)"
+
+msgid "Pannonian Rusyn"
+msgstr "Паннонская русинская"
+
+msgid "Pashto"
+msgstr "Пуштунская"
+
+msgid "Pashto (Afghanistan, OLPC)"
+msgstr "Пуштунская (Афганистан, OLPC)"
+
+msgid "Persian"
+msgstr "Персидская"
+
+msgid "Persian (Windows)"
+msgstr "Персидская (Windows)"
+
+msgid "Persian (with Persian keypad)"
+msgstr "Персидская (с персидской доп. панелью)"
+
+msgid "Polish"
+msgstr "Польская"
+
+msgid "Polish (British keyboard)"
+msgstr "Польская (британская клавиатура)"
+
+msgid "Polish (Dvorak)"
+msgstr "Польская (Дворак)"
+
+msgid "Polish (Dvorak, with Polish quotes on key 1)"
+msgstr "Польская (Дворак, польские кавычки на клавише 1)"
+
+msgid "Polish (Dvorak, with Polish quotes on quotemark key)"
+msgstr "Польская (Дворак, польские кавычки на клавишах с кавычками)"
+
+msgid "Polish (QWERTZ)"
+msgstr "Польская (QWERTZ)"
+
+msgid "Polish (legacy)"
+msgstr "Польская (устаревшая)"
+
+msgid "Polish (programmer Dvorak)"
+msgstr "Польская (Дворак для программистов)"
+
+msgid "Portuguese"
+msgstr "Португальская"
+
+msgid "Portuguese (Brazil)"
+msgstr "Португальская (Бразилия)"
+
+msgid "Portuguese (Brazil, Dvorak)"
+msgstr "Португальская (Бразилия, Дворак)"
+
+msgid "Portuguese (Brazil, IBM/Lenovo ThinkPad)"
+msgstr "Португальская (Бразилия, IBM/Lenovo ThinkPad)"
+
+msgid "Portuguese (Brazil, Nativo for US keyboards)"
+msgstr "Португальская (Бразилия, навито для клавиатур США)"
+
+msgid "Portuguese (Brazil, Nativo)"
+msgstr "Португальская (Бразилия, навито)"
+
+msgid "Portuguese (Brazil, no dead keys)"
+msgstr "Португальская (Бразилия, без спецклавиш)"
+
+msgid "Portuguese (Macintosh)"
+msgstr "Португальская (Macintosh)"
+
+msgid "Portuguese (Macintosh, no dead keys)"
+msgstr "Португальская (Macintosh, без спецклавиш)"
+
+msgid "Portuguese (Nativo for US keyboards)"
+msgstr "Португальская (Nativo для клавиатур США)"
+
+msgid "Portuguese (Nativo)"
+msgstr "Португальская (Nativo)"
+
+msgid "Portuguese (no dead keys)"
+msgstr "Португальская (без спецклавиш)"
+
+msgid "Punjabi (Gurmukhi Jhelum)"
+msgstr "Пенджабская (гурмукхи Jhelum)"
+
+msgid "Punjabi (Gurmukhi)"
+msgstr "Пенджабская (гурмукхи)"
+
+msgid "Romanian"
+msgstr "Румынская"
+
+msgid "Romanian (Germany)"
+msgstr "Румынская (Германия)"
+
+msgid "Romanian (Germany, no dead keys)"
+msgstr "Румынская (Германия, без спецклавиш)"
+
+msgid "Romanian (Windows)"
+msgstr "Румынская (Windows)"
+
+msgid "Romanian (standard)"
+msgstr "Румынская (стандартная)"
+
+msgid "Russian"
+msgstr "Русская"
+
+msgid "Russian (Belarus)"
+msgstr "Русская (Беларусь)"
+
+msgid "Russian (Brazil, phonetic)"
+msgstr "Русская (Бразилия, фонетическая)"
+
+msgid "Russian (Czechia, phonetic)"
+msgstr "Русская (Чехия, фонетическая)"
+
+msgid "Russian (DOS)"
+msgstr "Русская (DOS)"
+
+msgid "Russian (Georgia)"
+msgstr "Русская (Грузия)"
+
+msgid "Russian (Germany, phonetic)"
+msgstr "Русская (Германия, фонетическая)"
+
+msgid "Russian (Kazakhstan, with Kazakh)"
+msgstr "Русская (Казахстан, с казахской)"
+
+msgid "Russian (Macintosh)"
+msgstr "Русская (Macintosh)"
+
+msgid "Russian (Poland, phonetic Dvorak)"
+msgstr "Русская (Польша, фонетическая, Дворак)"
+
+msgid "Russian (Sweden, phonetic)"
+msgstr "Русская (Швеция, фонетическая)"
+
+msgid "Russian (US, phonetic)"
+msgstr "Русская (США, фонетическая)"
+
+msgid "Russian (engineering, EN)"
+msgstr "Русская (инженерная, латиница)"
+
+msgid "Russian (engineering, RU)"
+msgstr "Русская (инженерная, кириллица)"
+
+msgid "Russian (legacy)"
+msgstr "Русская (устаревшая)"
+
+msgid "Russian (phonetic)"
+msgstr "Русская (фонетическая)"
+
+msgid "Russian (phonetic, AZERTY)"
+msgstr "Русская (фонетическая, АЗЕРТЫ)"
+
+msgid "Russian (phonetic, Dvorak)"
+msgstr "Русская (фонетическая, Дворак)"
+
+msgid "Russian (phonetic, Windows)"
+msgstr "Русская (фонетическая, Windows)"
+
+msgid "Russian (phonetic, YAZHERTY)"
+msgstr "Русская (фонетическая, ЯЖЕРТЫ)"
+
+msgid "Russian (typewriter)"
+msgstr "Русская (машинописная)"
+
+msgid "Russian (typewriter, legacy)"
+msgstr "Русская (машинописная, устаревшая)"
+
+msgid "Saisiyat (Taiwan)"
+msgstr "Сайсьят (Тайвань)"
+
+msgid "Samogitian"
+msgstr "Жемайтская"
+
+msgid "Sanskrit (KaGaPa, phonetic)"
+msgstr "Санскритическая (KaGaPa, фонетическая)"
+
+msgid "Santali (Ol Chiki)"
+msgstr "Санталийская (ол-чики)"
+
+msgid "Scottish Gaelic"
+msgstr "Гэльский шотландский"
+
+msgid "Serbian"
+msgstr "Сербская"
+
+msgid "Serbian (Cyrillic, ZE and ZHE swapped)"
+msgstr "Сербская (кириллица, З и Ж переставлены местами)"
+
+msgid "Serbian (Cyrillic, with guillemets)"
+msgstr "Сербская (кириллица, с кавычками ёлочками)"
+
+msgid "Serbian (Latin)"
+msgstr "Сербская (латинская)"
+
+msgid "Serbian (Latin, QWERTY)"
+msgstr "Сербская (латинская, QWERTY)"
+
+msgid "Serbian (Latin, Unicode)"
+msgstr "Сербская (латинская, юникодная)"
+
+msgid "Serbian (Latin, Unicode, QWERTY)"
+msgstr "Сербская (латинская, юникодная, QWERTY)"
+
+msgid "Serbian (Latin, with guillemets)"
+msgstr "Сербская (латинская, с кавычками ёлочками)"
+
+msgid "Serbian (Russia)"
+msgstr "Сербская (Россия)"
+
+msgid "Serbo-Croatian (US)"
+msgstr "Сербо-Хорватская (США)"
+
+msgid "Shan"
+msgstr "Шанский"
+
+msgid "Shan (Zawgyi)"
+msgstr "Шанский (Зоджи)"
+
+msgid "Sicilian"
+msgstr "Сицилийская"
+
+msgid "Silesian"
+msgstr "Силезская"
+
+msgid "Sindhi"
+msgstr "Синдхи"
+
+msgid "Sinhala (US)"
+msgstr "Сингальская (США)"
+
+msgid "Sinhala (phonetic)"
+msgstr "Сингальская (фонетическая)"
+
+msgid "Slovak"
+msgstr "Словацкая"
+
+msgid "Slovak (QWERTY)"
+msgstr "Словацкая (QWERTY)"
+
+msgid "Slovak (QWERTY, extra backslash)"
+msgstr "Словацкая (QWERTY, доп. backslash)"
+
+msgid "Slovak (extra backslash)"
+msgstr "Словацкая (доп. backslash)"
+
+msgid "Slovenian"
+msgstr "Словенская"
+
+msgid "Slovenian (US)"
+msgstr "Словенская (США)"
+
+msgid "Slovenian (with guillemets)"
+msgstr "Словенская (с кавычками ёлочками)"
+
+msgid "Spanish"
+msgstr "Испанская"
+
+msgid "Spanish (Dvorak)"
+msgstr "Испанская (Дворак)"
+
+msgid "Spanish (Latin American)"
+msgstr "Испанская (латиноамериканская)"
+
+msgid "Spanish (Latin American, Colemak)"
+msgstr "Испанская (латиноамериканская, Коулмак)"
+
+msgid "Spanish (Latin American, Dvorak)"
+msgstr "Испанская (латиноамериканская, Дворак)"
+
+msgid "Spanish (Latin American, dead tilde)"
+msgstr "Испанская (латиноамериканская, с dead tilde)"
+
+msgid "Spanish (Latin American, no dead keys)"
+msgstr "Испанская (латиноамериканская, без спецклавиш)"
+
+msgid "Spanish (Windows)"
+msgstr "Испанская (Windows)"
+
+msgid "Spanish (dead tilde)"
+msgstr "Испанская (dead tilde)"
+
+msgid "Spanish (no dead keys)"
+msgstr "Испанская (без спецклавиш)"
+
+msgid "Swahili (Kenya)"
+msgstr "Суахильская (Кения)"
+
+msgid "Swahili (Tanzania)"
+msgstr "Суахильская (Танзания)"
+
+msgid "Swedish"
+msgstr "Шведская"
+
+msgid "Swedish (Colemak)"
+msgstr "Шведская (Коулмак)"
+
+msgid "Swedish (Dvorak)"
+msgstr "Шведская (Дворак)"
+
+msgid "Swedish (Dvorak, intl.)"
+msgstr "Шведская (Дворак, междунар.)"
+
+msgid "Swedish (Macintosh)"
+msgstr "Шведская (Macintosh)"
+
+msgid "Swedish (Svdvorak)"
+msgstr "Шведская (Svdvorak)"
+
+msgid "Swedish (US)"
+msgstr "Шведская (США)"
+
+msgid "Swedish (no dead keys)"
+msgstr "Шведская (без спецклавиш)"
+
+msgid "Swedish Sign Language"
+msgstr "Шведский язык жестов"
+
+msgid "Syriac"
+msgstr "Сирийская"
+
+msgid "Syriac (phonetic)"
+msgstr "Сирийская (фонетическая)"
+
+msgid "Taiwanese"
+msgstr "Тайваньская"
+
+msgid "Taiwanese (indigenous)"
+msgstr "Тайваньская (туземная)"
+
+msgid "Tajik"
+msgstr "Таджикская"
+
+msgid "Tajik (legacy)"
+msgstr "Таджикская (устаревшая)"
+
+msgid "Tamil (InScript, with Arabic numerals)"
+msgstr "Тамильская (InScript с арабскими цифрами)"
+
+msgid "Tamil (InScript, with Tamil numerals)"
+msgstr "Тамильская (InScript с тамильскими цифрами)"
+
+msgid "Tamil (Sri Lanka, TamilNet '99)"
+msgstr "Тамильская (Шри-Ланка, TamilNet '99)"
+
+msgid "Tamil (Sri Lanka, TamilNet '99, TAB encoding)"
+msgstr "Тамильская (Шри-Ланка, TamilNet '99, кодировка TAB)"
+
+msgid "Tamil (TamilNet '99 with Tamil numerals)"
+msgstr "Тамильская (TamilNet '99 с тамильскими цифрами)"
+
+msgid "Tamil (TamilNet '99)"
+msgstr "Тамильская (TamilNet '99)"
+
+msgid "Tamil (TamilNet '99, TAB encoding)"
+msgstr "Тамильская (TamilNet '99, кодировка TAB)"
+
+msgid "Tamil (TamilNet '99, TSCII encoding)"
+msgstr "Тамильская (TamilNet '99, кодировка TSCII)"
+
+msgid "Tarifit"
+msgstr "Тарифитский"
+
+msgid "Tatar"
+msgstr "Татарская"
+
+msgid "Telugu"
+msgstr "Телугская"
+
+msgid "Telugu (KaGaPa, phonetic)"
+msgstr "Телугская (KaGaPa, фонетическая)"
+
+msgid "Telugu (Sarala)"
+msgstr "Телугская (Sarala)"
+
+msgid "Thai"
+msgstr "Тайская"
+
+msgid "Thai (Pattachote)"
+msgstr "Тайская (паттачотская)"
+
+msgid "Thai (TIS-820.2538)"
+msgstr "Тайская (TIS-820.2538)"
+
+msgid "Tibetan"
+msgstr "Тибетская"
+
+msgid "Tibetan (with ASCII numerals)"
+msgstr "Тибетская (с цифрами ASCII)"
+
+msgid "Tswana"
+msgstr "Тсванская"
+
+msgid "Turkish"
+msgstr "Турецкая"
+
+msgid "Turkish (Alt-Q)"
+msgstr "Турецкая (Alt-Q)"
+
+msgid "Turkish (E)"
+msgstr "Турецкая (E)"
+
+msgid "Turkish (F)"
+msgstr "Турецкая (F)"
+
+msgid "Turkish (Germany)"
+msgstr "Турецкая (Германия)"
+
+msgid "Turkish (intl., with dead keys)"
+msgstr "Турецкая (междунар., со спецклавишами)"
+
+msgid "Turkmen"
+msgstr "Туркменская"
+
+msgid "Turkmen (Alt-Q)"
+msgstr "Туркменская (Alt-Q)"
+
+msgid "Udmurt"
+msgstr "Удмуртская"
+
+msgid "Ukrainian"
+msgstr "Украинская"
+
+msgid "Ukrainian (Windows)"
+msgstr "Украинская (Windows)"
+
+msgid "Ukrainian (homophonic)"
+msgstr "Украинская (омофоническая)"
+
+msgid "Ukrainian (legacy)"
+msgstr "Украинская (устаревшая)"
+
+msgid "Ukrainian (macOS)"
+msgstr "Украинская (macOS)"
+
+msgid "Ukrainian (phonetic)"
+msgstr "Украинская (фонетическая)"
+
+msgid "Ukrainian (typewriter)"
+msgstr "Украинская (машинописная)"
+
+msgid "Urdu (Pakistan)"
+msgstr "Урдская (Пакистан)"
+
+msgid "Urdu (Pakistan, CRULP)"
+msgstr "Урдская (Пакистан, CRULP)"
+
+msgid "Urdu (Pakistan, NLA)"
+msgstr "Урдская (Пакистан, NLA)"
+
+msgid "Urdu (Windows)"
+msgstr "Урдcкая (Windows)"
+
+msgid "Urdu (alt. phonetic)"
+msgstr "Урдская (альт. фонетическая)"
+
+msgid "Urdu (phonetic)"
+msgstr "Урдская (фонетическая)"
+
+msgid "Uyghur"
+msgstr "Уйгурская"
+
+msgid "Uzbek"
+msgstr "Узбекская"
+
+msgid "Uzbek (Afghanistan)"
+msgstr "Узбекская (Афганистан)"
+
+msgid "Uzbek (Afghanistan, OLPC)"
+msgstr "Узбекская (Афганистан, OLPC)"
+
+msgid "Uzbek (Latin)"
+msgstr "Узбекская (латинская)"
+
+msgid "Vietnamese"
+msgstr "Вьетнамская"
+
+msgid "Vietnamese (France)"
+msgstr "Вьетнамская (Франция)"
+
+msgid "Vietnamese (US)"
+msgstr "Вьетнамская (США)"
+
+msgid "Wolof"
+msgstr "Волофская"
+
+msgid "Yakut"
+msgstr "Якутская"
+
+msgid "Yoruba"
+msgstr "Йорубская"
+

@@ -1,10 +1,12 @@
 # armbian-firstrun-gui
 
-Graphical first-run wizard. It runs on the screen at the first boot, without X11 or Wayland (DRM/KMS, else `/dev/fb0`).
+First-run wizard, graphical or in a terminal. The graphical wizard runs on the screen at the first boot, without X11 or Wayland (DRM/KMS, else `/dev/fb0`). The text wizard (`--text`) shows the same pages in a terminal: the Linux console or a serial console.
+
+Which one: the graphical wizard on desktop images (a display manager is installed) and on a touchscreen without a keyboard. CLI images use the text wizard, also with a screen: tty1 starts, and `armbian-firstlogin` starts the text wizard on the console login. `MODE=auto|graphical|text` in the configuration and the kernel option `armbian.firstrun=graphical|text` override it. `armbian-firstrun-gui --should-run` prints the decision.
 
 It asks for a wireless network (only without a connection), the user account and shell (zsh when it is installed, else bash), and the time zone, locale and keyboard. The wizard shows the IP address, for SSH. The location preselects the time zone, locale and keyboard. Without a network, the image defaults stay.
 
-The wizard is a frontend. It writes `PRESET_*` variables to `/root/.not_logged_in_yet` and runs `armbian-firstlogin`, which applies them. When presets answer everything, the wizard does not start. Serial console and SSH keep the text setup.
+The wizard is a frontend. It writes `PRESET_*` variables to `/root/.not_logged_in_yet` and runs `armbian-firstlogin`, which applies them. When presets answer everything, the wizard does not start. A login on a serial console or SSH gets the text wizard.
 
 Order: with a network, Quick setup comes first: the username or "@user", the password, and optional settings under Customize. Without a network and with Wi-Fi, the Wi-Fi page comes first. It has the keyboard choice, because the Wi-Fi password uses the keyboard.
 
@@ -14,7 +16,9 @@ Git account (optional, needs a network): type `@user` in the username field for 
 
 - Image: install the package, for example in the package list of a desktop. The service starts only while `/root/.not_logged_in_yet` exists.
 - Test without changes: `armbian-firstrun-gui --dry-run` as root on a free console (`chvt 8; systemd-run armbian-firstrun-gui --dry-run`). The answers go to `/tmp/armbian-firstrun-gui.preset`.
-- Theme: `/etc/armbian/firstrun-gui.conf` (`BACKGROUND`, `LOGO`, `TITLE`, `FONT`, `ACCENT`).
+- Theme: `/etc/armbian/firstrun-gui.conf` (`BACKGROUND`, `LOGO`, `TITLE`, `FONT`, `ACCENT`, `MODE`).
+- Text wizard: `armbian-firstrun-gui --text [--dry-run]` in a terminal. On a large Linux console it loads a larger Terminus font and restores the font at the end. A serial line without a size gets the size of the terminal, else 80x24. Ctrl-C leaves to the text prompts of `armbian-firstlogin`.
+- Languages: the language follows the locale (detected or chosen). F2, or the button in the top corner, switches to English and back. The Linux console shows Chinese, Japanese and Korean in English: it has no font for them.
 - Screen keyboard: available when a touchscreen is detected. A mouse or touchpad alone does not enable it.
   Device detection follows udev events, including touchscreens that become available after the wizard starts.
   Tap a text field to type. Use Shift for capitals and 123 for numbers and symbols.
@@ -30,4 +34,6 @@ The patched source stays under `target/`. Other crate dependencies use Cargo as 
 
 `cargo build --features dev` draws in an X11 window. `FRG_FAKE_WIFI=1` shows fake wireless networks. Keep `rust-version` at the oldest Rust of the releases (trixie: 1.85): `resolver = "3"` keeps `Cargo.lock` compatible.
 
-Code: `src/main.rs` (pages, presets), `src/data.rs` (lists, location), `src/git.rs` (git account lookup), `src/wifi.rs` (NetworkManager or netplan), `ui/app.slint` (layout).
+Code: `src/wizard.rs` (answers, rules, page order, presets; no Slint), `src/main.rs` (the window), `src/tui.rs` (the text wizard), `src/i18n.rs` (translations), `src/data.rs` (lists, location), `src/git.rs` (git account lookup), `src/wifi.rs` (NetworkManager or netplan), `ui/app.slint` (layout).
+
+Translations: `po/<lang>/LC_MESSAGES/armbian-firstrun-gui.po`, for both front ends. Mark a text with `@tr()` in Slint, `tr()`, `trn()` or `n_()` in Rust, then run `python3 po/update.py`: it updates the template and lists the missing translations. Keyboard names: `po/xkeyboard-config/`, from `python3 po/xkb.py`.

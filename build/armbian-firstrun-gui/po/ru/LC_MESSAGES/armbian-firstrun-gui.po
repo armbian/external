@@ -1,0 +1,691 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: armbian-firstrun-gui\n"
+"POT-Creation-Date: 2026-11-29 00:00+0000\n"
+"PO-Revision-Date: 2026-11-29 00:00+0000\n"
+"Last-Translator: Armbian <info@armbian.com>\n"
+"Language-Team: Armbian\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: ui/app.slint:728
+msgctxt "NetStatus"
+msgid "Connected"
+msgstr "Подключено"
+
+#: ui/app.slint:728
+msgctxt "NetStatus"
+msgid "Not connected"
+msgstr "Нет подключения"
+
+#: ui/app.slint:1094
+msgctxt "AppWindow"
+msgid "Armbian setup"
+msgstr "Настройка Armbian"
+
+#: ui/app.slint:1225
+msgctxt "AppWindow"
+msgid "Setup failed"
+msgstr "Ошибка настройки"
+
+#: ui/app.slint:1225
+msgctxt "AppWindow"
+msgid "Dry run complete"
+msgstr "Пробный запуск завершён"
+
+#: ui/app.slint:1225
+msgctxt "AppWindow"
+msgid "Applying settings…"
+msgstr "Применение настроек…"
+
+#: ui/app.slint:1226
+msgctxt "AppWindow"
+msgid "The text setup asks the same questions on this screen."
+msgstr "Текстовая настройка задаст те же вопросы на этом экране."
+
+#: ui/app.slint:1226
+msgctxt "AppWindow"
+msgid "Press Enter to close."
+msgstr "Нажмите Enter, чтобы закрыть."
+
+#: ui/app.slint:1418
+msgctxt "AppWindow"
+msgid "Connect to Wi-Fi"
+msgstr "Подключение к Wi-Fi"
+
+#: ui/app.slint:1419
+msgctxt "AppWindow"
+msgid "Choose a network and enter the password."
+msgstr "Выберите сеть и введите пароль."
+
+#: ui/app.slint:1428 ui/app.slint:1869 ui/app.slint:2045
+msgctxt "AppWindow"
+msgid "Keyboard"
+msgstr "Клавиатура"
+
+#: ui/app.slint:1449
+msgctxt "AppWindow"
+msgid "Change"
+msgstr "Изменить"
+
+#: ui/app.slint:1462
+msgctxt "AppWindow"
+msgid "Scan"
+msgstr "Поиск"
+
+#: ui/app.slint:1520
+msgctxt "AppWindow"
+msgid "Open"
+msgstr "Открытая"
+
+#: ui/app.slint:1581 ui/app.slint:1727
+msgctxt "AppWindow"
+msgid "Password"
+msgstr "Пароль"
+
+#. Keep the {} and {n} places: the program fills them.
+#: ui/app.slint:1585
+msgctxt "AppWindow"
+msgid "Password for {}"
+msgstr "Пароль для {}"
+
+#: ui/app.slint:1619
+msgctxt "AppWindow"
+msgid "Connect  →"
+msgstr "Подключить  →"
+
+#: ui/app.slint:1633
+msgctxt "AppWindow"
+msgid "Skip for now"
+msgstr "Пропустить"
+
+#: ui/app.slint:1680
+msgctxt "AppWindow"
+msgid "Quick setup"
+msgstr "Быстрая настройка"
+
+#: ui/app.slint:1681
+msgctxt "AppWindow"
+msgid "Create your account and finish the setup."
+msgstr "Создайте учётную запись и завершите настройку."
+
+#: ui/app.slint:1696
+msgctxt "AppWindow"
+msgid "Username"
+msgstr "Имя пользователя"
+
+#: ui/app.slint:1697
+msgctxt "AppWindow"
+msgid "username or @github-user"
+msgstr "имя или @github-user"
+
+#: ui/app.slint:1697
+msgctxt "AppWindow"
+msgid "username"
+msgstr "имя пользователя"
+
+#: ui/app.slint:1743
+msgctxt "AppWindow"
+msgid "Confirm password"
+msgstr "Повторите пароль"
+
+#: ui/app.slint:1749
+msgctxt "AppWindow"
+msgid "The passwords are not the same."
+msgstr "Пароли не совпадают."
+
+#: ui/app.slint:1750
+msgctxt "AppWindow"
+msgid "This password is also the root password."
+msgstr "Этот пароль также станет паролем root."
+
+#: ui/app.slint:1766
+msgctxt "AppWindow"
+msgid "Customize"
+msgstr "Настроить"
+
+#: ui/app.slint:1778
+msgctxt "AppWindow"
+msgid "Full name"
+msgstr "Полное имя"
+
+#. Keep the {} and {n} places: the program fills them.
+#: ui/app.slint:1779 ui/app.slint:1797
+msgctxt "AppWindow"
+msgid "from {}"
+msgstr "из {}"
+
+#: ui/app.slint:1796
+msgctxt "AppWindow"
+msgid "Local username"
+msgstr "Локальное имя"
+
+#: ui/app.slint:1819 ui/app.slint:2011
+msgctxt "AppWindow"
+msgid "Time zone"
+msgstr "Часовой пояс"
+
+#: ui/app.slint:1832 ui/app.slint:2028
+msgctxt "AppWindow"
+msgid "Language"
+msgstr "Язык"
+
+#: ui/app.slint:1849
+msgctxt "AppWindow"
+msgid "Shell"
+msgstr "Оболочка"
+
+#. Keep the {} and {n} places: the program fills them.
+#: ui/app.slint:1885
+msgctxt "AppWindow"
+msgid "Import {n} SSH key"
+msgid_plural "Import {n} SSH keys"
+msgstr[0] "Импортировать {n} SSH-ключ"
+msgstr[1] "Импортировать {n} SSH-ключа"
+msgstr[2] "Импортировать {n} SSH-ключей"
+
+#: ui/app.slint:1894
+msgctxt "AppWindow"
+msgid "Apply armbian-dotfiles"
+msgstr "Применить armbian-dotfiles"
+
+#: ui/app.slint:1905
+msgctxt "AppWindow"
+msgid "Dry run: the settings go to a file only."
+msgstr "Пробный запуск: настройки только записываются в файл."
+
+#: ui/app.slint:1915
+msgctxt "AppWindow"
+msgid "Set up  →"
+msgstr "Настроить  →"
+
+#: ui/app.slint:1930
+msgctxt "AppWindow"
+msgid "Choose your keyboard"
+msgstr "Выберите клавиатуру"
+
+#: ui/app.slint:1930
+msgctxt "AppWindow"
+msgid "Region and keyboard"
+msgstr "Регион и клавиатура"
+
+#: ui/app.slint:1931
+msgctxt "AppWindow"
+msgid "You type the Wi-Fi password with this keyboard."
+msgstr "Этой клавиатурой вы вводите пароль Wi-Fi."
+
+#: ui/app.slint:2063
+msgctxt "AppWindow"
+msgid "Search a time zone"
+msgstr "Поиск часового пояса"
+
+#: ui/app.slint:2080
+msgctxt "AppWindow"
+msgid "Search a language"
+msgstr "Поиск языка"
+
+#: ui/app.slint:2097
+msgctxt "AppWindow"
+msgid "Search a keyboard"
+msgstr "Поиск клавиатуры"
+
+#: ui/app.slint:2126
+msgctxt "AppWindow"
+msgid "Cancel"
+msgstr "Отмена"
+
+#: ui/app.slint:2138
+msgctxt "AppWindow"
+msgid "Done"
+msgstr "Готово"
+
+#: ui/app.slint:2209
+msgctxt "AppWindow"
+msgid "Continue in text mode"
+msgstr "Продолжить в текстовом режиме"
+
+#: ui/virtual-keyboard.slint:20
+msgctxt "KeyboardKey"
+msgid "Backspace"
+msgstr "Стереть"
+
+#: ui/virtual-keyboard.slint:108
+msgctxt "VirtualKeyboard"
+msgid "Shift"
+msgstr "Shift"
+
+#: ui/virtual-keyboard.slint:147
+msgctxt "VirtualKeyboard"
+msgid "Next"
+msgstr "Далее"
+
+#: ui/virtual-keyboard.slint:154
+msgctxt "VirtualKeyboard"
+msgid "Space"
+msgstr "Пробел"
+
+#: ui/virtual-keyboard.slint:168
+msgctxt "VirtualKeyboard"
+msgid "Enter"
+msgstr "Enter"
+
+#: ui/virtual-keyboard.slint:175
+msgctxt "VirtualKeyboard"
+msgid "Hide"
+msgstr "Скрыть"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/git.rs:326
+msgid "{n} SSH key"
+msgid_plural "{n} SSH keys"
+msgstr[0] "{n} SSH-ключ"
+msgstr[1] "{n} SSH-ключа"
+msgstr[2] "{n} SSH-ключей"
+
+#: src/git.rs:115
+msgid "Not a valid username"
+msgstr "Недопустимое имя пользователя"
+
+#: src/git.rs:121
+msgid "Not a valid server"
+msgstr "Недопустимый сервер"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/git.rs:315
+msgid "{} profile found"
+msgstr "Профиль {} найден"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/git.rs:316
+msgid "No account {} on {}"
+msgstr "Нет учётной записи {} на {}"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/git.rs:317
+msgid "Could not reach {}"
+msgstr "Не удалось связаться с {}"
+
+#: src/git.rs:326
+msgid "no SSH keys"
+msgstr "нет SSH-ключей"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/git.rs:327
+msgid "no {}"
+msgstr "нет {}"
+
+#: src/git.rs:330
+msgid "Check the username, or remove the @ for a local account."
+msgstr "Проверьте имя пользователя или уберите @ для локальной учётной записи."
+
+#: src/git.rs:331
+msgid "Check the network, or remove the @ for a local account."
+msgstr "Проверьте сеть или уберите @ для локальной учётной записи."
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/main.rs:241
+msgid "Cannot save the answers: {}"
+msgstr "Не удалось сохранить ответы: {}"
+
+#: src/main.rs:286 src/tui.rs:627
+msgid "Searching for networks…"
+msgstr "Поиск сетей…"
+
+#: src/main.rs:313 src/tui.rs:647
+msgid "No networks found."
+msgstr "Сети не найдены."
+
+#: src/main.rs:713 src/tui.rs:979
+msgid "Enter the password of the network."
+msgstr "Введите пароль сети."
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/main.rs:718 src/tui.rs:985
+msgid "Connecting to {}…"
+msgstr "Подключение к {}…"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/main.rs:796 src/tui.rs:1070
+msgid "Dry run. Written to {}:"
+msgstr "Пробный запуск. Записано в {}:"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/main.rs:797 src/main.rs:801 src/tui.rs:1073 src/tui.rs:1080 src/wifi.rs:320 src/wifi.rs:338
+msgid "Cannot write {}: {}"
+msgstr "Не удалось записать {}: {}"
+
+#: src/main.rs:890 src/tui.rs:1237
+msgid "Checking the network…"
+msgstr "Проверка сети…"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/tui.rs:1390
+msgid "Import {n} SSH key from {}"
+msgid_plural "Import {n} SSH keys from {}"
+msgstr[0] "Импортировать {n} SSH-ключ из {}"
+msgstr[1] "Импортировать {n} SSH-ключа из {}"
+msgstr[2] "Импортировать {n} SSH-ключей из {}"
+
+#: src/tui.rs:896 src/wizard.rs:850
+msgid "Enter a password."
+msgstr "Введите пароль."
+
+#: src/tui.rs:911
+msgid "The passwords are not the same. Type the password again."
+msgstr "Пароли не совпадают. Введите пароль ещё раз."
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/tui.rs:1054
+msgid "Cannot load the keyboard layout {}. The keyboard stays as it is."
+msgstr "Не удалось загрузить раскладку {}. Раскладка не изменится."
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/tui.rs:1113
+msgid "Welcome to {} {} for {}"
+msgstr "Добро пожаловать в {} {} для {}"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/tui.rs:1114
+msgid "Welcome to {}"
+msgstr "Добро пожаловать в {}"
+
+#: src/tui.rs:1120
+msgid "Connect to Wi-Fi"
+msgstr "Подключение к Wi-Fi"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/tui.rs:1121
+msgid "Quick setup {}/{}"
+msgstr "Быстрая настройка {}/{}"
+
+#: src/tui.rs:1124
+msgid "Applying settings"
+msgstr "Применение настроек"
+
+#: src/tui.rs:1125
+msgid "Dry run complete"
+msgstr "Пробный запуск завершён"
+
+#: src/tui.rs:1126
+msgid "Setup is complete"
+msgstr "Настройка завершена"
+
+#: src/tui.rs:1127
+msgid "Setup failed"
+msgstr "Ошибка настройки"
+
+#: src/tui.rs:1129
+msgid "Getting ready"
+msgstr "Подготовка"
+
+#: src/tui.rs:1136
+msgid "The terminal is too small: 60x16 or more."
+msgstr "Терминал слишком мал: нужно 60x16 или больше."
+
+#: src/tui.rs:1142
+msgid "No network"
+msgstr "Нет сети"
+
+#: src/tui.rs:1144
+msgid "Connected"
+msgstr "Подключено"
+
+#: src/tui.rs:1166
+msgid "Type to search"
+msgstr "Печатайте для поиска"
+
+#: src/tui.rs:1167
+msgid "Up/Down choose"
+msgstr "Up/Down выбор"
+
+#: src/tui.rs:1167 src/tui.rs:1177
+msgid "Enter select"
+msgstr "Enter выбрать"
+
+#: src/tui.rs:1167
+msgid "Esc cancel"
+msgstr "Esc отмена"
+
+#: src/tui.rs:1171
+msgid "The setup runs. Do not turn the device off."
+msgstr "Идёт настройка. Не выключайте устройство."
+
+#: src/tui.rs:1172
+msgid "Enter: finish"
+msgstr "Enter: завершить"
+
+#: src/tui.rs:1174
+msgid "Enter: the text setup asks the questions"
+msgstr "Enter: вопросы задаст текстовая настройка"
+
+#: src/tui.rs:1176 src/tui.rs:1177
+msgid "Ctrl-C text setup"
+msgstr "Ctrl-C текстовая настройка"
+
+#: src/tui.rs:1177
+msgid "Tab/Down next"
+msgstr "Tab/Down далее"
+
+#: src/tui.rs:1177
+msgid "Up back"
+msgstr "Up назад"
+
+#: src/tui.rs:1245 src/tui.rs:1361
+msgid "Customize"
+msgstr "Настроить"
+
+#: src/tui.rs:1331
+msgid "Create your account and finish the setup."
+msgstr "Создайте учётную запись и завершите настройку."
+
+#: src/tui.rs:1333
+msgid "Username"
+msgstr "Имя пользователя"
+
+#: src/tui.rs:1333
+msgid "username or @github-user"
+msgstr "имя или @github-user"
+
+#: src/tui.rs:1354
+msgid "A name for a local account, or @user for GitHub."
+msgstr "Имя для локальной учётной записи или @user для GitHub."
+
+#: src/tui.rs:1366
+msgid "Full name"
+msgstr "Полное имя"
+
+#: src/tui.rs:1367
+msgid "Local username"
+msgstr "Локальное имя"
+
+#: src/tui.rs:1369
+msgid "Time zone"
+msgstr "Часовой пояс"
+
+#: src/tui.rs:1370
+msgid "Language"
+msgstr "Язык"
+
+#: src/tui.rs:1373
+msgid "Shell"
+msgstr "Оболочка"
+
+#: src/tui.rs:1375 src/tui.rs:1462 src/tui.rs:1468
+msgid "Keyboard"
+msgstr "Клавиатура"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/tui.rs:1393
+msgid "Apply dotfiles from {}"
+msgstr "Применить dotfiles из {}"
+
+#: src/tui.rs:1397 src/tui.rs:1418
+msgid "Next"
+msgstr "Далее"
+
+#: src/tui.rs:1409
+msgid "Choose a password."
+msgstr "Задайте пароль."
+
+#: src/tui.rs:1409 src/tui.rs:1452
+msgid "Password"
+msgstr "Пароль"
+
+#: src/tui.rs:1411
+msgid "Type the password again."
+msgstr "Введите пароль ещё раз."
+
+#: src/tui.rs:1411
+msgid "Confirm password"
+msgstr "Повторите пароль"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/tui.rs:1416
+msgid "For {} and root."
+msgstr "Для {} и root."
+
+#: src/tui.rs:1418
+msgid "Set up"
+msgstr "Настроить"
+
+#: src/tui.rs:1419
+msgid "Back"
+msgstr "Назад"
+
+#: src/tui.rs:1430
+msgid "No network cable found. Choose a wireless network."
+msgstr "Сетевой кабель не найден. Выберите беспроводную сеть."
+
+#: src/tui.rs:1443
+msgid "Open"
+msgstr "Открытая"
+
+#: src/tui.rs:1458
+msgid "Connect"
+msgstr "Подключить"
+
+#: src/tui.rs:1460
+msgid "Scan"
+msgstr "Поиск"
+
+#: src/tui.rs:1464
+msgid "Skip for now"
+msgstr "Пропустить"
+
+#: src/tui.rs:1484
+msgid "Search"
+msgstr "Поиск"
+
+#: src/tui.rs:1484
+msgid "type a part of the name"
+msgstr "введите часть названия"
+
+#: src/tui.rs:1490
+msgid "Nothing found."
+msgstr "Ничего не найдено."
+
+#: src/tui.rs:1508
+msgid "Nothing changed."
+msgstr "Ничего не изменено."
+
+#: src/tui.rs:1510
+msgid "The text setup asks the same questions on this terminal."
+msgstr "Текстовая настройка задаст те же вопросы в этом терминале."
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/tui.rs:1530
+msgid "Your account {} is ready."
+msgstr "Ваша учётная запись {} готова."
+
+#: src/tui.rs:1531
+msgid "Use this account for your daily work."
+msgstr "Используйте эту учётную запись для повседневной работы."
+
+#: src/wifi.rs:106
+msgid "Wireless is off: turn it on with the switch or key of the device."
+msgstr "Беспроводная сеть выключена: включите её переключателем или клавишей устройства."
+
+#: src/wifi.rs:298
+msgid "Cannot connect: wrong password, or the network is out of range."
+msgstr "Не удалось подключиться: неверный пароль или сеть вне зоны действия."
+
+#: src/wizard.rs:154
+msgid "Username: start with a lower case letter. Use only a-z, 0-9, - and _."
+msgstr "Имя пользователя: начните со строчной буквы. Используйте только a-z, 0-9, - и _."
+
+#: src/wizard.rs:157
+msgid "This username exists already."
+msgstr "Такое имя пользователя уже существует."
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/wizard.rs:282
+msgid "Cannot start {}: {}"
+msgstr "Не удалось запустить {}: {}"
+
+#: src/wizard.rs:386
+msgid "Waiting for the system to start"
+msgstr "Ожидание запуска системы"
+
+#: src/wizard.rs:387
+msgid "Waiting for the network"
+msgstr "Ожидание сети"
+
+#: src/wizard.rs:388
+msgid "Setting the shell"
+msgstr "Настройка оболочки"
+
+#: src/wizard.rs:389
+msgid "Account created"
+msgstr "Учётная запись создана"
+
+#: src/wizard.rs:390
+msgid "Setting the time zone"
+msgstr "Настройка часового пояса"
+
+#: src/wizard.rs:391
+msgid "Setting the language"
+msgstr "Настройка языка"
+
+#: src/wizard.rs:392
+msgid "Setting the keyboard"
+msgstr "Настройка клавиатуры"
+
+#: src/wizard.rs:393
+msgid "Applying dotfiles"
+msgstr "Применение dotfiles"
+
+#: src/wizard.rs:394
+msgid "Starting the desktop"
+msgstr "Запуск рабочего стола"
+
+#: src/wizard.rs:710
+msgid "A git account needs a network connection"
+msgstr "Для учётной записи git нужно подключение к сети"
+
+#: src/wizard.rs:710
+msgid "Remove the @ to create a local account."
+msgstr "Уберите @, чтобы создать локальную учётную запись."
+
+#: src/wizard.rs:715
+msgid "Type your GitHub username"
+msgstr "Введите имя пользователя GitHub"
+
+#: src/wizard.rs:715
+msgid "For another server: @user@server"
+msgstr "Для другого сервера: @user@server"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/wizard.rs:733
+msgid "Looking up {} on {}…"
+msgstr "Поиск {} на {}…"
+
+#: src/wizard.rs:838
+msgid "Wait for the git account, or remove the @ for a local account."
+msgstr "Дождитесь учётной записи git или уберите @ для локальной учётной записи."
+
+#: src/wizard.rs:853
+msgid "The passwords are not the same."
+msgstr "Пароли не совпадают."

@@ -725,7 +725,7 @@ component NetStatus inherits Rectangle {
         }
 
         Text {
-            text: root.ip != "" ? "Connected" : "Not connected";
+            text: root.ip != "" ? @tr("Connected") : @tr("Not connected");
             color: Theme.text;
             font-size: 14 * root.px;
             font-weight: 600;
@@ -1091,7 +1091,7 @@ component LinkButton inherits Rectangle {
 }
 
 export component AppWindow inherits Window {
-    title: "Armbian setup";
+    title: @tr("Armbian setup");
     preferred-width: 1280px;
     preferred-height: 800px;
     background: Theme.bg;
@@ -1198,6 +1198,9 @@ export component AppWindow inherits Window {
     in property <[[KeyModel]]> screen-letters;
     in property <[[KeyModel]]> screen-latin;
     in property <string> screen-layout;
+    // The switch between the detected language and English. Empty: no switch (English).
+    in property <string> language-switch;
+    callback toggle-english();
     in-out property <bool> screen-key-active;
     property <bool> screen-keyboard-visible: InputCapabilities.has-touchscreen && TextInputInterface.text-input-focused && root.page >= 1 && root.page <= 3 && !root.wifi-busy;
     property <length> screen-keyboard-height: min(280 * root.px, root.height * 0.4);
@@ -1219,8 +1222,8 @@ export component AppWindow inherits Window {
     property <length> inline-w: self.col-w >= 520 * self.px ? 170 * self.px : 0px;
     property <length> logo-size: (self.dense ? 30 : 40) * self.px;
     property <bool> with-log: self.page == 4 && (self.failed || self.dry-run);
-    property <string> apply-title: self.failed ? "Setup failed" : self.dry-run ? "Dry run complete" : "Applying settings…";
-    property <string> apply-status: self.failed ? "The text setup asks the same questions on this screen." : self.dry-run ? "Press Enter to close." : "";
+    property <string> apply-title: self.failed ? @tr("Setup failed") : self.dry-run ? @tr("Dry run complete") : @tr("Applying settings…");
+    property <string> apply-status: self.failed ? @tr("The text setup asks the same questions on this screen.") : self.dry-run ? @tr("Press Enter to close.") : "";
     // Which region list shows: 0 time zone, 1 language, 2 keyboard. Set before change-region().
     in-out property <int> region-tab: 0;
     property <bool> customize-open;
@@ -1251,6 +1254,10 @@ export component AppWindow inherits Window {
         // Blank areas must not take focus from the text input.
         focus-on-click: false;
         capture-key-pressed(event) => {
+            if event.text == Key.F2 && root.language-switch != "" {
+                root.toggle-english();
+                return accept;
+            }
             root.key-down(event.text);
             return reject;
         }
@@ -1408,8 +1415,8 @@ export component AppWindow inherits Window {
                             Heading {
                                 px: root.px;
                                 small: root.dense;
-                                title: "Connect to Wi-Fi";
-                                subtitle: root.dense ? "" : "Choose a network and enter the password.";
+                                title: @tr("Connect to Wi-Fi");
+                                subtitle: root.dense ? "" : @tr("Choose a network and enter the password.");
                             }
                         }
 
@@ -1418,7 +1425,7 @@ export component AppWindow inherits Window {
                             spacing: 12 * root.px;
                             Text {
                                 horizontal-stretch: 0;
-                                text: "Keyboard";
+                                text: @tr("Keyboard");
                                 color: Theme.dim;
                                 font-size: 15 * root.px;
                                 vertical-alignment: center;
@@ -1439,7 +1446,7 @@ export component AppWindow inherits Window {
                                 }
                                 px: root.px;
                                 small: true;
-                                text: "Change";
+                                text: @tr("Change");
                                 enabled: !root.wifi-busy;
                                 clicked => {
                                     root.change-keyboard();
@@ -1452,7 +1459,7 @@ export component AppWindow inherits Window {
                                 }
                                 px: root.px;
                                 small: true;
-                                text: "Scan";
+                                text: @tr("Scan");
                                 enabled: !root.wifi-busy;
                                 clicked => {
                                     root.wifi-rescan();
@@ -1510,7 +1517,7 @@ export component AppWindow inherits Window {
                                         }
                                         if !net.secure: Text {
                                             horizontal-stretch: 0;
-                                            text: "Open";
+                                            text: @tr("Open");
                                             color: Theme.dim;
                                             font-size: 14 * root.px;
                                             vertical-alignment: center;
@@ -1571,11 +1578,11 @@ export component AppWindow inherits Window {
                                 width: parent.width;
                                 px: root.px;
                                 dense: root.dense;
-                                label: "Password";
+                                label: @tr("Password");
                                 label-width: root.inline-w;
                                 text <=> root.wifi-password;
                                 password: true;
-                                placeholder: root.inline-w > 0 ? "" : "Password for " + (root.wifi-current >= 0 ? root.wifi-model[root.wifi-current].ssid : "");
+                                placeholder: root.inline-w > 0 ? "" : @tr("Password for {}", root.wifi-current >= 0 ? root.wifi-model[root.wifi-current].ssid : "");
                                 watch: root.content-height;
                                 reveal(y, h) => {
                                     root.reveal(y, h);
@@ -1609,7 +1616,7 @@ export component AppWindow inherits Window {
                             px: root.px;
                             primary: true;
                             wide: true;
-                            text: "Connect  →";
+                            text: @tr("Connect  →");
                             enabled: root.wifi-current >= 0 && !root.wifi-busy;
                             clicked => {
                                 root.wifi-connect();
@@ -1623,7 +1630,7 @@ export component AppWindow inherits Window {
                                     root.reveal(y, h);
                                 }
                                 px: root.px;
-                                text: "Skip for now";
+                                text: @tr("Skip for now");
                                 enabled: !root.wifi-busy;
                                 clicked => {
                                     root.wifi-skip();
@@ -1670,8 +1677,8 @@ export component AppWindow inherits Window {
                         Heading {
                             px: root.px;
                             small: root.dense;
-                            title: "Quick setup";
-                            subtitle: root.dense ? "" : "Create your account and finish the setup.";
+                            title: @tr("Quick setup");
+                            subtitle: root.dense ? "" : @tr("Create your account and finish the setup.");
                         }
 
                         HorizontalLayout {
@@ -1686,8 +1693,8 @@ export component AppWindow inherits Window {
                     account-field := Field {
                         px: root.px;
                         dense: root.dense;
-                        label: "Username";
-                        placeholder: root.ip-address != "" ? "username or @github-user" : "username";
+                        label: @tr("Username");
+                        placeholder: root.ip-address != "" ? @tr("username or @github-user") : @tr("username");
                         help: root.typing || root.customize-open ? "" : "Use username for a local account or @username to import your GitHub profile.";
                         error-text: root.account-error;
                         text <=> root.account;
@@ -1717,7 +1724,7 @@ export component AppWindow inherits Window {
                     password-field := Field {
                         px: root.px;
                         dense: root.dense;
-                        label: "Password";
+                        label: @tr("Password");
                         label-width: root.inline-w;
                         text <=> root.password;
                         password: true;
@@ -1733,14 +1740,14 @@ export component AppWindow inherits Window {
                     Field {
                         px: root.px;
                         dense: root.dense;
-                        label: "Confirm password";
+                        label: @tr("Confirm password");
                         label-width: root.inline-w;
                         text <=> root.password2;
                         password: true;
                         // The two passwords are not the same.
                         invalid: root.password2 != "" && root.password2 != root.password;
-                        error-text: self.invalid ? "The passwords are not the same." : "";
-                        help: root.typing || root.customize-open ? "" : "This password is also the root password.";
+                        error-text: self.invalid ? @tr("The passwords are not the same.") : "";
+                        help: root.typing || root.customize-open ? "" : @tr("This password is also the root password.");
                         watch: root.content-height;
                         reveal(y, h) => {
                             root.reveal(y, h);
@@ -1756,7 +1763,7 @@ export component AppWindow inherits Window {
                             root.reveal(y, h);
                         }
                         px: root.px;
-                        text: "Customize";
+                        text: @tr("Customize");
                         summary: root.compact ? "" : root.summary;
                         open <=> root.customize-open;
                     }
@@ -1768,8 +1775,8 @@ export component AppWindow inherits Window {
                             Field {
                                 px: root.px;
                                 dense: root.dense;
-                                label: "Full name";
-                                note: root.git-name != "" && root.realname == root.git-name ? "from " + root.git-source : "";
+                                label: @tr("Full name");
+                                note: root.git-name != "" && root.realname == root.git-name ? @tr("from {}", root.git-source) : "";
                                 text <=> root.realname;
                                 watch: root.content-height;
                                 reveal(y, h) => {
@@ -1786,8 +1793,8 @@ export component AppWindow inherits Window {
                             Field {
                                 px: root.px;
                                 dense: root.dense;
-                                label: "Local username";
-                                note: root.git-username != "" && root.username == root.git-username ? "from " + root.git-source : "";
+                                label: @tr("Local username");
+                                note: root.git-username != "" && root.username == root.git-username ? @tr("from {}", root.git-source) : "";
                                 text <=> root.username;
                                 watch: root.content-height;
                                 reveal(y, h) => {
@@ -1809,7 +1816,7 @@ export component AppWindow inherits Window {
                                     root.reveal(y, h);
                                 }
                                 px: root.px;
-                                label: "Time zone";
+                                label: @tr("Time zone");
                                 value: root.timezone;
                                 clicked => {
                                     root.region-tab = 0;
@@ -1822,7 +1829,7 @@ export component AppWindow inherits Window {
                                     root.reveal(y, h);
                                 }
                                 px: root.px;
-                                label: "Language";
+                                label: @tr("Language");
                                 value: root.locale;
                                 clicked => {
                                     root.region-tab = 1;
@@ -1839,7 +1846,7 @@ export component AppWindow inherits Window {
                                 padding-left: 8 * root.px;
                                 Text {
                                     horizontal-stretch: 1;
-                                    text: "Shell";
+                                    text: @tr("Shell");
                                     color: Theme.dim;
                                     font-size: 15 * root.px;
                                     vertical-alignment: center;
@@ -1859,7 +1866,7 @@ export component AppWindow inherits Window {
                                     root.reveal(y, h);
                                 }
                                 px: root.px;
-                                label: "Keyboard";
+                                label: @tr("Keyboard");
                                 value: root.keyboard;
                                 clicked => {
                                     root.region-tab = 2;
@@ -1875,7 +1882,7 @@ export component AppWindow inherits Window {
                                     root.reveal(y, h);
                                 }
                                 px: root.px;
-                                text: root.git-keys == 1 ? "Import 1 SSH key" : "Import " + root.git-keys + " SSH keys";
+                                text: @tr("Import {n} SSH key" | "Import {n} SSH keys" % root.git-keys);
                                 detail: root.git-keys-url;
                                 checked <=> root.import-keys;
                             }
@@ -1884,7 +1891,7 @@ export component AppWindow inherits Window {
                                     root.reveal(y, h);
                                 }
                                 px: root.px;
-                                text: "Apply armbian-dotfiles";
+                                text: @tr("Apply armbian-dotfiles");
                                 detail: root.git-dotfiles-url;
                                 checked <=> root.import-dotfiles;
                             }
@@ -1895,7 +1902,7 @@ export component AppWindow inherits Window {
                         px: root.px;
                         error: root.error != "";
                         dot: root.dry-run ? Theme.warning : transparent;
-                        text: root.error != "" ? root.error : "Dry run: the settings go to a file only.";
+                        text: root.error != "" ? root.error : @tr("Dry run: the settings go to a file only.");
                     }
 
                     PillButton {
@@ -1905,7 +1912,7 @@ export component AppWindow inherits Window {
                         px: root.px;
                         primary: true;
                         wide: true;
-                        text: "Set up  →";
+                        text: @tr("Set up  →");
                         enabled: root.can-apply && root.password != "" && root.password == root.password2;
                         clicked => {
                             root.apply();
@@ -1920,8 +1927,8 @@ export component AppWindow inherits Window {
                     if !root.typing: Heading {
                         px: root.px;
                         small: true;
-                        title: root.keyboard-only ? "Choose your keyboard" : "Region and keyboard";
-                        subtitle: root.keyboard-only && !root.dense ? "You type the Wi-Fi password with this keyboard." : "";
+                        title: root.keyboard-only ? @tr("Choose your keyboard") : @tr("Region and keyboard");
+                        subtitle: root.keyboard-only && !root.dense ? @tr("You type the Wi-Fi password with this keyboard.") : "";
                     }
 
                     region := FocusScope {
@@ -2001,7 +2008,7 @@ export component AppWindow inherits Window {
                                     height: region.tab-h;
                                     px: root.px;
                                     dense: root.dense;
-                                    label: "Time zone";
+                                    label: @tr("Time zone");
                                     value: root.timezone;
                                     active: root.region-tab == 0;
                                     focused: tabs.has-focus;
@@ -2018,7 +2025,7 @@ export component AppWindow inherits Window {
                                     height: region.tab-h;
                                     px: root.px;
                                     dense: root.dense;
-                                    label: "Language";
+                                    label: @tr("Language");
                                     value: root.locale;
                                     active: root.region-tab == 1;
                                     focused: tabs.has-focus;
@@ -2035,7 +2042,7 @@ export component AppWindow inherits Window {
                                     height: region.tab-h;
                                     px: root.px;
                                     dense: root.dense;
-                                    label: "Keyboard";
+                                    label: @tr("Keyboard");
                                     value: root.keyboard;
                                     active: root.region-tab == 2;
                                     focused: tabs.has-focus;
@@ -2053,7 +2060,7 @@ export component AppWindow inherits Window {
                                 height: parent.height - region.list-y;
                                 px: root.px;
                                 dense: root.dense;
-                                placeholder: "Search a time zone";
+                                placeholder: @tr("Search a time zone");
                                 model: root.tz-model;
                                 current: root.tz-current;
                                 search(t) => {
@@ -2070,7 +2077,7 @@ export component AppWindow inherits Window {
                                 height: parent.height - region.list-y;
                                 px: root.px;
                                 dense: root.dense;
-                                placeholder: "Search a language";
+                                placeholder: @tr("Search a language");
                                 model: root.locale-model;
                                 current: root.locale-current;
                                 search(t) => {
@@ -2087,7 +2094,7 @@ export component AppWindow inherits Window {
                                 height: parent.height - region.list-y;
                                 px: root.px;
                                 dense: root.dense;
-                                placeholder: "Search a keyboard";
+                                placeholder: @tr("Search a keyboard");
                                 start-focus: root.keyboard-only;
                                 model: root.kb-model;
                                 current: root.kb-current;
@@ -2116,7 +2123,7 @@ export component AppWindow inherits Window {
                                 root.reveal(y, h);
                             }
                             px: root.px;
-                            text: "Cancel";
+                            text: @tr("Cancel");
                             clicked => {
                                 root.region-cancel();
                             }
@@ -2128,7 +2135,7 @@ export component AppWindow inherits Window {
                             }
                             px: root.px;
                             primary: true;
-                            text: "Done";
+                            text: @tr("Done");
                             clicked => {
                                 root.region-done();
                             }
@@ -2199,7 +2206,7 @@ export component AppWindow inherits Window {
                             px: root.px;
                             primary: true;
                             wide: true;
-                            text: "Continue in text mode";
+                            text: @tr("Continue in text mode");
                             clicked => {
                                 root.text-mode();
                             }
@@ -2207,6 +2214,18 @@ export component AppWindow inherits Window {
                     }
                 }
             }
+        }
+    }
+
+    // Autodetection can choose a language that the user does not read: a switch to English
+    // and back, also with F2. The label is in the language it selects.
+    if root.language-switch != "": LinkButton {
+        x: root.width - self.width - 12 * root.px;
+        y: 12 * root.px;
+        px: root.px;
+        text: root.language-switch + "  (F2)";
+        clicked => {
+            root.toggle-english();
         }
     }
 

@@ -1,0 +1,193 @@
+# Keyboard names from xkeyboard-config (https://gitlab.freedesktop.org/xkeyboard-config/xkeyboard-config/-/raw/master/po/sk.po), MIT license.
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Akan"
+msgstr "Akan"
+
+msgid "Arabic"
+msgstr "Arabsky"
+
+msgid "Belgian"
+msgstr "Belgická"
+
+msgid "Bosnian"
+msgstr "Bosnianske"
+
+msgid "Braille"
+msgstr "Brailleovo"
+
+msgid "Bulgarian"
+msgstr "Bulharské"
+
+msgid "Burmese"
+msgstr "Burmézsky"
+
+msgid "Chuvash"
+msgstr "Čuvašské"
+
+msgid "CloGaelach"
+msgstr "CloGaelach"
+
+msgid "Czech"
+msgstr "České"
+
+msgid "Danish"
+msgstr "Dánske"
+
+msgid "Dutch"
+msgstr "Holandské"
+
+msgid "English (US)"
+msgstr "Anglické (US)"
+
+msgid "English (US, euro on 5)"
+msgstr "English (US, euro na 5)"
+
+msgid "English (US, intl., with dead keys)"
+msgstr "Anglické (US, medz. s mŕtvymi klávesmi)"
+
+msgid "Esperanto"
+msgstr "esperanto"
+
+msgid "Ewe"
+msgstr "Ewe"
+
+msgid "Finnish"
+msgstr "Fínske"
+
+msgid "French"
+msgstr "Francúzske"
+
+msgid "French (Macintosh)"
+msgstr "Francúzske (Macintosh)"
+
+msgid "Fula"
+msgstr "fulbčina"
+
+msgid "Ga"
+msgstr "Ga"
+
+msgid "German"
+msgstr "Nemecké"
+
+msgid "German (Macintosh)"
+msgstr "Nemecké (Macintosh)"
+
+msgid "Gujarati"
+msgstr "Gudžarátska"
+
+msgid "Hungarian"
+msgstr "Maďarské"
+
+msgid "Hungarian (QWERTY)"
+msgstr "Maďarské (QWERTY)"
+
+msgid "Hungarian (no dead keys)"
+msgstr "Maďarské (bez mŕtvych kláves)"
+
+msgid "Hungarian (standard)"
+msgstr "Maďarské (štandard)"
+
+msgid "Icelandic"
+msgstr "Islandské"
+
+msgid "Icelandic (Macintosh)"
+msgstr "Islandské (Macintosh)"
+
+msgid "Icelandic (Macintosh, legacy)"
+msgstr "Islandské (Macintosh, zdedené)"
+
+msgid "Igbo"
+msgstr "igbo"
+
+msgid "Inuktitut"
+msgstr "inuktitut"
+
+msgid "Irish"
+msgstr "Írske"
+
+msgid "Italian"
+msgstr "Talianske"
+
+msgid "Japanese"
+msgstr "Japonské"
+
+msgid "Kannada"
+msgstr "Kannadské"
+
+msgid "Kashubian"
+msgstr "kašubčina"
+
+msgid "Lao"
+msgstr "Lao"
+
+msgid "Malayalam"
+msgstr "Malajalámske"
+
+msgid "Maori"
+msgstr "maorčina"
+
+msgid "Moldavian"
+msgstr "Moldavské"
+
+msgid "Northern Saami (Finland)"
+msgstr "Severný Saami (Fínsko)"
+
+msgid "Northern Saami (Sweden)"
+msgstr "Severný Saami (Švédsko)"
+
+msgid "Norwegian"
+msgstr "Nórske"
+
+msgid "Ogham"
+msgstr "Oghamské"
+
+msgid "Oriya"
+msgstr "uríjčina"
+
+msgid "Pashto"
+msgstr "paštčina"
+
+msgid "Polish"
+msgstr "Poľské"
+
+msgid "Portuguese"
+msgstr "Portugalské"
+
+msgid "Russian"
+msgstr "Ruské"
+
+msgid "Slovak"
+msgstr "Slovenské"
+
+msgid "Slovak (QWERTY)"
+msgstr "Slovenské (QWERTY)"
+
+msgid "Spanish"
+msgstr "Španielske"
+
+msgid "Swedish"
+msgstr "Švédske"
+
+msgid "Syriac"
+msgstr "Syrské"
+
+msgid "Tatar"
+msgstr "tatárčina"
+
+msgid "Telugu"
+msgstr "Telugské"
+
+msgid "Turkish"
+msgstr "Turecké"
+
+msgid "Turkish (F)"
+msgstr "Turecké (F)"
+
+msgid "Udmurt"
+msgstr "udmurtčina"
+
+msgid "Yoruba"
+msgstr "jorubčina"
+
