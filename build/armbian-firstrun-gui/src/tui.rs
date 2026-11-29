@@ -33,7 +33,7 @@ struct Palette {
 
 /// The Linux console has 16 colors: the wizard sets them to the colors of the design
 /// while it runs (escape sequence ESC ] P), and the console palette comes back at the end.
-const CONSOLE_PALETTE: [(char, &str); 6] = [('1', "ff8f6b"), ('2', "7fbf7f"), ('3', "f28a2e"), ('7', "d0d0d0"), ('8', "8a8a8a"), ('F', "f0f0f0")];
+const CONSOLE_PALETTE: [(char, &str); 6] = [('1', "ff8f6b"), ('2', "8fd18f"), ('3', "f28a2e"), ('7', "e4e4e4"), ('8', "a8a8a8"), ('F', "ffffff")];
 
 /// The best colors that the terminal shows: truecolor, 256 colors, else the 16 colors.
 fn palette(linux_console: bool) -> Palette {
@@ -41,11 +41,11 @@ fn palette(linux_console: bool) -> Palette {
     let colorterm = std::env::var("COLORTERM").unwrap_or_default();
     if !linux_console && (colorterm == "truecolor" || colorterm == "24bit") {
         let rgb = |c: u32| Color::Rgb((c >> 16) as u8, (c >> 8) as u8, c as u8);
-        return Palette { text: rgb(0xd0d0d0), bright: rgb(0xf0f0f0), dim: rgb(0x8a8a8a), accent: rgb(0xf28a2e), ok: rgb(0x7fbf7f), err: rgb(0xff8f6b) };
+        return Palette { text: rgb(0xe4e4e4), bright: rgb(0xffffff), dim: rgb(0xa8a8a8), accent: rgb(0xf28a2e), ok: rgb(0x8fd18f), err: rgb(0xff8f6b) };
     }
     if !linux_console && term.contains("256color") {
         let i = Color::Indexed;
-        return Palette { text: i(252), bright: i(255), dim: i(245), accent: i(208), ok: i(108), err: i(209) };
+        return Palette { text: i(254), bright: i(231), dim: i(248), accent: i(208), ok: i(114), err: i(209) };
     }
     if linux_console {
         for (n, rgb) in CONSOLE_PALETTE {
@@ -335,6 +335,12 @@ pub fn run(preset: &BTreeMap<String, String>, preset_path: &str, firstlogin: &st
         }
     };
     ratatui::restore();
+    // The Linux console keeps the screen from before the wizard (boot messages), and
+    // getty does not clear it (--noclear): the next login prompt starts on a clean screen.
+    if console {
+        print!("\x1b[H\x1b[2J");
+        let _ = std::io::Write::flush(&mut std::io::stdout());
+    }
     code
 }
 
@@ -369,22 +375,26 @@ fn setfont(args: &[&str]) -> bool {
     Command::new("setfont").args(args).stdin(Stdio::inherit()).stdout(Stdio::null()).stderr(Stdio::null()).status().is_ok_and(|s| s.success())
 }
 
-/// A Linux console on a large screen: a larger font, for about 100 to 120 columns.
+/// A Linux console on a large screen: a larger font, for about 90 to 110 columns.
 /// Fonts of console-setup (Terminus). Returns the font without its character set, for
-/// example "TerminusBold24x12". None: the font did not change.
+/// example "TerminusBold24x12". None: no larger font for this screen.
 fn bigger_font() -> Option<&'static str> {
     let size = std::fs::read_to_string("/sys/class/graphics/fb0/virtual_size").unwrap_or_default();
     let Some((w, h)) = size.trim().split_once(',').and_then(|(w, h)| Some((w.parse::<u32>().ok()?, h.parse::<u32>().ok()?))) else { return None };
     const FONTS: [(u32, u32, &str); 5] =
         [(16, 32, "TerminusBold32x16"), (14, 28, "TerminusBold28x14"), (12, 24, "TerminusBold24x12"), (11, 22, "TerminusBold22x11"), (10, 20, "TerminusBold20x10")];
-    let Some(&(_, _, name)) = FONTS.iter().find(|(fw, fh, _)| w / fw >= 100 && h / fh >= 30) else { return None };
+    let Some(&(_, _, name)) = FONTS.iter().find(|(fw, fh, _)| w / fw >= 90 && h / fh >= 28) else { return None };
     // Lat15 has 256 characters: the console keeps its 16 colors. Uni2 has 512: 8 colors.
     let file = ["Lat15", "Uni2"].iter().map(|set| format!("/usr/share/consolefonts/{set}-{name}.psf.gz")).find(|f| std::path::Path::new(f).exists());
-    // Only a font that can be put back changes.
-    match file {
-        Some(file) if setfont(&["-O", SAVED_FONT]) && setfont(&[&file]) => Some(name),
-        _ => None,
-    }
+    // Save the font for the end. Some consoles cannot read it back (KDFONTOP: ENOSYS):
+    // the end then loads the font of console-setup.
+    let file = file?;
+    let _ = std::fs::remove_file(SAVED_FONT);
+    setfont(&["-O", SAVED_FONT]);
+    // With deferred takeover, fbcon owns the console only after the first text: the font
+    // may fail now. The main loop loads it again until the console has its columns.
+    setfont(&[&file]);
+    Some(name)
 }
 
 /// The console character set for a language. Lat15 keeps 16 colors (256 characters).
@@ -398,9 +408,12 @@ fn charset(lang: &str) -> Option<&'static str> {
     }
 }
 
-/// The console font from before the wizard.
+/// The console font from before the wizard, else the one of console-setup.
 fn restore_font() {
-    setfont(&[SAVED_FONT]);
+    let saved = std::fs::metadata(SAVED_FONT).is_ok_and(|m| m.len() > 0) && setfont(&[SAVED_FONT]);
+    if !saved {
+        let _ = Command::new("setupcon").args(["-f", "--force"]).stdin(Stdio::inherit()).stdout(Stdio::null()).stderr(Stdio::null()).status();
+    }
     let _ = std::fs::remove_file(SAVED_FONT);
 }
 
@@ -476,7 +489,9 @@ impl App {
         self.w.relabel_keyboards();
         if let (true, Some(font), Some(set)) = (self.console, font, set) {
             let file = format!("/usr/share/consolefonts/{set}-{font}.psf.gz");
-            if std::path::Path::new(&file).exists() && setfont(&[&file]) {
+            if std::path::Path::new(&file).exists() {
+                // It can fail before fbcon owns the console: the main loop tries again.
+                setfont(&[&file]);
                 // "TerminusBold24x12": 12 pixels wide.
                 let fw: u16 = font.rsplit('x').next().and_then(|n| n.parse().ok()).unwrap_or(8);
                 let w: u16 = std::fs::read_to_string("/sys/class/graphics/fb0/virtual_size")
@@ -799,7 +814,8 @@ impl App {
         match k.code {
             KeyCode::Up => self.setting = self.setting.saturating_sub(1),
             KeyCode::Down => self.setting = (self.setting + 1).min(rows.len() - 1),
-            KeyCode::Esc | KeyCode::Tab => self.goto(self.back),
+            // Back to the screen that opened Customize (a list on the way sets `back`).
+            KeyCode::Esc | KeyCode::Tab => self.goto(self.from),
             KeyCode::Enter => match rows[self.setting.min(rows.len() - 1)] {
                 Setting::Shell => {
                     if self.w.has_zsh {
