@@ -330,234 +330,234 @@ msgstr "Skontrolujte sieť, alebo odstráňte @ pre miestny účet."
 msgid "Cannot save the answers: {}"
 msgstr "Odpovede sa nedajú uložiť: {}"
 
-#: src/main.rs:296 src/tui.rs:536
+#: src/main.rs:296 src/tui.rs:623
 msgid "Searching for networks…"
 msgstr "Hľadanie sietí…"
 
-#: src/main.rs:323 src/tui.rs:561
+#: src/main.rs:323 src/tui.rs:648
 msgid "No networks found."
 msgstr "Nenašli sa žiadne siete."
 
-#: src/main.rs:780 src/tui.rs:951
+#: src/main.rs:780 src/tui.rs:1039
 msgid "Enter the password of the network."
 msgstr "Zadajte heslo siete."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:785 src/tui.rs:956 src/tui.rs:1119
+#: src/main.rs:785 src/tui.rs:1044 src/tui.rs:1208
 msgid "Connecting to {}…"
 msgstr "Pripájanie k {}…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:863 src/tui.rs:999
+#: src/main.rs:863 src/tui.rs:1087
 msgid "Dry run. Written to {}:"
 msgstr "Skúšobný beh. Zapísané do {}:"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:864 src/main.rs:868 src/tui.rs:1002 src/tui.rs:1010 src/wifi.rs:320 src/wifi.rs:338
+#: src/main.rs:864 src/main.rs:868 src/tui.rs:1090 src/tui.rs:1098 src/wifi.rs:320 src/wifi.rs:338
 msgid "Cannot write {}: {}"
 msgstr "Nedá sa zapísať {}: {}"
 
-#: src/main.rs:957 src/tui.rs:1241
+#: src/main.rs:957 src/tui.rs:1330
 msgid "Checking the network…"
 msgstr "Kontrola siete…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1438
+#: src/tui.rs:1538
 msgid "{n} key from {} · user {}"
 msgid_plural "{n} keys from {} · user {}"
 msgstr[0] "{n} kľúč z {} · používateľ {}"
 msgstr[1] "{n} kľúče z {} · používateľ {}"
 msgstr[2] "{n} kľúčov z {} · používateľ {}"
 
-#: src/tui.rs:761 src/wizard.rs:850
+#: src/tui.rs:848 src/wizard.rs:850
 msgid "Enter a password."
 msgstr "Zadajte heslo."
 
-#: src/tui.rs:784 src/tui.rs:1088
+#: src/tui.rs:871 src/tui.rs:1177
 msgid "the passwords do not match"
 msgstr "heslá sa nezhodujú"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:981
+#: src/tui.rs:1069
 msgid "Cannot load the keyboard layout {}. The keyboard stays as it is."
 msgstr "Rozloženie klávesnice {} sa nedá načítať. Klávesnica zostane bez zmeny."
 
-#: src/tui.rs:1126 src/wizard.rs:391
+#: src/tui.rs:1215 src/wizard.rs:391
 msgid "Setting the language"
 msgstr "Nastavenie jazyka"
 
-#: src/tui.rs:1165 src/tui.rs:1167 src/tui.rs:1173
+#: src/tui.rs:1254 src/tui.rs:1256 src/tui.rs:1262
 msgid "next"
 msgstr "ďalej"
 
-#: src/tui.rs:1165 src/tui.rs:1173 src/tui.rs:1174 src/tui.rs:1175 src/tui.rs:1176 src/tui.rs:1177 src/tui.rs:1185
+#: src/tui.rs:1254 src/tui.rs:1262 src/tui.rs:1263 src/tui.rs:1264 src/tui.rs:1265 src/tui.rs:1266 src/tui.rs:1274
 msgid "back"
 msgstr "späť"
 
-#: src/tui.rs:1165
+#: src/tui.rs:1254
 msgid "quit"
 msgstr "koniec"
 
-#: src/tui.rs:1167
+#: src/tui.rs:1256
 msgid "customize"
 msgstr "prispôsobiť"
 
-#: src/tui.rs:1174 src/tui.rs:1188
+#: src/tui.rs:1263 src/tui.rs:1277
 msgid "finish"
 msgstr "dokončiť"
 
-#: src/tui.rs:1175 src/tui.rs:1176 src/tui.rs:1179
+#: src/tui.rs:1264 src/tui.rs:1265 src/tui.rs:1268
 msgid "choose"
 msgstr "vybrať"
 
-#: src/tui.rs:1175
+#: src/tui.rs:1264
 msgid "change"
 msgstr "zmeniť"
 
-#: src/tui.rs:1176
+#: src/tui.rs:1265
 msgid "select"
 msgstr "zvoliť"
 
-#: src/tui.rs:1177
+#: src/tui.rs:1266
 msgid "save"
 msgstr "uložiť"
 
-#: src/tui.rs:1180 src/tui.rs:1185
+#: src/tui.rs:1269 src/tui.rs:1274
 msgid "connect"
 msgstr "pripojiť"
 
-#: src/tui.rs:1181
+#: src/tui.rs:1270
 msgid "scan"
 msgstr "hľadať"
 
-#: src/tui.rs:1182 src/tui.rs:1319 src/tui.rs:1467
+#: src/tui.rs:1271 src/tui.rs:1417 src/tui.rs:1567
 msgid "keyboard"
 msgstr "klávesnica"
 
-#: src/tui.rs:1183
+#: src/tui.rs:1272
 msgid "skip"
 msgstr "preskočiť"
 
-#: src/tui.rs:1186
+#: src/tui.rs:1275
 msgid "text setup"
 msgstr "textové nastavenie"
 
-#: src/tui.rs:1187
+#: src/tui.rs:1276
 msgid "login"
 msgstr "prihlásenie"
 
-#: src/tui.rs:1245
+#: src/tui.rs:1342
 msgid "Welcome to Armbian."
 msgstr "Vitajte v Armbiane."
 
-#: src/tui.rs:1248
+#: src/tui.rs:1346
 msgid "@name"
 msgstr "@meno"
 
-#: src/tui.rs:1249
+#: src/tui.rs:1347
 msgid "Create a new account – or type @name and I look up your GitHub."
 msgstr "Vytvor nový účet – alebo napíš @meno a vyhľadám tvoj GitHub."
 
-#: src/tui.rs:1262
+#: src/tui.rs:1360
 msgid "username"
 msgstr "meno používateľa"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1269 src/tui.rs:1374
+#: src/tui.rs:1367 src/tui.rs:1474
 msgid "password for {}"
 msgstr "heslo pre {}"
 
-#: src/tui.rs:1272
+#: src/tui.rs:1370
 msgid "also for root"
 msgstr "platí aj pre root"
 
-#: src/tui.rs:1276
+#: src/tui.rs:1374
 msgid "repeat the password"
 msgstr "zopakuj heslo"
 
-#: src/tui.rs:1308 src/tui.rs:1468
+#: src/tui.rs:1406 src/tui.rs:1568
 msgid "name"
 msgstr "celé meno"
 
-#: src/tui.rs:1309 src/tui.rs:1469
+#: src/tui.rs:1407 src/tui.rs:1569
 msgid "local username"
 msgstr "miestne používateľské meno"
 
-#: src/tui.rs:1319 src/tui.rs:1466
+#: src/tui.rs:1417 src/tui.rs:1566
 msgid "time zone"
 msgstr "časové pásmo"
 
-#: src/tui.rs:1319 src/tui.rs:1465
+#: src/tui.rs:1417 src/tui.rs:1565
 msgid "language"
 msgstr "jazyk"
 
-#: src/tui.rs:1331
+#: src/tui.rs:1429
 msgid "Nothing found."
 msgstr "Nič sa nenašlo."
 
-#: src/tui.rs:1349
+#: src/tui.rs:1447
 msgid "Wi-Fi network"
 msgstr "sieť Wi-Fi"
 
-#: src/tui.rs:1360
+#: src/tui.rs:1459 src/tui.rs:1460
 msgid "open"
 msgstr "otvorená"
 
-#: src/tui.rs:1384
+#: src/tui.rs:1484
 msgid "Setup failed"
 msgstr "Nastavenie zlyhalo"
 
-#: src/tui.rs:1391
+#: src/tui.rs:1491
 msgid "setting up…"
 msgstr "nastavujem…"
 
-#: src/tui.rs:1407
+#: src/tui.rs:1507
 msgid "ready"
 msgstr "pripravené"
 
-#: src/tui.rs:1420
+#: src/tui.rs:1520
 msgid "Dry run: nothing changed."
 msgstr "Skúšobný beh: nič sa nezmenilo."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1440
+#: src/tui.rs:1540
 msgid "found on {} · user {}"
 msgstr "nájdený na {} · používateľ {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1451
+#: src/tui.rs:1551
 msgid "enter looks up the account on {}"
 msgstr "enter vyhľadá účet na {}"
 
-#: src/tui.rs:1456
+#: src/tui.rs:1556
 msgid "only lowercase letters, digits, - and _"
 msgstr "len malé písmená, číslice, - a _"
 
-#: src/tui.rs:1459
-msgid "e.g. igor · @igor"
-msgstr "napr. igor · @igor"
+#: src/tui.rs:1559
+msgid "e.g. linus · @torvalds"
+msgstr "napr. linus · @torvalds"
 
-#: src/tui.rs:1464
+#: src/tui.rs:1564
 msgid "shell"
 msgstr "shell"
 
-#: src/tui.rs:1470
+#: src/tui.rs:1570
 msgid "SSH keys"
 msgstr "kľúče SSH"
 
-#: src/tui.rs:1471
+#: src/tui.rs:1571
 msgid "dotfiles"
 msgstr "dotfiles"
 
-#: src/tui.rs:1477
+#: src/tui.rs:1577
 msgid "yes"
 msgstr "áno"
 
-#: src/tui.rs:1477
+#: src/tui.rs:1577
 msgid "no"
 msgstr "nie"
 
-#: src/tui.rs:1495
+#: src/tui.rs:1595
 msgid "The terminal is too small: 60x16 or more."
 msgstr "Terminál je príliš malý: treba 60x16 alebo viac."
 

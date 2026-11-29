@@ -29,11 +29,16 @@ struct Palette {
     accent: Color,
     ok: Color,
     err: Color,
+    /// The logo: Armbian orange.
+    logo: Color,
+    /// The header and the footer: quieter than dim.
+    faint: Color,
 }
 
 /// The Linux console has 16 colors: the wizard sets them to the colors of the design
 /// while it runs (escape sequence ESC ] P), and the console palette comes back at the end.
-const CONSOLE_PALETTE: [(char, &str); 6] = [('1', "ff8f6b"), ('2', "8fd18f"), ('3', "f28a2e"), ('7', "e4e4e4"), ('8', "a8a8a8"), ('F', "ffffff")];
+const CONSOLE_PALETTE: [(char, &str); 8] =
+    [('1', "ff8f6b"), ('2', "8fd18f"), ('3', "f28a2e"), ('5', "f26522"), ('6', "6c6c6c"), ('7', "e4e4e4"), ('8', "a8a8a8"), ('F', "ffffff")];
 
 /// The best colors that the terminal shows: truecolor, 256 colors, else the 16 colors.
 fn palette(linux_console: bool) -> Palette {
@@ -41,11 +46,11 @@ fn palette(linux_console: bool) -> Palette {
     let colorterm = std::env::var("COLORTERM").unwrap_or_default();
     if !linux_console && (colorterm == "truecolor" || colorterm == "24bit") {
         let rgb = |c: u32| Color::Rgb((c >> 16) as u8, (c >> 8) as u8, c as u8);
-        return Palette { text: rgb(0xe4e4e4), bright: rgb(0xffffff), dim: rgb(0xa8a8a8), accent: rgb(0xf28a2e), ok: rgb(0x8fd18f), err: rgb(0xff8f6b) };
+        return Palette { text: rgb(0xe4e4e4), bright: rgb(0xffffff), dim: rgb(0xa8a8a8), accent: rgb(0xf28a2e), ok: rgb(0x8fd18f), err: rgb(0xff8f6b), logo: rgb(0xf26522), faint: rgb(0x6c6c6c) };
     }
     if !linux_console && term.contains("256color") {
         let i = Color::Indexed;
-        return Palette { text: i(254), bright: i(231), dim: i(248), accent: i(208), ok: i(114), err: i(209) };
+        return Palette { text: i(254), bright: i(231), dim: i(248), accent: i(208), ok: i(114), err: i(209), logo: i(202), faint: i(242) };
     }
     if linux_console {
         for (n, rgb) in CONSOLE_PALETTE {
@@ -53,7 +58,7 @@ fn palette(linux_console: bool) -> Palette {
         }
         let _ = std::io::Write::flush(&mut std::io::stdout());
     }
-    Palette { text: Color::Gray, bright: Color::White, dim: Color::DarkGray, accent: Color::Yellow, ok: Color::Green, err: Color::Red }
+    Palette { text: Color::Gray, bright: Color::White, dim: Color::DarkGray, accent: Color::Yellow, ok: Color::Green, err: Color::Red, logo: Color::Magenta, faint: Color::Cyan }
 }
 
 /// Symbols, in one place. The Terminus console fonts have all of them but the check mark.
@@ -66,11 +71,29 @@ struct Glyphs {
     more: &'static str,
     updown: &'static str,
     line: &'static str,
+    logo: &'static [&'static str],
 }
 
-const UNICODE: Glyphs = Glyphs { prompt: "›", bullet: "●", check: "✓", dot: "·", dash: "–", more: "…", updown: "↑↓", line: "─" };
+/// ARMBIAN in large letters. The console fonts have no half blocks: the wizard adds them
+/// to its copy of the font (font_with_half_blocks).
+const LOGO: [&str; 5] = [
+    "    ███      ███████▄   ███▄   ▄███  ███████▄   ██      ███      ███▄   ██",
+    "   ██▀██     ██     ██  ██▀██▄██▀██  ██    ▄█▀  ██     ██▀██     ██▀██  ██",
+    "  ██▀ ▀██    ███████▀   ██  ▀█▀  ██  ███████▄   ██    ██▀ ▀██    ██  ██ ██",
+    " ██▀▄▄▄▀██   ██   ▀█▄   ██       ██  ██     ██  ██   ██▀▄▄▄▀██   ██   ▀███",
+    "██▀  ▀  ▀██  ██     ██  ██       ██  ███████▀   ██  ██▀  ▀  ▀██  ██     ██",
+];
+const LOGO_ASCII: [&str; 5] = [
+    "    _    ____  __  __ ____ ___    _    _   _ ",
+    "   / \\  |  _ \\|  \\/  | __ )_ _|  / \\  | \\ | |",
+    "  / _ \\ | |_) | |\\/| |  _ \\| |  / _ \\ |  \\| |",
+    " / ___ \\|  _ <| |  | | |_) | | / ___ \\| |\\  |",
+    "/_/   \\_\\_| \\_\\_|  |_|____/___/_/   \\_\\_| \\_|",
+];
+
+const UNICODE: Glyphs = Glyphs { prompt: "›", bullet: "●", check: "✓", dot: "·", dash: "–", more: "…", updown: "↑↓", line: "─", logo: &LOGO };
 const CONSOLE: Glyphs = Glyphs { check: "+", ..UNICODE };
-const ASCII: Glyphs = Glyphs { prompt: ">", bullet: "*", check: "+", dot: "|", dash: "-", more: "...", updown: "up/down", line: "-" };
+const ASCII: Glyphs = Glyphs { prompt: ">", bullet: "*", check: "+", dot: "|", dash: "-", more: "...", updown: "up/down", line: "-", logo: &LOGO_ASCII };
 
 fn glyphs() -> &'static Glyphs {
     let term = std::env::var("TERM").unwrap_or_default();
@@ -147,7 +170,6 @@ struct App {
     from: Screen,
     /// The red hint of the screen. Empty: the normal hint.
     error: String,
-    product: String,
     hostname: String,
     pal: Palette,
     g: &'static Glyphs,
@@ -195,7 +217,7 @@ struct App {
 
 /// Run the wizard in the terminal. Returns the exit code: 0 the setup is complete,
 /// 1 the text prompts of armbian-firstlogin ask instead.
-pub fn run(preset: &BTreeMap<String, String>, preset_path: &str, firstlogin: &str, title: Option<String>, dry_run: bool, demo: bool) -> i32 {
+pub fn run(preset: &BTreeMap<String, String>, preset_path: &str, firstlogin: &str, _title: Option<String>, dry_run: bool, demo: bool) -> i32 {
     if !std::io::IsTerminal::is_terminal(&std::io::stdin()) || !std::io::IsTerminal::is_terminal(&std::io::stdout()) {
         eprintln!("armbian-firstrun-gui --text needs a terminal");
         return 1;
@@ -214,7 +236,6 @@ pub fn run(preset: &BTreeMap<String, String>, preset_path: &str, firstlogin: &st
         back: Screen::User,
         from: Screen::User,
         error: String::new(),
-        product: title.unwrap_or_else(|| "armbian".into()).to_lowercase(),
         hostname: std::fs::read_to_string("/etc/hostname").map(|h| h.trim().to_string()).unwrap_or_default(),
         pal: palette(linux),
         g: glyphs(),
@@ -375,7 +396,7 @@ fn setfont(args: &[&str]) -> bool {
     Command::new("setfont").args(args).stdin(Stdio::inherit()).stdout(Stdio::null()).stderr(Stdio::null()).status().is_ok_and(|s| s.success())
 }
 
-/// A Linux console on a large screen: a larger font, for about 90 to 110 columns.
+/// A Linux console on a large screen: a larger font, for about 110 to 130 columns.
 /// Fonts of console-setup (Terminus). Returns the font without its character set, for
 /// example "TerminusBold24x12". None: no larger font for this screen.
 fn bigger_font() -> Option<&'static str> {
@@ -383,18 +404,68 @@ fn bigger_font() -> Option<&'static str> {
     let Some((w, h)) = size.trim().split_once(',').and_then(|(w, h)| Some((w.parse::<u32>().ok()?, h.parse::<u32>().ok()?))) else { return None };
     const FONTS: [(u32, u32, &str); 5] =
         [(16, 32, "TerminusBold32x16"), (14, 28, "TerminusBold28x14"), (12, 24, "TerminusBold24x12"), (11, 22, "TerminusBold22x11"), (10, 20, "TerminusBold20x10")];
-    let Some(&(_, _, name)) = FONTS.iter().find(|(fw, fh, _)| w / fw >= 90 && h / fh >= 28) else { return None };
+    let Some(&(_, _, name)) = FONTS.iter().find(|(fw, fh, _)| w / fw >= 110 && h / fh >= 30) else { return None };
     // Lat15 has 256 characters: the console keeps its 16 colors. Uni2 has 512: 8 colors.
     let file = ["Lat15", "Uni2"].iter().map(|set| format!("/usr/share/consolefonts/{set}-{name}.psf.gz")).find(|f| std::path::Path::new(f).exists());
     // Save the font for the end. Some consoles cannot read it back (KDFONTOP: ENOSYS):
     // the end then loads the font of console-setup.
     let file = file?;
+    let file = font_with_half_blocks(&file).unwrap_or(file);
     let _ = std::fs::remove_file(SAVED_FONT);
     setfont(&["-O", SAVED_FONT]);
     // With deferred takeover, fbcon owns the console only after the first text: the font
     // may fail now. The main loop loads it again until the console has its columns.
     setfont(&[&file]);
     Some(name)
+}
+
+/// A copy of a PSF2 console font in /run with the half blocks ▀ and ▄ of the logo, in
+/// place of two box-drawing glyphs that the wizard does not use. None: the font as it is.
+fn font_with_half_blocks(file: &str) -> Option<String> {
+    let mut d = Command::new("gzip").args(["-dc", file]).output().ok()?.stdout;
+    if d.len() < 32 || d[..4] != [0x72, 0xb5, 0x4a, 0x86] {
+        return None;
+    }
+    let u = |d: &[u8], i: usize| u32::from_le_bytes([d[i], d[i + 1], d[i + 2], d[i + 3]]) as usize;
+    let (hs, flags, n, cs, h, w) = (u(&d, 8), u(&d, 12), u(&d, 16), u(&d, 20), u(&d, 24), u(&d, 28));
+    if flags & 1 == 0 || d.len() < hs + n * cs {
+        return None;
+    }
+    // The unicode table: per glyph, its characters (UTF-8), then 0xFE and sequences, then 0xFF.
+    let table = d.split_off(hs + n * cs);
+    let mut entries: Vec<Vec<u8>> = table.split(|&b| b == 0xFF).map(|e| e.to_vec()).collect();
+    entries.truncate(n);
+    if entries.len() < n {
+        return None;
+    }
+    let chars = |e: &[u8]| -> Vec<char> { String::from_utf8_lossy(e.split(|&b| b == 0xFE).next().unwrap_or(&[])).chars().collect() };
+    // One glyph often stands for many box-drawing characters (┼ and ╬ share one): two
+    // different glyphs.
+    let mut free: Vec<usize> = ['╬', '╩', '╦', '╪', '╫', '╧', '╨', '╤', '╥'].iter().filter_map(|c| entries.iter().position(|e| chars(e).contains(c))).collect();
+    free.dedup();
+    free.sort_unstable();
+    free.dedup();
+    let (top, bottom) = (*free.first()?, *free.get(1)?);
+    let row = w.div_ceil(8);
+    let full: Vec<u8> = (0..row).map(|i| if (i + 1) * 8 <= w { 0xFF } else { 0xFFu8 << (8 - (w - i * 8)) }).collect();
+    let empty = vec![0; row];
+    for (glyph, upper) in [(top, true), (bottom, false)] {
+        let g = &mut d[hs + glyph * cs..hs + (glyph + 1) * cs];
+        for y in 0..h {
+            let on = if upper { y < h / 2 } else { y >= h / 2 };
+            g[y * row..(y + 1) * row].copy_from_slice(if on { &full } else { &empty });
+        }
+    }
+    entries[top] = "▀".as_bytes().to_vec();
+    entries[bottom] = "▄".as_bytes().to_vec();
+    for e in entries {
+        d.extend_from_slice(&e);
+        d.push(0xFF);
+    }
+    let name = std::path::Path::new(file).file_name()?.to_string_lossy().trim_end_matches(".gz").to_string();
+    let out = format!("/run/armbian-firstrun-gui-{name}");
+    std::fs::write(&out, d).ok()?;
+    Some(out)
 }
 
 /// The console character set for a language. Lat15 keeps 16 colors (256 characters).
@@ -490,6 +561,7 @@ impl App {
         if let (true, Some(font), Some(set)) = (self.console, font, set) {
             let file = format!("/usr/share/consolefonts/{set}-{font}.psf.gz");
             if std::path::Path::new(&file).exists() {
+                let file = font_with_half_blocks(&file).unwrap_or(file);
                 // It can fail before fbcon owns the console: the main loop tries again.
                 setfont(&[&file]);
                 // "TerminusBold24x12": 12 pixels wide.
@@ -1210,8 +1282,8 @@ impl App {
             if i > 0 {
                 out.push(Span::raw("   "));
             }
-            out.push(Span::styled(key, self.st(self.pal.text)));
-            out.push(Span::styled(format!(" {action}"), self.st(self.pal.dim)));
+            out.push(Span::styled(key, self.st(self.pal.dim)));
+            out.push(Span::styled(format!(" {action}"), self.st(self.pal.faint)));
         }
         out
     }
@@ -1259,7 +1331,16 @@ impl App {
                 }
             }
             Screen::User => {
-                b.extend(self.para(&tr("Welcome to Armbian."), p.bright, max).into_iter().map(Some));
+                // The logo where it fits, else the welcome line.
+                let logo_w = self.g.logo.iter().map(|l| l.width()).max().unwrap_or(0);
+                if logo_w <= max {
+                    for l in self.g.logo {
+                        b.push(Some(vec![Span::styled(format!("{l:<logo_w$}"), self.st(p.logo))]));
+                    }
+                    b.push(None);
+                } else {
+                    b.extend(self.para(&tr("Welcome to Armbian."), p.bright, max).into_iter().map(Some));
+                }
                 b.push(None);
                 // The direction: dim, with "@name" in normal text.
                 let token = tr("@name");
@@ -1475,7 +1556,7 @@ impl App {
             let text = if wizard::user_exists(&self.w.form.username) { self.w.account_error.clone() } else { tr("only lowercase letters, digits, - and _") };
             return (text, p.err);
         }
-        (tr("e.g. igor · @igor").replace('·', self.g.dot), p.dim)
+        (tr("e.g. linus · @torvalds").replace('·', self.g.dot), p.dim)
     }
 
     fn setting_label(&self, s: Setting) -> String {
@@ -1521,12 +1602,11 @@ impl App {
                 f.render_widget(Paragraph::new(Line::from(spans)), Rect { x, y, width: width.min(area.width - x), height: 1 });
             }
         };
-        // Header: the product, the step (or a green check mark when done).
-        line(1, side, vec![Span::styled(self.product.clone(), self.st(p.dim))], f);
+        // Header: the step (or a green check mark when done).
         let step = if self.screen == Screen::Done {
             Some(Span::styled(self.g.check.to_string(), self.st(p.ok)))
         } else {
-            self.step().map(|s| Span::styled(s, self.st(p.dim)))
+            self.step().map(|s| Span::styled(s, self.st(p.faint)))
         };
         if let Some(s) = step {
             let sw = s.content.width() as u16;
@@ -1540,14 +1620,14 @@ impl App {
         if show_defaults {
             let d = self.defaults();
             if d.width() as u16 + kw + 2 * side + 3 <= area.width {
-                line(fy, side, vec![Span::styled(d, self.st(p.dim))], f);
+                line(fy, side, vec![Span::styled(d, self.st(p.faint))], f);
             }
         }
         if kw > 0 {
             line(fy, area.width.saturating_sub(side + kw), keys, f);
         }
         // The middle: centered both ways between the header and the footer.
-        let max = w.saturating_sub(2 * side as usize + 4);
+        let max = w.saturating_sub(2 * side as usize);
         let block = self.block(max);
         let room = h.saturating_sub(6);
         let shown: Vec<_> = block.into_iter().take(room).collect();
