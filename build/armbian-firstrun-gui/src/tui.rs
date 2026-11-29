@@ -249,9 +249,15 @@ pub fn run(preset: &BTreeMap<String, String>, preset_path: &str, firstlogin: &st
     app.w.start_check(false);
 
     // Kernel messages on the console would scroll the screen: only emergencies show.
-    let printk = std::fs::read_to_string("/proc/sys/kernel/printk").ok();
+    let _restore = Restore {
+        printk: std::fs::read_to_string("/proc/sys/kernel/printk").ok(),
+        palette: box_bg_palette(console),
+        font: font.is_some(),
+    };
     let _ = std::fs::write("/proc/sys/kernel/printk", "1");
-    let mut term = ratatui::init();
+    let Ok(mut term) = ratatui::try_init() else {
+        return 1;
+    };
     let mut page = app.page;
     let mut locale = String::new();
     let mut last_ip = Instant::now();
@@ -270,13 +276,13 @@ pub fn run(preset: &BTreeMap<String, String>, preset_path: &str, firstlogin: &st
             let _ = term.clear();
         }
         if term.draw(|f| app.draw(f)).is_err() {
-            break 1;
+            break app.wait_for_setup();
         }
         if event::poll(Duration::from_millis(150)).unwrap_or(false) {
             match event::read() {
                 Ok(Event::Key(k)) if k.kind != KeyEventKind::Release => app.key(k),
                 Ok(_) => {}
-                Err(_) => break 1,
+                Err(_) => break app.wait_for_setup(),
             }
         }
         while let Ok(msg) = rx.try_recv() {
@@ -311,18 +317,31 @@ pub fn run(preset: &BTreeMap<String, String>, preset_path: &str, firstlogin: &st
         }
     };
     ratatui::restore();
-    if box_bg_palette(console) {
-        // The palette of the Linux console as before.
-        print!("\x1b]R");
-        let _ = std::io::Write::flush(&mut std::io::stdout());
-    }
-    if font.is_some() {
-        restore_font();
-    }
-    if let Some(level) = printk.as_deref().and_then(|p| p.split_whitespace().next()) {
-        let _ = std::fs::write("/proc/sys/kernel/printk", level);
-    }
     code
+}
+
+/// The console settings that the wizard changes, put back at its end: also after an
+/// error or a panic.
+struct Restore {
+    printk: Option<String>,
+    palette: bool,
+    font: bool,
+}
+
+impl Drop for Restore {
+    fn drop(&mut self) {
+        if self.palette {
+            // The palette of the Linux console as before.
+            print!("\x1b]R");
+            let _ = std::io::Write::flush(&mut std::io::stdout());
+        }
+        if self.font {
+            restore_font();
+        }
+        if let Some(level) = self.printk.as_deref().and_then(|p| p.split_whitespace().next()) {
+            let _ = std::fs::write("/proc/sys/kernel/printk", level);
+        }
+    }
 }
 
 /// The console font before the wizard. The wizard puts it back at the end.
@@ -645,8 +664,15 @@ impl App {
                 match r {
                     Ok(nets) => {
                         self.wifi_status = if nets.is_empty() { tr("No networks found.") } else { String::new() };
+                        // The selected network stays, with its password. Another one: no password.
+                        let ssid = self.net().map(|n| n.ssid.clone());
+                        let same = ssid.and_then(|s| nets.iter().position(|n| n.ssid == s));
                         self.w.wifi_nets = nets;
-                        self.wifi_sel = 0;
+                        self.wifi_sel = same.unwrap_or(0);
+                        if same.is_none() {
+                            self.wifi_password.clear();
+                            self.cursor[Field::WifiPassword as usize] = 0;
+                        }
                     }
                     Err(e) => {
                         self.wifi_status.clear();
@@ -657,7 +683,9 @@ impl App {
             Msg::Connected(Ok(())) => {
                 self.wifi_busy = false;
                 self.wifi_status.clear();
-                self.goto(PAGE_ACCOUNT);
+                if self.page == PAGE_WIFI {
+                    self.goto(PAGE_ACCOUNT);
+                }
                 if !self.w.dry_run {
                     // The location comes later and fills the values that the user did not change.
                     self.w.set_ip(wizard::ip_addresses());
@@ -680,6 +708,18 @@ impl App {
                 }
             }
         }
+    }
+
+    /// The terminal failed. A running setup must end first: its result is the exit code.
+    /// Before the setup: 1, the text prompts.
+    fn wait_for_setup(&mut self) -> i32 {
+        let Some(rx) = self.apply_rx.take() else { return 1 };
+        while let Ok(m) = rx.recv() {
+            if let ApplyMsg::End(r) = m {
+                return if r == Ok(true) { 0 } else { 1 };
+            }
+        }
+        1
     }
 
     fn apply_messages(&mut self) {
@@ -956,8 +996,9 @@ impl App {
                     }
                 }
                 // The Wi-Fi password is typed with this keyboard.
-                Item::Keyboard => self.open_pick(2, true),
-                Item::Skip => self.goto(PAGE_ACCOUNT),
+                // Not during Connect: its result decides the next page.
+                Item::Keyboard if !self.wifi_busy => self.open_pick(2, true),
+                Item::Skip if !self.wifi_busy => self.goto(PAGE_ACCOUNT),
                 _ => {}
             }
             return;
@@ -1050,8 +1091,12 @@ impl App {
                 self.w.active_kb = self.w.kb.value.clone();
                 return;
             }
+            // The file as before: a later setupcon must not load the layout that failed.
+            let _ = std::fs::write(path, &old);
         }
         self.error = fill(&tr("Cannot load the keyboard layout {}. The keyboard stays as it is."), &[&self.w.kb.label()]);
+        // The selection as the keyboard is.
+        self.w.kb.value = self.w.active_kb.clone();
     }
 
     fn apply(&mut self) {
@@ -1459,9 +1504,9 @@ impl App {
             Span::raw("  "),
             b(&tr("Scan"), Item::Scan, !self.wifi_busy),
             Span::raw("  "),
-            b(&tr("Keyboard"), Item::Keyboard, true),
+            b(&tr("Keyboard"), Item::Keyboard, !self.wifi_busy),
             Span::raw("  "),
-            b(&tr("Skip for now"), Item::Skip, true),
+            b(&tr("Skip for now"), Item::Skip, !self.wifi_busy),
         ]);
         let f = matches!(self.focused(), Some(Item::Connect | Item::Scan | Item::Keyboard | Item::Skip));
         rows.push(Row { line, focus: f, cursor: None });
