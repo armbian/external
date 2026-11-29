@@ -1,0 +1,24 @@
+name: cosmic-noble
+method: apt
+# COSMIC desktop from the Pop!_OS release archive. keys/pop-os.gpg:
+# 63C46DF0140D738961429F4E204DD8AEC33A7AFF.
+source:
+  url: http://apt.pop-os.org/release
+  suite: noble
+  components:
+  - main
+releases:
+- noble
+architectures:
+- arm64
+- amd64
+target: desktop
+install:
+- cosmic-session
+filter: Name (% cosmic-*) | Name (= xdg-desktop-portal-cosmic) | Name (= cutecosmic-qt6) | Name (= adw-gtk3) | Name (= appstream-data-pop) | Name (= pop-fonts) | Name (= pop-launcher) | Name (= pop-sound-theme)
+exclude:
+- cosmic-initial-setup*
+- cosmic-design-demo
+- cosmic-justfiles
+- cosmic-reader
+notes: 'Named one by one: the archive also carries Pop!_OS versions of Ubuntu base packages (fwupd, flatpak, ubuntu-minimal).'
