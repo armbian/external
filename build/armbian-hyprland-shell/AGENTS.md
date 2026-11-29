@@ -69,6 +69,7 @@ Change these. Nothing more.
 | Lock artwork | `themes/*/unlock.png` | Armbian wordmark, Armbian orange glow |
 | First-run notices | Omarchy texts | The same notices, Armbian name |
 | Logo in menu entries | glyph `U+E900` in font `omarchy` | font `armbian`, as the bar button |
+| fastfetch logo | `logo.txt` as `~/.config/omarchy/branding/about.txt` | Armbian penguin from the wallpaper, in block characters (32×18): `overlay/usr/share/omarchy/about.txt`. The screensaver keeps `logo.txt`. |
 | Links | Omarchy manual, release notes, Discord, `ping.omacom.io` | `docs.armbian.com`, `docs.armbian.com/releases/`, Armbian Discord, `network-test.debian.org`. Learn > Arch is removed. |
 | Fonts | Arch Nerd Font packages | `fonts-jetbrains-mono-nerd` package. Upstream `50-omarchy.conf` is active system-wide, as in upstream. |
 | Num Lock at start | on (`numlock_by_default = true`) | off: compact keyboards without a keypad (Raspberry Pi 400) map letter keys to a keypad. Maintainer decision. |
