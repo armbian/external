@@ -626,7 +626,12 @@ impl App {
     fn language(&mut self, font: Option<&str>) {
         let lang = crate::i18n::language_of(&self.w.locale.value).unwrap_or("");
         let set = charset(lang);
-        if self.english || (self.console && set.is_none()) {
+        // The console shows the language only with a font of its character set: without
+        // one (no font for the script, or the file is missing), English.
+        let size = font.unwrap_or("Fixed16");
+        let font_file = set.map(|set| format!("/usr/share/consolefonts/{set}-{size}.psf.gz"));
+        let no_font = self.console && !font_file.as_deref().is_some_and(|f| std::path::Path::new(f).exists());
+        if self.english || no_font {
             crate::i18n::set("");
         } else {
             crate::i18n::set(&self.w.locale.value);
@@ -642,9 +647,8 @@ impl App {
         }
         // The console font must show the language: without a larger font, the 8x16 font of
         // its character set.
-        let font = font.or(Some("Fixed16"));
-        if let (true, Some(font), Some(set)) = (self.console, font, set) {
-            let file = format!("/usr/share/consolefonts/{set}-{font}.psf.gz");
+        let font = Some(size);
+        if let (true, Some(font), Some(file)) = (self.console, font, font_file) {
             if std::path::Path::new(&file).exists() {
                 let file = font_with_half_blocks(&file).unwrap_or(file);
                 // It can fail before fbcon owns the console: the main loop tries again.
@@ -724,7 +728,9 @@ impl App {
                     Some(PAGE_ACCOUNT) if page == PAGE_WIFI && self.wifi_busy => {}
                     Some(PAGE_ACCOUNT) if page != PAGE_ACCOUNT => self.goto(Screen::User),
                     // The location came late on the account screens: the screen stays.
-                    Some(_) => self.keyboard_now(),
+                    Some(_) => {
+                        self.keyboard_now();
+                    }
                     None => {}
                 }
             }
@@ -1069,11 +1075,15 @@ impl App {
                 }
                 self.w.region_done(self.back == Screen::WifiList);
                 self.w.region_closed();
+                // A keyboard that the console cannot load: the list stays open, with the
+                // error. The selection is the active layout again; Esc keeps it.
+                if pick == 2 && !self.keyboard_now() {
+                    self.w.region_open();
+                    self.pick_sel = usize::try_from(self.w.list(2).current()).unwrap_or(0);
+                    return;
+                }
                 let back = self.back;
                 self.goto(back);
-                if pick == 2 {
-                    self.keyboard_now();
-                }
             }
             _ => {
                 if Self::type_into(&mut self.search, &k) {
@@ -1142,9 +1152,10 @@ impl App {
     /// The keyboard of the Linux console follows the choice now: the passwords use it.
     /// armbian-firstlogin writes the same file again. A serial line uses the keyboard
     /// of the other side.
-    fn keyboard_now(&mut self) {
+    /// False: the console cannot load the layout; the selection is the active one again.
+    fn keyboard_now(&mut self) -> bool {
         if !self.console || self.w.dry_run || !self.w.layout_changed() {
-            return;
+            return true;
         }
         let (layout, variant) = self.w.kb_parts();
         let path = "/etc/default/keyboard";
@@ -1155,7 +1166,7 @@ impl App {
             let ok = Command::new("setupcon").args(["-k", "--force"]).stdin(Stdio::inherit()).stdout(Stdio::null()).stderr(Stdio::null()).status();
             if ok.is_ok_and(|s| s.success()) {
                 self.w.active_kb = self.w.kb.value.clone();
-                return;
+                return true;
             }
             // The file as before: a later setupcon must not load the layout that failed.
             let _ = std::fs::write(path, &old);
@@ -1163,6 +1174,7 @@ impl App {
         self.error = fill(&tr("Cannot load the keyboard layout {}. The keyboard stays as it is."), &[&self.w.kb.label()]);
         // The selection as the keyboard is.
         self.w.kb.value = self.w.active_kb.clone();
+        false
     }
 
     fn apply(&mut self) {
@@ -1550,6 +1562,9 @@ impl App {
                         Span::styled(if sel { format!("{} ", self.g.prompt) } else { "  ".into() }, self.st(p.accent)),
                         Span::styled(format!("{text:<lw$}"), self.st(if sel { p.bright } else { p.text })),
                     ]));
+                }
+                if !self.error.is_empty() {
+                    self.hint_line(&self.error, p.err, max, &mut b);
                 }
             }
             Screen::WifiList => {
