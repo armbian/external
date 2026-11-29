@@ -322,281 +322,238 @@ msgid "Check the network, or remove the @ for a local account."
 msgstr "请检查网络，或删除 @ 以创建本地账户。"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:241
+#: src/main.rs:251
 msgid "Cannot save the answers: {}"
 msgstr "无法保存回答：{}"
 
-#: src/main.rs:286 src/tui.rs:627
+#: src/main.rs:296 src/tui.rs:536
 msgid "Searching for networks…"
 msgstr "正在搜索网络……"
 
-#: src/main.rs:313 src/tui.rs:647
+#: src/main.rs:323 src/tui.rs:561
 msgid "No networks found."
 msgstr "未找到网络。"
 
-#: src/main.rs:713 src/tui.rs:979
+#: src/main.rs:780 src/tui.rs:951
 msgid "Enter the password of the network."
 msgstr "请输入网络密码。"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:718 src/tui.rs:985
+#: src/main.rs:785 src/tui.rs:956 src/tui.rs:1119
 msgid "Connecting to {}…"
 msgstr "正在连接到 {}……"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:796 src/tui.rs:1070
+#: src/main.rs:863 src/tui.rs:999
 msgid "Dry run. Written to {}:"
 msgstr "试运行。已写入 {}："
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:797 src/main.rs:801 src/tui.rs:1073 src/tui.rs:1080 src/wifi.rs:320 src/wifi.rs:338
+#: src/main.rs:864 src/main.rs:868 src/tui.rs:1002 src/tui.rs:1010 src/wifi.rs:320 src/wifi.rs:338
 msgid "Cannot write {}: {}"
 msgstr "无法写入 {}：{}"
 
-#: src/main.rs:890 src/tui.rs:1237
+#: src/main.rs:957 src/tui.rs:1241
 msgid "Checking the network…"
 msgstr "正在检查网络……"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1390
-msgid "Import {n} SSH key from {}"
-msgid_plural "Import {n} SSH keys from {}"
-msgstr[0] "从 {} 导入 {n} 个 SSH 密钥"
+#: src/tui.rs:1438
+msgid "{n} key from {} · user {}"
+msgid_plural "{n} keys from {} · user {}"
+msgstr[0] "来自 {} 的 {n} 个密钥 · 用户 {}"
 
-#: src/tui.rs:896 src/wizard.rs:850
+#: src/tui.rs:761 src/wizard.rs:850
 msgid "Enter a password."
 msgstr "请输入密码。"
 
-#: src/tui.rs:911
-msgid "The passwords are not the same. Type the password again."
-msgstr "两次输入的密码不一致。请再次输入密码。"
+#: src/tui.rs:784 src/tui.rs:1088
+msgid "the passwords do not match"
+msgstr "两次输入的密码不一致"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1054
+#: src/tui.rs:981
 msgid "Cannot load the keyboard layout {}. The keyboard stays as it is."
 msgstr "无法加载键盘布局 {}。键盘保持不变。"
 
-#. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1113
-msgid "Welcome to {} {} for {}"
-msgstr "欢迎使用 {} {}（适用于 {}）"
+#: src/tui.rs:1126 src/wizard.rs:391
+msgid "Setting the language"
+msgstr "正在设置语言"
 
-#. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1114
-msgid "Welcome to {}"
-msgstr "欢迎使用 {}"
-
-#: src/tui.rs:1120
-msgid "Connect to Wi-Fi"
-msgstr "连接到 Wi-Fi"
-
-#. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1121
-msgid "Quick setup {}/{}"
-msgstr "快速设置 {}/{}"
-
-#: src/tui.rs:1124
-msgid "Applying settings"
-msgstr "正在应用设置"
-
-#: src/tui.rs:1125
-msgid "Dry run complete"
-msgstr "试运行完成"
-
-#: src/tui.rs:1126
-msgid "Setup is complete"
-msgstr "设置完成"
-
-#: src/tui.rs:1127
-msgid "Setup failed"
-msgstr "设置失败"
-
-#: src/tui.rs:1129
-msgid "Getting ready"
-msgstr "正在准备"
-
-#: src/tui.rs:1136
-msgid "The terminal is too small: 60x16 or more."
-msgstr "终端太小：至少需要 60x16。"
-
-#: src/tui.rs:1142
-msgid "No network"
-msgstr "无网络"
-
-#: src/tui.rs:1144
-msgid "Connected"
-msgstr "已连接"
-
-#: src/tui.rs:1166
-msgid "Type to search"
-msgstr "输入以搜索"
-
-#: src/tui.rs:1167
-msgid "Up/Down choose"
-msgstr "Up/Down 选择"
-
-#: src/tui.rs:1167 src/tui.rs:1177
-msgid "Enter select"
-msgstr "Enter 确定"
-
-#: src/tui.rs:1167
-msgid "Esc cancel"
-msgstr "Esc 取消"
-
-#: src/tui.rs:1171
-msgid "The setup runs. Do not turn the device off."
-msgstr "正在设置。请勿关闭设备。"
-
-#: src/tui.rs:1172
-msgid "Enter: finish"
-msgstr "Enter：完成"
-
-#: src/tui.rs:1174
-msgid "Enter: the text setup asks the questions"
-msgstr "Enter：由文本模式设置提问"
-
-#: src/tui.rs:1176 src/tui.rs:1177
-msgid "Ctrl-C text setup"
-msgstr "Ctrl-C 文本模式设置"
-
-#: src/tui.rs:1177
-msgid "Tab/Down next"
-msgstr "Tab/Down 下一项"
-
-#: src/tui.rs:1177
-msgid "Up back"
-msgstr "Up 上一项"
-
-#: src/tui.rs:1245 src/tui.rs:1361
-msgid "Customize"
-msgstr "自定义"
-
-#: src/tui.rs:1331
-msgid "Create your account and finish the setup."
-msgstr "创建您的账户并完成设置。"
-
-#: src/tui.rs:1333
-msgid "Username"
-msgstr "用户名"
-
-#: src/tui.rs:1333
-msgid "username or @github-user"
-msgstr "用户名或 @github-user"
-
-#: src/tui.rs:1354
-msgid "A name for a local account, or @user for GitHub."
-msgstr "本地账户的名称，或 GitHub 的 @user。"
-
-#: src/tui.rs:1366
-msgid "Full name"
-msgstr "全名"
-
-#: src/tui.rs:1367
-msgid "Local username"
-msgstr "本地用户名"
-
-#: src/tui.rs:1369
-msgid "Time zone"
-msgstr "时区"
-
-#: src/tui.rs:1370
-msgid "Language"
-msgstr "语言"
-
-#: src/tui.rs:1373
-msgid "Shell"
-msgstr "Shell"
-
-#: src/tui.rs:1375 src/tui.rs:1462 src/tui.rs:1468
-msgid "Keyboard"
-msgstr "键盘"
-
-#. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1393
-msgid "Apply dotfiles from {}"
-msgstr "应用来自 {} 的 dotfiles"
-
-#: src/tui.rs:1397 src/tui.rs:1418
-msgid "Next"
+#: src/tui.rs:1165 src/tui.rs:1167 src/tui.rs:1173
+msgid "next"
 msgstr "下一步"
 
-#: src/tui.rs:1409
-msgid "Choose a password."
-msgstr "请设置密码。"
-
-#: src/tui.rs:1409 src/tui.rs:1452
-msgid "Password"
-msgstr "密码"
-
-#: src/tui.rs:1411
-msgid "Type the password again."
-msgstr "请再次输入密码。"
-
-#: src/tui.rs:1411
-msgid "Confirm password"
-msgstr "确认密码"
-
-#. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1416
-msgid "For {} and root."
-msgstr "用于 {} 和 root。"
-
-#: src/tui.rs:1418
-msgid "Set up"
-msgstr "开始设置"
-
-#: src/tui.rs:1419
-msgid "Back"
+#: src/tui.rs:1165 src/tui.rs:1173 src/tui.rs:1174 src/tui.rs:1175 src/tui.rs:1176 src/tui.rs:1177 src/tui.rs:1185
+msgid "back"
 msgstr "返回"
 
-#: src/tui.rs:1430
-msgid "No network cable found. Choose a wireless network."
-msgstr "未找到网线。请选择无线网络。"
+#: src/tui.rs:1165
+msgid "quit"
+msgstr "退出"
 
-#: src/tui.rs:1443
-msgid "Open"
-msgstr "开放"
+#: src/tui.rs:1167
+msgid "customize"
+msgstr "自定义"
 
-#: src/tui.rs:1458
-msgid "Connect"
+#: src/tui.rs:1174 src/tui.rs:1188
+msgid "finish"
+msgstr "完成"
+
+#: src/tui.rs:1175 src/tui.rs:1176 src/tui.rs:1179
+msgid "choose"
+msgstr "选择"
+
+#: src/tui.rs:1175
+msgid "change"
+msgstr "更改"
+
+#: src/tui.rs:1176
+msgid "select"
+msgstr "选中"
+
+#: src/tui.rs:1177
+msgid "save"
+msgstr "保存"
+
+#: src/tui.rs:1180 src/tui.rs:1185
+msgid "connect"
 msgstr "连接"
 
-#: src/tui.rs:1460
-msgid "Scan"
+#: src/tui.rs:1181
+msgid "scan"
 msgstr "扫描"
 
-#: src/tui.rs:1464
-msgid "Skip for now"
-msgstr "暂时跳过"
+#: src/tui.rs:1182 src/tui.rs:1319 src/tui.rs:1467
+msgid "keyboard"
+msgstr "键盘"
 
-#: src/tui.rs:1484
-msgid "Search"
-msgstr "搜索"
+#: src/tui.rs:1183
+msgid "skip"
+msgstr "跳过"
 
-#: src/tui.rs:1484
-msgid "type a part of the name"
-msgstr "输入名称的一部分"
+#: src/tui.rs:1186
+msgid "text setup"
+msgstr "文本设置"
 
-#: src/tui.rs:1490
+#: src/tui.rs:1187
+msgid "login"
+msgstr "登录"
+
+#: src/tui.rs:1245
+msgid "Welcome to Armbian."
+msgstr "欢迎使用 Armbian。"
+
+#: src/tui.rs:1248
+msgid "@name"
+msgstr "@用户名"
+
+#: src/tui.rs:1249
+msgid "Create a new account – or type @name and I look up your GitHub."
+msgstr "创建新账户 – 或输入 @用户名，我来查找你的 GitHub。"
+
+#: src/tui.rs:1262
+msgid "username"
+msgstr "用户名"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/tui.rs:1269 src/tui.rs:1374
+msgid "password for {}"
+msgstr "{} 的密码"
+
+#: src/tui.rs:1272
+msgid "also for root"
+msgstr "同时用于 root"
+
+#: src/tui.rs:1276
+msgid "repeat the password"
+msgstr "再次输入密码"
+
+#: src/tui.rs:1308 src/tui.rs:1468
+msgid "name"
+msgstr "全名"
+
+#: src/tui.rs:1309 src/tui.rs:1469
+msgid "local username"
+msgstr "本地用户名"
+
+#: src/tui.rs:1319 src/tui.rs:1466
+msgid "time zone"
+msgstr "时区"
+
+#: src/tui.rs:1319 src/tui.rs:1465
+msgid "language"
+msgstr "语言"
+
+#: src/tui.rs:1331
 msgid "Nothing found."
 msgstr "未找到结果。"
 
-#: src/tui.rs:1508
-msgid "Nothing changed."
-msgstr "未做任何更改。"
+#: src/tui.rs:1349
+msgid "Wi-Fi network"
+msgstr "Wi-Fi 网络"
 
-#: src/tui.rs:1510
-msgid "The text setup asks the same questions on this terminal."
-msgstr "文本模式设置会在此终端上询问相同的问题。"
+#: src/tui.rs:1360
+msgid "open"
+msgstr "开放"
+
+#: src/tui.rs:1384
+msgid "Setup failed"
+msgstr "设置失败"
+
+#: src/tui.rs:1391
+msgid "setting up…"
+msgstr "正在设置…"
+
+#: src/tui.rs:1407
+msgid "ready"
+msgstr "就绪"
+
+#: src/tui.rs:1420
+msgid "Dry run: nothing changed."
+msgstr "试运行：未做任何更改。"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1530
-msgid "Your account {} is ready."
-msgstr "您的账户 {} 已就绪。"
+#: src/tui.rs:1440
+msgid "found on {} · user {}"
+msgstr "在 {} 上找到 · 用户 {}"
 
-#: src/tui.rs:1531
-msgid "Use this account for your daily work."
-msgstr "请使用此账户进行日常工作。"
+#. Keep the {} and {n} places: the program fills them.
+#: src/tui.rs:1451
+msgid "enter looks up the account on {}"
+msgstr "enter 在 {} 上查找账户"
+
+#: src/tui.rs:1456
+msgid "only lowercase letters, digits, - and _"
+msgstr "仅限小写字母、数字、- 和 _"
+
+#: src/tui.rs:1459
+msgid "e.g. igor · @igor"
+msgstr "例如 igor · @igor"
+
+#: src/tui.rs:1464
+msgid "shell"
+msgstr "shell"
+
+#: src/tui.rs:1470
+msgid "SSH keys"
+msgstr "SSH 密钥"
+
+#: src/tui.rs:1471
+msgid "dotfiles"
+msgstr "dotfiles"
+
+#: src/tui.rs:1477
+msgid "yes"
+msgstr "是"
+
+#: src/tui.rs:1477
+msgid "no"
+msgstr "否"
+
+#: src/tui.rs:1495
+msgid "The terminal is too small: 60x16 or more."
+msgstr "终端太小：至少需要 60x16。"
 
 #: src/wifi.rs:106
 msgid "Wireless is off: turn it on with the switch or key of the device."
@@ -638,10 +595,6 @@ msgstr "账户已创建"
 #: src/wizard.rs:390
 msgid "Setting the time zone"
 msgstr "正在设置时区"
-
-#: src/wizard.rs:391
-msgid "Setting the language"
-msgstr "正在设置语言"
 
 #: src/wizard.rs:392
 msgid "Setting the keyboard"

@@ -1,98 +1,84 @@
-//! The wizard in a terminal: a text console or a serial line. Same pages and rules as
-//! the window (wizard module). Basic colors only, and ASCII on terminals that may not
-//! show Unicode.
+//! The wizard in a terminal: the Linux console, a serial line or a terminal emulator.
+//! Same rules as the window (wizard module). One question per screen, in the middle of
+//! the screen. No boxes and no background: text only, a dim header and footer, one
+//! accent color. Colors follow the terminal (truecolor, 256 or 16), symbols the font.
 
 use crate::git;
 use crate::i18n::{fill, n_, tr, trn};
-use unicode_width::UnicodeWidthStr;
-use crate::wizard::{self, Msg, Wizard, PAGE_ACCOUNT, PAGE_APPLY, PAGE_CHECK, PAGE_REGION, PAGE_WIFI};
+use crate::wizard::{self, Msg, Wizard, PAGE_ACCOUNT, PAGE_APPLY, PAGE_CHECK, PAGE_WIFI};
 use ratatui::crossterm::event::{self, Event, KeyCode, KeyEvent, KeyEventKind, KeyModifiers};
 use ratatui::crossterm::{cursor, execute, terminal};
 use ratatui::layout::Rect;
 use ratatui::style::{Color, Modifier, Style};
-use ratatui::symbols::border;
 use ratatui::text::{Line, Span};
-use ratatui::widgets::{Block, Paragraph};
+use ratatui::widgets::Paragraph;
 use ratatui::Frame;
 use std::collections::BTreeMap;
 use std::process::{Command, Stdio};
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{channel, Receiver, Sender};
 use std::time::{Duration, Instant};
+use unicode_width::UnicodeWidthStr;
 
-const ACCENT: Color = Color::Yellow;
-/// Main text: bright white. Secondary text: white. Placeholders: gray.
-const TEXT: Color = Color::White;
-const DIM: Color = Color::Gray;
-const FAINT: Color = Color::DarkGray;
-const OK: Color = Color::Green;
-const ERR: Color = Color::Red;
-const COL_MAX: u16 = 100;
-
-/// Symbols. Unicode on terminal emulators with a UTF-8 locale, else ASCII: a serial
-/// line (vt220) or the Linux console font may not have them.
-struct Glyphs {
-    check: &'static str,
-    dot: &'static str,
-    arrow: &'static str,
-    more: &'static str,
-    closed: &'static str,
-    open: &'static str,
-    spin: [&'static str; 4],
-    /// Progress bar: done and to do.
-    bar: (&'static str, &'static str),
-    border: border::Set,
+/// The colors of one role each. The background is always the one of the terminal.
+#[derive(Clone, Copy)]
+struct Palette {
+    text: Color,
+    bright: Color,
+    dim: Color,
+    accent: Color,
+    ok: Color,
+    err: Color,
 }
 
-const UNICODE: Glyphs = Glyphs {
-    check: "✓",
-    dot: " · ",
-    arrow: "→",
-    more: "…",
-    closed: "▸",
-    open: "▾",
-    spin: ["◐", "◓", "◑", "◒"],
-    bar: ("█", "░"),
-    border: border::ROUNDED,
-};
-/// The Linux console: the Terminus fonts have lines and blocks, few other symbols.
-const LINUX: Glyphs = Glyphs {
-    check: "+",
-    dot: " · ",
-    arrow: "->",
-    more: "...",
-    closed: "[+]",
-    open: "[-]",
-    spin: ["|", "/", "-", "\\"],
-    bar: ("█", "░"),
-    border: border::PLAIN,
-};
-const ASCII: Glyphs = Glyphs {
-    check: "+",
-    dot: " | ",
-    arrow: "->",
-    more: "...",
-    closed: "[+]",
-    open: "[-]",
-    spin: ["|", "/", "-", "\\"],
-    bar: ("#", "-"),
-    border: border::Set {
-        top_left: "+",
-        top_right: "+",
-        bottom_left: "+",
-        bottom_right: "+",
-        vertical_left: "|",
-        vertical_right: "|",
-        horizontal_top: "-",
-        horizontal_bottom: "-",
-    },
-};
+/// The Linux console has 16 colors: the wizard sets them to the colors of the design
+/// while it runs (escape sequence ESC ] P), and the console palette comes back at the end.
+const CONSOLE_PALETTE: [(char, &str); 6] = [('1', "ff8f6b"), ('2', "7fbf7f"), ('3', "f28a2e"), ('7', "d0d0d0"), ('8', "8a8a8a"), ('F', "f0f0f0")];
+
+/// The best colors that the terminal shows: truecolor, 256 colors, else the 16 colors.
+fn palette(linux_console: bool) -> Palette {
+    let term = std::env::var("TERM").unwrap_or_default();
+    let colorterm = std::env::var("COLORTERM").unwrap_or_default();
+    if !linux_console && (colorterm == "truecolor" || colorterm == "24bit") {
+        let rgb = |c: u32| Color::Rgb((c >> 16) as u8, (c >> 8) as u8, c as u8);
+        return Palette { text: rgb(0xd0d0d0), bright: rgb(0xf0f0f0), dim: rgb(0x8a8a8a), accent: rgb(0xf28a2e), ok: rgb(0x7fbf7f), err: rgb(0xff8f6b) };
+    }
+    if !linux_console && term.contains("256color") {
+        let i = Color::Indexed;
+        return Palette { text: i(252), bright: i(255), dim: i(245), accent: i(208), ok: i(108), err: i(209) };
+    }
+    if linux_console {
+        for (n, rgb) in CONSOLE_PALETTE {
+            print!("\x1b]P{n}{rgb}");
+        }
+        let _ = std::io::Write::flush(&mut std::io::stdout());
+    }
+    Palette { text: Color::Gray, bright: Color::White, dim: Color::DarkGray, accent: Color::Yellow, ok: Color::Green, err: Color::Red }
+}
+
+/// Symbols, in one place. The Terminus console fonts have all of them but the check mark.
+struct Glyphs {
+    prompt: &'static str,
+    bullet: &'static str,
+    check: &'static str,
+    dot: &'static str,
+    dash: &'static str,
+    more: &'static str,
+    updown: &'static str,
+    line: &'static str,
+}
+
+const UNICODE: Glyphs = Glyphs { prompt: "›", bullet: "●", check: "✓", dot: "·", dash: "–", more: "…", updown: "↑↓", line: "─" };
+const CONSOLE: Glyphs = Glyphs { check: "+", ..UNICODE };
+const ASCII: Glyphs = Glyphs { prompt: ">", bullet: "*", check: "+", dot: "|", dash: "-", more: "...", updown: "up/down", line: "-" };
 
 fn glyphs() -> &'static Glyphs {
     let term = std::env::var("TERM").unwrap_or_default();
     let locale = ["LC_ALL", "LC_CTYPE", "LANG"].iter().find_map(|k| std::env::var(k).ok().filter(|v| !v.is_empty())).unwrap_or_default().to_lowercase();
     let utf8 = locale.contains("utf-8") || locale.contains("utf8");
     if term == "linux" {
-        &LINUX
+        // The console runs in UTF-8 mode with a Terminus font (console-setup).
+        &CONSOLE
     } else if utf8 && !term.starts_with("vt") && term != "dumb" {
         &UNICODE
     } else {
@@ -100,35 +86,38 @@ fn glyphs() -> &'static Glyphs {
     }
 }
 
-#[derive(Clone, Copy, PartialEq, Eq)]
-enum Field {
-    Account,
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+enum Screen {
+    Check,
+    WifiList,
+    WifiPass,
+    User,
+    Pass,
+    Confirm,
+    Customize,
+    Edit(EditField),
+    Pick,
+    Apply,
+    Done,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+enum EditField {
     RealName,
     Username,
-    Password,
-    Password2,
-    WifiPassword,
-    Search,
 }
-const FIELDS: usize = 7;
 
+/// The rows of Customize.
 #[derive(Clone, Copy, PartialEq, Eq)]
-enum Item {
-    Field(Field),
-    Customize,
-    /// A list: 0 time zone, 1 language, 2 keyboard.
-    Pick(usize),
+enum Setting {
     Shell,
-    ImportKeys,
-    ImportDotfiles,
-    SetUp,
-    Next,
-    Back,
-    Nets,
-    Connect,
-    Scan,
+    Language,
+    TimeZone,
     Keyboard,
-    Skip,
+    RealName,
+    Username,
+    Keys,
+    Dotfiles,
 }
 
 enum Apply {
@@ -142,61 +131,71 @@ enum ApplyMsg {
     End(Result<bool, String>),
 }
 
+/// SIGTERM or SIGHUP: the wizard ends, and the terminal comes back as it was.
+static QUIT: AtomicBool = AtomicBool::new(false);
+
+extern "C" fn on_signal(_: nix::libc::c_int) {
+    QUIT.store(true, Ordering::SeqCst);
+}
+
 struct App {
     w: Wizard,
-    page: i32,
-    focus: usize,
-    customize: bool,
-    /// Quick setup in steps: 0 username, 1 password, 2 the password again.
-    step: usize,
-    cursor: [usize; FIELDS],
+    screen: Screen,
+    /// The screen that Customize, an edit or a list returns to.
+    back: Screen,
+    /// The step that the header shows on Customize and its lists.
+    from: Screen,
+    /// The red hint of the screen. Empty: the normal hint.
     error: String,
     product: String,
-    /// The background of the box: a little lighter than the screen.
-    box_bg: Color,
-    /// VERSION and BOARD_NAME of /etc/armbian-release, for the top line.
-    release: (String, String),
+    hostname: String,
+    pal: Palette,
     g: &'static Glyphs,
-    // Wi-Fi page.
+    // "@user": the account that Enter looks up, and the lookup that runs.
+    lookup: Option<git::Account>,
+    inflight: Option<git::Account>,
+    // Customize.
+    setting: usize,
+    edit_before: String,
+    // A list (time zone, language, keyboard).
+    pick: usize,
+    pick_sel: usize,
+    search: String,
+    // Wi-Fi.
     wifi_sel: usize,
     wifi_password: String,
     wifi_busy: bool,
     wifi_status: String,
-    // Picker: the list, and the page to go back to.
-    pick: usize,
-    pick_back: i32,
-    pick_sel: usize,
-    search: String,
-    // Apply page.
+    // Setup.
     apply: Apply,
     progress: f32,
     /// The step of the setup that runs (wizard::setup_step), not translated.
     step_text: &'static str,
     log: Vec<String>,
     apply_rx: Option<Receiver<ApplyMsg>>,
-    // A "@user" lookup waits for the pause in the typing.
-    pending: Option<(Instant, git::Account)>,
     preset_path: String,
     firstlogin: String,
-    /// The keyboard of a Linux console follows the choice at once.
+    /// The Linux console: font, keymap and palette follow the wizard.
     console: bool,
     /// English instead of the language of the locale (F2).
     english: bool,
     /// The console font that the wizard loaded, and the columns it gives.
     font_file: Option<(String, u16)>,
     start: Instant,
-    /// The setup is complete: the wizard ends a moment later, without a key.
-    done_at: Option<Instant>,
-    /// Draw the whole screen again (Ctrl-L).
+    /// Draw the whole screen again (Ctrl-L, a new screen, armbian-config).
     redraw: bool,
     /// Choose the language again (F2).
     relanguage: bool,
+    /// --demo: the screens with fake data, one after the other. No setup.
+    demo: Option<usize>,
+    /// Run armbian-config, then come back (Done, key c).
+    run_config: bool,
     exit: Option<i32>,
 }
 
 /// Run the wizard in the terminal. Returns the exit code: 0 the setup is complete,
 /// 1 the text prompts of armbian-firstlogin ask instead.
-pub fn run(preset: &BTreeMap<String, String>, preset_path: &str, firstlogin: &str, title: Option<String>, dry_run: bool) -> i32 {
+pub fn run(preset: &BTreeMap<String, String>, preset_path: &str, firstlogin: &str, title: Option<String>, dry_run: bool, demo: bool) -> i32 {
     if !std::io::IsTerminal::is_terminal(&std::io::stdin()) || !std::io::IsTerminal::is_terminal(&std::io::stdout()) {
         eprintln!("armbian-firstrun-gui --text needs a terminal");
         return 1;
@@ -204,106 +203,124 @@ pub fn run(preset: &BTreeMap<String, String>, preset_path: &str, firstlogin: &st
     let console = std::fs::read_link("/proc/self/fd/0").is_ok_and(|p| {
         p.to_string_lossy().strip_prefix("/dev/tty").is_some_and(|n| !n.is_empty() && n.bytes().all(|b| b.is_ascii_digit()))
     });
+    let linux = console && std::env::var("TERM").is_ok_and(|t| t == "linux");
     let font = if console { bigger_font() } else { None };
     size_serial_line();
     let (tx, rx): (Sender<Msg>, Receiver<Msg>) = channel();
-    let w = Wizard::new(preset, &BTreeMap::new(), tx, dry_run);
+    let w = Wizard::new(preset, &BTreeMap::new(), tx, dry_run || demo);
     let mut app = App {
         w,
-        page: PAGE_CHECK,
-        focus: 0,
-        customize: false,
-        step: 0,
-        cursor: [0; FIELDS],
+        screen: Screen::Check,
+        back: Screen::User,
+        from: Screen::User,
         error: String::new(),
-        product: title.unwrap_or_else(|| "Armbian".into()),
-        box_bg: box_background(console),
-        release: {
-            let r = wizard::read_vars("/etc/armbian-release");
-            let get = |k: &str| r.get(k).cloned().unwrap_or_default();
-            (get("VERSION"), get("BOARD_NAME"))
-        },
+        product: title.unwrap_or_else(|| "armbian".into()).to_lowercase(),
+        hostname: std::fs::read_to_string("/etc/hostname").map(|h| h.trim().to_string()).unwrap_or_default(),
+        pal: palette(linux),
         g: glyphs(),
+        lookup: None,
+        inflight: None,
+        setting: 0,
+        edit_before: String::new(),
+        pick: 0,
+        pick_sel: 0,
+        search: String::new(),
         wifi_sel: 0,
         wifi_password: String::new(),
         wifi_busy: false,
         wifi_status: String::new(),
-        pick: 0,
-        pick_back: PAGE_ACCOUNT,
-        pick_sel: 0,
-        search: String::new(),
         apply: Apply::Running,
         progress: 0.0,
         step_text: "",
         log: vec![],
         apply_rx: None,
-        pending: None,
         preset_path: preset_path.into(),
         firstlogin: firstlogin.into(),
         console,
         english: false,
         font_file: None,
         start: Instant::now(),
-        done_at: None,
         redraw: false,
         relanguage: false,
+        demo: demo.then_some(0),
+        run_config: false,
         exit: None,
     };
-    app.w.start_check(false);
-
     // Kernel messages on the console would scroll the screen: only emergencies show.
-    let _restore = Restore {
-        printk: std::fs::read_to_string("/proc/sys/kernel/printk").ok(),
-        palette: box_bg_palette(console),
-        font: font.is_some(),
-    };
-    let _ = std::fs::write("/proc/sys/kernel/printk", "1");
+    let _restore = Restore { printk: std::fs::read_to_string("/proc/sys/kernel/printk").ok(), palette: linux, font: font.is_some() };
+    if !demo {
+        let _ = std::fs::write("/proc/sys/kernel/printk", "1");
+        app.w.start_check(false);
+    } else {
+        app.demo_state(0);
+    }
+    // SAFETY: the handler only stores into an atomic.
+    unsafe {
+        nix::libc::signal(nix::libc::SIGTERM, on_signal as nix::libc::sighandler_t);
+        nix::libc::signal(nix::libc::SIGHUP, on_signal as nix::libc::sighandler_t);
+    }
     let Ok(mut term) = ratatui::try_init() else {
         return 1;
     };
-    let mut page = app.page;
+    let mut screen = app.screen;
     let mut locale = String::new();
     let mut last_ip = Instant::now();
     let mut last_check = Instant::now();
     let code = loop {
+        if QUIT.load(Ordering::SeqCst) {
+            break app.wait_for_setup();
+        }
         // The language follows the locale. On the Linux console, the font follows the language.
         if app.w.locale.value != locale || app.relanguage {
             locale = app.w.locale.value.clone();
             app.relanguage = false;
             app.language(font);
         }
-        // A new page draws the whole screen.
-        if app.page != page || app.redraw {
-            page = app.page;
+        if app.run_config {
+            app.run_config = false;
+            ratatui::restore();
+            let _ = Command::new("armbian-config").status();
+            match ratatui::try_init() {
+                Ok(t) => term = t,
+                Err(_) => break 0,
+            }
+            app.redraw = true;
+        }
+        // A new screen draws the whole screen.
+        if app.screen != screen || app.redraw {
+            screen = app.screen;
             app.redraw = false;
             let _ = term.clear();
         }
         if term.draw(|f| app.draw(f)).is_err() {
             break app.wait_for_setup();
         }
-        if event::poll(Duration::from_millis(150)).unwrap_or(false) {
+        if event::poll(Duration::from_millis(120)).unwrap_or(false) {
             match event::read() {
                 Ok(Event::Key(k)) if k.kind != KeyEventKind::Release => app.key(k),
+                // SIGWINCH: everything draws again.
+                Ok(Event::Resize(..)) => app.redraw = true,
                 Ok(_) => {}
                 Err(_) => break app.wait_for_setup(),
             }
         }
-        while let Ok(msg) = rx.try_recv() {
-            app.handle(msg);
-        }
-        app.apply_messages();
-        if let Some((at, acc)) = app.pending.clone() {
-            if at.elapsed() >= wizard::GIT_DEBOUNCE {
-                app.pending = None;
-                wizard::spawn_lookup(&app.w.tx, acc);
+        if app.demo.is_none() {
+            while let Ok(msg) = rx.try_recv() {
+                app.handle(msg);
             }
-        }
-        if last_ip.elapsed() >= Duration::from_secs(3) {
-            last_ip = Instant::now();
-            // A "@user" lookup needs the network.
-            if app.w.set_ip(wizard::ip_addresses()) {
-                let acc = app.w.git_changed();
-                app.lookup_later(acc);
+            app.apply_messages();
+            if last_ip.elapsed() >= Duration::from_secs(3) {
+                last_ip = Instant::now();
+                // A "@user" lookup needs the network.
+                if app.w.set_ip(wizard::ip_addresses()) {
+                    app.lookup = app.w.git_changed();
+                }
+            }
+            if last_check.elapsed() >= Duration::from_secs(5) {
+                last_check = Instant::now();
+                if matches!(app.screen, Screen::WifiList | Screen::WifiPass) && !app.wifi_busy {
+                    app.w.start_check(true);
+                }
             }
         }
         // fbcon loads its default font again when it takes the screen back from Plymouth,
@@ -312,15 +329,6 @@ pub fn run(preset: &BTreeMap<String, String>, preset_path: &str, firstlogin: &st
             if terminal::size().is_ok_and(|(c, _)| c > cols + 2) && setfont(&[&file]) {
                 app.redraw = true;
             }
-        }
-        if last_check.elapsed() >= Duration::from_secs(5) {
-            last_check = Instant::now();
-            if app.page == PAGE_WIFI && !app.wifi_busy {
-                app.w.start_check(true);
-            }
-        }
-        if app.done_at.is_some_and(|t| t.elapsed() >= Duration::from_millis(2500)) {
-            app.exit = Some(0);
         }
         if let Some(code) = app.exit {
             break code;
@@ -331,7 +339,7 @@ pub fn run(preset: &BTreeMap<String, String>, preset_path: &str, firstlogin: &st
 }
 
 /// The console settings that the wizard changes, put back at its end: also after an
-/// error or a panic.
+/// error, a panic or a signal.
 struct Restore {
     printk: Option<String>,
     palette: bool,
@@ -363,7 +371,7 @@ fn setfont(args: &[&str]) -> bool {
 
 /// A Linux console on a large screen: a larger font, for about 100 to 120 columns.
 /// Fonts of console-setup (Terminus). Returns the font without its character set, for
-/// example "TerminusBold28x14". None: the font did not change.
+/// example "TerminusBold24x12". None: the font did not change.
 fn bigger_font() -> Option<&'static str> {
     let size = std::fs::read_to_string("/sys/class/graphics/fb0/virtual_size").unwrap_or_default();
     let Some((w, h)) = size.trim().split_once(',').and_then(|(w, h)| Some((w.parse::<u32>().ok()?, h.parse::<u32>().ok()?))) else { return None };
@@ -396,25 +404,6 @@ fn restore_font() {
     let _ = std::fs::remove_file(SAVED_FONT);
 }
 
-/// The Linux console has 8 background colors, no gray: the wizard sets its blue (unused)
-/// to a dark gray while it runs.
-fn box_bg_palette(console: bool) -> bool {
-    console && std::env::var("TERM").is_ok_and(|t| t == "linux")
-}
-
-fn box_background(console: bool) -> Color {
-    if box_bg_palette(console) {
-        print!("\x1b]P41c1c1c");
-        let _ = std::io::Write::flush(&mut std::io::stdout());
-        Color::Blue
-    } else if std::ptr::eq(glyphs(), &UNICODE) {
-        // Terminal emulators: the 256-color gray.
-        Color::Indexed(234)
-    } else {
-        Color::Reset
-    }
-}
-
 /// A serial line has no size: ask the terminal, else use 80x24.
 fn size_serial_line() {
     if terminal::size().is_ok_and(|(c, r)| c > 0 && r > 0) {
@@ -433,113 +422,47 @@ fn size_serial_line() {
     let _ = Command::new("stty").args(["rows", &rows.to_string(), "cols", &cols.to_string()]).stdin(Stdio::inherit()).status();
 }
 
-/// One line of the page. `focus`: the line holds the focused item.
-struct Row {
-    line: Line<'static>,
-    focus: bool,
-    cursor: Option<u16>,
-}
-
-impl Row {
-    fn text(line: impl Into<Line<'static>>) -> Row {
-        Row { line: line.into(), focus: false, cursor: None }
-    }
-    fn blank() -> Row {
-        Row::text("")
-    }
-}
-
-fn dim(s: impl Into<String>) -> Span<'static> {
-    Span::styled(s.into(), Style::default().fg(DIM))
-}
-
-/// Key hints: the key in the accent color, the action dimmed. The translations keep the
-/// key name at the start ("Tab/Down naprej").
-fn hints(msgids: &[&str]) -> Vec<Span<'static>> {
-    let mut out = vec![];
-    for (i, m) in msgids.iter().enumerate() {
-        let key = m.split(' ').next().unwrap_or("");
-        let text = tr(m);
-        if i > 0 {
-            out.push(Span::raw("   "));
-        }
-        match text.strip_prefix(key) {
-            Some(action) => {
-                out.push(Span::styled(key.to_string(), Style::default().fg(ACCENT).add_modifier(Modifier::BOLD)));
-                out.push(dim(action.to_string()));
-            }
-            None => out.push(dim(text)),
-        }
-    }
-    out
-}
-
-/// Lines of at most `w` columns. The text breaks at `sep` first, then at spaces or "/".
-fn wrap(text: &str, sep: &str, w: usize) -> Vec<String> {
+/// Lines of at most `w` columns, broken at spaces (or hard in a long word).
+fn wrap(text: &str, w: usize) -> Vec<String> {
     let w = w.max(8);
-    let mut lines: Vec<String> = vec![];
-    let mut cur = String::new();
-    for part in text.split(sep) {
-        let add = if cur.is_empty() { part.to_string() } else { format!("{cur}{sep}{part}") };
-        if add.width() <= w || cur.is_empty() {
-            cur = add;
-        } else {
-            lines.push(std::mem::take(&mut cur));
-            cur = part.to_string();
-        }
-    }
-    lines.push(cur);
-    // A part longer than the line: cut after a space or "/", else at the width.
     let mut out = vec![];
-    for l in lines {
-        let mut rest = l.as_str();
+    let mut cur = String::new();
+    for word in text.split(' ') {
+        let add = if cur.is_empty() { word.to_string() } else { format!("{cur} {word}") };
+        if add.width() <= w {
+            cur = add;
+            continue;
+        }
+        if !cur.is_empty() {
+            out.push(std::mem::take(&mut cur));
+        }
+        // A word longer than the line.
+        let mut rest = word.to_string();
         while rest.width() > w {
-            let (mut used, mut cut, mut hard) = (0, 0, 0);
-            for (i, c) in rest.char_indices() {
-                used += unicode_width::UnicodeWidthChar::width(c).unwrap_or(0);
-                if used > w {
-                    break;
-                }
-                hard = i + c.len_utf8();
-                if c == ' ' || c == '/' {
-                    cut = hard;
-                }
-            }
-            let cut = if cut == 0 { hard } else { cut };
-            out.push(rest[..cut].trim_end().to_string());
-            rest = &rest[cut..];
+            let mut used = 0;
+            let cut = rest.char_indices().find(|(_, c)| {
+                used += unicode_width::UnicodeWidthChar::width(*c).unwrap_or(0);
+                used > w
+            });
+            let i = cut.map_or(rest.len(), |(i, _)| i);
+            out.push(rest[..i].to_string());
+            rest = rest[i..].to_string();
         }
-        out.push(rest.to_string());
+        cur = rest;
     }
+    out.push(cur);
     out
 }
 
-fn faint(s: impl Into<String>) -> Span<'static> {
-    Span::styled(s.into(), Style::default().fg(FAINT))
-}
-
-/// The text in `w` columns: cut or filled with spaces. Wide characters count twice.
-fn pad(s: &str, w: usize) -> String {
-    let mut out = String::new();
-    let mut used = 0;
-    for c in s.chars() {
-        let cw = unicode_width::UnicodeWidthChar::width(c).unwrap_or(0);
-        if used + cw > w {
-            break;
-        }
-        out.push(c);
-        used += cw;
-    }
-    out.push_str(&" ".repeat(w - used));
-    out
-}
-
-fn center(s: &str, w: usize) -> String {
-    let n = s.width().min(w);
-    format!("{}{s}", " ".repeat((w - n) / 2))
+fn width(spans: &[Span]) -> usize {
+    spans.iter().map(|s| s.content.width()).sum()
 }
 
 impl App {
+    fn st(&self, c: Color) -> Style {
+        Style::default().fg(c)
+    }
+
     /// Use the language of the locale. The Linux console shows English when it has no
     /// font for the language, and loads the character set of the language else.
     fn language(&mut self, font: Option<&str>) {
@@ -566,92 +489,43 @@ impl App {
         self.redraw = true;
     }
 
-    /// The key hint of the language switch, in the language it selects. Empty: no switch.
-    fn switch_label(&self) -> String {
+    /// The language that F2 selects, in that language. None: no switch.
+    fn switch_label(&self) -> Option<String> {
         let detected = crate::i18n::language_of(&self.w.locale.value).unwrap_or("");
         // The console cannot show this language: English only.
         if detected.is_empty() || (self.console && charset(detected).is_none()) {
-            return String::new();
+            return None;
         }
-        format!("F2: {}", if self.english { crate::i18n::native_name(detected) } else { "English" })
+        Some(if self.english { crate::i18n::native_name(detected) } else { "English" }.to_lowercase())
     }
 
-    fn items(&self) -> Vec<Item> {
-        match self.page {
-            PAGE_WIFI => {
-                let mut v = vec![Item::Nets];
-                if self.net().is_some_and(|n| n.secure()) {
-                    v.push(Item::Field(Field::WifiPassword));
-                }
-                v.extend([Item::Connect, Item::Scan, Item::Keyboard, Item::Skip]);
-                v
+    fn settings(&self) -> Vec<Setting> {
+        let mut v = vec![Setting::Shell, Setting::Language, Setting::TimeZone, Setting::Keyboard];
+        // A git account filled the name and the username: they can change here.
+        if self.w.git_result.is_some() {
+            v.extend([Setting::RealName, Setting::Username]);
+            if self.w.git.keys > 0 {
+                v.push(Setting::Keys);
             }
-            PAGE_ACCOUNT => {
-                match self.step {
-                    1 => return vec![Item::Field(Field::Password), Item::Next, Item::Back],
-                    2 => return vec![Item::Field(Field::Password2), Item::SetUp, Item::Back],
-                    _ => {}
-                }
-                let mut v = vec![Item::Field(Field::Account), Item::Customize];
-                if self.customize {
-                    v.extend([Item::Field(Field::RealName), Item::Field(Field::Username), Item::Pick(0), Item::Pick(1)]);
-                    if self.w.has_zsh {
-                        v.push(Item::Shell);
-                    }
-                    v.push(Item::Pick(2));
-                    if self.w.git_result.is_some() && self.w.git.keys > 0 {
-                        v.push(Item::ImportKeys);
-                    }
-                    if self.w.git_result.is_some() && !self.w.git.dotfiles_url.is_empty() {
-                        v.push(Item::ImportDotfiles);
-                    }
-                }
-                v.push(Item::Next);
-                v
+            if !self.w.git.dotfiles_url.is_empty() {
+                v.push(Setting::Dotfiles);
             }
-            PAGE_REGION => vec![Item::Field(Field::Search)],
-            _ => vec![],
         }
-    }
-
-    fn focused(&self) -> Option<Item> {
-        let items = self.items();
-        items.get(self.focus.min(items.len().saturating_sub(1))).copied()
-    }
-
-    fn focus_on(&mut self, item: Item) {
-        if let Some(i) = self.items().iter().position(|&x| x == item) {
-            self.focus = i;
-        }
+        v
     }
 
     fn net(&self) -> Option<&crate::wifi::Net> {
         self.w.wifi_nets.get(self.wifi_sel)
     }
 
-    fn text(&mut self, f: Field) -> &mut String {
-        match f {
-            Field::Account => &mut self.w.form.account,
-            Field::RealName => &mut self.w.form.realname,
-            Field::Username => &mut self.w.form.username,
-            Field::Password => &mut self.w.form.password,
-            Field::Password2 => &mut self.w.form.password2,
-            Field::WifiPassword => &mut self.wifi_password,
-            Field::Search => &mut self.search,
-        }
-    }
-
-    fn lookup_later(&mut self, acc: Option<git::Account>) {
-        self.pending = acc.map(|a| (Instant::now(), a));
-    }
-
-    fn goto(&mut self, page: i32) {
-        self.page = page;
-        self.focus = 0;
+    fn goto(&mut self, screen: Screen) {
+        self.screen = screen;
         self.error.clear();
         // The detected keyboard is used at once: the passwords are typed with it.
-        self.keyboard_now();
-        if page == PAGE_WIFI {
+        if matches!(screen, Screen::User | Screen::WifiList) {
+            self.keyboard_now();
+        }
+        if screen == Screen::WifiList && self.w.wifi_nets.is_empty() {
             self.scan();
         }
     }
@@ -666,13 +540,18 @@ impl App {
     fn handle(&mut self, msg: Msg) {
         match msg {
             Msg::Checked { id, online, loc, quiet } => {
-                if let Some(page) = self.w.checked(self.page, id, online, loc, quiet) {
-                    // The location came late on the account page: the page stays.
-                    if self.page != page {
-                        self.goto(page);
-                    } else {
-                        self.keyboard_now();
-                    }
+                let page = match self.screen {
+                    Screen::Check => PAGE_CHECK,
+                    Screen::WifiList | Screen::WifiPass => PAGE_WIFI,
+                    Screen::Apply | Screen::Done => PAGE_APPLY,
+                    _ => PAGE_ACCOUNT,
+                };
+                match self.w.checked(page, id, online, loc, quiet) {
+                    Some(PAGE_WIFI) if page != PAGE_WIFI => self.goto(Screen::WifiList),
+                    Some(PAGE_ACCOUNT) if page != PAGE_ACCOUNT => self.goto(Screen::User),
+                    // The location came late on the account screens: the screen stays.
+                    Some(_) => self.keyboard_now(),
+                    None => {}
                 }
             }
             Msg::Scanned(r) => {
@@ -687,7 +566,6 @@ impl App {
                         self.wifi_sel = same.unwrap_or(0);
                         if same.is_none() {
                             self.wifi_password.clear();
-                            self.cursor[Field::WifiPassword as usize] = 0;
                         }
                     }
                     Err(e) => {
@@ -699,15 +577,14 @@ impl App {
             Msg::Connected(Ok(())) => {
                 self.wifi_busy = false;
                 self.wifi_status.clear();
-                if self.page == PAGE_WIFI {
-                    self.goto(PAGE_ACCOUNT);
+                if matches!(self.screen, Screen::WifiList | Screen::WifiPass) {
+                    self.goto(Screen::User);
                 }
                 if !self.w.dry_run {
                     // The location comes later and fills the values that the user did not change.
                     self.w.set_ip(wizard::ip_addresses());
                     self.w.start_check(false);
-                    let acc = self.w.git_changed();
-                    self.lookup_later(acc);
+                    self.lookup = self.w.git_changed();
                 }
             }
             Msg::Connected(Err(e)) => {
@@ -716,18 +593,16 @@ impl App {
                 self.error = e;
             }
             Msg::Git { acc, result } => {
-                let before = self.w.git.filled;
-                self.w.git_answer(acc, result);
-                // A new account filled the fields: the password is next.
-                if self.w.git.filled != before && self.focused() == Some(Item::Field(Field::Account)) {
-                    self.focus_on(Item::Next);
+                if self.inflight.as_ref() == Some(&acc) {
+                    self.inflight = None;
                 }
+                self.w.git_answer(acc, result);
             }
         }
     }
 
-    /// The terminal failed. A running setup must end first: its result is the exit code.
-    /// Before the setup: 1, the text prompts.
+    /// The terminal failed, or a signal came. A running setup must end first: its result
+    /// is the exit code. Before the setup: 1, the text prompts.
     fn wait_for_setup(&mut self) -> i32 {
         let Some(rx) = self.apply_rx.take() else { return 1 };
         while let Ok(m) = rx.recv() {
@@ -756,8 +631,9 @@ impl App {
         match end {
             Some(Ok(true)) => {
                 self.progress = 1.0;
-                self.done_at = Some(Instant::now());
                 self.apply = Apply::Done;
+                self.w.set_ip(wizard::ip_addresses());
+                self.goto(Screen::Done);
             }
             Some(Ok(false)) => self.apply = Apply::Failed,
             Some(Err(e)) => {
@@ -772,292 +648,225 @@ impl App {
     // Input.
 
     fn key(&mut self, k: KeyEvent) {
-        if k.code == KeyCode::F(2) && !self.switch_label().is_empty() {
+        if k.code == KeyCode::F(2) && self.switch_label().is_some() {
             self.english = !self.english;
             self.relanguage = true;
             return;
         }
-        if k.modifiers.contains(KeyModifiers::CONTROL) && k.code == KeyCode::Char('l') {
+        let ctrl = k.modifiers.contains(KeyModifiers::CONTROL);
+        if ctrl && k.code == KeyCode::Char('l') {
             self.redraw = true;
             return;
         }
-        if k.modifiers.contains(KeyModifiers::CONTROL) && matches!(k.code, KeyCode::Char('c') | KeyCode::Char('d')) {
+        if ctrl && matches!(k.code, KeyCode::Char('c') | KeyCode::Char('d')) {
             // The setup runs: it must finish.
-            if self.page != PAGE_APPLY || !matches!(self.apply, Apply::Running) {
+            if self.screen != Screen::Apply || !matches!(self.apply, Apply::Running) {
                 self.exit = Some(1);
             }
             return;
         }
-        match self.page {
-            PAGE_WIFI => self.key_wifi(k),
-            PAGE_ACCOUNT => self.key_account(k),
-            PAGE_REGION => self.key_pick(k),
-            PAGE_APPLY => self.key_apply(k),
+        if let Some(i) = self.demo {
+            match k.code {
+                KeyCode::Right | KeyCode::Char('n') | KeyCode::Char(' ') | KeyCode::Enter => self.demo_state(i + 1),
+                KeyCode::Left | KeyCode::Char('p') | KeyCode::Backspace => self.demo_state(i.saturating_sub(1)),
+                KeyCode::Char('q') | KeyCode::Esc => self.exit = Some(0),
+                _ => {}
+            }
+            return;
+        }
+        match self.screen {
+            Screen::User => self.key_user(k),
+            Screen::Pass => self.key_pass(k),
+            Screen::Confirm => self.key_confirm(k),
+            Screen::Customize => self.key_customize(k),
+            Screen::Edit(f) => self.key_edit(f, k),
+            Screen::Pick => self.key_pick(k),
+            Screen::WifiList => self.key_wifi(k),
+            Screen::WifiPass => self.key_wifi_pass(k),
+            Screen::Apply => {
+                if k.code == KeyCode::Enter && matches!(self.apply, Apply::Failed) {
+                    self.exit = Some(1);
+                }
+            }
+            Screen::Done => match k.code {
+                KeyCode::Enter => self.exit = Some(0),
+                KeyCode::Char('c') if !self.w.dry_run => self.run_config = true,
+                _ => {}
+            },
+            Screen::Check => {}
+        }
+    }
+
+    /// Typing into a text: characters, Backspace, Ctrl-U. True: the text changed.
+    fn type_into(t: &mut String, k: &KeyEvent) -> bool {
+        match k.code {
+            KeyCode::Char('u') if k.modifiers.contains(KeyModifiers::CONTROL) => {
+                t.clear();
+                true
+            }
+            KeyCode::Char(c) if !k.modifiers.intersects(KeyModifiers::CONTROL | KeyModifiers::ALT) => {
+                t.push(c);
+                true
+            }
+            KeyCode::Backspace => t.pop().is_some(),
+            _ => false,
+        }
+    }
+
+    fn customize(&mut self) {
+        self.back = self.screen;
+        self.from = self.screen;
+        self.setting = 0;
+        self.goto(Screen::Customize);
+    }
+
+    fn key_user(&mut self, k: KeyEvent) {
+        match k.code {
+            KeyCode::Enter => self.user_enter(),
+            KeyCode::Tab => self.customize(),
+            _ => {
+                let mut t = self.w.form.account.clone();
+                if Self::type_into(&mut t, &k) {
+                    self.error.clear();
+                    // "@user" is looked up on Enter: the account waits here.
+                    self.lookup = self.w.account_edited(&t);
+                    self.inflight = None;
+                }
+            }
+        }
+    }
+
+    /// Enter on the username: "@user" is looked up first, then the next Enter goes on.
+    fn user_enter(&mut self) {
+        self.error.clear();
+        if self.w.is_git() && self.w.git_result.is_none() {
+            if self.inflight.is_none() {
+                if let Some(acc) = self.lookup.clone() {
+                    self.inflight = Some(acc.clone());
+                    wizard::spawn_lookup(&self.w.tx, acc);
+                }
+            }
+            return;
+        }
+        match self.w.check_account() {
+            Ok(()) => self.goto(Screen::Pass),
+            Err(e) => self.error = e,
+        }
+    }
+
+    fn key_pass(&mut self, k: KeyEvent) {
+        match k.code {
+            KeyCode::Enter => {
+                if self.w.form.password.is_empty() {
+                    self.error = tr("Enter a password.");
+                } else {
+                    self.w.form.password2.clear();
+                    self.goto(Screen::Confirm);
+                }
+            }
+            KeyCode::Esc => self.goto(Screen::User),
+            KeyCode::Tab => self.customize(),
+            _ => {
+                if Self::type_into(&mut self.w.form.password, &k) {
+                    self.error.clear();
+                }
+            }
+        }
+    }
+
+    fn key_confirm(&mut self, k: KeyEvent) {
+        match k.code {
+            KeyCode::Enter => {
+                if self.w.form.password2 == self.w.form.password {
+                    self.apply();
+                } else {
+                    self.w.form.password2.clear();
+                    self.error = tr("the passwords do not match");
+                }
+            }
+            KeyCode::Esc => self.goto(Screen::Pass),
+            KeyCode::Tab => self.customize(),
+            _ => {
+                if Self::type_into(&mut self.w.form.password2, &k) {
+                    self.error.clear();
+                }
+            }
+        }
+    }
+
+    fn key_customize(&mut self, k: KeyEvent) {
+        let rows = self.settings();
+        match k.code {
+            KeyCode::Up => self.setting = self.setting.saturating_sub(1),
+            KeyCode::Down => self.setting = (self.setting + 1).min(rows.len() - 1),
+            KeyCode::Esc | KeyCode::Tab => self.goto(self.back),
+            KeyCode::Enter => match rows[self.setting.min(rows.len() - 1)] {
+                Setting::Shell => {
+                    if self.w.has_zsh {
+                        self.w.form.shell = if self.w.form.shell == "zsh" { "bash".into() } else { "zsh".into() };
+                    }
+                }
+                Setting::TimeZone => self.open_pick(0, Screen::Customize),
+                Setting::Language => self.open_pick(1, Screen::Customize),
+                Setting::Keyboard => self.open_pick(2, Screen::Customize),
+                Setting::RealName => {
+                    self.edit_before = self.w.form.realname.clone();
+                    self.goto(Screen::Edit(EditField::RealName));
+                }
+                Setting::Username => {
+                    self.edit_before = self.w.form.username.clone();
+                    self.goto(Screen::Edit(EditField::Username));
+                }
+                Setting::Keys => self.w.form.import_keys = !self.w.form.import_keys,
+                Setting::Dotfiles => self.w.form.import_dotfiles = !self.w.form.import_dotfiles,
+            },
             _ => {}
         }
     }
 
-    fn move_focus(&mut self, k: &KeyEvent) -> bool {
-        let n = self.items().len();
+    fn key_edit(&mut self, f: EditField, k: KeyEvent) {
         match k.code {
-            KeyCode::Tab | KeyCode::Down => self.focus = (self.focus + 1).min(n.saturating_sub(1)),
-            KeyCode::BackTab | KeyCode::Up => self.focus = self.focus.saturating_sub(1),
-            _ => return false,
-        }
-        true
-    }
-
-    /// Edit the focused field. True: the text changed.
-    fn edit(&mut self, f: Field, k: &KeyEvent) -> bool {
-        let i = f as usize;
-        let mut cur = self.cursor[i];
-        let t = self.text(f);
-        let len = t.chars().count();
-        cur = cur.min(len);
-        let byte = |t: &str, c: usize| t.char_indices().nth(c).map_or(t.len(), |(b, _)| b);
-        let changed = match k.code {
-            KeyCode::Char(c) if !k.modifiers.intersects(KeyModifiers::CONTROL | KeyModifiers::ALT) => {
-                let b = byte(t, cur);
-                t.insert(b, c);
-                cur += 1;
-                true
-            }
-            KeyCode::Char('u') if k.modifiers.contains(KeyModifiers::CONTROL) => {
-                let b = byte(t, cur);
-                t.replace_range(..b, "");
-                cur = 0;
-                true
-            }
-            KeyCode::Backspace if cur > 0 => {
-                let b = byte(t, cur - 1);
-                t.remove(b);
-                cur -= 1;
-                true
-            }
-            KeyCode::Delete if cur < len => {
-                let b = byte(t, cur);
-                t.remove(b);
-                true
-            }
-            KeyCode::Left => {
-                cur = cur.saturating_sub(1);
-                false
-            }
-            KeyCode::Right => {
-                cur = (cur + 1).min(len);
-                false
-            }
-            KeyCode::Home => {
-                cur = 0;
-                false
-            }
-            KeyCode::End => {
-                cur = len;
-                false
-            }
-            _ => false,
-        };
-        self.cursor[i] = cur;
-        if changed {
-            self.error.clear();
-            match f {
-                Field::Account => {
-                    let text = self.w.form.account.clone();
-                    let acc = self.w.account_edited(&text);
-                    self.lookup_later(acc);
-                }
-                Field::RealName => {
-                    let text = self.w.form.realname.clone();
-                    self.w.realname_edited(&text);
-                }
-                Field::Username => {
-                    let text = self.w.form.username.clone();
-                    self.w.username_edited(&text);
-                }
-                Field::Search => {
-                    let text = self.search.clone();
-                    self.w.list(self.pick).filter(&text);
-                    self.pick_sel = usize::try_from(self.w.list(self.pick).current()).unwrap_or(0);
-                }
-                _ => {}
-            }
-        }
-        changed
-    }
-
-    fn key_account(&mut self, k: KeyEvent) {
-        let Some(item) = self.focused() else { return };
-        let activate = matches!(k.code, KeyCode::Enter) || (k.code == KeyCode::Char(' ') && !matches!(item, Item::Field(_)));
-        if k.code == KeyCode::Esc {
-            if self.step > 0 {
-                self.to_step(self.step - 1);
-            } else if self.customize {
-                self.customize = false;
-                self.focus_on(Item::Customize);
-            }
-            return;
-        }
-        // The buttons are in one line.
-        if matches!(item, Item::Next | Item::SetUp | Item::Back) && matches!(k.code, KeyCode::Left | KeyCode::Right) && self.step > 0 {
-            self.focus_on(if k.code == KeyCode::Left { Item::Back } else if self.step == 1 { Item::Next } else { Item::SetUp });
-            return;
-        }
-        if activate {
-            match item {
-                Item::Customize => {
-                    self.customize = !self.customize;
-                    self.focus_on(Item::Customize);
-                }
-                Item::Pick(n) => self.open_pick(n, false),
-                Item::Shell => self.w.form.shell = if self.w.form.shell == "zsh" { "bash".into() } else { "zsh".into() },
-                Item::ImportKeys => self.w.form.import_keys = !self.w.form.import_keys,
-                Item::ImportDotfiles => self.w.form.import_dotfiles = !self.w.form.import_dotfiles,
-                Item::Back => self.to_step(self.step - 1),
-                Item::Next | Item::Field(Field::Account) | Item::Field(Field::Password) => self.next_step(),
-                Item::SetUp | Item::Field(Field::Password2) => self.set_up(),
-                _ => self.focus = (self.focus + 1).min(self.items().len() - 1),
-            }
-            return;
-        }
-        if self.move_focus(&k) {
-            return;
-        }
-        if let Item::Field(f) = item {
-            self.edit(f, &k);
-        } else if item == Item::Shell && matches!(k.code, KeyCode::Left | KeyCode::Right) {
-            self.w.form.shell = if k.code == KeyCode::Right { "zsh".into() } else { "bash".into() };
-        }
-    }
-
-    fn to_step(&mut self, step: usize) {
-        self.step = step;
-        self.focus = 0;
-        self.redraw = true;
-        if step == 0 && self.customize {
-            // Back from the password: the focus goes to the username.
-            self.focus_on(Item::Field(Field::Account));
-        }
-    }
-
-    /// Next on the username or the password step: only with a valid answer.
-    fn next_step(&mut self) {
-        self.error.clear();
-        if self.step == 0 {
-            if let Err(e) = self.w.check_account() {
-                self.error = e;
-                return;
-            }
-            self.to_step(1);
-        } else if self.w.form.password.is_empty() {
-            self.error = tr("Enter a password.");
-        } else {
-            self.w.form.password2.clear();
-            self.cursor[Field::Password2 as usize] = 0;
-            self.to_step(2);
-        }
-    }
-
-    /// The last step. Different passwords: both again, from the password step.
-    fn set_up(&mut self) {
-        if !self.w.form.password.is_empty() && self.w.form.password != self.w.form.password2 {
-            self.w.form.password.clear();
-            self.w.form.password2.clear();
-            self.cursor[Field::Password as usize] = 0;
-            self.to_step(1);
-            self.error = tr("The passwords are not the same. Type the password again.");
-            return;
-        }
-        self.apply();
-    }
-
-    fn key_wifi(&mut self, k: KeyEvent) {
-        let Some(item) = self.focused() else { return };
-        if item == Item::Nets && matches!(k.code, KeyCode::Up | KeyCode::Down) {
-            let n = self.w.wifi_nets.len();
-            if k.code == KeyCode::Up && self.wifi_sel > 0 {
-                self.wifi_sel -= 1;
-                self.wifi_password.clear();
-                return;
-            }
-            if k.code == KeyCode::Down && self.wifi_sel + 1 < n {
-                self.wifi_sel += 1;
-                self.wifi_password.clear();
-                return;
-            }
-        }
-        // The buttons are in one line.
-        let buttons = matches!(item, Item::Connect | Item::Scan | Item::Keyboard | Item::Skip);
-        if buttons && matches!(k.code, KeyCode::Left | KeyCode::Right) {
-            let items = self.items();
-            let i = self.focus;
-            let next = if k.code == KeyCode::Right { i + 1 } else { i.saturating_sub(1) };
-            if items.get(next).is_some_and(|x| matches!(x, Item::Connect | Item::Scan | Item::Keyboard | Item::Skip)) {
-                self.focus = next;
-            }
-            return;
-        }
-        if k.code == KeyCode::Enter || (k.code == KeyCode::Char(' ') && buttons) {
-            match item {
-                Item::Nets => {
-                    if self.net().is_some_and(|n| n.secure()) {
-                        self.focus_on(Item::Field(Field::WifiPassword));
-                    } else {
-                        self.connect();
+            KeyCode::Enter => {
+                if f == EditField::Username {
+                    if let Some(e) = wizard::username_error(&self.w.form.username) {
+                        self.error = tr(e);
+                        return;
                     }
                 }
-                Item::Field(_) | Item::Connect => self.connect(),
-                Item::Scan => {
-                    if !self.wifi_busy {
-                        self.scan();
+                self.goto(Screen::Customize);
+            }
+            KeyCode::Esc => {
+                let before = std::mem::take(&mut self.edit_before);
+                match f {
+                    EditField::RealName => self.w.form.realname = before,
+                    EditField::Username => self.w.form.username = before,
+                }
+                self.goto(Screen::Customize);
+            }
+            _ => {
+                let mut t = match f {
+                    EditField::RealName => self.w.form.realname.clone(),
+                    EditField::Username => self.w.form.username.clone(),
+                };
+                if Self::type_into(&mut t, &k) {
+                    self.error.clear();
+                    match f {
+                        EditField::RealName => self.w.realname_edited(&t),
+                        EditField::Username => self.w.username_edited(&t),
                     }
                 }
-                // The Wi-Fi password is typed with this keyboard.
-                // Not during Connect: its result decides the next page.
-                Item::Keyboard if !self.wifi_busy => self.open_pick(2, true),
-                Item::Skip if !self.wifi_busy => self.goto(PAGE_ACCOUNT),
-                _ => {}
             }
-            return;
-        }
-        if self.move_focus(&k) {
-            return;
-        }
-        if let Item::Field(f) = item {
-            self.edit(f, &k);
         }
     }
 
-    fn connect(&mut self) {
-        if self.wifi_busy {
-            return;
-        }
-        let (Some(iface), Some(net)) = (self.w.wifi_iface.clone(), self.net().cloned()) else { return };
-        if net.secure() && self.wifi_password.is_empty() {
-            self.error = tr("Enter the password of the network.");
-            self.focus_on(Item::Field(Field::WifiPassword));
-            return;
-        }
-        self.error.clear();
-        self.wifi_busy = true;
-        self.wifi_status = fill(&tr("Connecting to {}…"), &[&net.ssid]).replace('…', self.g.more);
-        wizard::spawn_connect(&self.w.tx, iface, net, self.wifi_password.clone(), self.w.dry_run);
-    }
-
-    fn open_pick(&mut self, n: usize, keyboard_only: bool) {
+    fn open_pick(&mut self, n: usize, back: Screen) {
         self.w.region_open();
         self.pick = n;
-        self.pick_back = if keyboard_only { PAGE_WIFI } else { PAGE_ACCOUNT };
+        self.back = back;
         self.search.clear();
-        self.cursor[Field::Search as usize] = 0;
         self.w.list(n).filter("");
         self.pick_sel = usize::try_from(self.w.list(n).current()).unwrap_or(0);
-        self.page = PAGE_REGION;
-        self.focus = 0;
-    }
-
-    fn close_pick(&mut self) {
-        self.page = self.pick_back;
-        self.focus_on(if self.pick_back == PAGE_WIFI { Item::Keyboard } else { Item::Pick(self.pick) });
+        self.goto(Screen::Pick);
     }
 
     fn key_pick(&mut self, k: KeyEvent) {
@@ -1069,24 +878,83 @@ impl App {
             KeyCode::PageDown => self.pick_sel = (self.pick_sel + 10).min(n.saturating_sub(1)),
             KeyCode::Esc => {
                 self.w.region_cancel();
-                self.close_pick();
+                self.goto(self.back);
             }
             KeyCode::Enter => {
                 let (pick, sel) = (self.pick, self.pick_sel as i32);
                 if n > 0 {
                     self.w.pick(pick, sel);
                 }
-                self.w.region_done(self.pick_back == PAGE_WIFI);
+                self.w.region_done(self.back == Screen::WifiList);
                 self.w.region_closed();
+                let back = self.back;
+                self.goto(back);
                 if pick == 2 {
                     self.keyboard_now();
                 }
-                self.close_pick();
             }
             _ => {
-                self.edit(Field::Search, &k);
+                if Self::type_into(&mut self.search, &k) {
+                    let text = self.search.clone();
+                    self.w.list(self.pick).filter(&text);
+                    self.pick_sel = usize::try_from(self.w.list(self.pick).current()).unwrap_or(0);
+                }
             }
         }
+    }
+
+    fn key_wifi(&mut self, k: KeyEvent) {
+        let n = self.w.wifi_nets.len();
+        match k.code {
+            KeyCode::Up if self.wifi_sel > 0 => {
+                self.wifi_sel -= 1;
+                self.wifi_password.clear();
+            }
+            KeyCode::Down if self.wifi_sel + 1 < n => {
+                self.wifi_sel += 1;
+                self.wifi_password.clear();
+            }
+            KeyCode::Enter if !self.wifi_busy => {
+                if self.net().is_some_and(|n| n.secure()) {
+                    self.goto(Screen::WifiPass);
+                } else {
+                    self.connect();
+                }
+            }
+            KeyCode::Char('r') if !self.wifi_busy => self.scan(),
+            // The Wi-Fi password is typed with this keyboard. Not during Connect: its
+            // result decides the next screen.
+            KeyCode::Char('k') if !self.wifi_busy => self.open_pick(2, Screen::WifiList),
+            KeyCode::Esc if !self.wifi_busy => self.goto(Screen::User),
+            _ => {}
+        }
+    }
+
+    fn key_wifi_pass(&mut self, k: KeyEvent) {
+        match k.code {
+            KeyCode::Enter => self.connect(),
+            KeyCode::Esc if !self.wifi_busy => self.goto(Screen::WifiList),
+            _ => {
+                if !self.wifi_busy && Self::type_into(&mut self.wifi_password, &k) {
+                    self.error.clear();
+                }
+            }
+        }
+    }
+
+    fn connect(&mut self) {
+        if self.wifi_busy {
+            return;
+        }
+        let (Some(iface), Some(net)) = (self.w.wifi_iface.clone(), self.net().cloned()) else { return };
+        if net.secure() && self.wifi_password.is_empty() {
+            self.error = tr("Enter the password of the network.");
+            return;
+        }
+        self.error.clear();
+        self.wifi_busy = true;
+        self.wifi_status = fill(&tr("Connecting to {}…"), &[&net.ssid]).replace('…', self.g.more);
+        wizard::spawn_connect(&self.w.tx, iface, net, self.wifi_password.clone(), self.w.dry_run);
     }
 
     /// The keyboard of the Linux console follows the choice now: the passwords use it.
@@ -1122,7 +990,7 @@ impl App {
         }
         self.error.clear();
         let vars = self.w.preset_vars();
-        self.page = PAGE_APPLY;
+        self.goto(Screen::Apply);
         self.log.clear();
         if self.w.dry_run {
             let out = wizard::DRY_RUN_OUT;
@@ -1135,6 +1003,7 @@ impl App {
             }
             self.progress = 1.0;
             self.apply = Apply::Done;
+            self.goto(Screen::Done);
             return;
         }
         if let Err(e) = wizard::write_preset(&self.preset_path, &vars) {
@@ -1155,453 +1024,524 @@ impl App {
         });
     }
 
-    fn key_apply(&mut self, k: KeyEvent) {
-        if k.code != KeyCode::Enter {
-            return;
+    // --demo: every screen and state with fake data. No setup, no network.
+
+    fn demo_state(&mut self, i: usize) {
+        const LAST: usize = 13;
+        let i = i.min(LAST);
+        self.demo = Some(i);
+        self.error.clear();
+        self.inflight = None;
+        self.wifi_busy = false;
+        self.wifi_status.clear();
+        self.w.ip = "192.168.1.42".into();
+        if self.hostname.is_empty() {
+            self.hostname = "armbian".into();
         }
-        match self.apply {
-            Apply::Running => {}
-            Apply::Done => self.exit = Some(0),
-            Apply::Failed => self.exit = Some(1),
+        let set_account = |app: &mut App, text: &str| {
+            app.w.form.account.clear();
+            app.lookup = app.w.account_edited(text);
+        };
+        let github = |app: &mut App, found: bool| {
+            // The wizard keeps lookup results per account: the failure uses another one.
+            set_account(app, if found { "@igorpecovnik" } else { "@nobody-here" });
+            if let Some(acc) = app.lookup.clone() {
+                let r = if found { git::Lookup::Found(git::Found { name: Some("Igor Pečovnik".into()), keys: 2, dotfiles: true, avatar: None }) } else { git::Lookup::NotFound };
+                app.w.git_answer(acc, r);
+            }
+        };
+        self.w.form.password.clear();
+        self.w.form.password2.clear();
+        match i {
+            0 => {
+                self.start = Instant::now() - Duration::from_secs(5);
+                self.screen = Screen::Check;
+            }
+            1 => {
+                set_account(self, "");
+                self.screen = Screen::User;
+            }
+            2 => {
+                set_account(self, "Igor!");
+                self.screen = Screen::User;
+            }
+            3 => {
+                set_account(self, "@igorpecovnik");
+                self.inflight = self.lookup.clone();
+                self.screen = Screen::User;
+            }
+            4 => {
+                github(self, true);
+                self.screen = Screen::User;
+            }
+            5 => {
+                github(self, false);
+                self.screen = Screen::User;
+            }
+            6 => {
+                github(self, true);
+                self.w.form.password = "secret12".into();
+                self.screen = Screen::Pass;
+            }
+            7 => {
+                github(self, true);
+                self.w.form.password = "secret12".into();
+                self.error = tr("the passwords do not match");
+                self.screen = Screen::Confirm;
+            }
+            8 => {
+                github(self, true);
+                self.from = Screen::User;
+                self.back = Screen::User;
+                self.setting = 1;
+                self.screen = Screen::Customize;
+            }
+            9 => {
+                self.pick = 0;
+                self.search = "lju".into();
+                self.w.list(0).filter("lju");
+                self.pick_sel = 0;
+                self.back = Screen::Customize;
+                self.screen = Screen::Pick;
+            }
+            10 => {
+                self.w.list(0).filter("");
+                self.w.wifi_nets = vec![
+                    crate::wifi::Net { ssid: "Armbian-Test".into(), signal: 82, auth: crate::wifi::Auth::Psk },
+                    crate::wifi::Net { ssid: "Cafe".into(), signal: 54, auth: crate::wifi::Auth::Open },
+                    crate::wifi::Net { ssid: "Neighbour 5G".into(), signal: 31, auth: crate::wifi::Auth::Sae },
+                ];
+                self.wifi_sel = 0;
+                self.screen = Screen::WifiList;
+            }
+            11 => {
+                self.wifi_password = "armbian1".into();
+                self.wifi_busy = true;
+                self.wifi_status = fill(&tr("Connecting to {}…"), &["Armbian-Test"]).replace('…', self.g.more);
+                self.screen = Screen::WifiPass;
+            }
+            12 => {
+                github(self, true);
+                self.apply = Apply::Running;
+                self.progress = 0.6;
+                self.step_text = n_("Setting the language");
+                self.screen = Screen::Apply;
+            }
+            _ => {
+                github(self, true);
+                self.apply = Apply::Done;
+                self.screen = Screen::Done;
+            }
         }
+        self.redraw = true;
     }
 
     // Drawing.
 
-    /// "Welcome to Armbian 26.11.2 for UEFI x86". Without a release file: "Welcome to Armbian".
-    fn welcome(&self) -> String {
-        match &self.release {
-            (version, board) if !version.is_empty() && !board.is_empty() => fill(&tr("Welcome to {} {} for {}"), &[&self.product, version, board]),
-            _ => fill(&tr("Welcome to {}"), &[&self.product]),
+    /// The step in the header. Customize and its lists show the step they came from.
+    fn step(&self) -> Option<String> {
+        let screen = match self.screen {
+            Screen::Customize | Screen::Edit(_) | Screen::Pick => self.from,
+            s => s,
+        };
+        match screen {
+            Screen::User => Some("1/3".into()),
+            Screen::Pass => Some("2/3".into()),
+            Screen::Confirm | Screen::Apply => Some("3/3".into()),
+            _ => None,
         }
     }
 
-    fn page_title(&self) -> String {
-        match self.page {
-            PAGE_WIFI => tr("Connect to Wi-Fi"),
-            PAGE_ACCOUNT => fill(&tr("Quick setup {}/{}"), &[&(self.step + 1).to_string(), "3"]),
-            PAGE_REGION => tr(["Time zone", "Language", "Keyboard"][self.pick.min(2)]),
-            PAGE_APPLY => match self.apply {
-                Apply::Running => tr("Applying settings"),
-                Apply::Done if self.w.dry_run => tr("Dry run complete"),
-                Apply::Done => tr("Setup is complete"),
-                Apply::Failed => tr("Setup failed"),
+    /// The defaults line: zsh · sl_SI.UTF-8 · Europe/Ljubljana · si.
+    fn defaults(&self) -> String {
+        let shell = if self.w.has_zsh && self.w.form.shell == "zsh" { "zsh" } else { "bash" };
+        // The first layout only: /etc/default/keyboard can list more ("si,us").
+        let kb = self.w.kb.value.split(',').next().unwrap_or("").split(':').next().unwrap_or("");
+        [shell, &self.w.locale.value, &self.w.tz.value, kb].join(&format!(" {} ", self.g.dot))
+    }
+
+    /// Key hints: the key in normal text, the action dim, 3 spaces between the pairs.
+    fn hints(&self) -> Vec<Span<'static>> {
+        let pairs: Vec<(String, String)> = match self.screen {
+            _ if self.demo.is_some() => vec![("n".into(), tr("next")), ("p".into(), tr("back")), ("q".into(), tr("quit"))],
+            Screen::User => {
+                let mut v = vec![("enter".into(), tr("next")), ("tab".into(), tr("customize"))];
+                if let Some(l) = self.switch_label() {
+                    v.push(("f2".into(), l));
+                }
+                v
+            }
+            Screen::Pass => vec![("enter".into(), tr("next")), ("esc".into(), tr("back"))],
+            Screen::Confirm => vec![("enter".into(), tr("finish")), ("esc".into(), tr("back"))],
+            Screen::Customize => vec![(self.g.updown.into(), tr("choose")), ("enter".into(), tr("change")), ("esc".into(), tr("back"))],
+            Screen::Pick => vec![(self.g.updown.into(), tr("choose")), ("enter".into(), tr("select")), ("esc".into(), tr("back"))],
+            Screen::Edit(_) => vec![("enter".into(), tr("save")), ("esc".into(), tr("back"))],
+            Screen::WifiList => vec![
+                (self.g.updown.into(), tr("choose")),
+                ("enter".into(), tr("connect")),
+                ("r".into(), tr("scan")),
+                ("k".into(), tr("keyboard")),
+                ("esc".into(), tr("skip")),
+            ],
+            Screen::WifiPass => vec![("enter".into(), tr("connect")), ("esc".into(), tr("back"))],
+            Screen::Apply if matches!(self.apply, Apply::Failed) => vec![("enter".into(), tr("text setup"))],
+            Screen::Done if !self.w.dry_run => vec![("enter".into(), tr("login")), ("c".into(), "armbian-config".into())],
+            Screen::Done => vec![("enter".into(), tr("finish"))],
+            _ => vec![],
+        };
+        let mut out = vec![];
+        for (i, (key, action)) in pairs.into_iter().enumerate() {
+            if i > 0 {
+                out.push(Span::raw("   "));
+            }
+            out.push(Span::styled(key, self.st(self.pal.text)));
+            out.push(Span::styled(format!(" {action}"), self.st(self.pal.dim)));
+        }
+        out
+    }
+
+    /// The input line: an accent prompt, the value and a block cursor in the accent color.
+    fn input(&self, value: &str, masked: bool, max: usize) -> Vec<Span<'static>> {
+        let shown = if masked { vec![self.g.bullet; value.chars().count()].join(" ") } else { value.to_string() };
+        // A long value shows its end.
+        let room = max.saturating_sub(4);
+        let mut shown_tail = shown.clone();
+        while shown_tail.width() > room {
+            shown_tail.remove(0);
+        }
+        let mut v = vec![Span::styled(format!("{} ", self.g.prompt), self.st(self.pal.accent)), Span::styled(shown_tail, self.st(self.pal.bright))];
+        if !shown.is_empty() && masked {
+            v.push(Span::raw(" "));
+        }
+        v.push(Span::styled(" ", Style::default().fg(self.pal.accent).add_modifier(Modifier::REVERSED)));
+        v
+    }
+
+    /// Centered lines of one style, wrapped to `max` columns.
+    fn para(&self, text: &str, color: Color, max: usize) -> Vec<Vec<Span<'static>>> {
+        wrap(text, max).into_iter().map(|l| vec![Span::styled(l, self.st(color))]).collect()
+    }
+
+    /// The hint under the input: red with an error, green after success, else dim.
+    fn hint_line(&self, text: &str, color: Color, max: usize, block: &mut Vec<Option<Vec<Span<'static>>>>) {
+        block.push(None);
+        for l in self.para(text, color, max) {
+            block.push(Some(l));
+        }
+    }
+
+    /// The lines of the middle of the screen. None: an empty line.
+    fn block(&self, max: usize) -> Vec<Option<Vec<Span<'static>>>> {
+        let p = self.pal;
+        let mut b: Vec<Option<Vec<Span<'static>>>> = vec![];
+        let more = self.g.more;
+        match self.screen {
+            Screen::Check => {
+                // A short check shows nothing: the screen would only flash.
+                if self.start.elapsed() >= Duration::from_millis(1500) {
+                    b.extend(self.para(&tr("Checking the network…").replace('…', more), p.dim, max).into_iter().map(Some));
+                }
+            }
+            Screen::User => {
+                b.extend(self.para(&tr("Welcome to Armbian."), p.bright, max).into_iter().map(Some));
+                b.push(None);
+                // The direction: dim, with "@name" in normal text.
+                let token = tr("@name");
+                for l in wrap(&tr("Create a new account – or type @name and I look up your GitHub.").replace('–', self.g.dash), max) {
+                    let mut spans = vec![];
+                    let mut rest = l.as_str();
+                    while let Some(i) = rest.find(&token) {
+                        spans.push(Span::styled(rest[..i].to_string(), self.st(p.dim)));
+                        spans.push(Span::styled(token.clone(), self.st(p.text)));
+                        rest = &rest[i + token.len()..];
+                    }
+                    spans.push(Span::styled(rest.to_string(), self.st(p.dim)));
+                    b.push(Some(spans));
+                }
+                b.push(None);
+                b.push(None);
+                b.push(Some(vec![Span::styled(tr("username"), self.st(p.dim))]));
+                b.push(None);
+                b.push(Some(self.input(&self.w.form.account, false, max)));
+                let (text, color) = self.user_hint();
+                self.hint_line(&text, color, max, &mut b);
+            }
+            Screen::Pass => {
+                b.push(Some(vec![Span::styled(fill(&tr("password for {}"), &[&self.w.form.username]), self.st(p.dim))]));
+                b.push(None);
+                b.push(Some(self.input(&self.w.form.password, true, max)));
+                let (text, color) = if self.error.is_empty() { (tr("also for root"), p.dim) } else { (self.error.clone(), p.err) };
+                self.hint_line(&text, color, max, &mut b);
+            }
+            Screen::Confirm => {
+                b.push(Some(vec![Span::styled(tr("repeat the password"), self.st(p.dim))]));
+                b.push(None);
+                b.push(Some(self.input(&self.w.form.password2, true, max)));
+                if !self.error.is_empty() {
+                    self.hint_line(&self.error, p.err, max, &mut b);
+                }
+            }
+            Screen::Customize => {
+                let rows = self.settings();
+                let labels: Vec<String> = rows.iter().map(|s| self.setting_label(*s)).collect();
+                let values: Vec<String> = rows.iter().map(|s| self.setting_value(*s)).collect();
+                let lw = labels.iter().map(|l| l.width()).max().unwrap_or(0);
+                let vw = values.iter().map(|v| v.width()).max().unwrap_or(0).min(max.saturating_sub(lw + 6));
+                for (i, (l, v)) in labels.iter().zip(&values).enumerate() {
+                    let sel = i == self.setting.min(rows.len() - 1);
+                    let mark = if sel { format!("{} ", self.g.prompt) } else { "  ".into() };
+                    let mut val: String = v.clone();
+                    while val.width() > vw {
+                        val.pop();
+                    }
+                    b.push(Some(vec![
+                        Span::styled(mark, self.st(p.accent)),
+                        Span::styled(format!("{l:<lw$}   "), self.st(p.dim)),
+                        Span::styled(format!("{val:<vw$}"), self.st(if sel { p.bright } else { p.text })),
+                    ]));
+                    if i + 1 < rows.len() {
+                        b.push(None);
+                    }
+                }
+            }
+            Screen::Edit(f) => {
+                let (label, value) = match f {
+                    EditField::RealName => (tr("name"), &self.w.form.realname),
+                    EditField::Username => (tr("local username"), &self.w.form.username),
+                };
+                b.push(Some(vec![Span::styled(label, self.st(p.dim))]));
+                b.push(None);
+                b.push(Some(self.input(value, false, max)));
+                if !self.error.is_empty() {
+                    self.hint_line(&self.error, p.err, max, &mut b);
+                }
+            }
+            Screen::Pick => {
+                let label = [tr("time zone"), tr("language"), tr("keyboard")][self.pick.min(2)].clone();
+                b.push(Some(vec![Span::styled(label, self.st(p.dim))]));
+                b.push(None);
+                b.push(Some(self.input(&self.search, false, max)));
+                b.push(None);
+                let list = match self.pick {
+                    0 => &self.w.tz,
+                    1 => &self.w.locale,
+                    _ => &self.w.kb,
+                };
+                let labels = list.rows();
+                if labels.is_empty() {
+                    b.push(Some(vec![Span::styled(tr("Nothing found."), self.st(p.dim))]));
+                }
+                // Seven rows around the selection.
+                let first = self.pick_sel.saturating_sub(3).min(labels.len().saturating_sub(7));
+                let lw = labels.iter().skip(first).take(7).map(|l| l.width()).max().unwrap_or(0).min(max.saturating_sub(2));
+                for (i, l) in labels.iter().enumerate().skip(first).take(7) {
+                    let sel = i == self.pick_sel;
+                    let mut text = l.to_string();
+                    while text.width() > lw {
+                        text.pop();
+                    }
+                    b.push(Some(vec![
+                        Span::styled(if sel { format!("{} ", self.g.prompt) } else { "  ".into() }, self.st(p.accent)),
+                        Span::styled(format!("{text:<lw$}"), self.st(if sel { p.bright } else { p.text })),
+                    ]));
+                }
+            }
+            Screen::WifiList => {
+                b.push(Some(vec![Span::styled(tr("Wi-Fi network"), self.st(p.dim))]));
+                b.push(None);
+                let nets = &self.w.wifi_nets;
+                let first = self.wifi_sel.saturating_sub(3).min(nets.len().saturating_sub(7));
+                let sw = nets.iter().map(|n| n.ssid.width()).max().unwrap_or(0).min(max.saturating_sub(16));
+                for (i, n) in nets.iter().enumerate().skip(first).take(7) {
+                    let sel = i == self.wifi_sel;
+                    let mut ssid = n.ssid.clone();
+                    while ssid.width() > sw {
+                        ssid.pop();
+                    }
+                    // All rows have one width: centered, they stay in line.
+                    let open_w = format!(" {} {}", self.g.dot, tr("open")).width();
+                    let open = if n.secure() { " ".repeat(open_w) } else { format!(" {} {}", self.g.dot, tr("open")) };
+                    b.push(Some(vec![
+                        Span::styled(if sel { format!("{} ", self.g.prompt) } else { "  ".into() }, self.st(p.accent)),
+                        Span::styled(format!("{ssid:<sw$}"), self.st(if sel { p.bright } else { p.text })),
+                        Span::styled(format!("  {:>3}%{open}", n.signal), self.st(p.dim)),
+                    ]));
+                }
+                let (text, color) = if !self.error.is_empty() { (self.error.clone(), p.err) } else { (self.wifi_status.clone(), p.dim) };
+                if !text.is_empty() {
+                    self.hint_line(&text, color, max, &mut b);
+                }
+            }
+            Screen::WifiPass => {
+                let ssid = self.net().map(|n| n.ssid.clone()).unwrap_or_default();
+                b.push(Some(vec![Span::styled(fill(&tr("password for {}"), &[&ssid]), self.st(p.dim))]));
+                b.push(None);
+                b.push(Some(self.input(&self.wifi_password, true, max)));
+                let (text, color) = if !self.error.is_empty() { (self.error.clone(), p.err) } else { (self.wifi_status.clone(), p.dim) };
+                if !text.is_empty() {
+                    self.hint_line(&text, color, max, &mut b);
+                }
+            }
+            Screen::Apply => match self.apply {
+                Apply::Failed => {
+                    b.push(Some(vec![Span::styled(tr("Setup failed"), self.st(p.err))]));
+                    b.push(None);
+                    for l in self.log.iter().rev().take(6).collect::<Vec<_>>().into_iter().rev() {
+                        b.extend(self.para(l, p.dim, max).into_iter().map(Some));
+                    }
+                }
+                _ => {
+                    b.push(Some(vec![Span::styled(tr("setting up…").replace('…', more), self.st(p.dim))]));
+                    b.push(None);
+                    let bw = (max / 2).clamp(10, 48);
+                    let done = ((self.progress.clamp(0.0, 1.0)) * bw as f32) as usize;
+                    b.push(Some(vec![
+                        Span::styled(self.g.line.repeat(done), self.st(p.accent)),
+                        Span::styled(self.g.line.repeat(bw - done), Style::default().fg(p.dim).add_modifier(Modifier::DIM)),
+                    ]));
+                    if !self.step_text.is_empty() {
+                        b.push(None);
+                        b.push(Some(vec![Span::styled(format!("{}{more}", tr(self.step_text)), self.st(p.dim))]));
+                    }
+                }
             },
-            _ => tr("Getting ready"),
+            Screen::Done => {
+                let user = &self.w.form.username;
+                b.push(Some(vec![Span::styled(tr("ready"), self.st(p.dim))]));
+                b.push(None);
+                b.push(Some(vec![
+                    Span::styled(user.clone(), Style::default().fg(p.bright).add_modifier(Modifier::BOLD)),
+                    Span::styled("@", Style::default().fg(p.accent).add_modifier(Modifier::BOLD)),
+                    Span::styled(self.hostname.clone(), Style::default().fg(p.bright).add_modifier(Modifier::BOLD)),
+                ]));
+                if let Some(ip) = self.w.ip.split(", ").next().filter(|i| !i.is_empty()) {
+                    b.push(None);
+                    b.push(Some(vec![Span::styled(format!("ssh {user}@{ip}"), self.st(p.dim))]));
+                }
+                if self.w.dry_run && self.demo.is_none() {
+                    b.push(None);
+                    b.extend(self.para(&tr("Dry run: nothing changed."), p.dim, max).into_iter().map(Some));
+                }
+            }
+        }
+        b
+    }
+
+    /// The hint of the username: the GitHub result, an error, or the example.
+    fn user_hint(&self) -> (String, Color) {
+        let p = self.pal;
+        let gv = &self.w.git;
+        if !self.error.is_empty() {
+            return (self.error.clone(), p.err);
+        }
+        if self.w.is_git() {
+            if let Some((acc, _)) = &self.w.git_result {
+                let service = git::source_name(&acc.host);
+                let text = if gv.keys > 0 {
+                    fill(&trn("{n} key from {} · user {}", "{n} keys from {} · user {}", gv.keys as u64), &[&service, &self.w.form.username])
+                } else {
+                    fill(&tr("found on {} · user {}"), &[&service, &self.w.form.username])
+                };
+                return (format!("{} {}", self.g.check, text.replace('·', self.g.dot)), p.ok);
+            }
+            if self.inflight.is_some() {
+                return (gv.title.replace('…', self.g.more), p.dim);
+            }
+            if gv.warn {
+                return (gv.title.clone(), p.err);
+            }
+            if let Some(acc) = &self.lookup {
+                return (fill(&tr("enter looks up the account on {}"), &[&git::source_name(&acc.host)]), p.dim);
+            }
+            return (gv.title.clone(), p.dim);
+        }
+        if !self.w.account_error.is_empty() {
+            let text = if wizard::user_exists(&self.w.form.username) { self.w.account_error.clone() } else { tr("only lowercase letters, digits, - and _") };
+            return (text, p.err);
+        }
+        (tr("e.g. igor · @igor").replace('·', self.g.dot), p.dim)
+    }
+
+    fn setting_label(&self, s: Setting) -> String {
+        tr(match s {
+            Setting::Shell => n_("shell"),
+            Setting::Language => n_("language"),
+            Setting::TimeZone => n_("time zone"),
+            Setting::Keyboard => n_("keyboard"),
+            Setting::RealName => n_("name"),
+            Setting::Username => n_("local username"),
+            Setting::Keys => n_("SSH keys"),
+            Setting::Dotfiles => n_("dotfiles"),
+        })
+    }
+
+    fn setting_value(&self, s: Setting) -> String {
+        let f = &self.w.form;
+        let yes = |b: bool| if b { tr("yes") } else { tr("no") };
+        match s {
+            Setting::Shell => if self.w.has_zsh && f.shell == "zsh" { "zsh" } else { "bash" }.into(),
+            Setting::Language => self.w.locale.label(),
+            Setting::TimeZone => self.w.tz.label(),
+            Setting::Keyboard => self.w.kb.label(),
+            Setting::RealName => wizard::realname_or_username(&f.realname, &f.username),
+            Setting::Username => f.username.clone(),
+            Setting::Keys => yes(f.import_keys),
+            Setting::Dotfiles => yes(f.import_dotfiles),
         }
     }
 
     fn draw(&self, f: &mut Frame) {
         let area = f.area();
-        if area.width < 60 || area.height < 16 {
+        let (w, h) = (area.width as usize, area.height as usize);
+        let p = self.pal;
+        if w < 30 || h < 10 {
             f.render_widget(Paragraph::new(tr("The terminal is too small: 60x16 or more.")), area);
             return;
         }
-        let g = self.g;
-        // Top line: the product and the network.
-        let net = if self.w.ip.is_empty() {
-            Line::from(vec![Span::styled("o ", Style::default().fg(DIM)), Span::styled(tr("No network"), Style::default().fg(DIM))])
+        let side: u16 = if w >= 160 { 4 } else { 2 };
+        let line = |y: u16, x: u16, spans: Vec<Span<'static>>, f: &mut Frame| {
+            let width = width(&spans) as u16;
+            if x < area.width {
+                f.render_widget(Paragraph::new(Line::from(spans)), Rect { x, y, width: width.min(area.width - x), height: 1 });
+            }
+        };
+        // Header: the product, the step (or a green check mark when done).
+        line(1, side, vec![Span::styled(self.product.clone(), self.st(p.dim))], f);
+        let step = if self.screen == Screen::Done {
+            Some(Span::styled(self.g.check.to_string(), self.st(p.ok)))
         } else {
-            Line::from(vec![Span::styled("* ", Style::default().fg(OK)), Span::styled(format!("{} ", tr("Connected")), Style::default().fg(TEXT)), dim(self.w.ip.clone())])
+            self.step().map(|s| Span::styled(s, self.st(p.dim)))
         };
-        let top = Rect { height: 1, ..area };
-        // The product in the red of the Armbian logo (motd), the rest in white.
-        let welcome = self.welcome();
-        let bold = Style::default().fg(TEXT).add_modifier(Modifier::BOLD);
-        let red = Style::default().fg(Color::Red);
-        let mut spans = vec![Span::raw(" ")];
-        match welcome.split_once(self.product.as_str()) {
-            Some((before, after)) => {
-                spans.push(Span::styled(before.to_string(), bold));
-                spans.push(Span::styled(self.product.clone(), red));
-                spans.push(Span::styled(after.to_string(), bold));
-            }
-            None => spans.push(Span::styled(welcome, bold)),
+        if let Some(s) = step {
+            let sw = s.content.width() as u16;
+            line(1, area.width - side - sw, vec![s], f);
         }
-        f.render_widget(Paragraph::new(Line::from(spans)), top);
-        let nw = net.width() as u16 + 1;
-        f.render_widget(Paragraph::new(net), Rect { x: area.width.saturating_sub(nw), width: nw, ..top });
-        // Bottom line: the keys.
-        let keys: Vec<Span> = match self.page {
-            PAGE_REGION => {
-                let mut v = vec![dim(tr("Type to search")), Span::raw("   ")];
-                v.extend(hints(&[n_("Up/Down choose"), n_("Enter select"), n_("Esc cancel")]));
-                v
-            }
-            PAGE_APPLY => vec![dim(match self.apply {
-                Apply::Running => tr("The setup runs. Do not turn the device off."),
-                Apply::Done if self.w.dry_run => tr("Enter: finish"),
-                Apply::Done => String::new(),
-                Apply::Failed => tr("Enter: the text setup asks the questions"),
-            })],
-            PAGE_CHECK => hints(&[n_("Ctrl-C text setup")]),
-            _ => hints(&[n_("Tab/Down next"), n_("Up back"), n_("Enter select"), n_("Ctrl-C text setup")]),
-        };
-        let mut line = vec![Span::raw(" ")];
-        line.extend(keys);
-        f.render_widget(Paragraph::new(Line::from(line)), Rect { y: area.height - 1, ..top });
-        // The language switch: on the right, in its own language, so that anyone finds it.
-        let switch = self.switch_label();
-        if !switch.is_empty() {
-            let sw = switch.width() as u16 + 1;
-            let (key, name) = switch.split_once(' ').unwrap_or(("", &switch));
-            let line = Line::from(vec![
-                Span::styled(format!("{key} "), Style::default().fg(ACCENT).add_modifier(Modifier::BOLD)),
-                Span::styled(name.to_string(), Style::default().fg(TEXT).add_modifier(Modifier::BOLD)),
-            ]);
-            f.render_widget(Paragraph::new(line), Rect { x: area.width.saturating_sub(sw), y: area.height - 1, width: sw, height: 1 });
-        }
-
-        // The page: a box in the middle of the screen, with the title in its frame.
-        let cw = COL_MAX.min(area.width - 6);
-        // A box with a background has no line: the title is its first line. Without a
-        // background (ASCII terminals), a line shows the box, with the title in it.
-        let framed = self.box_bg == Color::Reset;
-        let chrome: u16 = if framed { 4 } else { 5 };
-        let room = area.height - 2 - chrome;
-        let h = room as usize;
-        let rows = match self.page {
-            PAGE_WIFI => self.rows_wifi(cw as usize),
-            PAGE_ACCOUNT => self.rows_account(cw as usize),
-            PAGE_REGION => self.rows_pick(cw as usize, h),
-            PAGE_APPLY => self.rows_apply(cw as usize, h),
-            _ => self.rows_check(cw as usize),
-        };
-        let shown = rows.len().min(h) as u16;
-        let card = Rect { x: (area.width - cw - 4) / 2, y: 1 + (area.height - 2 - shown - chrome) / 2, width: cw + 4, height: shown + chrome };
-        let title = Line::from(Span::styled(format!(" {} ", self.page_title()), Style::default().fg(TEXT).add_modifier(Modifier::BOLD))).centered();
-        if framed {
-            f.render_widget(Block::bordered().border_set(g.border).border_style(Style::default().fg(DIM)).title(title), card);
-        } else {
-            f.render_widget(Block::new().style(Style::default().bg(self.box_bg)), card);
-            f.render_widget(Paragraph::new(title), Rect { y: card.y + 1, height: 1, ..card });
-        }
-        // Scroll so that the focused line shows.
-        let at = rows.iter().position(|r| r.focus).unwrap_or(0);
-        let top_row = if rows.len() <= h { 0 } else { at.saturating_sub(h - 1).min(rows.len() - h) };
-        let top_row = if at < top_row { at } else { top_row };
-        let body = Rect { x: card.x + 2, y: card.y + chrome - 2, width: cw, height: shown };
-        for (i, r) in rows.iter().skip(top_row).take(h).enumerate() {
-            let rect = Rect { y: body.y + i as u16, height: 1, ..body };
-            f.render_widget(Paragraph::new(r.line.clone()).style(Style::default().fg(TEXT)), rect);
-            if let Some(x) = r.cursor {
-                f.set_cursor_position((body.x + x, rect.y));
+        // Footer: the defaults on the left, the keys on the right. Small screens drop the defaults.
+        let fy = area.height - 2;
+        let keys = self.hints();
+        let kw = width(&keys) as u16;
+        let show_defaults = !matches!(self.screen, Screen::Customize | Screen::Done | Screen::Check | Screen::Apply | Screen::Edit(_) | Screen::Pick) && w >= 80 && h >= 24;
+        if show_defaults {
+            let d = self.defaults();
+            if d.width() as u16 + kw + 2 * side + 3 <= area.width {
+                line(fy, side, vec![Span::styled(d, self.st(p.dim))], f);
             }
         }
-    }
-
-    fn spinner(&self) -> &'static str {
-        self.g.spin[(self.start.elapsed().as_millis() / 150 % 4) as usize]
-    }
-
-    fn rows_check(&self, w: usize) -> Vec<Row> {
-        vec![Row::text(center(&format!("{} {}", self.spinner(), tr("Checking the network…").replace('…', self.g.more)), w))]
-    }
-
-    /// The line under the title in the frame.
-    /// The width of the label column: the longest label in this language, and room for
-    /// the indent and a space.
-    fn label_w(&self) -> usize {
-        let labels = ["Username", "Password", "Confirm password", "Full name", "Local username", "Time zone", "Language", "Shell", "Keyboard", "Search"];
-        let custom = format!("{} {}", self.g.closed, tr("Customize"));
-        let longest = labels.iter().map(|l| tr(l).width() + 2).chain([custom.width()]).max().unwrap_or(16);
-        (longest + 2).clamp(12, 30)
-    }
-
-    fn subtitle(&self, rows: &mut Vec<Row>, w: usize, sub: &str) {
-        if !sub.is_empty() {
-            rows.push(Row::text(dim(center(sub, w))));
-            rows.push(Row::blank());
+        if kw > 0 {
+            line(fy, area.width.saturating_sub(side + kw), keys, f);
         }
-    }
-
-    /// A text field: label, then "[text]". The cursor shows in the focused field.
-    fn field(&self, label: &str, f: Field, indent: usize, w: usize, placeholder: &str) -> Row {
-        let focus = self.focused() == Some(Item::Field(f));
-        let text = match f {
-            Field::Account => &self.w.form.account,
-            Field::RealName => &self.w.form.realname,
-            Field::Username => &self.w.form.username,
-            Field::Password => &self.w.form.password,
-            Field::Password2 => &self.w.form.password2,
-            Field::WifiPassword => &self.wifi_password,
-            Field::Search => &self.search,
-        };
-        let mask = matches!(f, Field::Password | Field::Password2 | Field::WifiPassword);
-        let chars: Vec<char> = if mask { text.chars().map(|_| '*').collect() } else { text.chars().collect() };
-        let lw = if label.is_empty() { 0 } else { self.label_w() - indent };
-        let fw = w.saturating_sub(indent + lw + 2).max(4);
-        let cur = self.cursor[f as usize].min(chars.len());
-        let start = cur.saturating_sub(fw - 1);
-        let shown: String = chars[start..chars.len().min(start + fw)].iter().collect();
-        let bracket = if focus { Style::default().fg(ACCENT).add_modifier(Modifier::BOLD) } else { Style::default().fg(FAINT) };
-        let label_style = if focus { Style::default().fg(ACCENT) } else { Style::default() };
-        let value = if shown.is_empty() && !focus { faint(pad(placeholder, fw)) } else { Span::raw(pad(&shown, fw)) };
-        let line = Line::from(vec![
-            Span::raw(" ".repeat(indent)),
-            Span::styled(pad(label, lw), label_style),
-            Span::styled("[", bracket),
-            value,
-            Span::styled("]", bracket),
-        ]);
-        let cursor = focus.then_some((indent + lw + 1 + cur - start) as u16);
-        Row { line, focus, cursor }
-    }
-
-    /// A row that opens a list or toggles a value.
-    fn choice(&self, label: &str, value: Line<'static>, item: Item, indent: usize) -> Row {
-        let focus = self.focused() == Some(item);
-        let marker = if focus { Span::styled("> ", Style::default().fg(ACCENT).add_modifier(Modifier::BOLD)) } else { Span::raw("  ") };
-        let label_style = if focus { Style::default().fg(ACCENT).add_modifier(Modifier::BOLD) } else { Style::default() };
-        // Without an indent there is no room for the marker: the color shows the focus.
-        let lead = if indent >= 2 { vec![Span::raw(" ".repeat(indent - 2)), marker] } else { vec![] };
-        let mut spans = lead;
-        spans.push(Span::styled(pad(label, self.label_w() - indent), label_style));
-        spans.extend(value.spans);
-        Row { line: Line::from(spans), focus, cursor: None }
-    }
-
-    fn button(&self, label: &str, item: Item, enabled: bool) -> Span<'static> {
-        let focus = self.focused() == Some(item);
-        let style = if !enabled {
-            Style::default().fg(DIM)
-        } else if focus {
-            Style::default().fg(Color::Black).bg(ACCENT).add_modifier(Modifier::BOLD)
-        } else {
-            Style::default().add_modifier(Modifier::BOLD)
-        };
-        Span::styled(format!("[ {label} ]"), style)
-    }
-
-    fn error_row(&self, rows: &mut Vec<Row>) {
-        if !self.error.is_empty() {
-            rows.push(Row::blank());
-            rows.push(Row::text(Span::styled(self.error.clone(), Style::default().fg(ERR))));
-        }
-    }
-
-    fn rows_account(&self, w: usize) -> Vec<Row> {
-        let g = self.g;
-        let (f, gv) = (&self.w.form, &self.w.git);
-        if self.step > 0 {
-            return self.rows_password(w);
-        }
-        let mut rows = vec![];
-        // Customize takes the room of the title, as in the window.
-        if !self.customize {
-            self.subtitle(&mut rows, w, &tr("Create your account and finish the setup."));
-        }
-        rows.push(self.field(&tr("Username"), Field::Account, 0, w, &tr("username or @github-user")));
-        let ind = " ".repeat(self.label_w());
-        if !gv.title.is_empty() {
-            let (mark, color) = if gv.checking {
-                (self.spinner(), Color::Reset)
-            } else if gv.found {
-                (g.check, OK)
-            } else if gv.warn {
-                ("!", ERR)
-            } else {
-                (" ", Color::Reset)
-            };
-            rows.push(Row::text(vec![Span::raw(ind.clone()), Span::styled(format!("{mark} "), Style::default().fg(color)), Span::raw(gv.title.clone())]));
-            if !gv.detail.is_empty() {
-                for l in wrap(&gv.detail.replace("https://", ""), g.dot, w.saturating_sub(ind.len() + 2)) {
-                    rows.push(Row::text(vec![Span::raw(format!("{ind}  ")), dim(l)]));
-                }
-            }
-        } else if !self.w.account_error.is_empty() {
-            rows.push(Row::text(vec![Span::raw(ind.clone()), Span::styled(self.w.account_error.clone(), Style::default().fg(ERR))]));
-        } else {
-            rows.push(Row::text(vec![Span::raw(ind.clone()), faint(tr("A name for a local account, or @user for GitHub."))]));
-        }
-        rows.push(Row::blank());
-        let shell = if f.shell == "zsh" { "Zsh" } else { "Bash" };
-        let summary = [shell.to_string(), self.w.locale.label(), self.w.tz.label(), self.w.kb.label()].join(g.dot);
-        let open = if self.customize { g.open } else { g.closed };
-        let summary = if self.customize { vec![String::new()] } else { wrap(&summary, g.dot, w.saturating_sub(self.label_w())) };
-        rows.push(self.choice(&format!("{open} {}", tr("Customize")), Line::from(dim(summary[0].clone())), Item::Customize, 0));
-        for l in &summary[1..] {
-            rows.push(Row::text(vec![Span::raw(" ".repeat(self.label_w())), dim(l.clone())]));
-        }
-        if self.customize {
-            rows.push(self.field(&tr("Full name"), Field::RealName, 2, w, &wizard::realname_or_username("", &f.username)));
-            rows.push(self.field(&tr("Local username"), Field::Username, 2, w, ""));
-            let pick = |n: usize, label: &str, value: String| self.choice(label, Line::from(vec![Span::raw(value), dim(format!("  {}", g.arrow))]), Item::Pick(n), 2);
-            rows.push(pick(0, &tr("Time zone"), self.w.tz.label()));
-            rows.push(pick(1, &tr("Language"), self.w.locale.label()));
-            if self.w.has_zsh {
-                let opt = |on: bool, name: &str| if on { Span::styled(format!("(*) {name}"), Style::default().add_modifier(Modifier::BOLD)) } else { dim(format!("( ) {name}")) };
-                rows.push(self.choice(&tr("Shell"), Line::from(vec![opt(f.shell != "zsh", "Bash"), Span::raw("   "), opt(f.shell == "zsh", "Zsh")]), Item::Shell, 2));
-            }
-            rows.push(pick(2, &tr("Keyboard"), self.w.kb.label()));
-            let check = |on: bool, text: String, item: Item| {
-                let focus = self.focused() == Some(item);
-                let marker = if focus { Span::styled("> ", Style::default().fg(ACCENT).add_modifier(Modifier::BOLD)) } else { Span::raw("  ") };
-                let style = if focus { Style::default().fg(ACCENT) } else { Style::default() };
-                // A long text wraps under itself, after the box.
-                let lines = wrap(&text, " ", w.saturating_sub(6));
-                let mut out = vec![Row { line: Line::from(vec![marker, Span::styled(format!("[{}] {}", if on { "x" } else { " " }, lines[0]), style)]), focus, cursor: None }];
-                for l in &lines[1..] {
-                    out.push(Row { line: Line::from(vec![Span::raw("      "), Span::styled(l.clone(), style)]), focus, cursor: None });
-                }
-                out
-            };
-            if self.items().contains(&Item::ImportKeys) {
-                let n = gv.keys;
-                rows.extend(check(f.import_keys, fill(&trn("Import {n} SSH key from {}", "Import {n} SSH keys from {}", n as u64), &[&gv.keys_url]), Item::ImportKeys));
-            }
-            if self.items().contains(&Item::ImportDotfiles) {
-                rows.extend(check(f.import_dotfiles, fill(&tr("Apply dotfiles from {}"), &[gv.dotfiles_url.trim_start_matches("https://")]), Item::ImportDotfiles));
+        // The middle: centered both ways between the header and the footer.
+        let max = w.saturating_sub(2 * side as usize + 4);
+        let block = self.block(max);
+        let room = h.saturating_sub(6);
+        let shown: Vec<_> = block.into_iter().take(room).collect();
+        let top = 3 + (room.saturating_sub(shown.len())) / 2;
+        for (i, l) in shown.into_iter().enumerate() {
+            if let Some(spans) = l {
+                let lw = width(&spans);
+                let x = (w.saturating_sub(lw)) / 2;
+                line((top + i) as u16, x as u16, spans, f);
             }
         }
-        rows.push(Row::blank());
-        let next = self.button(&format!("{} {}", tr("Next"), g.arrow), Item::Next, self.w.can_apply);
-        let label = next.content.width();
-        rows.push(Row { line: Line::from(vec![Span::raw(" ".repeat(w.saturating_sub(label) / 2)), next]), focus: self.focused() == Some(Item::Next), cursor: None });
-        self.error_row(&mut rows);
-        rows
-    }
-
-    /// Steps 2 and 3: the password, then the password again.
-    fn rows_password(&self, w: usize) -> Vec<Row> {
-        let g = self.g;
-        let mut rows = vec![];
-        let (sub, label, field) = if self.step == 1 {
-            (tr("Choose a password."), tr("Password"), Field::Password)
-        } else {
-            (tr("Type the password again."), tr("Confirm password"), Field::Password2)
-        };
-        self.subtitle(&mut rows, w, &sub);
-        rows.push(self.field(&label, field, 0, w, ""));
-        let user = &self.w.form.username;
-        rows.push(Row::text(vec![Span::raw(" ".repeat(self.label_w())), faint(fill(&tr("For {} and root."), &[user]))]));
-        rows.push(Row::blank());
-        let (next, item) = if self.step == 1 { (format!("{} {}", tr("Next"), g.arrow), Item::Next) } else { (format!("{} {}", tr("Set up"), g.arrow), Item::SetUp) };
-        let back = self.button(&tr("Back"), Item::Back, true);
-        let next = self.button(&next, item, true);
-        let width = back.content.width() + 3 + next.content.width();
-        let focus = matches!(self.focused(), Some(Item::Back | Item::Next | Item::SetUp));
-        rows.push(Row { line: Line::from(vec![Span::raw(" ".repeat(w.saturating_sub(width) / 2)), back, Span::raw("   "), next]), focus, cursor: None });
-        self.error_row(&mut rows);
-        rows
-    }
-
-    fn rows_wifi(&self, w: usize) -> Vec<Row> {
-        let mut rows = vec![];
-        self.subtitle(&mut rows, w, &tr("No network cable found. Choose a wireless network."));
-        let focus = self.focused() == Some(Item::Nets);
-        if self.w.wifi_nets.is_empty() {
-            let text = if self.wifi_busy { format!("{} {}", self.spinner(), self.wifi_status) } else { self.wifi_status.clone() };
-            rows.push(Row { line: Line::from(format!("  {text}")), focus, cursor: None });
-        }
-        // At most 8 networks: the list scrolls around the selected one.
-        let n = self.w.wifi_nets.len();
-        let first = self.wifi_sel.saturating_sub(7).min(n.saturating_sub(8));
-        for (i, net) in self.w.wifi_nets.iter().enumerate().skip(first).take(8) {
-            let sel = i == self.wifi_sel;
-            let marker = if sel && focus { Span::styled("> ", Style::default().fg(ACCENT).add_modifier(Modifier::BOLD)) } else if sel { Span::raw("> ") } else { Span::raw("  ") };
-            let style = if sel && focus { Style::default().fg(ACCENT) } else { Style::default() };
-            let lock = if net.secure() { String::new() } else { format!("  {}", tr("Open")) };
-            rows.push(Row {
-                line: Line::from(vec![marker, Span::styled(pad(&net.ssid, w.saturating_sub(16)), style), dim(format!("{:>4}%{lock}", net.signal))]),
-                focus: sel && focus,
-                cursor: None,
-            });
-        }
-        rows.push(Row::blank());
-        if self.items().contains(&Item::Field(Field::WifiPassword)) {
-            rows.push(self.field(&tr("Password"), Field::WifiPassword, 0, w, ""));
-            rows.push(Row::blank());
-        }
-        let b = |l: &str, i: Item, on: bool| self.button(l, i, on);
-        let can = !self.wifi_busy && self.net().is_some();
-        let line = Line::from(vec![
-            b(&tr("Connect"), Item::Connect, can),
-            Span::raw("  "),
-            b(&tr("Scan"), Item::Scan, !self.wifi_busy),
-            Span::raw("  "),
-            b(&tr("Keyboard"), Item::Keyboard, !self.wifi_busy),
-            Span::raw("  "),
-            b(&tr("Skip for now"), Item::Skip, !self.wifi_busy),
-        ]);
-        let f = matches!(self.focused(), Some(Item::Connect | Item::Scan | Item::Keyboard | Item::Skip));
-        rows.push(Row { line, focus: f, cursor: None });
-        rows.push(Row::text(dim(format!("{}: {}", tr("Keyboard"), self.w.kb.label()))));
-        if !self.w.wifi_nets.is_empty() && !self.wifi_status.is_empty() {
-            rows.push(Row::blank());
-            let spin = if self.wifi_busy { format!("{} ", self.spinner()) } else { String::new() };
-            rows.push(Row::text(format!("{spin}{}", self.wifi_status)));
-        }
-        self.error_row(&mut rows);
-        rows
-    }
-
-    fn rows_pick(&self, w: usize, h: usize) -> Vec<Row> {
-        let list = match self.pick {
-            0 => &self.w.tz,
-            1 => &self.w.locale,
-            _ => &self.w.kb,
-        };
-        let mut rows = vec![self.field(&tr("Search"), Field::Search, 0, w, &tr("type a part of the name"))];
-        rows.push(Row::blank());
-        let labels = list.rows();
-        let room = h.saturating_sub(rows.len()).max(1);
-        let first = self.pick_sel.saturating_sub(room / 2).min(labels.len().saturating_sub(room));
-        if labels.is_empty() {
-            rows.push(Row::text(dim(format!("  {}", tr("Nothing found.")))));
-        }
-        for (i, l) in labels.iter().enumerate().skip(first).take(room) {
-            let sel = i == self.pick_sel;
-            let current = list.all[list.shown[i]].value == list.value;
-            let style = if sel { Style::default().fg(Color::Black).bg(ACCENT) } else { Style::default() };
-            let mark = if current { "* " } else { "  " };
-            rows.push(Row::text(Span::styled(pad(&format!("{mark}{l}"), w), style)));
-        }
-        // The search field keeps the cursor: it is the focused line.
-        rows[0].focus = true;
-        rows
-    }
-
-    fn rows_apply(&self, w: usize, h: usize) -> Vec<Row> {
-        let mut rows = vec![];
-        let sub = match self.apply {
-            Apply::Running => String::new(),
-            Apply::Done if self.w.dry_run => tr("Nothing changed."),
-            Apply::Done => String::new(),
-            Apply::Failed => tr("The text setup asks the same questions on this terminal."),
-        };
-        self.subtitle(&mut rows, w, &sub);
-        let bw = w.saturating_sub(6);
-        let done = ((self.progress.clamp(0.0, 1.0)) * bw as f32) as usize;
-        let color = if matches!(self.apply, Apply::Failed) { ERR } else { ACCENT };
-        let (full, empty) = self.g.bar;
-        rows.push(Row::text(vec![
-            Span::styled(full.repeat(done), Style::default().fg(color)),
-            faint(empty.repeat(bw - done)),
-            Span::raw(format!(" {:>4}%", (self.progress * 100.0) as u32)),
-        ]));
-        rows.push(Row::blank());
-        match self.apply {
-            Apply::Running => {
-                if !self.step_text.is_empty() {
-                    rows.push(Row::text(dim(center(&format!("{}{}", tr(self.step_text), self.g.more), w))));
-                }
-            }
-            Apply::Done if !self.w.dry_run => {
-                rows.push(Row::text(center(&fill(&tr("Your account {} is ready."), &[&self.w.form.username]), w)));
-                rows.push(Row::text(dim(center(&tr("Use this account for your daily work."), w))));
-                // Warnings of armbian-firstlogin, for example a reboot to finish the resize.
-                for l in self.log.iter().filter(|l| ["Warning", "reboot"].iter().any(|k| l.contains(k))) {
-                    rows.push(Row::text(Span::styled(l.trim().to_string(), Style::default().fg(ERR))));
-                }
-            }
-            _ => {
-                let room = h.saturating_sub(rows.len());
-                for l in &self.log[self.log.len().saturating_sub(room)..] {
-                    rows.push(Row::text(pad(l, w)));
-                }
-            }
-        }
-        rows
     }
 }

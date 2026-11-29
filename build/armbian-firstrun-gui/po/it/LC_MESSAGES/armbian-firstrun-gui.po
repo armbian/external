@@ -324,282 +324,239 @@ msgid "Check the network, or remove the @ for a local account."
 msgstr "Controlla la rete, o rimuovi la @ per un account locale."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:241
+#: src/main.rs:251
 msgid "Cannot save the answers: {}"
 msgstr "Impossibile salvare le risposte: {}"
 
-#: src/main.rs:286 src/tui.rs:627
+#: src/main.rs:296 src/tui.rs:536
 msgid "Searching for networks…"
 msgstr "Ricerca delle reti…"
 
-#: src/main.rs:313 src/tui.rs:647
+#: src/main.rs:323 src/tui.rs:561
 msgid "No networks found."
 msgstr "Nessuna rete trovata."
 
-#: src/main.rs:713 src/tui.rs:979
+#: src/main.rs:780 src/tui.rs:951
 msgid "Enter the password of the network."
 msgstr "Inserisci la password della rete."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:718 src/tui.rs:985
+#: src/main.rs:785 src/tui.rs:956 src/tui.rs:1119
 msgid "Connecting to {}…"
 msgstr "Connessione a {}…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:796 src/tui.rs:1070
+#: src/main.rs:863 src/tui.rs:999
 msgid "Dry run. Written to {}:"
 msgstr "Prova. Scritto in {}:"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:797 src/main.rs:801 src/tui.rs:1073 src/tui.rs:1080 src/wifi.rs:320 src/wifi.rs:338
+#: src/main.rs:864 src/main.rs:868 src/tui.rs:1002 src/tui.rs:1010 src/wifi.rs:320 src/wifi.rs:338
 msgid "Cannot write {}: {}"
 msgstr "Impossibile scrivere {}: {}"
 
-#: src/main.rs:890 src/tui.rs:1237
+#: src/main.rs:957 src/tui.rs:1241
 msgid "Checking the network…"
 msgstr "Verifica della rete…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1390
-msgid "Import {n} SSH key from {}"
-msgid_plural "Import {n} SSH keys from {}"
-msgstr[0] "Importa {n} chiave SSH da {}"
-msgstr[1] "Importa {n} chiavi SSH da {}"
+#: src/tui.rs:1438
+msgid "{n} key from {} · user {}"
+msgid_plural "{n} keys from {} · user {}"
+msgstr[0] "{n} chiave da {} · utente {}"
+msgstr[1] "{n} chiavi da {} · utente {}"
 
-#: src/tui.rs:896 src/wizard.rs:850
+#: src/tui.rs:761 src/wizard.rs:850
 msgid "Enter a password."
 msgstr "Inserisci una password."
 
-#: src/tui.rs:911
-msgid "The passwords are not the same. Type the password again."
-msgstr "Le password non coincidono. Digita di nuovo la password."
+#: src/tui.rs:784 src/tui.rs:1088
+msgid "the passwords do not match"
+msgstr "le password non corrispondono"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1054
+#: src/tui.rs:981
 msgid "Cannot load the keyboard layout {}. The keyboard stays as it is."
 msgstr "Impossibile caricare il layout di tastiera {}. La tastiera resta invariata."
 
-#. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1113
-msgid "Welcome to {} {} for {}"
-msgstr "Benvenuto in {} {} per {}"
+#: src/tui.rs:1126 src/wizard.rs:391
+msgid "Setting the language"
+msgstr "Impostazione della lingua"
 
-#. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1114
-msgid "Welcome to {}"
-msgstr "Benvenuto in {}"
+#: src/tui.rs:1165 src/tui.rs:1167 src/tui.rs:1173
+msgid "next"
+msgstr "avanti"
 
-#: src/tui.rs:1120
-msgid "Connect to Wi-Fi"
-msgstr "Connetti al Wi-Fi"
+#: src/tui.rs:1165 src/tui.rs:1173 src/tui.rs:1174 src/tui.rs:1175 src/tui.rs:1176 src/tui.rs:1177 src/tui.rs:1185
+msgid "back"
+msgstr "indietro"
 
-#. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1121
-msgid "Quick setup {}/{}"
-msgstr "Configurazione rapida {}/{}"
-
-#: src/tui.rs:1124
-msgid "Applying settings"
-msgstr "Applicazione delle impostazioni"
-
-#: src/tui.rs:1125
-msgid "Dry run complete"
-msgstr "Prova completata"
-
-#: src/tui.rs:1126
-msgid "Setup is complete"
-msgstr "Configurazione completata"
-
-#: src/tui.rs:1127
-msgid "Setup failed"
-msgstr "Configurazione non riuscita"
-
-#: src/tui.rs:1129
-msgid "Getting ready"
-msgstr "Preparazione in corso"
-
-#: src/tui.rs:1136
-msgid "The terminal is too small: 60x16 or more."
-msgstr "Il terminale è troppo piccolo: serve 60x16 o più."
-
-#: src/tui.rs:1142
-msgid "No network"
-msgstr "Nessuna rete"
-
-#: src/tui.rs:1144
-msgid "Connected"
-msgstr "Connesso"
-
-#: src/tui.rs:1166
-msgid "Type to search"
-msgstr "Digita per cercare"
+#: src/tui.rs:1165
+msgid "quit"
+msgstr "esci"
 
 #: src/tui.rs:1167
-msgid "Up/Down choose"
-msgstr "Up/Down scegli"
+msgid "customize"
+msgstr "personalizza"
 
-#: src/tui.rs:1167 src/tui.rs:1177
-msgid "Enter select"
-msgstr "Enter seleziona"
+#: src/tui.rs:1174 src/tui.rs:1188
+msgid "finish"
+msgstr "fine"
 
-#: src/tui.rs:1167
-msgid "Esc cancel"
-msgstr "Esc annulla"
+#: src/tui.rs:1175 src/tui.rs:1176 src/tui.rs:1179
+msgid "choose"
+msgstr "scegli"
 
-#: src/tui.rs:1171
-msgid "The setup runs. Do not turn the device off."
-msgstr "Configurazione in corso. Non spegnere il dispositivo."
+#: src/tui.rs:1175
+msgid "change"
+msgstr "cambia"
 
-#: src/tui.rs:1172
-msgid "Enter: finish"
-msgstr "Enter: termina"
-
-#: src/tui.rs:1174
-msgid "Enter: the text setup asks the questions"
-msgstr "Enter: la configurazione testuale pone le domande"
-
-#: src/tui.rs:1176 src/tui.rs:1177
-msgid "Ctrl-C text setup"
-msgstr "Ctrl-C configurazione testuale"
+#: src/tui.rs:1176
+msgid "select"
+msgstr "seleziona"
 
 #: src/tui.rs:1177
-msgid "Tab/Down next"
-msgstr "Tab/Down avanti"
+msgid "save"
+msgstr "salva"
 
-#: src/tui.rs:1177
-msgid "Up back"
-msgstr "Up indietro"
+#: src/tui.rs:1180 src/tui.rs:1185
+msgid "connect"
+msgstr "connetti"
 
-#: src/tui.rs:1245 src/tui.rs:1361
-msgid "Customize"
-msgstr "Personalizza"
+#: src/tui.rs:1181
+msgid "scan"
+msgstr "cerca"
+
+#: src/tui.rs:1182 src/tui.rs:1319 src/tui.rs:1467
+msgid "keyboard"
+msgstr "tastiera"
+
+#: src/tui.rs:1183
+msgid "skip"
+msgstr "salta"
+
+#: src/tui.rs:1186
+msgid "text setup"
+msgstr "modalità testo"
+
+#: src/tui.rs:1187
+msgid "login"
+msgstr "accedi"
+
+#: src/tui.rs:1245
+msgid "Welcome to Armbian."
+msgstr "Benvenuto in Armbian."
+
+#: src/tui.rs:1248
+msgid "@name"
+msgstr "@nome"
+
+#: src/tui.rs:1249
+msgid "Create a new account – or type @name and I look up your GitHub."
+msgstr "Crea un nuovo account – o scrivi @nome e cerco il tuo GitHub."
+
+#: src/tui.rs:1262
+msgid "username"
+msgstr "nome utente"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/tui.rs:1269 src/tui.rs:1374
+msgid "password for {}"
+msgstr "password per {}"
+
+#: src/tui.rs:1272
+msgid "also for root"
+msgstr "anche per root"
+
+#: src/tui.rs:1276
+msgid "repeat the password"
+msgstr "ripeti la password"
+
+#: src/tui.rs:1308 src/tui.rs:1468
+msgid "name"
+msgstr "nome completo"
+
+#: src/tui.rs:1309 src/tui.rs:1469
+msgid "local username"
+msgstr "nome utente locale"
+
+#: src/tui.rs:1319 src/tui.rs:1466
+msgid "time zone"
+msgstr "fuso orario"
+
+#: src/tui.rs:1319 src/tui.rs:1465
+msgid "language"
+msgstr "lingua"
 
 #: src/tui.rs:1331
-msgid "Create your account and finish the setup."
-msgstr "Crea il tuo account e completa la configurazione."
-
-#: src/tui.rs:1333
-msgid "Username"
-msgstr "Nome utente"
-
-#: src/tui.rs:1333
-msgid "username or @github-user"
-msgstr "nome utente o @github-user"
-
-#: src/tui.rs:1354
-msgid "A name for a local account, or @user for GitHub."
-msgstr "Un nome per un account locale, o @user per GitHub."
-
-#: src/tui.rs:1366
-msgid "Full name"
-msgstr "Nome completo"
-
-#: src/tui.rs:1367
-msgid "Local username"
-msgstr "Nome utente locale"
-
-#: src/tui.rs:1369
-msgid "Time zone"
-msgstr "Fuso orario"
-
-#: src/tui.rs:1370
-msgid "Language"
-msgstr "Lingua"
-
-#: src/tui.rs:1373
-msgid "Shell"
-msgstr "Shell"
-
-#: src/tui.rs:1375 src/tui.rs:1462 src/tui.rs:1468
-msgid "Keyboard"
-msgstr "Tastiera"
-
-#. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1393
-msgid "Apply dotfiles from {}"
-msgstr "Applica i dotfiles da {}"
-
-#: src/tui.rs:1397 src/tui.rs:1418
-msgid "Next"
-msgstr "Avanti"
-
-#: src/tui.rs:1409
-msgid "Choose a password."
-msgstr "Scegli una password."
-
-#: src/tui.rs:1409 src/tui.rs:1452
-msgid "Password"
-msgstr "Password"
-
-#: src/tui.rs:1411
-msgid "Type the password again."
-msgstr "Digita di nuovo la password."
-
-#: src/tui.rs:1411
-msgid "Confirm password"
-msgstr "Conferma password"
-
-#. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1416
-msgid "For {} and root."
-msgstr "Per {} e root."
-
-#: src/tui.rs:1418
-msgid "Set up"
-msgstr "Configura"
-
-#: src/tui.rs:1419
-msgid "Back"
-msgstr "Indietro"
-
-#: src/tui.rs:1430
-msgid "No network cable found. Choose a wireless network."
-msgstr "Nessun cavo di rete trovato. Scegli una rete wireless."
-
-#: src/tui.rs:1443
-msgid "Open"
-msgstr "Aperta"
-
-#: src/tui.rs:1458
-msgid "Connect"
-msgstr "Connetti"
-
-#: src/tui.rs:1460
-msgid "Scan"
-msgstr "Scansiona"
-
-#: src/tui.rs:1464
-msgid "Skip for now"
-msgstr "Salta per ora"
-
-#: src/tui.rs:1484
-msgid "Search"
-msgstr "Cerca"
-
-#: src/tui.rs:1484
-msgid "type a part of the name"
-msgstr "digita parte del nome"
-
-#: src/tui.rs:1490
 msgid "Nothing found."
 msgstr "Nessun risultato."
 
-#: src/tui.rs:1508
-msgid "Nothing changed."
-msgstr "Nessuna modifica."
+#: src/tui.rs:1349
+msgid "Wi-Fi network"
+msgstr "rete Wi-Fi"
 
-#: src/tui.rs:1510
-msgid "The text setup asks the same questions on this terminal."
-msgstr "La configurazione testuale pone le stesse domande su questo terminale."
+#: src/tui.rs:1360
+msgid "open"
+msgstr "aperta"
+
+#: src/tui.rs:1384
+msgid "Setup failed"
+msgstr "Configurazione non riuscita"
+
+#: src/tui.rs:1391
+msgid "setting up…"
+msgstr "configurazione…"
+
+#: src/tui.rs:1407
+msgid "ready"
+msgstr "pronto"
+
+#: src/tui.rs:1420
+msgid "Dry run: nothing changed."
+msgstr "Prova: nessuna modifica."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1530
-msgid "Your account {} is ready."
-msgstr "Il tuo account {} è pronto."
+#: src/tui.rs:1440
+msgid "found on {} · user {}"
+msgstr "trovato su {} · utente {}"
 
-#: src/tui.rs:1531
-msgid "Use this account for your daily work."
-msgstr "Usa questo account per il lavoro di ogni giorno."
+#. Keep the {} and {n} places: the program fills them.
+#: src/tui.rs:1451
+msgid "enter looks up the account on {}"
+msgstr "enter cerca l'account su {}"
+
+#: src/tui.rs:1456
+msgid "only lowercase letters, digits, - and _"
+msgstr "solo lettere minuscole, cifre, - e _"
+
+#: src/tui.rs:1459
+msgid "e.g. igor · @igor"
+msgstr "es. igor · @igor"
+
+#: src/tui.rs:1464
+msgid "shell"
+msgstr "shell"
+
+#: src/tui.rs:1470
+msgid "SSH keys"
+msgstr "chiavi SSH"
+
+#: src/tui.rs:1471
+msgid "dotfiles"
+msgstr "dotfiles"
+
+#: src/tui.rs:1477
+msgid "yes"
+msgstr "sì"
+
+#: src/tui.rs:1477
+msgid "no"
+msgstr "no"
+
+#: src/tui.rs:1495
+msgid "The terminal is too small: 60x16 or more."
+msgstr "Il terminale è troppo piccolo: serve 60x16 o più."
 
 #: src/wifi.rs:106
 msgid "Wireless is off: turn it on with the switch or key of the device."
@@ -641,10 +598,6 @@ msgstr "Account creato"
 #: src/wizard.rs:390
 msgid "Setting the time zone"
 msgstr "Impostazione del fuso orario"
-
-#: src/wizard.rs:391
-msgid "Setting the language"
-msgstr "Impostazione della lingua"
 
 #: src/wizard.rs:392
 msgid "Setting the keyboard"

@@ -326,283 +326,240 @@ msgid "Check the network, or remove the @ for a local account."
 msgstr "Verificați rețeaua sau eliminați @ pentru un cont local."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:241
+#: src/main.rs:251
 msgid "Cannot save the answers: {}"
 msgstr "Nu se pot salva răspunsurile: {}"
 
-#: src/main.rs:286 src/tui.rs:627
+#: src/main.rs:296 src/tui.rs:536
 msgid "Searching for networks…"
 msgstr "Se caută rețele…"
 
-#: src/main.rs:313 src/tui.rs:647
+#: src/main.rs:323 src/tui.rs:561
 msgid "No networks found."
 msgstr "Nu s-a găsit nicio rețea."
 
-#: src/main.rs:713 src/tui.rs:979
+#: src/main.rs:780 src/tui.rs:951
 msgid "Enter the password of the network."
 msgstr "Introduceți parola rețelei."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:718 src/tui.rs:985
+#: src/main.rs:785 src/tui.rs:956 src/tui.rs:1119
 msgid "Connecting to {}…"
 msgstr "Conectare la {}…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:796 src/tui.rs:1070
+#: src/main.rs:863 src/tui.rs:999
 msgid "Dry run. Written to {}:"
 msgstr "Rulare de probă. Scris în {}:"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:797 src/main.rs:801 src/tui.rs:1073 src/tui.rs:1080 src/wifi.rs:320 src/wifi.rs:338
+#: src/main.rs:864 src/main.rs:868 src/tui.rs:1002 src/tui.rs:1010 src/wifi.rs:320 src/wifi.rs:338
 msgid "Cannot write {}: {}"
 msgstr "Nu se poate scrie {}: {}"
 
-#: src/main.rs:890 src/tui.rs:1237
+#: src/main.rs:957 src/tui.rs:1241
 msgid "Checking the network…"
 msgstr "Se verifică rețeaua…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1390
-msgid "Import {n} SSH key from {}"
-msgid_plural "Import {n} SSH keys from {}"
-msgstr[0] "Importă {n} cheie SSH din {}"
-msgstr[1] "Importă {n} chei SSH din {}"
-msgstr[2] "Importă {n} de chei SSH din {}"
+#: src/tui.rs:1438
+msgid "{n} key from {} · user {}"
+msgid_plural "{n} keys from {} · user {}"
+msgstr[0] "{n} cheie de la {} · utilizator {}"
+msgstr[1] "{n} chei de la {} · utilizator {}"
+msgstr[2] "{n} de chei de la {} · utilizator {}"
 
-#: src/tui.rs:896 src/wizard.rs:850
+#: src/tui.rs:761 src/wizard.rs:850
 msgid "Enter a password."
 msgstr "Introduceți o parolă."
 
-#: src/tui.rs:911
-msgid "The passwords are not the same. Type the password again."
-msgstr "Parolele nu coincid. Introduceți din nou parola."
+#: src/tui.rs:784 src/tui.rs:1088
+msgid "the passwords do not match"
+msgstr "parolele nu se potrivesc"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1054
+#: src/tui.rs:981
 msgid "Cannot load the keyboard layout {}. The keyboard stays as it is."
 msgstr "Nu se poate încărca aspectul de tastatură {}. Tastatura rămâne neschimbată."
 
-#. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1113
-msgid "Welcome to {} {} for {}"
-msgstr "Bun venit în {} {} pentru {}"
+#: src/tui.rs:1126 src/wizard.rs:391
+msgid "Setting the language"
+msgstr "Se setează limba"
 
-#. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1114
-msgid "Welcome to {}"
-msgstr "Bun venit în {}"
+#: src/tui.rs:1165 src/tui.rs:1167 src/tui.rs:1173
+msgid "next"
+msgstr "următorul"
 
-#: src/tui.rs:1120
-msgid "Connect to Wi-Fi"
-msgstr "Conectare la Wi-Fi"
+#: src/tui.rs:1165 src/tui.rs:1173 src/tui.rs:1174 src/tui.rs:1175 src/tui.rs:1176 src/tui.rs:1177 src/tui.rs:1185
+msgid "back"
+msgstr "înapoi"
 
-#. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1121
-msgid "Quick setup {}/{}"
-msgstr "Configurare rapidă {}/{}"
-
-#: src/tui.rs:1124
-msgid "Applying settings"
-msgstr "Se aplică setările"
-
-#: src/tui.rs:1125
-msgid "Dry run complete"
-msgstr "Rulare de probă încheiată"
-
-#: src/tui.rs:1126
-msgid "Setup is complete"
-msgstr "Configurarea este încheiată"
-
-#: src/tui.rs:1127
-msgid "Setup failed"
-msgstr "Configurarea a eșuat"
-
-#: src/tui.rs:1129
-msgid "Getting ready"
-msgstr "Pregătire"
-
-#: src/tui.rs:1136
-msgid "The terminal is too small: 60x16 or more."
-msgstr "Terminalul este prea mic: minimum 60x16."
-
-#: src/tui.rs:1142
-msgid "No network"
-msgstr "Fără rețea"
-
-#: src/tui.rs:1144
-msgid "Connected"
-msgstr "Conectat"
-
-#: src/tui.rs:1166
-msgid "Type to search"
-msgstr "Tastați pentru căutare"
+#: src/tui.rs:1165
+msgid "quit"
+msgstr "ieșire"
 
 #: src/tui.rs:1167
-msgid "Up/Down choose"
-msgstr "Up/Down alege"
+msgid "customize"
+msgstr "personalizează"
 
-#: src/tui.rs:1167 src/tui.rs:1177
-msgid "Enter select"
-msgstr "Enter selectează"
+#: src/tui.rs:1174 src/tui.rs:1188
+msgid "finish"
+msgstr "finalizează"
 
-#: src/tui.rs:1167
-msgid "Esc cancel"
-msgstr "Esc anulează"
+#: src/tui.rs:1175 src/tui.rs:1176 src/tui.rs:1179
+msgid "choose"
+msgstr "alege"
 
-#: src/tui.rs:1171
-msgid "The setup runs. Do not turn the device off."
-msgstr "Configurarea rulează. Nu opriți dispozitivul."
+#: src/tui.rs:1175
+msgid "change"
+msgstr "schimbă"
 
-#: src/tui.rs:1172
-msgid "Enter: finish"
-msgstr "Enter: finalizează"
-
-#: src/tui.rs:1174
-msgid "Enter: the text setup asks the questions"
-msgstr "Enter: configurarea text pune întrebările"
-
-#: src/tui.rs:1176 src/tui.rs:1177
-msgid "Ctrl-C text setup"
-msgstr "Ctrl-C configurare text"
+#: src/tui.rs:1176
+msgid "select"
+msgstr "selectează"
 
 #: src/tui.rs:1177
-msgid "Tab/Down next"
-msgstr "Tab/Down înainte"
+msgid "save"
+msgstr "salvează"
 
-#: src/tui.rs:1177
-msgid "Up back"
-msgstr "Up înapoi"
+#: src/tui.rs:1180 src/tui.rs:1185
+msgid "connect"
+msgstr "conectează"
 
-#: src/tui.rs:1245 src/tui.rs:1361
-msgid "Customize"
-msgstr "Personalizare"
+#: src/tui.rs:1181
+msgid "scan"
+msgstr "caută"
+
+#: src/tui.rs:1182 src/tui.rs:1319 src/tui.rs:1467
+msgid "keyboard"
+msgstr "tastatură"
+
+#: src/tui.rs:1183
+msgid "skip"
+msgstr "omite"
+
+#: src/tui.rs:1186
+msgid "text setup"
+msgstr "mod text"
+
+#: src/tui.rs:1187
+msgid "login"
+msgstr "autentificare"
+
+#: src/tui.rs:1245
+msgid "Welcome to Armbian."
+msgstr "Bine ai venit în Armbian."
+
+#: src/tui.rs:1248
+msgid "@name"
+msgstr "@nume"
+
+#: src/tui.rs:1249
+msgid "Create a new account – or type @name and I look up your GitHub."
+msgstr "Creează un cont nou – sau scrie @nume și îți caut contul GitHub."
+
+#: src/tui.rs:1262
+msgid "username"
+msgstr "nume de utilizator"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/tui.rs:1269 src/tui.rs:1374
+msgid "password for {}"
+msgstr "parola pentru {}"
+
+#: src/tui.rs:1272
+msgid "also for root"
+msgstr "și pentru root"
+
+#: src/tui.rs:1276
+msgid "repeat the password"
+msgstr "repetă parola"
+
+#: src/tui.rs:1308 src/tui.rs:1468
+msgid "name"
+msgstr "nume complet"
+
+#: src/tui.rs:1309 src/tui.rs:1469
+msgid "local username"
+msgstr "nume de utilizator local"
+
+#: src/tui.rs:1319 src/tui.rs:1466
+msgid "time zone"
+msgstr "fus orar"
+
+#: src/tui.rs:1319 src/tui.rs:1465
+msgid "language"
+msgstr "limbă"
 
 #: src/tui.rs:1331
-msgid "Create your account and finish the setup."
-msgstr "Creați contul și finalizați configurarea."
-
-#: src/tui.rs:1333
-msgid "Username"
-msgstr "Nume de utilizator"
-
-#: src/tui.rs:1333
-msgid "username or @github-user"
-msgstr "nume de utilizator sau @github-user"
-
-#: src/tui.rs:1354
-msgid "A name for a local account, or @user for GitHub."
-msgstr "Un nume pentru un cont local sau @user pentru GitHub."
-
-#: src/tui.rs:1366
-msgid "Full name"
-msgstr "Nume complet"
-
-#: src/tui.rs:1367
-msgid "Local username"
-msgstr "Utilizator local"
-
-#: src/tui.rs:1369
-msgid "Time zone"
-msgstr "Fus orar"
-
-#: src/tui.rs:1370
-msgid "Language"
-msgstr "Limbă"
-
-#: src/tui.rs:1373
-msgid "Shell"
-msgstr "Shell"
-
-#: src/tui.rs:1375 src/tui.rs:1462 src/tui.rs:1468
-msgid "Keyboard"
-msgstr "Tastatură"
-
-#. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1393
-msgid "Apply dotfiles from {}"
-msgstr "Aplică dotfiles din {}"
-
-#: src/tui.rs:1397 src/tui.rs:1418
-msgid "Next"
-msgstr "Înainte"
-
-#: src/tui.rs:1409
-msgid "Choose a password."
-msgstr "Alegeți o parolă."
-
-#: src/tui.rs:1409 src/tui.rs:1452
-msgid "Password"
-msgstr "Parolă"
-
-#: src/tui.rs:1411
-msgid "Type the password again."
-msgstr "Introduceți din nou parola."
-
-#: src/tui.rs:1411
-msgid "Confirm password"
-msgstr "Confirmare parolă"
-
-#. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1416
-msgid "For {} and root."
-msgstr "Pentru {} și root."
-
-#: src/tui.rs:1418
-msgid "Set up"
-msgstr "Configurează"
-
-#: src/tui.rs:1419
-msgid "Back"
-msgstr "Înapoi"
-
-#: src/tui.rs:1430
-msgid "No network cable found. Choose a wireless network."
-msgstr "Nu s-a găsit niciun cablu de rețea. Alegeți o rețea fără fir."
-
-#: src/tui.rs:1443
-msgid "Open"
-msgstr "Deschisă"
-
-#: src/tui.rs:1458
-msgid "Connect"
-msgstr "Conectează"
-
-#: src/tui.rs:1460
-msgid "Scan"
-msgstr "Scanează"
-
-#: src/tui.rs:1464
-msgid "Skip for now"
-msgstr "Omite deocamdată"
-
-#: src/tui.rs:1484
-msgid "Search"
-msgstr "Căutare"
-
-#: src/tui.rs:1484
-msgid "type a part of the name"
-msgstr "tastați o parte din nume"
-
-#: src/tui.rs:1490
 msgid "Nothing found."
 msgstr "Niciun rezultat."
 
-#: src/tui.rs:1508
-msgid "Nothing changed."
-msgstr "Nu s-a schimbat nimic."
+#: src/tui.rs:1349
+msgid "Wi-Fi network"
+msgstr "rețea Wi-Fi"
 
-#: src/tui.rs:1510
-msgid "The text setup asks the same questions on this terminal."
-msgstr "Configurarea text pune aceleași întrebări în acest terminal."
+#: src/tui.rs:1360
+msgid "open"
+msgstr "deschisă"
+
+#: src/tui.rs:1384
+msgid "Setup failed"
+msgstr "Configurarea a eșuat"
+
+#: src/tui.rs:1391
+msgid "setting up…"
+msgstr "se configurează…"
+
+#: src/tui.rs:1407
+msgid "ready"
+msgstr "gata"
+
+#: src/tui.rs:1420
+msgid "Dry run: nothing changed."
+msgstr "Simulare: nu s-a schimbat nimic."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1530
-msgid "Your account {} is ready."
-msgstr "Contul {} este gata."
+#: src/tui.rs:1440
+msgid "found on {} · user {}"
+msgstr "găsit pe {} · utilizator {}"
 
-#: src/tui.rs:1531
-msgid "Use this account for your daily work."
-msgstr "Folosiți acest cont pentru munca de zi cu zi."
+#. Keep the {} and {n} places: the program fills them.
+#: src/tui.rs:1451
+msgid "enter looks up the account on {}"
+msgstr "enter caută contul pe {}"
+
+#: src/tui.rs:1456
+msgid "only lowercase letters, digits, - and _"
+msgstr "doar litere mici, cifre, - și _"
+
+#: src/tui.rs:1459
+msgid "e.g. igor · @igor"
+msgstr "ex. igor · @igor"
+
+#: src/tui.rs:1464
+msgid "shell"
+msgstr "shell"
+
+#: src/tui.rs:1470
+msgid "SSH keys"
+msgstr "chei SSH"
+
+#: src/tui.rs:1471
+msgid "dotfiles"
+msgstr "dotfiles"
+
+#: src/tui.rs:1477
+msgid "yes"
+msgstr "da"
+
+#: src/tui.rs:1477
+msgid "no"
+msgstr "nu"
+
+#: src/tui.rs:1495
+msgid "The terminal is too small: 60x16 or more."
+msgstr "Terminalul este prea mic: minimum 60x16."
 
 #: src/wifi.rs:106
 msgid "Wireless is off: turn it on with the switch or key of the device."
@@ -644,10 +601,6 @@ msgstr "Cont creat"
 #: src/wizard.rs:390
 msgid "Setting the time zone"
 msgstr "Se setează fusul orar"
-
-#: src/wizard.rs:391
-msgid "Setting the language"
-msgstr "Se setează limba"
 
 #: src/wizard.rs:392
 msgid "Setting the keyboard"

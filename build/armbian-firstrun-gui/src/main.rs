@@ -44,10 +44,12 @@ struct Args {
     should_run: bool,
     /// The service: the graphical wizard, or the text wizard on tty1 (see decide()).
     service: bool,
+    /// The text wizard with fake data, screen by screen. No setup.
+    demo: bool,
 }
 
 fn args() -> Args {
-    let mut a = Args { preset: wizard::PRESET.into(), config: wizard::CONFIG.into(), firstlogin: wizard::FIRSTLOGIN.into(), dry_run: false, text: false, should_run: false, service: false };
+    let mut a = Args { preset: wizard::PRESET.into(), config: wizard::CONFIG.into(), firstlogin: wizard::FIRSTLOGIN.into(), dry_run: false, text: false, should_run: false, service: false, demo: false };
     let mut it = std::env::args().skip(1);
     while let Some(arg) = it.next() {
         match arg.as_str() {
@@ -55,11 +57,16 @@ fn args() -> Args {
             "--text" => a.text = true,
             "--should-run" => a.should_run = true,
             "--service" => a.service = true,
+            "--demo" => {
+                a.demo = true;
+                a.text = true;
+                a.dry_run = true;
+            }
             "--preset" => a.preset = it.next().unwrap_or_default(),
             "--config" => a.config = it.next().unwrap_or_default(),
             "--firstlogin" => a.firstlogin = it.next().unwrap_or_default(),
             _ => {
-                eprintln!("Usage: armbian-firstrun-gui [--text | --service | --should-run] [--dry-run] [--preset FILE] [--config FILE] [--firstlogin FILE]");
+                eprintln!("Usage: armbian-firstrun-gui [--text | --service | --should-run | --demo] [--dry-run] [--preset FILE] [--config FILE] [--firstlogin FILE]");
                 std::process::exit(2);
             }
         }
@@ -532,7 +539,7 @@ fn main() {
             }
         }
         let title = conf.get("TITLE").filter(|t| !t.is_empty()).cloned();
-        let code = tui::run(&preset, &a.preset, &a.firstlogin, title, a.dry_run);
+        let code = tui::run(&preset, &a.preset, &a.firstlogin, title, a.dry_run, a.demo);
         if a.service && code != 0 {
             let _ = fs::write(TEXT_LEFT, "");
         }

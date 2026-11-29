@@ -322,281 +322,238 @@ msgid "Check the network, or remove the @ for a local account."
 msgstr "ネットワークを確認するか、@ を削除してローカルアカウントにしてください。"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:241
+#: src/main.rs:251
 msgid "Cannot save the answers: {}"
 msgstr "回答を保存できません: {}"
 
-#: src/main.rs:286 src/tui.rs:627
+#: src/main.rs:296 src/tui.rs:536
 msgid "Searching for networks…"
 msgstr "ネットワークを検索しています…"
 
-#: src/main.rs:313 src/tui.rs:647
+#: src/main.rs:323 src/tui.rs:561
 msgid "No networks found."
 msgstr "ネットワークが見つかりません。"
 
-#: src/main.rs:713 src/tui.rs:979
+#: src/main.rs:780 src/tui.rs:951
 msgid "Enter the password of the network."
 msgstr "ネットワークのパスワードを入力してください。"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:718 src/tui.rs:985
+#: src/main.rs:785 src/tui.rs:956 src/tui.rs:1119
 msgid "Connecting to {}…"
 msgstr "{} に接続しています…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:796 src/tui.rs:1070
+#: src/main.rs:863 src/tui.rs:999
 msgid "Dry run. Written to {}:"
 msgstr "ドライラン。{} に書き込みました:"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:797 src/main.rs:801 src/tui.rs:1073 src/tui.rs:1080 src/wifi.rs:320 src/wifi.rs:338
+#: src/main.rs:864 src/main.rs:868 src/tui.rs:1002 src/tui.rs:1010 src/wifi.rs:320 src/wifi.rs:338
 msgid "Cannot write {}: {}"
 msgstr "{} に書き込めません: {}"
 
-#: src/main.rs:890 src/tui.rs:1237
+#: src/main.rs:957 src/tui.rs:1241
 msgid "Checking the network…"
 msgstr "ネットワークを確認しています…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1390
-msgid "Import {n} SSH key from {}"
-msgid_plural "Import {n} SSH keys from {}"
-msgstr[0] "{} から SSH 鍵を {n} 個インポート"
+#: src/tui.rs:1438
+msgid "{n} key from {} · user {}"
+msgid_plural "{n} keys from {} · user {}"
+msgstr[0] "{} の鍵 {n} 個 · ユーザー {}"
 
-#: src/tui.rs:896 src/wizard.rs:850
+#: src/tui.rs:761 src/wizard.rs:850
 msgid "Enter a password."
 msgstr "パスワードを入力してください。"
 
-#: src/tui.rs:911
-msgid "The passwords are not the same. Type the password again."
-msgstr "パスワードが一致しません。もう一度パスワードを入力してください。"
+#: src/tui.rs:784 src/tui.rs:1088
+msgid "the passwords do not match"
+msgstr "パスワードが一致しません"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1054
+#: src/tui.rs:981
 msgid "Cannot load the keyboard layout {}. The keyboard stays as it is."
 msgstr "キーボードレイアウト {} を読み込めません。キーボードは変更されません。"
 
-#. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1113
-msgid "Welcome to {} {} for {}"
-msgstr "{} {}（{} 用）へようこそ"
+#: src/tui.rs:1126 src/wizard.rs:391
+msgid "Setting the language"
+msgstr "言語を設定しています"
 
-#. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1114
-msgid "Welcome to {}"
-msgstr "{} へようこそ"
-
-#: src/tui.rs:1120
-msgid "Connect to Wi-Fi"
-msgstr "Wi-Fi に接続"
-
-#. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1121
-msgid "Quick setup {}/{}"
-msgstr "クイックセットアップ {}/{}"
-
-#: src/tui.rs:1124
-msgid "Applying settings"
-msgstr "設定を適用しています"
-
-#: src/tui.rs:1125
-msgid "Dry run complete"
-msgstr "ドライランが完了しました"
-
-#: src/tui.rs:1126
-msgid "Setup is complete"
-msgstr "セットアップが完了しました"
-
-#: src/tui.rs:1127
-msgid "Setup failed"
-msgstr "セットアップに失敗しました"
-
-#: src/tui.rs:1129
-msgid "Getting ready"
-msgstr "準備しています"
-
-#: src/tui.rs:1136
-msgid "The terminal is too small: 60x16 or more."
-msgstr "端末が小さすぎます: 60x16 以上が必要です。"
-
-#: src/tui.rs:1142
-msgid "No network"
-msgstr "ネットワークなし"
-
-#: src/tui.rs:1144
-msgid "Connected"
-msgstr "接続済み"
-
-#: src/tui.rs:1166
-msgid "Type to search"
-msgstr "入力して検索"
-
-#: src/tui.rs:1167
-msgid "Up/Down choose"
-msgstr "Up/Down 選択"
-
-#: src/tui.rs:1167 src/tui.rs:1177
-msgid "Enter select"
-msgstr "Enter 決定"
-
-#: src/tui.rs:1167
-msgid "Esc cancel"
-msgstr "Esc キャンセル"
-
-#: src/tui.rs:1171
-msgid "The setup runs. Do not turn the device off."
-msgstr "セットアップを実行しています。デバイスの電源を切らないでください。"
-
-#: src/tui.rs:1172
-msgid "Enter: finish"
-msgstr "Enter: 完了"
-
-#: src/tui.rs:1174
-msgid "Enter: the text setup asks the questions"
-msgstr "Enter: テキストモードのセットアップで質問します"
-
-#: src/tui.rs:1176 src/tui.rs:1177
-msgid "Ctrl-C text setup"
-msgstr "Ctrl-C テキストセットアップ"
-
-#: src/tui.rs:1177
-msgid "Tab/Down next"
-msgstr "Tab/Down 次へ"
-
-#: src/tui.rs:1177
-msgid "Up back"
-msgstr "Up 戻る"
-
-#: src/tui.rs:1245 src/tui.rs:1361
-msgid "Customize"
-msgstr "カスタマイズ"
-
-#: src/tui.rs:1331
-msgid "Create your account and finish the setup."
-msgstr "アカウントを作成して、セットアップを完了します。"
-
-#: src/tui.rs:1333
-msgid "Username"
-msgstr "ユーザー名"
-
-#: src/tui.rs:1333
-msgid "username or @github-user"
-msgstr "ユーザー名または @github-user"
-
-#: src/tui.rs:1354
-msgid "A name for a local account, or @user for GitHub."
-msgstr "ローカルアカウントの名前、または GitHub の場合は @user です。"
-
-#: src/tui.rs:1366
-msgid "Full name"
-msgstr "氏名"
-
-#: src/tui.rs:1367
-msgid "Local username"
-msgstr "ローカルユーザー名"
-
-#: src/tui.rs:1369
-msgid "Time zone"
-msgstr "タイムゾーン"
-
-#: src/tui.rs:1370
-msgid "Language"
-msgstr "言語"
-
-#: src/tui.rs:1373
-msgid "Shell"
-msgstr "シェル"
-
-#: src/tui.rs:1375 src/tui.rs:1462 src/tui.rs:1468
-msgid "Keyboard"
-msgstr "キーボード"
-
-#. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1393
-msgid "Apply dotfiles from {}"
-msgstr "{} の dotfiles を適用"
-
-#: src/tui.rs:1397 src/tui.rs:1418
-msgid "Next"
+#: src/tui.rs:1165 src/tui.rs:1167 src/tui.rs:1173
+msgid "next"
 msgstr "次へ"
 
-#: src/tui.rs:1409
-msgid "Choose a password."
-msgstr "パスワードを設定してください。"
-
-#: src/tui.rs:1409 src/tui.rs:1452
-msgid "Password"
-msgstr "パスワード"
-
-#: src/tui.rs:1411
-msgid "Type the password again."
-msgstr "もう一度パスワードを入力してください。"
-
-#: src/tui.rs:1411
-msgid "Confirm password"
-msgstr "パスワードの確認"
-
-#. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1416
-msgid "For {} and root."
-msgstr "{} と root 用です。"
-
-#: src/tui.rs:1418
-msgid "Set up"
-msgstr "セットアップ"
-
-#: src/tui.rs:1419
-msgid "Back"
+#: src/tui.rs:1165 src/tui.rs:1173 src/tui.rs:1174 src/tui.rs:1175 src/tui.rs:1176 src/tui.rs:1177 src/tui.rs:1185
+msgid "back"
 msgstr "戻る"
 
-#: src/tui.rs:1430
-msgid "No network cable found. Choose a wireless network."
-msgstr "ネットワークケーブルが見つかりません。ワイヤレスネットワークを選択してください。"
+#: src/tui.rs:1165
+msgid "quit"
+msgstr "終了"
 
-#: src/tui.rs:1443
-msgid "Open"
-msgstr "オープン"
+#: src/tui.rs:1167
+msgid "customize"
+msgstr "カスタマイズ"
 
-#: src/tui.rs:1458
-msgid "Connect"
+#: src/tui.rs:1174 src/tui.rs:1188
+msgid "finish"
+msgstr "完了"
+
+#: src/tui.rs:1175 src/tui.rs:1176 src/tui.rs:1179
+msgid "choose"
+msgstr "選ぶ"
+
+#: src/tui.rs:1175
+msgid "change"
+msgstr "変更"
+
+#: src/tui.rs:1176
+msgid "select"
+msgstr "選択"
+
+#: src/tui.rs:1177
+msgid "save"
+msgstr "保存"
+
+#: src/tui.rs:1180 src/tui.rs:1185
+msgid "connect"
 msgstr "接続"
 
-#: src/tui.rs:1460
-msgid "Scan"
+#: src/tui.rs:1181
+msgid "scan"
 msgstr "スキャン"
 
-#: src/tui.rs:1464
-msgid "Skip for now"
-msgstr "今はスキップ"
+#: src/tui.rs:1182 src/tui.rs:1319 src/tui.rs:1467
+msgid "keyboard"
+msgstr "キーボード"
 
-#: src/tui.rs:1484
-msgid "Search"
-msgstr "検索"
+#: src/tui.rs:1183
+msgid "skip"
+msgstr "スキップ"
 
-#: src/tui.rs:1484
-msgid "type a part of the name"
-msgstr "名前の一部を入力"
+#: src/tui.rs:1186
+msgid "text setup"
+msgstr "テキスト設定"
 
-#: src/tui.rs:1490
+#: src/tui.rs:1187
+msgid "login"
+msgstr "ログイン"
+
+#: src/tui.rs:1245
+msgid "Welcome to Armbian."
+msgstr "Armbian へようこそ。"
+
+#: src/tui.rs:1248
+msgid "@name"
+msgstr "@名前"
+
+#: src/tui.rs:1249
+msgid "Create a new account – or type @name and I look up your GitHub."
+msgstr "新しいアカウントを作成 – または @名前 と入力すると GitHub を検索します。"
+
+#: src/tui.rs:1262
+msgid "username"
+msgstr "ユーザー名"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/tui.rs:1269 src/tui.rs:1374
+msgid "password for {}"
+msgstr "{} のパスワード"
+
+#: src/tui.rs:1272
+msgid "also for root"
+msgstr "root にも適用"
+
+#: src/tui.rs:1276
+msgid "repeat the password"
+msgstr "パスワードをもう一度"
+
+#: src/tui.rs:1308 src/tui.rs:1468
+msgid "name"
+msgstr "氏名"
+
+#: src/tui.rs:1309 src/tui.rs:1469
+msgid "local username"
+msgstr "ローカルユーザー名"
+
+#: src/tui.rs:1319 src/tui.rs:1466
+msgid "time zone"
+msgstr "タイムゾーン"
+
+#: src/tui.rs:1319 src/tui.rs:1465
+msgid "language"
+msgstr "言語"
+
+#: src/tui.rs:1331
 msgid "Nothing found."
 msgstr "見つかりませんでした。"
 
-#: src/tui.rs:1508
-msgid "Nothing changed."
-msgstr "変更はありません。"
+#: src/tui.rs:1349
+msgid "Wi-Fi network"
+msgstr "Wi-Fi ネットワーク"
 
-#: src/tui.rs:1510
-msgid "The text setup asks the same questions on this terminal."
-msgstr "テキストモードのセットアップが、この端末で同じ質問をします。"
+#: src/tui.rs:1360
+msgid "open"
+msgstr "オープン"
+
+#: src/tui.rs:1384
+msgid "Setup failed"
+msgstr "セットアップに失敗しました"
+
+#: src/tui.rs:1391
+msgid "setting up…"
+msgstr "セットアップ中…"
+
+#: src/tui.rs:1407
+msgid "ready"
+msgstr "準備完了"
+
+#: src/tui.rs:1420
+msgid "Dry run: nothing changed."
+msgstr "ドライラン: 何も変更していません。"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1530
-msgid "Your account {} is ready."
-msgstr "アカウント {} の準備ができました。"
+#: src/tui.rs:1440
+msgid "found on {} · user {}"
+msgstr "{} で見つかりました · ユーザー {}"
 
-#: src/tui.rs:1531
-msgid "Use this account for your daily work."
-msgstr "普段の作業にはこのアカウントを使用してください。"
+#. Keep the {} and {n} places: the program fills them.
+#: src/tui.rs:1451
+msgid "enter looks up the account on {}"
+msgstr "enter で {} のアカウントを検索"
+
+#: src/tui.rs:1456
+msgid "only lowercase letters, digits, - and _"
+msgstr "小文字、数字、- と _ のみ"
+
+#: src/tui.rs:1459
+msgid "e.g. igor · @igor"
+msgstr "例: igor · @igor"
+
+#: src/tui.rs:1464
+msgid "shell"
+msgstr "シェル"
+
+#: src/tui.rs:1470
+msgid "SSH keys"
+msgstr "SSH 鍵"
+
+#: src/tui.rs:1471
+msgid "dotfiles"
+msgstr "dotfiles"
+
+#: src/tui.rs:1477
+msgid "yes"
+msgstr "はい"
+
+#: src/tui.rs:1477
+msgid "no"
+msgstr "いいえ"
+
+#: src/tui.rs:1495
+msgid "The terminal is too small: 60x16 or more."
+msgstr "端末が小さすぎます: 60x16 以上が必要です。"
 
 #: src/wifi.rs:106
 msgid "Wireless is off: turn it on with the switch or key of the device."
@@ -638,10 +595,6 @@ msgstr "アカウントを作成しました"
 #: src/wizard.rs:390
 msgid "Setting the time zone"
 msgstr "タイムゾーンを設定しています"
-
-#: src/wizard.rs:391
-msgid "Setting the language"
-msgstr "言語を設定しています"
 
 #: src/wizard.rs:392
 msgid "Setting the keyboard"
