@@ -268,7 +268,7 @@ pub fn run(preset: &BTreeMap<String, String>, preset_path: &str, firstlogin: &st
         exit: None,
     };
     // Kernel messages on the console would scroll the screen: only emergencies show.
-    let _restore = Restore { printk: std::fs::read_to_string("/proc/sys/kernel/printk").ok(), palette: linux, font: font.is_some() };
+    let _restore = Restore { printk: std::fs::read_to_string("/proc/sys/kernel/printk").ok(), palette: linux, font: console };
     if !demo {
         let _ = std::fs::write("/proc/sys/kernel/printk", "1");
         app.w.start_check(false);
@@ -281,6 +281,8 @@ pub fn run(preset: &BTreeMap<String, String>, preset_path: &str, firstlogin: &st
         nix::libc::signal(nix::libc::SIGHUP, on_signal as nix::libc::sighandler_t);
     }
     let Ok(mut term) = ratatui::try_init() else {
+        // Raw mode can be on already: the fallback needs a normal terminal.
+        ratatui::restore();
         return 1;
     };
     let mut screen = app.screen;
@@ -316,14 +318,16 @@ pub fn run(preset: &BTreeMap<String, String>, preset_path: &str, firstlogin: &st
         if term.draw(|f| app.draw(f)).is_err() {
             break app.wait_for_setup();
         }
-        if event::poll(Duration::from_millis(120)).unwrap_or(false) {
-            match event::read() {
+        match event::poll(Duration::from_millis(120)) {
+            Ok(true) => match event::read() {
                 Ok(Event::Key(k)) if k.kind != KeyEventKind::Release => app.key(k),
                 // SIGWINCH: everything draws again.
                 Ok(Event::Resize(..)) => app.redraw = true,
                 Ok(_) => {}
                 Err(_) => break app.wait_for_setup(),
-            }
+            },
+            Ok(false) => {}
+            Err(_) => break app.wait_for_setup(),
         }
         if app.demo.is_none() {
             while let Ok(msg) = rx.try_recv() {
@@ -557,7 +561,18 @@ impl App {
         } else {
             crate::i18n::set(&self.w.locale.value);
         }
+        // The keyboard list sorts by the new names: the highlighted layout stays highlighted.
+        let picking = self.screen == Screen::Pick && self.pick == 2;
+        let highlighted = if picking { self.w.kb.shown.get(self.pick_sel).map(|&i| self.w.kb.all[i].value.clone()) } else { None };
         self.w.relabel_keyboards();
+        if picking {
+            self.pick_sel = highlighted
+                .and_then(|id| self.w.kb.shown.iter().position(|&i| self.w.kb.all[i].value == id))
+                .unwrap_or_else(|| usize::try_from(self.w.kb.current()).unwrap_or(0));
+        }
+        // The console font must show the language: without a larger font, the 8x16 font of
+        // its character set.
+        let font = font.or(Some("Fixed16"));
         if let (true, Some(font), Some(set)) = (self.console, font, set) {
             let file = format!("/usr/share/consolefonts/{set}-{font}.psf.gz");
             if std::path::Path::new(&file).exists() {
@@ -635,6 +650,8 @@ impl App {
                 };
                 match self.w.checked(page, id, online, loc, quiet) {
                     Some(PAGE_WIFI) if page != PAGE_WIFI => self.goto(Screen::WifiList),
+                    // Not during Connect: its result decides the next screen.
+                    Some(PAGE_ACCOUNT) if page == PAGE_WIFI && self.wifi_busy => {}
                     Some(PAGE_ACCOUNT) if page != PAGE_ACCOUNT => self.goto(Screen::User),
                     // The location came late on the account screens: the screen stays.
                     Some(_) => self.keyboard_now(),
@@ -737,6 +754,8 @@ impl App {
     fn key(&mut self, k: KeyEvent) {
         if k.code == KeyCode::F(2) && self.switch_label().is_some() {
             self.english = !self.english;
+            // A message in the old language would stay: the hint shows again.
+            self.error.clear();
             self.relanguage = true;
             return;
         }
@@ -771,8 +790,9 @@ impl App {
             Screen::WifiList => self.key_wifi(k),
             Screen::WifiPass => self.key_wifi_pass(k),
             Screen::Apply => {
+                // A failed dry run: 2, apart from 1 that asks for the text setup.
                 if k.code == KeyCode::Enter && matches!(self.apply, Apply::Failed) {
-                    self.exit = Some(1);
+                    self.exit = Some(if self.w.dry_run { 2 } else { 1 });
                 }
             }
             Screen::Done => match k.code {
@@ -994,11 +1014,11 @@ impl App {
     fn key_wifi(&mut self, k: KeyEvent) {
         let n = self.w.wifi_nets.len();
         match k.code {
-            KeyCode::Up if self.wifi_sel > 0 => {
+            KeyCode::Up if self.wifi_sel > 0 && !self.wifi_busy => {
                 self.wifi_sel -= 1;
                 self.wifi_password.clear();
             }
-            KeyCode::Down if self.wifi_sel + 1 < n => {
+            KeyCode::Down if self.wifi_sel + 1 < n && !self.wifi_busy => {
                 self.wifi_sel += 1;
                 self.wifi_password.clear();
             }
@@ -1087,7 +1107,11 @@ impl App {
                     self.log.push(fill(&tr("Dry run. Written to {}:"), &[out]));
                     self.log.extend(wizard::dry_run_lines(&vars));
                 }
-                Err(e) => self.log.push(fill(&tr("Cannot write {}: {}"), &[out, &e.to_string()])),
+                Err(e) => {
+                    self.log.push(fill(&tr("Cannot write {}: {}"), &[out, &e.to_string()]));
+                    self.apply = Apply::Failed;
+                    return;
+                }
             }
             self.progress = 1.0;
             self.apply = Apply::Done;
@@ -1319,7 +1343,8 @@ impl App {
     }
 
     /// The lines of the middle of the screen. None: an empty line.
-    fn block(&self, max: usize) -> Vec<Option<Vec<Span<'static>>>> {
+    /// `room`: the rows of the middle. Lists and the first screen fit into it.
+    fn block(&self, max: usize, room: usize) -> Vec<Option<Vec<Span<'static>>>> {
         let p = self.pal;
         let mut b: Vec<Option<Vec<Span<'static>>>> = vec![];
         let more = self.g.more;
@@ -1429,9 +1454,11 @@ impl App {
                     b.push(Some(vec![Span::styled(tr("Nothing found."), self.st(p.dim))]));
                 }
                 // Seven rows around the selection.
-                let first = self.pick_sel.saturating_sub(3).min(labels.len().saturating_sub(7));
-                let lw = labels.iter().skip(first).take(7).map(|l| l.width()).max().unwrap_or(0).min(max.saturating_sub(2));
-                for (i, l) in labels.iter().enumerate().skip(first).take(7) {
+                // Up to seven rows around the selection, in the rows left under the input.
+                let win = room.saturating_sub(4).clamp(1, 7);
+                let first = self.pick_sel.saturating_sub(win / 2).min(labels.len().saturating_sub(win));
+                let lw = labels.iter().skip(first).take(win).map(|l| l.width()).max().unwrap_or(0).min(max.saturating_sub(2));
+                for (i, l) in labels.iter().enumerate().skip(first).take(win) {
                     let sel = i == self.pick_sel;
                     let mut text = l.to_string();
                     while text.width() > lw {
@@ -1447,9 +1474,10 @@ impl App {
                 b.push(Some(vec![Span::styled(tr("Wi-Fi network"), self.st(p.dim))]));
                 b.push(None);
                 let nets = &self.w.wifi_nets;
-                let first = self.wifi_sel.saturating_sub(3).min(nets.len().saturating_sub(7));
+                let win = room.saturating_sub(4).clamp(1, 7);
+                let first = self.wifi_sel.saturating_sub(win / 2).min(nets.len().saturating_sub(win));
                 let sw = nets.iter().map(|n| n.ssid.width()).max().unwrap_or(0).min(max.saturating_sub(16));
-                for (i, n) in nets.iter().enumerate().skip(first).take(7) {
+                for (i, n) in nets.iter().enumerate().skip(first).take(win) {
                     let sel = i == self.wifi_sel;
                     let mut ssid = n.ssid.clone();
                     while ssid.width() > sw {
@@ -1591,7 +1619,7 @@ impl App {
         let area = f.area();
         let (w, h) = (area.width as usize, area.height as usize);
         let p = self.pal;
-        if w < 30 || h < 10 {
+        if w < 60 || h < 16 {
             f.render_widget(Paragraph::new(tr("The terminal is too small: 60x16 or more.")), area);
             return;
         }
@@ -1628,8 +1656,15 @@ impl App {
         }
         // The middle: centered both ways between the header and the footer.
         let max = w.saturating_sub(2 * side as usize);
-        let block = self.block(max);
         let room = h.saturating_sub(6);
+        let mut block = self.block(max, room);
+        // A short screen: no empty rows, then the input first (the end of the block).
+        if block.len() > room {
+            block.retain(|l| l.is_some());
+        }
+        if block.len() > room {
+            block.drain(..block.len() - room);
+        }
         let shown: Vec<_> = block.into_iter().take(room).collect();
         let top = 3 + (room.saturating_sub(shown.len())) / 2;
         for (i, l) in shown.into_iter().enumerate() {

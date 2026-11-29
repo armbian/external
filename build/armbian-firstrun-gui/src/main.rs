@@ -519,7 +519,13 @@ fn main() {
         }
         return;
     }
-    let text = a.text || (a.service && decide(&wizard::read_vars(&a.config), &wizard::read_vars(&a.preset)).0 == Mode::Text);
+    // The service decides again: a provisioning script or presets can appear after ExecCondition.
+    let mode = a.service.then(|| decide(&wizard::read_vars(&a.config), &wizard::read_vars(&a.preset)).0);
+    if mode == Some(Mode::Login) {
+        println!("no first-run wizard: the login runs the setup");
+        return;
+    }
+    let text = a.text || mode == Some(Mode::Text);
     wifi::init();
 
     // Presets that answer everything: armbian-firstlogin runs unattended without the wizard.
