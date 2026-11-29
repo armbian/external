@@ -275,7 +275,8 @@ pub fn run(preset: &BTreeMap<String, String>, preset_path: &str, firstlogin: &st
     let linux = console && std::env::var("TERM").is_ok_and(|t| t == "linux");
     // One console at a time asks. The session ends with this function.
     let tty = std::fs::read_link("/proc/self/fd/0").map(|p| p.to_string_lossy().into_owned()).unwrap_or_default();
-    let session = if dry_run || demo {
+    // `_session` is dropped last, after `_restore`: the lock covers the console restore.
+    let _session = if dry_run || demo {
         None
     } else {
         match Session::take(&tty) {
@@ -429,7 +430,6 @@ pub fn run(preset: &BTreeMap<String, String>, preset_path: &str, firstlogin: &st
         }
     };
     ratatui::restore();
-    drop(session);
     // The Linux console keeps the screen from before the wizard (boot messages), and
     // getty does not clear it (--noclear): the next login prompt starts on a clean screen.
     if console {
