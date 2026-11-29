@@ -881,6 +881,10 @@ impl App {
                 t.clear();
                 true
             }
+            // Serial terminals send Delete or Ctrl-H for the erase key. The text ends at
+            // the cursor: both delete the last character, as Backspace does.
+            KeyCode::Char('h') if k.modifiers.contains(KeyModifiers::CONTROL) => t.pop().is_some(),
+            KeyCode::Delete => t.pop().is_some(),
             KeyCode::Char(c) if !k.modifiers.intersects(KeyModifiers::CONTROL | KeyModifiers::ALT) => {
                 t.push(c);
                 true
