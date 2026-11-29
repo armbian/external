@@ -14,6 +14,7 @@ releases:
 architectures:
 - amd64
 - arm64
+- riscv64
 target: utils
 install:
 - armbian-firstrun-gui
