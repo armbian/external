@@ -630,10 +630,10 @@ impl App {
         }
         match end {
             Some(Ok(true)) => {
+                // The setup is complete: the wizard ends, and tty1 shows the login prompt.
                 self.progress = 1.0;
                 self.apply = Apply::Done;
-                self.w.set_ip(wizard::ip_addresses());
-                self.goto(Screen::Done);
+                self.exit = Some(0);
             }
             Some(Ok(false)) => self.apply = Apply::Failed,
             Some(Err(e)) => {
