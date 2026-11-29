@@ -543,6 +543,9 @@ fn main() {
                 let _ = fs::write(TEXT_LEFT, "");
                 std::process::exit(1);
             }
+            // The boot can still run: systemd shows no status lines on the console over the wizard.
+            // SAFETY: a signal to PID 1, as plymouth sends it.
+            unsafe { nix::libc::kill(1, nix::libc::SIGRTMIN() + 21) };
         }
         let title = conf.get("TITLE").filter(|t| !t.is_empty()).cloned();
         let code = tui::run(&preset, &a.preset, &a.firstlogin, title, a.dry_run, a.demo);
