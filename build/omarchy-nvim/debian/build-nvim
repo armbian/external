@@ -44,7 +44,15 @@ build)
   git -C "$XDG_CONFIG_HOME/nvim" fetch -q --depth 1 https://github.com/LazyVim/starter "$2"
   git -C "$XDG_CONFIG_HOME/nvim" checkout -q FETCH_HEAD
   rm -rf "$XDG_CONFIG_HOME/nvim/.git"
-  cp -r $SRC/lua $SRC/plugin $SRC/lazyvim.json "$XDG_CONFIG_HOME/nvim/"
+  # Upstream keeps the files flat in $SRC. The places are those of the PKGBUILD.
+  C=$XDG_CONFIG_HOME/nvim
+  install -Dm644 $SRC/options.lua "$C/lua/config/options.lua"
+  install -Dm644 $SRC/remote_clipboard.lua "$C/lua/config/remote_clipboard.lua"
+  for f in all-themes disable-news-alert lualine-transparent omarchy-theme-hotreload snacks-animated-scrolling-off; do
+    install -Dm644 "$SRC/$f.lua" "$C/lua/plugins/$f.lua"
+  done
+  install -Dm644 $SRC/transparency.lua "$C/plugin/after/transparency.lua"
+  install -Dm644 $SRC/lazyvim.json "$C/lazyvim.json"
   nvim --headless "+Lazy! sync" "+qa!" || true
   # Fail here, not on first use, when the plugin sync did not work.
   test -d "$XDG_DATA_HOME/nvim/lazy/LazyVim"
