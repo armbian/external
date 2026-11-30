@@ -421,8 +421,10 @@ fn choose_mode() {
     }
 }
 
-/// Display manager programs, as armbian-firstlogin looks for them: a desktop image.
-const DISPLAY_MANAGERS: [&str; 3] = ["/usr/bin/sddm", "/usr/sbin/lightdm", "/usr/sbin/gdm3"];
+/// Display managers, as armbian-firstlogin looks for them: a desktop image.
+/// COSMIC: the cosmic-greeter unit (greetd).
+const DISPLAY_MANAGERS: [&str; 4] =
+    ["/usr/bin/sddm", "/usr/sbin/lightdm", "/usr/sbin/gdm3", "/usr/lib/systemd/system/cosmic-greeter.service"];
 
 /// True when an input device on seat0 has the udev property set to 1.
 fn input_with(property: &str) -> bool {

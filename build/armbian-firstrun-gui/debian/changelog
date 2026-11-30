@@ -1,3 +1,9 @@
+armbian-firstrun-gui (0.1.11) unstable; urgency=medium
+
+  * COSMIC desktop images (cosmic-greeter) get the graphical wizard.
+
+ -- Armbian <info@armbian.com>  Mon, 30 Nov 2026 21:36:02 +0100
+
 armbian-firstrun-gui (0.1.10) unstable; urgency=medium
 
   * Text wizard (--text): the same pages in a terminal, also on a serial
