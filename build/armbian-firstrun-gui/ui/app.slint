@@ -704,7 +704,6 @@ component Logo inherits HorizontalLayout {
 component NetStatus inherits Rectangle {
     in property <string> ip;
     in property <length> px: 1px;
-    width: min(row.preferred-width, 10000px);
     height: 36 * root.px;
     border-radius: self.height / 2;
     background: Theme.surface;
@@ -732,12 +731,13 @@ component NetStatus inherits Rectangle {
             vertical-alignment: center;
         }
 
+        // The full address, for SSH: never shortened.
         if root.ip != "": Text {
             text: root.ip;
             color: Theme.dim;
             font-size: 14 * root.px;
             vertical-alignment: center;
-            overflow: elide;
+            min-width: self.preferred-width;
         }
     }
 }
