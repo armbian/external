@@ -255,7 +255,9 @@ fn run_firstlogin(ui: &AppWindow, firstlogin: &str, github: Option<(github::Sign
                 // The account is ready, GitHub is not: the user reads why, then closes.
                 let text = format!("{}\n\n{}", skipped.unwrap_or_default(), tr("To set up GitHub later, run as the user:\n\
 sudo apt install gh\n\
-gh auth login -p ssh -s admin:ssh_signing_key  (creates and adds ~/.ssh/id_ed25519)\n\
+ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519  (another key: use its path below)\n\
+gh auth login -p ssh --skip-ssh-key -s admin:public_key,admin:ssh_signing_key\n\
+gh ssh-key add ~/.ssh/id_ed25519.pub --type authentication\n\
 gh ssh-key add ~/.ssh/id_ed25519.pub --type signing\n\
 git config --global gpg.format ssh\n\
 git config --global user.signingkey ~/.ssh/id_ed25519.pub\n\

@@ -953,7 +953,16 @@ impl Wizard {
                     if self.name_auto {
                         self.form.realname = name.clone();
                     }
-                    self.git.name = name;
+                    self.git.name = name.clone();
+                    // A later lookup of the same account (from the cache) keeps this name.
+                    if let (Some((acc, f)), Some(sacc)) = (self.git_result.as_mut(), self.signin_acc.as_ref()) {
+                        if acc == sacc {
+                            f.name = Some(name.clone());
+                        }
+                    }
+                    if let Some(git::Lookup::Found(f)) = self.signin_acc.as_ref().and_then(|a| self.git_cache.get_mut(a)) {
+                        f.name = Some(name);
+                    }
                 }
                 SignIn::Done(s)
             }
