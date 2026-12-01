@@ -4,8 +4,9 @@
 //! accent color. Colors follow the terminal (truecolor, 256 or 16), symbols the font.
 
 use crate::git;
+use crate::github;
 use crate::i18n::{fill, n_, tr, trn};
-use crate::wizard::{self, Msg, Wizard, PAGE_ACCOUNT, PAGE_APPLY, PAGE_CHECK, PAGE_WIFI};
+use crate::wizard::{self, Msg, SignIn, Wizard, PAGE_ACCOUNT, PAGE_APPLY, PAGE_CHECK, PAGE_WIFI};
 use ratatui::crossterm::event::{self, Event, KeyCode, KeyEvent, KeyEventKind, KeyModifiers};
 use ratatui::crossterm::{cursor, execute, terminal};
 use ratatui::layout::Rect;
@@ -33,6 +34,10 @@ struct Palette {
     logo: Color,
     /// The header and the footer: quieter than dim.
     faint: Color,
+    /// The QR code: dark modules on a light background, also on a dark terminal. Phones
+    /// read black on white best.
+    qr_dark: Color,
+    qr_light: Color,
 }
 
 /// The Linux console has 16 colors: the wizard sets them to the colors of the design
@@ -46,11 +51,11 @@ fn palette(linux_console: bool) -> Palette {
     let colorterm = std::env::var("COLORTERM").unwrap_or_default();
     if !linux_console && (colorterm == "truecolor" || colorterm == "24bit") {
         let rgb = |c: u32| Color::Rgb((c >> 16) as u8, (c >> 8) as u8, c as u8);
-        return Palette { text: rgb(0xe4e4e4), bright: rgb(0xffffff), dim: rgb(0xa8a8a8), accent: rgb(0xf28a2e), ok: rgb(0x8fd18f), err: rgb(0xff8f6b), logo: rgb(0xf26522), faint: rgb(0x6c6c6c) };
+        return Palette { text: rgb(0xe4e4e4), bright: rgb(0xffffff), dim: rgb(0xa8a8a8), accent: rgb(0xf28a2e), ok: rgb(0x8fd18f), err: rgb(0xff8f6b), logo: rgb(0xf26522), faint: rgb(0x6c6c6c), qr_dark: rgb(0x000000), qr_light: rgb(0xffffff) };
     }
     if !linux_console && term.contains("256color") {
         let i = Color::Indexed;
-        return Palette { text: i(254), bright: i(231), dim: i(248), accent: i(208), ok: i(114), err: i(209), logo: i(202), faint: i(242) };
+        return Palette { text: i(254), bright: i(231), dim: i(248), accent: i(208), ok: i(114), err: i(209), logo: i(202), faint: i(242), qr_dark: i(16), qr_light: i(231) };
     }
     if linux_console {
         for (n, rgb) in CONSOLE_PALETTE {
@@ -58,7 +63,7 @@ fn palette(linux_console: bool) -> Palette {
         }
         let _ = std::io::Write::flush(&mut std::io::stdout());
     }
-    Palette { text: Color::Gray, bright: Color::White, dim: Color::DarkGray, accent: Color::Yellow, ok: Color::Green, err: Color::Red, logo: Color::Magenta, faint: Color::Cyan }
+    Palette { text: Color::Gray, bright: Color::White, dim: Color::DarkGray, accent: Color::Yellow, ok: Color::Green, err: Color::Red, logo: Color::Magenta, faint: Color::Cyan, qr_dark: Color::Black, qr_light: Color::White }
 }
 
 /// Symbols, in one place. The Terminus console fonts have all of them but the check mark.
@@ -72,6 +77,8 @@ struct Glyphs {
     updown: &'static str,
     line: &'static str,
     logo: &'static [&'static str],
+    /// The font has the half blocks ▀ ▄ █: the QR code of the GitHub sign-in shows.
+    half_blocks: bool,
 }
 
 /// ARMBIAN in large letters. The console fonts have no half blocks: the wizard adds them
@@ -91,9 +98,9 @@ const LOGO_ASCII: [&str; 5] = [
     "/_/   \\_\\_| \\_\\_|  |_|____/___/_/   \\_\\_| \\_|",
 ];
 
-const UNICODE: Glyphs = Glyphs { prompt: "›", bullet: "●", check: "✓", dot: "·", dash: "–", more: "…", updown: "↑↓", line: "─", logo: &LOGO };
+const UNICODE: Glyphs = Glyphs { prompt: "›", bullet: "●", check: "✓", dot: "·", dash: "–", more: "…", updown: "↑↓", line: "─", logo: &LOGO, half_blocks: true };
 const CONSOLE: Glyphs = Glyphs { check: "+", ..UNICODE };
-const ASCII: Glyphs = Glyphs { prompt: ">", bullet: "*", check: "+", dot: "|", dash: "-", more: "...", updown: "up/down", line: "-", logo: &LOGO_ASCII };
+const ASCII: Glyphs = Glyphs { prompt: ">", bullet: "*", check: "+", dot: "|", dash: "-", more: "...", updown: "up/down", line: "-", logo: &LOGO_ASCII, half_blocks: false };
 
 fn glyphs() -> &'static Glyphs {
     let term = std::env::var("TERM").unwrap_or_default();
@@ -117,6 +124,8 @@ enum Screen {
     User,
     Pass,
     Confirm,
+    /// GitHub sign-in: the code to enter on another device.
+    SignIn,
     Customize,
     Edit(EditField),
     Pick,
@@ -317,7 +326,9 @@ pub fn run(preset: &BTreeMap<String, String>, preset_path: &str, firstlogin: &st
     let font = if console { bigger_font() } else { None };
     size_serial_line();
     let (tx, rx): (Sender<Msg>, Receiver<Msg>) = channel();
-    let w = Wizard::new(preset, &BTreeMap::new(), tx, dry_run || demo);
+    let mut w = Wizard::new(preset, &BTreeMap::new(), tx, dry_run || demo);
+    // The GitHub sign-in needs an armbian-firstlogin that installs PRESET_GIT_HOME.
+    w.git_home_ok = dry_run || demo || std::fs::read_to_string(firstlogin).is_ok_and(|t| t.contains("PRESET_GIT_HOME"));
     let mut app = App {
         w,
         screen: Screen::Check,
@@ -830,8 +841,14 @@ impl App {
                 }
                 self.w.git_answer(acc, result);
             }
-            // The text mode has no GitHub sign-in yet.
-            Msg::Device { .. } | Msg::SignedIn { .. } => {}
+            Msg::Device { id, result } => self.w.signin_code(id, result),
+            Msg::SignedIn { id, result } => {
+                self.w.signin_done(id, result);
+                // Signed in: back to the username, which shows the account.
+                if self.screen == Screen::SignIn && self.w.signed_in().is_some() {
+                    self.goto(Screen::User);
+                }
+            }
         }
     }
 
@@ -914,6 +931,7 @@ impl App {
             Screen::User => self.key_user(k),
             Screen::Pass => self.key_pass(k),
             Screen::Confirm => self.key_confirm(k),
+            Screen::SignIn => self.key_signin(k),
             Screen::Customize => self.key_customize(k),
             Screen::Edit(f) => self.key_edit(f, k),
             Screen::Pick => self.key_pick(k),
@@ -965,6 +983,7 @@ impl App {
         match k.code {
             KeyCode::Enter => self.user_enter(),
             KeyCode::Tab => self.customize(),
+            KeyCode::F(3) if self.w.signin_offered() => self.signin(),
             _ => {
                 let mut t = self.w.form.account.clone();
                 if Self::type_into(&mut t, &k) {
@@ -992,6 +1011,25 @@ impl App {
         match self.w.check_account() {
             Ok(()) => self.goto(Screen::Pass),
             Err(e) => self.error = e,
+        }
+    }
+
+    /// Start the GitHub sign-in: a code to enter on another device.
+    fn signin(&mut self) {
+        if let Some((id, cancel)) = self.w.signin_start() {
+            wizard::spawn_signin(&self.w.tx, id, cancel);
+            self.goto(Screen::SignIn);
+        }
+    }
+
+    fn key_signin(&mut self, k: KeyEvent) {
+        match k.code {
+            KeyCode::Enter if matches!(self.w.signin, SignIn::Failed(_)) => self.signin(),
+            KeyCode::Esc => {
+                self.w.signin_stop();
+                self.goto(Screen::User);
+            }
+            _ => {}
         }
     }
 
@@ -1238,15 +1276,26 @@ impl App {
             return;
         }
         self.error.clear();
-        let vars = self.w.preset_vars();
+        // A sign-in that did not end is not used.
+        let signed = self.w.signed_in().cloned();
+        if signed.is_none() {
+            self.w.signin_stop();
+        }
+        let mut vars = self.w.preset_vars();
         self.goto(Screen::Apply);
         self.log.clear();
         if self.w.dry_run {
             let out = wizard::DRY_RUN_OUT;
+            if signed.is_some() {
+                vars.push(("PRESET_GIT_HOME", github::BUNDLE.into()));
+            }
             match wizard::write_preset(out, &vars) {
                 Ok(()) => {
                     self.log.push(fill(&tr("Dry run. Written to {}:"), &[out]));
                     self.log.extend(wizard::dry_run_lines(&vars));
+                    if let Some(g) = &signed {
+                        self.log.push(fill(&tr("Not done in a dry run: add an SSH key of this device to the GitHub account {}."), &[&g.login]));
+                    }
                 }
                 Err(e) => {
                     self.log.push(fill(&tr("Cannot write {}: {}"), &[out, &e.to_string()]));
@@ -1273,7 +1322,19 @@ impl App {
         let (tx, rx) = channel();
         self.apply_rx = Some(rx);
         let firstlogin = self.firstlogin.clone();
+        let (preset, user) = (self.preset_path.clone(), self.w.form.username.clone());
         std::thread::spawn(move || {
+            // GitHub first: the SSH key of the device goes to the account, the files go to
+            // PRESET_GIT_HOME for armbian-firstlogin. A failure does not stop the setup.
+            if let Some(g) = signed {
+                let done = github::prepare(&g, &user).and_then(|()| {
+                    vars.push(("PRESET_GIT_HOME", github::BUNDLE.into()));
+                    wizard::write_preset(&preset, &vars).map_err(|e| e.to_string())
+                });
+                if let Err(e) = done {
+                    let _ = tx.send(ApplyMsg::Line(0.05, fill(&tr("GitHub setup skipped: {}"), &[&e])));
+                }
+            }
             let r = wizard::run_firstlogin(&firstlogin, true, |p, l| {
                 let _ = tx.send(ApplyMsg::Line(p, l.to_string()));
             });
@@ -1284,7 +1345,7 @@ impl App {
     // --demo: every screen and state with fake data. No setup, no network.
 
     fn demo_state(&mut self, i: usize) {
-        const LAST: usize = 13;
+        const LAST: usize = 15;
         let i = i.min(LAST);
         self.demo = Some(i);
         self.error.clear();
@@ -1309,6 +1370,7 @@ impl App {
         };
         self.w.form.password.clear();
         self.w.form.password2.clear();
+        self.w.signin_stop();
         match i {
             0 => {
                 self.start = Instant::now() - Duration::from_secs(5);
@@ -1331,29 +1393,41 @@ impl App {
                 github(self, true);
                 self.screen = Screen::User;
             }
-            5 => {
+            5 | 6 => {
+                github(self, true);
+                let dev = github::DeviceCode { device_code: "demo".into(), user_code: "8F2C-41D7".into(), uri: "https://github.com/login/device".into(), interval: 5, expires_in: 900 };
+                if let Some((id, _)) = self.w.signin_start() {
+                    self.w.signin_code(id, Ok(dev));
+                    if i == 6 {
+                        let s = github::SignedIn { token: String::new(), login: "igorpecovnik".into(), name: Some("Igor Pečovnik".into()), email: String::new() };
+                        self.w.signin_done(id, Ok(s));
+                    }
+                }
+                self.screen = if i == 5 { Screen::SignIn } else { Screen::User };
+            }
+            7 => {
                 github(self, false);
                 self.screen = Screen::User;
             }
-            6 => {
+            8 => {
                 github(self, true);
                 self.w.form.password = "secret12".into();
                 self.screen = Screen::Pass;
             }
-            7 => {
+            9 => {
                 github(self, true);
                 self.w.form.password = "secret12".into();
                 self.error = tr("the passwords do not match");
                 self.screen = Screen::Confirm;
             }
-            8 => {
+            10 => {
                 github(self, true);
                 self.from = Screen::User;
                 self.back = Screen::User;
                 self.setting = 1;
                 self.screen = Screen::Customize;
             }
-            9 => {
+            11 => {
                 self.pick = 0;
                 self.search = "lju".into();
                 self.w.list(0).filter("lju");
@@ -1361,7 +1435,7 @@ impl App {
                 self.back = Screen::Customize;
                 self.screen = Screen::Pick;
             }
-            10 => {
+            12 => {
                 self.w.list(0).filter("");
                 self.w.wifi_nets = vec![
                     crate::wifi::Net { ssid: "Armbian-Test".into(), signal: 82, auth: crate::wifi::Auth::Psk },
@@ -1371,13 +1445,13 @@ impl App {
                 self.wifi_sel = 0;
                 self.screen = Screen::WifiList;
             }
-            11 => {
+            13 => {
                 self.wifi_password = "armbian1".into();
                 self.wifi_busy = true;
                 self.wifi_status = fill(&tr("Connecting to {}…"), &["Armbian-Test"]).replace('…', self.g.more);
                 self.screen = Screen::WifiPass;
             }
-            12 => {
+            14 => {
                 github(self, true);
                 self.apply = Apply::Running;
                 self.progress = 0.6;
@@ -1402,7 +1476,7 @@ impl App {
             s => s,
         };
         match screen {
-            Screen::User => Some("1/3".into()),
+            Screen::User | Screen::SignIn => Some("1/3".into()),
             Screen::Pass => Some("2/3".into()),
             Screen::Confirm | Screen::Apply => Some("3/3".into()),
             _ => None,
@@ -1424,11 +1498,16 @@ impl App {
             _ if self.demo.is_some() => vec![("n".into(), tr("next")), ("p".into(), tr("back")), ("q".into(), tr("quit"))],
             Screen::User => {
                 let mut v = vec![("enter".into(), tr("next")), ("tab".into(), tr("customize"))];
+                if self.w.signin_offered() && self.w.signed_in().is_none() {
+                    v.push(("f3".into(), tr("sign in to GitHub")));
+                }
                 if let Some(l) = self.switch_label() {
                     v.push(("f2".into(), l));
                 }
                 v
             }
+            Screen::SignIn if matches!(self.w.signin, SignIn::Failed(_)) => vec![("enter".into(), tr("try again")), ("esc".into(), tr("back"))],
+            Screen::SignIn => vec![("esc".into(), tr("cancel"))],
             Screen::Pass => vec![("enter".into(), tr("next")), ("esc".into(), tr("back"))],
             Screen::Confirm => vec![("enter".into(), tr("finish")), ("esc".into(), tr("back"))],
             Screen::Customize => vec![(self.g.updown.into(), tr("choose")), ("enter".into(), tr("change")), ("esc".into(), tr("back"))],
@@ -1537,6 +1616,7 @@ impl App {
                 let (text, color) = self.user_hint();
                 self.hint_line(&text, color, max, &mut b);
             }
+            Screen::SignIn => self.signin_block(max, room, &mut b),
             Screen::Pass => {
                 b.push(Some(vec![Span::styled(fill(&tr("password for {}"), &[&self.w.form.username]), self.st(p.dim))]));
                 b.push(None);
@@ -1704,6 +1784,89 @@ impl App {
         b
     }
 
+    /// The GitHub sign-in: the page and the code, with a QR code of the page where it fits.
+    fn signin_block(&self, max: usize, room: usize, b: &mut Vec<Option<Vec<Span<'static>>>>) {
+        let p = self.pal;
+        let login = self.w.git_result.as_ref().map(|(a, _)| a.user.clone()).unwrap_or_default();
+        b.push(Some(vec![Span::styled(fill(&tr("sign in to GitHub as {}"), &[&login]), self.st(p.dim))]));
+        b.push(None);
+        let dev = match &self.w.signin {
+            SignIn::Code(d) => d,
+            SignIn::Failed(e) => {
+                b.extend(self.para(e, p.err, max).into_iter().map(Some));
+                return;
+            }
+            _ => {
+                b.extend(self.para(&tr("Asking GitHub for a code…").replace('…', self.g.more), p.dim, max).into_iter().map(Some));
+                return;
+            }
+        };
+        // The page without "https://": shorter to read and to type.
+        let page = dev.uri.trim_start_matches("https://").to_string();
+        let text: Vec<Vec<Span<'static>>> = vec![
+            vec![Span::styled(tr("On a phone or a computer, open"), self.st(p.dim))],
+            vec![Span::styled(page, self.st(p.bright))],
+            vec![Span::styled(tr("and enter the code"), self.st(p.dim))],
+            vec![],
+            vec![Span::styled(dev.user_code.clone(), self.st(p.accent).add_modifier(Modifier::BOLD))],
+            vec![],
+            vec![Span::styled(tr("Waiting for GitHub…").replace('…', self.g.more), self.st(p.faint))],
+        ];
+        let qr = if self.g.half_blocks { self.qr(&dev.uri) } else { vec![] };
+        let qw = qr.first().map(|l| width(l)).unwrap_or(0);
+        let tw = text.iter().map(|l| width(l)).max().unwrap_or(0);
+        let gap = 4;
+        // Beside the text where it is wide enough, under it where it is high enough,
+        // else no QR code: the page and the code are enough.
+        if !qr.is_empty() && qw + gap + tw <= max && qr.len() + 2 <= room {
+            let top = qr.len().saturating_sub(text.len()) / 2;
+            for (i, row) in qr.into_iter().enumerate() {
+                let mut spans = row;
+                spans.push(Span::raw(" ".repeat(gap)));
+                let t = i.checked_sub(top).and_then(|j| text.get(j)).cloned().unwrap_or_default();
+                let pad = tw - width(&t);
+                spans.extend(t);
+                spans.push(Span::raw(" ".repeat(pad)));
+                b.push(Some(spans));
+            }
+        } else {
+            let with_qr = !qr.is_empty() && qw <= max && qr.len() + text.len() + 3 <= room;
+            for l in text {
+                b.push(if l.is_empty() { None } else { Some(l) });
+            }
+            if with_qr {
+                b.push(None);
+                b.extend(qr.into_iter().map(Some));
+            }
+        }
+    }
+
+    /// A QR code in half blocks: two rows of modules on one line, dark on light, with a
+    /// quiet zone of two modules. Empty when the text does not fit into a QR code.
+    fn qr(&self, text: &str) -> Vec<Vec<Span<'static>>> {
+        let Ok(code) = qrcode::QrCode::with_error_correction_level(text.as_bytes(), qrcode::EcLevel::L) else { return vec![] };
+        let (n, quiet) = (code.width(), 2usize);
+        let colors = code.to_colors();
+        let side = n + 2 * quiet;
+        let dark = |x: usize, y: usize| {
+            x >= quiet && y >= quiet && x < n + quiet && y < n + quiet && colors[(y - quiet) * n + (x - quiet)] == qrcode::Color::Dark
+        };
+        let style = Style::default().fg(self.pal.qr_dark).bg(self.pal.qr_light);
+        (0..side.div_ceil(2))
+            .map(|row| {
+                let line: String = (0..side)
+                    .map(|x| match (dark(x, 2 * row), dark(x, 2 * row + 1)) {
+                        (true, true) => '█',
+                        (true, false) => '▀',
+                        (false, true) => '▄',
+                        (false, false) => ' ',
+                    })
+                    .collect();
+                vec![Span::styled(line, style)]
+            })
+            .collect()
+    }
+
     /// The hint of the username: the GitHub result, an error, or the example.
     fn user_hint(&self) -> (String, Color) {
         let p = self.pal;
@@ -1712,6 +1875,10 @@ impl App {
             return (self.error.clone(), p.err);
         }
         if self.w.is_git() {
+            if let Some(s) = self.w.signed_in() {
+                let text = fill(&tr("signed in to GitHub as {} · user {}"), &[&s.login, &self.w.form.username]);
+                return (format!("{} {}", self.g.check, text.replace('·', self.g.dot)), p.ok);
+            }
             if let Some((acc, _)) = &self.w.git_result {
                 let service = git::source_name(&acc.host);
                 let text = if gv.keys > 0 {

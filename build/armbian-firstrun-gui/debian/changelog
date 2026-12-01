@@ -1,6 +1,7 @@
 armbian-firstrun-gui (0.1.16) unstable; urgency=medium
 
   * GitHub sign-in: an SSH key of the device for push and signed commits.
+  * The text wizard has the GitHub sign-in too (F3), with a QR code.
 
  -- Armbian <info@armbian.com>  Tue, 01 Dec 2026 08:56:48 +0100
 
