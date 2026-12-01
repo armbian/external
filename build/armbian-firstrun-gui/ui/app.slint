@@ -746,6 +746,52 @@ component NetStatus inherits Rectangle {
 }
 
 // The result of the git account lookup.
+// A quiet text button.
+component LinkButton inherits Rectangle {
+    callback reveal(length, length);
+    out property <bool> has-keyboard-focus: fs.has-focus;
+    changed has-keyboard-focus => {
+        if self.has-keyboard-focus {
+            root.reveal(self.absolute-position.y, self.height);
+        }
+    }
+    in property <string> text;
+    in property <bool> enabled: true;
+    in property <length> px: 1px;
+    callback clicked;
+    height: 44 * root.px;
+    min-width: label.preferred-width + 24 * root.px;
+    horizontal-stretch: 0;
+    border-radius: 8 * root.px;
+    background: fs.has-focus ? Theme.field : transparent;
+    border-width: fs.has-focus ? 2px : 0px;
+    border-color: Theme.accent;
+    label := Text {
+        text: root.text;
+        color: !root.enabled ? Theme.faint : ta.has-hover ? Theme.text : Theme.dim;
+        font-size: 16 * root.px;
+    }
+
+    fs := FocusScope {
+        enabled: root.enabled;
+        key-pressed(event) => {
+            if event.text == Key.Return || event.text == " " {
+                root.clicked();
+                return accept;
+            }
+            return reject;
+        }
+    }
+
+    ta := TouchArea {
+        enabled: root.enabled;
+        clicked => {
+            fs.focus();
+            root.clicked();
+        }
+    }
+}
+
 component GitCard inherits Rectangle {
     // The profile picture, round, made by Rust. Without one: a mark.
     in property <image> avatar;
@@ -756,82 +802,214 @@ component GitCard inherits Rectangle {
     in property <bool> warn;
     in property <bool> checking;
     in property <length> px: 1px;
+    // GitHub sign-in in the same card. state: 0 offer, 1 getting a code, 2 the code to
+    // enter, 3 signed in, 4 failed. The code shows as text and as a QR code of the page.
+    in property <bool> signin;
+    in property <int> state;
+    in property <string> code;
+    in property <string> uri;
+    in property <image> qr;
+    in property <string> message;
+    callback sign-in;
+    callback cancel;
+    callback reveal(length, length);
+    // The account filled the fields: Sign in gets the focus. -1: no request.
+    in property <int> focus-token: -1;
+    property <int> focused-token: -1;
+    // A change moves the focus to Sign in. Not in init: the layout is not ready then.
+    property <int> focus-tick;
+    Timer {
+        interval: 50ms;
+        running: root.signin && root.focus-token >= 0 && root.focus-token != root.focused-token && root.state == 0;
+        triggered => {
+            root.focused-token = root.focus-token;
+            root.focus-tick += 1;
+        }
+    }
     border-radius: 10 * root.px;
     background: Theme.surface;
     border-width: 1px;
-    border-color: Theme.border;
-    HorizontalLayout {
+    border-color: root.signin && root.state == 2 ? Theme.accent-line : Theme.border;
+    VerticalLayout {
         padding: 12 * root.px;
         padding-left: 14 * root.px;
         spacing: 12 * root.px;
-        VerticalLayout {
-            alignment: center;
-            horizontal-stretch: 0;
-            if root.has-avatar && root.found: Rectangle {
-                width: 44 * root.px;
-                height: 44 * root.px;
-                Image {
-                    width: parent.width;
-                    height: parent.height;
-                    source: root.avatar;
-                    image-fit: contain;
-                }
+        HorizontalLayout {
+            spacing: 12 * root.px;
+            VerticalLayout {
+                alignment: center;
+                horizontal-stretch: 0;
+                if root.has-avatar && root.found: Rectangle {
+                    width: 44 * root.px;
+                    height: 44 * root.px;
+                    Image {
+                        width: parent.width;
+                        height: parent.height;
+                        source: root.avatar;
+                        image-fit: contain;
+                    }
 
-                // A small check on the picture.
-                Rectangle {
-                    x: parent.width - 16 * root.px;
-                    y: parent.height - 16 * root.px;
-                    width: 18 * root.px;
-                    height: 18 * root.px;
-                    border-radius: 9 * root.px;
-                    background: Theme.success;
-                    border-width: 2 * root.px;
-                    border-color: Theme.surface;
-                    Icon {
+                    // A small check on the picture.
+                    Rectangle {
+                        x: parent.width - 16 * root.px;
+                        y: parent.height - 16 * root.px;
+                        width: 18 * root.px;
+                        height: 18 * root.px;
+                        border-radius: 9 * root.px;
+                        background: Theme.success;
+                        border-width: 2 * root.px;
+                        border-color: Theme.surface;
+                        Icon {
+                            source: @image-url("icons/check.svg");
+                            colorize: white;
+                            size: 11 * root.px;
+                        }
+                    }
+                }
+                if !(root.has-avatar && root.found): Rectangle {
+                    width: 28 * root.px;
+                    height: 28 * root.px;
+                    border-radius: 14 * root.px;
+                    background: root.found ? Theme.success : root.warn ? Theme.warning : Theme.field;
+                    if root.found: Icon {
                         source: @image-url("icons/check.svg");
                         colorize: white;
-                        size: 11 * root.px;
+                        size: 16 * root.px;
+                    }
+                    if root.warn: Icon {
+                        source: @image-url("icons/alert.svg");
+                        colorize: Theme.bg;
+                        size: 16 * root.px;
                     }
                 }
             }
-            if !(root.has-avatar && root.found): Rectangle {
-                width: 28 * root.px;
-                height: 28 * root.px;
-                border-radius: 14 * root.px;
-                background: root.found ? Theme.success : root.warn ? Theme.warning : Theme.field;
-                if root.found: Icon {
-                    source: @image-url("icons/check.svg");
-                    colorize: white;
-                    size: 16 * root.px;
+
+            VerticalLayout {
+                alignment: center;
+                spacing: 4 * root.px;
+                Text {
+                    text: root.title;
+                    color: Theme.text;
+                    font-size: 15 * root.px;
+                    font-weight: 600;
+                    overflow: elide;
                 }
-                if root.warn: Icon {
-                    source: @image-url("icons/alert.svg");
-                    colorize: Theme.bg;
-                    size: 16 * root.px;
+
+                if root.detail != "": Text {
+                    text: root.detail;
+                    color: Theme.dim;
+                    font-size: 14 * root.px;
+                    overflow: elide;
+                }
+                // The sign-in line: what it does, or how it ended.
+                if root.signin && (root.state == 0 || root.state == 1): Text {
+                    text: @tr("Sign in to push and sign commits from this device.");
+                    color: Theme.dim;
+                    font-size: 14 * root.px;
+                    overflow: elide;
+                }
+                if root.signin && (root.state == 3 || root.state == 4): Text {
+                    text: root.message;
+                    color: root.state == 3 ? Theme.success : Theme.warning;
+                    font-size: 14 * root.px;
+                    wrap: word-wrap;
+                }
+                if root.checking || (root.signin && root.state == 1): Bar {
+                    px: root.px;
+                    indeterminate: true;
+                }
+            }
+
+            if root.signin: VerticalLayout {
+                alignment: center;
+                horizontal-stretch: 0;
+                if root.state == 0 || root.state == 4: PillButton {
+                    property <int> tick: root.focus-tick;
+                    changed tick => {
+                        self.grab();
+                    }
+                    px: root.px;
+                    small: true;
+                    text: root.state == 0 ? @tr("Sign in") : @tr("Try again");
+                    reveal(y, h) => {
+                        root.reveal(y, h);
+                    }
+                    clicked => {
+                        root.sign-in();
+                    }
+                }
+                if root.state == 1 || root.state == 2: LinkButton {
+                    px: root.px;
+                    text: @tr("Cancel");
+                    reveal(y, h) => {
+                        root.reveal(y, h);
+                    }
+                    clicked => {
+                        root.cancel();
+                    }
+                }
+                if root.state == 3: LinkButton {
+                    px: root.px;
+                    text: @tr("Sign out");
+                    reveal(y, h) => {
+                        root.reveal(y, h);
+                    }
+                    clicked => {
+                        root.cancel();
+                    }
                 }
             }
         }
 
-        VerticalLayout {
-            alignment: center;
-            spacing: 4 * root.px;
-            Text {
-                text: root.title;
-                color: Theme.text;
-                font-size: 15 * root.px;
-                font-weight: 600;
-                overflow: elide;
+        // The code to enter: a QR code of the page for a phone, the page and the code as text.
+        if root.signin && root.state == 2: HorizontalLayout {
+            spacing: 14 * root.px;
+            Rectangle {
+                width: 132 * root.px;
+                height: 132 * root.px;
+                border-radius: 6 * root.px;
+                background: white;
+                Image {
+                    width: parent.width;
+                    height: parent.height;
+                    source: root.qr;
+                    image-fit: contain;
+                    image-rendering: pixelated;
+                }
             }
 
-            if root.detail != "": Text {
-                text: root.detail;
-                color: Theme.dim;
-                font-size: 14 * root.px;
-                overflow: elide;
-            }
-            if root.checking: Bar {
-                px: root.px;
-                indeterminate: true;
+            VerticalLayout {
+                alignment: center;
+                spacing: 4 * root.px;
+                Text {
+                    text: @tr("Scan the QR code, or open this page on a phone or computer:");
+                    color: Theme.dim;
+                    font-size: 14 * root.px;
+                    wrap: word-wrap;
+                }
+                Text {
+                    text: root.uri;
+                    color: Theme.text;
+                    font-size: 16 * root.px;
+                    font-weight: 600;
+                    overflow: elide;
+                }
+                Text {
+                    text: @tr("Enter the code:");
+                    color: Theme.dim;
+                    font-size: 14 * root.px;
+                }
+                Text {
+                    text: root.code;
+                    color: Theme.text;
+                    font-size: 30 * root.px;
+                    font-weight: 700;
+                    letter-spacing: 2 * root.px;
+                }
+                Bar {
+                    px: root.px;
+                    indeterminate: true;
+                }
             }
         }
     }
@@ -1047,209 +1225,6 @@ component Disclosure inherits Rectangle {
     }
 }
 
-// A quiet text button.
-component LinkButton inherits Rectangle {
-    callback reveal(length, length);
-    out property <bool> has-keyboard-focus: fs.has-focus;
-    changed has-keyboard-focus => {
-        if self.has-keyboard-focus {
-            root.reveal(self.absolute-position.y, self.height);
-        }
-    }
-    in property <string> text;
-    in property <bool> enabled: true;
-    in property <length> px: 1px;
-    callback clicked;
-    height: 44 * root.px;
-    min-width: label.preferred-width + 24 * root.px;
-    horizontal-stretch: 0;
-    border-radius: 8 * root.px;
-    background: fs.has-focus ? Theme.field : transparent;
-    border-width: fs.has-focus ? 2px : 0px;
-    border-color: Theme.accent;
-    label := Text {
-        text: root.text;
-        color: !root.enabled ? Theme.faint : ta.has-hover ? Theme.text : Theme.dim;
-        font-size: 16 * root.px;
-    }
-
-    fs := FocusScope {
-        enabled: root.enabled;
-        key-pressed(event) => {
-            if event.text == Key.Return || event.text == " " {
-                root.clicked();
-                return accept;
-            }
-            return reject;
-        }
-    }
-
-    ta := TouchArea {
-        enabled: root.enabled;
-        clicked => {
-            fs.focus();
-            root.clicked();
-        }
-    }
-}
-
-// GitHub sign-in. state: 0 offer, 1 getting a code, 2 the code to enter, 3 signed in, 4 failed.
-// The code shows as text and as a QR code of the page, for a phone.
-component GitHubSignIn inherits Rectangle {
-    callback reveal(length, length);
-    callback sign-in;
-    callback cancel;
-    in property <int> state;
-    in property <string> code;
-    in property <string> uri;
-    in property <image> qr;
-    in property <string> message;
-    // The account filled the fields: Sign in gets the focus. -1: no request.
-    in property <int> focus-token: -1;
-    property <int> focused-token: -1;
-    // A change moves the focus to Sign in. Not in init: the layout is not ready then.
-    property <int> focus-tick;
-    Timer {
-        interval: 50ms;
-        running: root.focus-token >= 0 && root.focus-token != root.focused-token && root.state == 0;
-        triggered => {
-            root.focused-token = root.focus-token;
-            root.focus-tick += 1;
-        }
-    }
-    in property <length> px: 1px;
-    border-radius: 10 * root.px;
-    background: Theme.surface;
-    border-width: 1px;
-    border-color: root.state == 2 ? Theme.accent-line : Theme.border;
-    HorizontalLayout {
-        padding: 12 * root.px;
-        padding-left: 14 * root.px;
-        spacing: 14 * root.px;
-        if root.state == 2: Rectangle {
-            width: 132 * root.px;
-            height: 132 * root.px;
-            border-radius: 6 * root.px;
-            background: white;
-            Image {
-                width: parent.width;
-                height: parent.height;
-                source: root.qr;
-                image-fit: contain;
-                image-rendering: pixelated;
-            }
-        }
-        if root.state == 3 || root.state == 4: VerticalLayout {
-            alignment: center;
-            horizontal-stretch: 0;
-            Rectangle {
-                width: 28 * root.px;
-                height: 28 * root.px;
-                border-radius: 14 * root.px;
-                background: root.state == 3 ? Theme.success : Theme.warning;
-                Icon {
-                    source: root.state == 3 ? @image-url("icons/check.svg") : @image-url("icons/alert.svg");
-                    colorize: root.state == 3 ? white : Theme.bg;
-                    size: 16 * root.px;
-                }
-            }
-        }
-
-        VerticalLayout {
-            alignment: center;
-            spacing: 4 * root.px;
-            if root.state == 0 || root.state == 1: Text {
-                text: @tr("Push and sign commits from this device");
-                color: Theme.text;
-                font-size: 15 * root.px;
-                font-weight: 600;
-                overflow: elide;
-            }
-            if root.state == 0: Text {
-                text: @tr("Sign in to GitHub. The setup adds an SSH key of this device to your account.");
-                color: Theme.dim;
-                font-size: 14 * root.px;
-                wrap: word-wrap;
-            }
-            if root.state == 2: Text {
-                text: @tr("Scan the QR code, or open this page on a phone or computer:");
-                color: Theme.dim;
-                font-size: 14 * root.px;
-                wrap: word-wrap;
-            }
-            if root.state == 2: Text {
-                text: root.uri;
-                color: Theme.text;
-                font-size: 16 * root.px;
-                font-weight: 600;
-                overflow: elide;
-            }
-            if root.state == 2: Text {
-                text: @tr("Enter the code:");
-                color: Theme.dim;
-                font-size: 14 * root.px;
-            }
-            if root.state == 2: Text {
-                text: root.code;
-                color: Theme.text;
-                font-size: 30 * root.px;
-                font-weight: 700;
-                letter-spacing: 2 * root.px;
-            }
-            if root.state == 3 || root.state == 4: Text {
-                text: root.message;
-                color: Theme.text;
-                font-size: 14 * root.px;
-                wrap: word-wrap;
-            }
-            if root.state == 1 || root.state == 2: Bar {
-                px: root.px;
-                indeterminate: true;
-            }
-        }
-
-        VerticalLayout {
-            alignment: center;
-            horizontal-stretch: 0;
-            if root.state == 0 || root.state == 4: PillButton {
-                property <int> tick: root.focus-tick;
-                changed tick => {
-                    self.grab();
-                }
-                px: root.px;
-                small: true;
-                text: root.state == 0 ? @tr("Sign in") : @tr("Try again");
-                reveal(y, h) => {
-                    root.reveal(y, h);
-                }
-                clicked => {
-                    root.sign-in();
-                }
-            }
-            if root.state == 1 || root.state == 2: LinkButton {
-                px: root.px;
-                text: @tr("Cancel");
-                reveal(y, h) => {
-                    root.reveal(y, h);
-                }
-                clicked => {
-                    root.cancel();
-                }
-            }
-            if root.state == 3: LinkButton {
-                px: root.px;
-                text: @tr("Sign out");
-                reveal(y, h) => {
-                    root.reveal(y, h);
-                }
-                clicked => {
-                    root.cancel();
-                }
-            }
-        }
-    }
-}
-
 export component AppWindow inherits Window {
     title: @tr("Armbian setup");
     preferred-width: 1280px;
@@ -1319,7 +1294,7 @@ export component AppWindow inherits Window {
     in property <string> git-dotfiles-url;
     in-out property <bool> import-keys: true;
     in-out property <bool> import-dotfiles: true;
-    // GitHub sign-in: see GitHubSignIn.
+    // GitHub sign-in: see GitCard.
     in property <bool> gh-offered;
     in property <int> gh-state;
     in property <string> gh-code;
@@ -1877,7 +1852,7 @@ export component AppWindow inherits Window {
                         dense: root.dense;
                         label: @tr("Username");
                         placeholder: root.ip-address != "" ? @tr("username or @github-user") : @tr("username");
-                        help: root.typing || root.customize-open ? "" : "Use username for a local account or @username to import your GitHub profile.";
+                        help: root.typing || root.customize-open || root.git-found ? "" : "Use username for a local account or @username to import your GitHub profile.";
                         error-text: root.account-error;
                         text <=> root.account;
                         watch: root.content-height;
@@ -1901,10 +1876,7 @@ export component AppWindow inherits Window {
                         found: root.git-found;
                         warn: root.git-warn;
                         checking: root.git-checking;
-                    }
-
-                    if root.git-found && root.gh-offered && !root.typing: GitHubSignIn {
-                        px: root.px;
+                        signin: root.git-found && root.gh-offered && !root.typing;
                         state: root.gh-state;
                         code: root.gh-code;
                         uri: root.gh-uri;
