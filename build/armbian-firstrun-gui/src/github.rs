@@ -44,6 +44,8 @@ pub enum Poll {
 pub struct SignedIn {
     pub token: String,
     pub login: String,
+    /// The display name of the profile. The anonymous lookup can miss it (rate limit).
+    pub name: Option<String>,
     /// The email for commits. GitHub shows a commit as verified only with a verified email.
     pub email: String,
 }
@@ -170,7 +172,8 @@ pub fn account(token: &str) -> Result<SignedIn, String> {
         return Err(fill(&tr("GitHub did not give the account (HTTP {})."), &[&code.to_string()]));
     };
     let (_, emails) = api(token, "/user/emails", None);
-    Ok(SignedIn { token: token.into(), login: login.into(), email: commit_email(id, login, &emails) })
+    let name = j.get("name").and_then(|v| v.as_str()).map(str::trim).filter(|n| !n.is_empty()).map(String::from);
+    Ok(SignedIn { token: token.into(), login: login.into(), name, email: commit_email(id, login, &emails) })
 }
 
 /// The lines of known_hosts for github.com, from the API: no trust on first use.

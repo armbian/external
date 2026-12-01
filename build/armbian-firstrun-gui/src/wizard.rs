@@ -941,7 +941,17 @@ impl Wizard {
         self.signin_cancel = None;
         let want = self.signin_acc.as_ref().map(|a| a.user.clone()).unwrap_or_default();
         self.signin = match result {
-            Ok(s) if s.login.eq_ignore_ascii_case(&want) => SignIn::Done(s),
+            Ok(s) if s.login.eq_ignore_ascii_case(&want) => {
+                // The profile name, when the lookup did not get it: the full name the
+                // user did not edit follows it.
+                if let Some(name) = s.name.clone() {
+                    if self.name_auto {
+                        self.form.realname = name.clone();
+                    }
+                    self.git.name = name;
+                }
+                SignIn::Done(s)
+            }
             Ok(s) => SignIn::Failed(fill(&tr("You signed in as {}, not as {}. Sign in again."), &[&s.login, &want])),
             Err(e) => SignIn::Failed(e),
         };
@@ -1162,6 +1172,33 @@ mod tests {
         let vars = w.preset_vars();
         assert!(vars.contains(&("PRESET_USER_NAME", "newuser".into())));
         assert!(vars.contains(&("PRESET_DEFAULT_REALNAME", "Newuser".into())));
+    }
+
+    #[test]
+    fn signin_fills_name_and_checks_login() {
+        let mut w = wizard();
+        let acc = w.account_edited("@octo").expect("a lookup");
+        // The profile gave no name (rate limit): the login fills the full name.
+        let found = git::Found { name: None, keys: 1, dotfiles: false, avatar: None };
+        assert!(w.git_answer(acc, git::Lookup::Found(found)));
+        assert_eq!(w.form.realname, "octo");
+        assert!(w.signin_offered());
+        let dev = github::DeviceCode { device_code: "d".into(), user_code: "AB-12".into(), uri: "u".into(), interval: 5, expires_in: 900 };
+        let signed = |login: &str| github::SignedIn { token: "t".into(), login: login.into(), name: Some("Octo Cat".into()), email: "e".into() };
+        // Another GitHub account signed in: refused.
+        let (id, _) = w.signin_start().unwrap();
+        w.signin_code(id, Ok(dev.clone()));
+        w.signin_done(id, Ok(signed("other")));
+        assert!(matches!(w.signin, SignIn::Failed(_)) && w.signed_in().is_none());
+        // The right account: the profile name fills the full name.
+        let (id, _) = w.signin_start().unwrap();
+        w.signin_code(id, Ok(dev));
+        w.signin_done(id, Ok(signed("Octo")));
+        assert!(w.signed_in().is_some());
+        assert_eq!(w.form.realname, "Octo Cat");
+        // Another account in the first field ends the sign-in.
+        w.account_edited("@other");
+        assert!(w.signed_in().is_none() && w.signin == SignIn::Idle);
     }
 
     #[test]
