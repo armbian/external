@@ -50,6 +50,9 @@ pub struct Found {
     pub avatar: Option<Vec<u8>>,
     /// The public SSH keys, one per line: the setup uses these, not a second download.
     pub key_lines: String,
+    /// The email for commits: the public email of the profile, on GitHub else the noreply
+    /// address. None: the profile did not load, or has no email.
+    pub email: Option<String>,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -170,8 +173,9 @@ pub fn key_lines(text: &str) -> String {
 
 #[derive(Debug, PartialEq, Eq)]
 pub enum Profile {
-    /// The account exists: the display name and the picture URL, when the profile has them.
-    Exists(Option<String>, Option<String>),
+    /// The account exists: the display name, the picture URL and the email for commits,
+    /// when the profile has them.
+    Exists(Option<String>, Option<String>, Option<String>),
     Missing,
     /// No answer, or an answer that tells nothing (rate limit, sign-in needed, not this API).
     Unknown,
@@ -191,11 +195,16 @@ pub fn parse_profile(kind: Kind, code: u16, body: &str) -> Profile {
         // GitLab: a list, empty when the user does not exist.
         Kind::GitLab => match json.as_array() {
             Some(a) if a.is_empty() => Profile::Missing,
-            Some(a) => Profile::Exists(text(a[0].get("name")), text(a[0].get("avatar_url"))),
+            // The list has no email.
+            Some(a) => Profile::Exists(text(a[0].get("name")), text(a[0].get("avatar_url")), None),
             None => Profile::Unknown,
         },
-        Kind::GitHub if json.get("login").is_some() => Profile::Exists(text(json.get("name")), text(json.get("avatar_url"))),
-        Kind::Gitea if json.get("login").is_some() => Profile::Exists(text(json.get("full_name")), text(json.get("avatar_url"))),
+        // GitHub: the public email, else the noreply address of the account (id+login).
+        Kind::GitHub if json.get("login").is_some() => {
+            let noreply = json.get("id").and_then(|v| v.as_u64()).zip(text(json.get("login"))).map(|(id, l)| format!("{id}+{l}@users.noreply.github.com"));
+            Profile::Exists(text(json.get("name")), text(json.get("avatar_url")), text(json.get("email")).or(noreply))
+        }
+        Kind::Gitea if json.get("login").is_some() => Profile::Exists(text(json.get("full_name")), text(json.get("avatar_url")), text(json.get("email"))),
         _ => Profile::Unknown,
     }
 }
@@ -253,7 +262,7 @@ pub fn profile_from(server: Kind, answers: impl IntoIterator<Item = (Kind, u16, 
         }
         reached = true;
         match parse_profile(kind, code, &body) {
-            Profile::Exists(name, avatar) => return (Profile::Exists(name, avatar), true),
+            p @ Profile::Exists(..) => return (p, true),
             // A known service: its answer is final. Other server: try the next API.
             Profile::Missing if server != Kind::Unknown => return (Profile::Missing, true),
             Profile::Missing => {}
@@ -294,12 +303,12 @@ pub fn lookup(acc: &Account) -> Lookup {
         Lookup::Found(_) => {}
         other => return other,
     }
-    let (name, avatar) = match prof {
-        Profile::Exists(name, avatar) => (name, avatar),
-        _ => (None, None),
+    let (name, avatar, email) = match prof {
+        Profile::Exists(name, avatar, email) => (name, avatar, email),
+        _ => (None, None, None),
     };
     let avatar = avatar.and_then(|u| avatar_url(acc, &u)).and_then(|u| get_bytes(&u));
-    Lookup::Found(Found { name, keys, dotfiles, avatar, key_lines })
+    Lookup::Found(Found { name, keys, dotfiles, avatar, key_lines, email })
 }
 
 /// The result from the answers. Found carries no details here: lookup() adds them.
@@ -405,7 +414,7 @@ mod tests {
         assert_eq!(avatar_url(&gh, "http://example.org/a.png"), None);
         let gl = Account { kind: Kind::GitLab, host: "gitlab.com".into(), user: "u".into() };
         assert_eq!(avatar_url(&gl, "/uploads/a.png").as_deref(), Some("https://gitlab.com/uploads/a.png"));
-        assert_eq!(parse_profile(Kind::GitHub, 200, r#"{"login":"u","name":"A","avatar_url":"https://x/a"}"#), Profile::Exists(Some("A".into()), Some("https://x/a".into())));
+        assert_eq!(parse_profile(Kind::GitHub, 200, r#"{"login":"u","name":"A","avatar_url":"https://x/a"}"#), Profile::Exists(Some("A".into()), Some("https://x/a".into()), None));
     }
 
     #[test]
@@ -480,15 +489,18 @@ mod tests {
 
     #[test]
     fn profiles() {
-        assert_eq!(parse_profile(Kind::GitHub, 200, r#"{"login":"u","name":"Igor Pečovnik"}"#), Profile::Exists(Some("Igor Pečovnik".into()), None));
-        assert_eq!(parse_profile(Kind::GitHub, 200, r#"{"login":"u","name":null}"#), Profile::Exists(None, None));
+        assert_eq!(parse_profile(Kind::GitHub, 200, r#"{"login":"u","name":"Igor Pečovnik"}"#), Profile::Exists(Some("Igor Pečovnik".into()), None, None));
+        // The email for commits: public, else the noreply address.
+        assert_eq!(parse_profile(Kind::GitHub, 200, r#"{"login":"u","id":7,"email":"a@x.org"}"#), Profile::Exists(None, None, Some("a@x.org".into())));
+        assert_eq!(parse_profile(Kind::GitHub, 200, r#"{"login":"u","id":7,"email":null}"#), Profile::Exists(None, None, Some("7+u@users.noreply.github.com".into())));
+        assert_eq!(parse_profile(Kind::GitHub, 200, r#"{"login":"u","name":null}"#), Profile::Exists(None, None, None));
         assert_eq!(parse_profile(Kind::GitHub, 404, "{}"), Profile::Missing);
         assert_eq!(parse_profile(Kind::GitHub, 403, r#"{"message":"rate limit"}"#), Profile::Unknown);
-        assert_eq!(parse_profile(Kind::GitLab, 200, r#"[{"username":"u","name":"Ana"}]"#), Profile::Exists(Some("Ana".into()), None));
+        assert_eq!(parse_profile(Kind::GitLab, 200, r#"[{"username":"u","name":"Ana"}]"#), Profile::Exists(Some("Ana".into()), None, None));
         assert_eq!(parse_profile(Kind::GitLab, 200, "[]"), Profile::Missing);
         assert_eq!(parse_profile(Kind::GitLab, 200, "<html>"), Profile::Unknown);
-        assert_eq!(parse_profile(Kind::Gitea, 200, r#"{"login":"u","full_name":""}"#), Profile::Exists(None, None));
-        assert_eq!(parse_profile(Kind::Gitea, 200, r#"{"login":"u","full_name":"Bob B"}"#), Profile::Exists(Some("Bob B".into()), None));
+        assert_eq!(parse_profile(Kind::Gitea, 200, r#"{"login":"u","full_name":""}"#), Profile::Exists(None, None, None));
+        assert_eq!(parse_profile(Kind::Gitea, 200, r#"{"login":"u","full_name":"Bob B"}"#), Profile::Exists(Some("Bob B".into()), None, None));
     }
 
     #[test]

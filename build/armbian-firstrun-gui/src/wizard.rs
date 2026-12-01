@@ -35,7 +35,7 @@ pub const ROOT_SSH_VAR: &str = "PRESET_DISABLE_ROOT_SSH_PASSWORD";
 /// empty, for example with the rate limit of GitHub. Only root can read it.
 pub const KEYS_FILE: &str = "/run/armbian-firstrun-gui.keys";
 /// Presets from the git account. The wizard writes them only after a successful lookup.
-pub const GIT_VARS: [&str; 4] = ["PRESET_USER_KEY", "PRESET_DOTFILES_URL", "PRESET_GIT_ACCOUNT", "PRESET_GIT_HOME"];
+pub const GIT_VARS: [&str; 5] = ["PRESET_USER_KEY", "PRESET_DOTFILES_URL", "PRESET_GIT_ACCOUNT", "PRESET_GIT_HOME", "PRESET_GIT_EMAIL"];
 /// Pause after the last key press in the git field, before the lookup.
 pub const GIT_DEBOUNCE: std::time::Duration = std::time::Duration::from_millis(600);
 
@@ -528,6 +528,7 @@ impl Wizard {
                     avatar: None,
                     // Not kept over a restart: the setup then downloads the keys.
                     key_lines: String::new(),
+                    email: resume.get("GIT_EMAIL").filter(|e| !e.is_empty()).cloned(),
                 },
             )),
             _ => None,
@@ -1105,20 +1106,24 @@ impl Wizard {
             vars.push(("PRESET_DOTFILES_URL", acc.dotfiles_url()));
         }
         vars.push(("PRESET_GIT_ACCOUNT", format!("{}/{}", acc.host, acc.user)));
+        // git user.email without a sign-in. A sign-in gives the verified email instead.
+        if let Some(email) = &found.email {
+            vars.push(("PRESET_GIT_EMAIL", email.clone()));
+        }
         vars
     }
 
     /// The answers for the restart with a new keyboard layout. `next`: the page after it.
     /// Passwords are not kept.
     pub fn resume_text(&self, next: i32) -> String {
-        let (git, keys, dotfiles) = match &self.git_result {
-            Some((acc, f)) => (format!("@{}@{}", acc.user, acc.host), f.keys, u8::from(f.dotfiles)),
-            None => (String::new(), 0, 0),
+        let (git, keys, dotfiles, email) = match &self.git_result {
+            Some((acc, f)) => (format!("@{}@{}", acc.user, acc.host), f.keys, u8::from(f.dotfiles), f.email.clone().unwrap_or_default()),
+            None => (String::new(), 0, 0, String::new()),
         };
         let one = |s: &str| s.replace('\n', " ");
         let (f, g) = (&self.form, &self.git);
         format!(
-            "NEXT={next}\nTZ={}\nLOCALE={}\nKB={}\nACCOUNT={}\nNAME_AUTO={}\nUSER_AUTO={}\nIMPORT_KEYS={}\nIMPORT_DOTFILES={}\nROOT_SSH_KEY_ONLY={}\nGH_PUSH={}\nNAME={}\nUSER={}\nSHELL={}\nGIT={git}\nGIT_KEYS={keys}\nGIT_DOTFILES={dotfiles}\nGIT_NAME={}\nGIT_USERNAME={}\nGIT_SOURCE={}\n",
+            "NEXT={next}\nTZ={}\nLOCALE={}\nKB={}\nACCOUNT={}\nNAME_AUTO={}\nUSER_AUTO={}\nIMPORT_KEYS={}\nIMPORT_DOTFILES={}\nROOT_SSH_KEY_ONLY={}\nGH_PUSH={}\nNAME={}\nUSER={}\nSHELL={}\nGIT={git}\nGIT_KEYS={keys}\nGIT_DOTFILES={dotfiles}\nGIT_EMAIL={email}\nGIT_NAME={}\nGIT_USERNAME={}\nGIT_SOURCE={}\n",
             self.tz.value,
             self.locale.value,
             self.kb.value,
@@ -1274,6 +1279,21 @@ mod tests {
         // Another account in the first field ends the sign-in.
         w.account_edited("@other");
         assert!(w.signed_in().is_none() && w.signin == SignIn::Idle);
+    }
+
+    #[test]
+    fn git_email_without_signin() {
+        let mut w = wizard();
+        let acc = w.account_edited("@octo").expect("a lookup");
+        let found = git::Found { email: Some("7+octo@users.noreply.github.com".into()), ..Default::default() };
+        assert!(w.git_answer(acc, git::Lookup::Found(found)));
+        let vars = w.preset_vars();
+        assert!(vars.contains(&("PRESET_GIT_EMAIL", "7+octo@users.noreply.github.com".into())));
+        // A restart keeps it.
+        let resume = read_vars_text(&w.resume_text(PAGE_ACCOUNT));
+        let (tx, _rx) = std::sync::mpsc::channel();
+        let w2 = Wizard::new(&BTreeMap::new(), &resume, tx, true);
+        assert_eq!(w2.git_result.as_ref().and_then(|(_, f)| f.email.clone()).as_deref(), Some("7+octo@users.noreply.github.com"));
     }
 
     #[test]
