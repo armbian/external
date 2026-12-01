@@ -48,6 +48,8 @@ pub struct Found {
     pub dotfiles: bool,
     /// The profile picture as a PNG or JPEG file. None: no picture, or it did not load.
     pub avatar: Option<Vec<u8>>,
+    /// The public SSH keys, one per line: the setup uses these, not a second download.
+    pub key_lines: String,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -154,7 +156,16 @@ impl Account {
 
 /// Lines of a .keys file that are public keys.
 pub fn count_keys(text: &str) -> usize {
-    text.lines().map(str::trim).filter(|l| ["ssh-", "ecdsa-", "sk-"].iter().any(|p| l.starts_with(p))).count()
+    text.lines().map(str::trim).filter(|l| is_key(l)).count()
+}
+
+fn is_key(line: &str) -> bool {
+    ["ssh-", "ecdsa-", "sk-"].iter().any(|p| line.starts_with(p))
+}
+
+/// The key lines of a keys file, each with a final newline.
+pub fn key_lines(text: &str) -> String {
+    text.lines().map(str::trim).filter(|l| is_key(l)).map(|l| format!("{l}\n")).collect()
 }
 
 #[derive(Debug, PartialEq, Eq)]
@@ -277,6 +288,7 @@ pub fn lookup(acc: &Account) -> Lookup {
     });
     let ((prof, reached), (keys_code, keys_text), (refs_code, refs_text)) = (prof, keys, refs);
     let keys = if keys_code == 200 { count_keys(&keys_text) } else { 0 };
+    let key_lines = if keys_code == 200 { key_lines(&keys_text) } else { String::new() };
     let dotfiles = is_ref_advertisement(refs_code, &refs_text);
     match decide(&prof, reached, keys_code, dotfiles) {
         Lookup::Found(_) => {}
@@ -287,7 +299,7 @@ pub fn lookup(acc: &Account) -> Lookup {
         _ => (None, None),
     };
     let avatar = avatar.and_then(|u| avatar_url(acc, &u)).and_then(|u| get_bytes(&u));
-    Lookup::Found(Found { name, keys, dotfiles, avatar })
+    Lookup::Found(Found { name, keys, dotfiles, avatar, key_lines })
 }
 
 /// The result from the answers. Found carries no details here: lookup() adds them.
@@ -349,6 +361,12 @@ mod tests {
 
     fn acc(kind: Kind, host: &str, user: &str) -> Input {
         Input::Ok(Account { kind, host: host.into(), user: user.into() })
+    }
+
+    #[test]
+    fn keeps_key_lines() {
+        assert_eq!(key_lines("ssh-ed25519 AAAA a\n\n<html>\n  ecdsa-sha2-nistp256 BBBB\n"), "ssh-ed25519 AAAA a\necdsa-sha2-nistp256 BBBB\n");
+        assert_eq!(key_lines(""), "");
     }
 
     #[test]
@@ -476,10 +494,10 @@ mod tests {
     #[test]
     fn statuses() {
         let a = Account { kind: Kind::GitHub, host: "github.com".into(), user: "u".into() };
-        let f = Lookup::Found(Found { name: Some("Ana".into()), keys: 3, dotfiles: true, avatar: None });
+        let f = Lookup::Found(Found { name: Some("Ana".into()), keys: 3, dotfiles: true, avatar: None, ..Default::default() });
         assert_eq!(title(&a, &f), "GitHub profile found");
         assert_eq!(detail(&a, &f), "Ana · 3 SSH keys · https://github.com/u/armbian-dotfiles");
-        let f = Lookup::Found(Found { name: None, keys: 0, dotfiles: false, avatar: None });
+        let f = Lookup::Found(Found { name: None, keys: 0, dotfiles: false, avatar: None, ..Default::default() });
         assert_eq!(detail(&a, &f), "u · no SSH keys · no https://github.com/u/armbian-dotfiles");
         assert_eq!(title(&a, &Lookup::NotFound), "No account u on GitHub");
         assert_eq!(title(&a, &Lookup::Unreachable), "Could not reach github.com");

@@ -980,6 +980,9 @@ fn main() {
             if signed.is_none() {
                 s.w.signin_stop();
             }
+            if !dry_run {
+                s.w.write_keys();
+            }
             let mut vars = s.w.preset_vars();
             ui.set_page(PAGE_APPLY);
             if dry_run {

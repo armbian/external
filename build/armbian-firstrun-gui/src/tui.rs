@@ -1299,6 +1299,9 @@ impl App {
         if signed.is_none() {
             self.w.signin_stop();
         }
+        if !self.w.dry_run {
+            self.w.write_keys();
+        }
         let mut vars = self.w.preset_vars();
         self.goto(Screen::Apply);
         self.log.clear();
@@ -1384,7 +1387,7 @@ impl App {
             // The wizard keeps lookup results per account: the failure uses another one.
             set_account(app, if found { "@igorpecovnik" } else { "@nobody-here" });
             if let Some(acc) = app.lookup.clone() {
-                let r = if found { git::Lookup::Found(git::Found { name: Some("Igor Pečovnik".into()), keys: 2, dotfiles: true, avatar: None }) } else { git::Lookup::NotFound };
+                let r = if found { git::Lookup::Found(git::Found { name: Some("Igor Pečovnik".into()), keys: 2, dotfiles: true, avatar: None, ..Default::default() }) } else { git::Lookup::NotFound };
                 app.w.git_answer(acc, r);
             }
         };

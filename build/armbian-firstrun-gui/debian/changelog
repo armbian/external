@@ -2,6 +2,8 @@ armbian-firstrun-gui (0.1.17) unstable; urgency=medium
 
   * GitHub sign-in: the device only signs commits by default. "Push from this
     device" adds the key for login and the GitHub CLI login.
+  * The SSH keys of the account come from the lookup, not from a second
+    download that can come back empty.
 
  -- Armbian <info@armbian.com>  Tue, 01 Dec 2026 18:30:00 +0100
 

@@ -30,6 +30,10 @@ pub const PAGE_APPLY: i32 = 4;
 /// Root logs in over SSH with a key only. On by default. The wizard writes it only when
 /// the option is on: off keeps root password login, as without the wizard.
 pub const ROOT_SSH_VAR: &str = "PRESET_DISABLE_ROOT_SSH_PASSWORD";
+/// The SSH keys of the git account, as the lookup found them. armbian-firstlogin reads
+/// them from here (PRESET_USER_KEY="file://..."): a second download can fail or come back
+/// empty, for example with the rate limit of GitHub. Only root can read it.
+pub const KEYS_FILE: &str = "/run/armbian-firstrun-gui.keys";
 /// Presets from the git account. The wizard writes them only after a successful lookup.
 pub const GIT_VARS: [&str; 4] = ["PRESET_USER_KEY", "PRESET_DOTFILES_URL", "PRESET_GIT_ACCOUNT", "PRESET_GIT_HOME"];
 /// Pause after the last key press in the git field, before the lookup.
@@ -437,6 +441,8 @@ pub struct Wizard {
     git_choice: Option<git::Account>,
     /// Git presets of the image (PRESET_USER_KEY). They stay when no account fills the fields.
     git_keep: Vec<(&'static str, String)>,
+    /// KEYS_FILE holds the keys of the account: PRESET_USER_KEY points to it.
+    keys_file: bool,
     pub has_zsh: bool,
     /// The IPv4 addresses. Empty: no network.
     pub ip: String,
@@ -520,6 +526,8 @@ impl Wizard {
                     keys: resume.get("GIT_KEYS").and_then(|k| k.parse().ok()).unwrap_or(0),
                     dotfiles: resume.get("GIT_DOTFILES").is_some_and(|d| d == "1"),
                     avatar: None,
+                    // Not kept over a restart: the setup then downloads the keys.
+                    key_lines: String::new(),
                 },
             )),
             _ => None,
@@ -551,6 +559,7 @@ impl Wizard {
             git_result,
             git_cache: HashMap::new(),
             git_keep: GIT_VARS.iter().filter_map(|&k| preset.get(k).filter(|v| !v.is_empty()).map(|v| (k, v.clone()))).collect(),
+            keys_file: false,
             has_zsh: zsh,
             ip: ip_addresses(),
             active_kb,
@@ -1037,6 +1046,26 @@ impl Wizard {
         Ok(())
     }
 
+    /// Write the keys of the git account to KEYS_FILE, before preset_vars(). A failure keeps
+    /// the download: PRESET_USER_KEY then holds the URL.
+    pub fn write_keys(&mut self) {
+        use std::io::Write;
+        use std::os::unix::fs::OpenOptionsExt;
+        self.keys_file = false;
+        let Some((_, found)) = self.git_result.as_ref() else { return };
+        if found.key_lines.is_empty() || !self.form.import_keys {
+            return;
+        }
+        let _ = fs::remove_file(KEYS_FILE);
+        self.keys_file = fs::OpenOptions::new()
+            .write(true)
+            .create_new(true)
+            .mode(0o600)
+            .open(KEYS_FILE)
+            .and_then(|mut f| f.write_all(found.key_lines.as_bytes()))
+            .is_ok();
+    }
+
     /// The PRESET_* variables for armbian-firstlogin.
     pub fn preset_vars(&self) -> Vec<(&'static str, String)> {
         let (layout, variant) = self.kb_parts();
@@ -1068,7 +1097,9 @@ impl Wizard {
         };
         let mut vars = vec![];
         if found.keys > 0 && self.form.import_keys {
-            vars.push(("PRESET_USER_KEY", acc.keys_url()));
+            // The keys that the lookup found, else a download by armbian-firstlogin.
+            let key = if self.keys_file { format!("file://{KEYS_FILE}") } else { acc.keys_url() };
+            vars.push(("PRESET_USER_KEY", key));
         }
         if found.dotfiles && self.form.import_dotfiles {
             vars.push(("PRESET_DOTFILES_URL", acc.dotfiles_url()));
@@ -1219,7 +1250,7 @@ mod tests {
         let mut w = wizard();
         let acc = w.account_edited("@octo").expect("a lookup");
         // The profile gave no name (rate limit): the login fills the full name.
-        let found = git::Found { name: None, keys: 1, dotfiles: false, avatar: None };
+        let found = git::Found { name: None, keys: 1, dotfiles: false, avatar: None, ..Default::default() };
         assert!(w.git_answer(acc, git::Lookup::Found(found)));
         assert_eq!(w.form.realname, "octo");
         assert!(w.signin_offered());
@@ -1243,6 +1274,22 @@ mod tests {
         // Another account in the first field ends the sign-in.
         w.account_edited("@other");
         assert!(w.signed_in().is_none() && w.signin == SignIn::Idle);
+    }
+
+    #[test]
+    fn keys_from_the_lookup() {
+        let mut w = wizard();
+        let acc = w.account_edited("@octo").expect("a lookup");
+        let found = git::Found { keys: 2, key_lines: "ssh-ed25519 A\nssh-ed25519 B\n".into(), ..Default::default() };
+        assert!(w.git_answer(acc, git::Lookup::Found(found)));
+        let key = |w: &Wizard| w.preset_vars().into_iter().find(|(k, _)| *k == "PRESET_USER_KEY").map(|(_, v)| v);
+        // Without the file: the URL. With it: the file.
+        assert_eq!(key(&w).as_deref(), Some("https://github.com/octo.keys"));
+        w.keys_file = true;
+        assert_eq!(key(&w), Some(format!("file://{KEYS_FILE}")));
+        // Keys off: no key at all.
+        w.form.import_keys = false;
+        assert_eq!(key(&w), None);
     }
 
     #[test]
@@ -1300,7 +1347,7 @@ mod tests {
         let mut w = wizard();
         let acc = w.account_edited("@octo").expect("a lookup");
         assert!(w.git.checking && !w.can_apply);
-        let found = git::Found { name: Some("Octo Cat".into()), keys: 2, dotfiles: true, avatar: None };
+        let found = git::Found { name: Some("Octo Cat".into()), keys: 2, dotfiles: true, avatar: None, ..Default::default() };
         assert!(w.git_answer(acc.clone(), git::Lookup::Found(found)));
         assert_eq!((w.form.username.as_str(), w.form.realname.as_str()), ("octo", "Octo Cat"));
         assert!(w.can_apply && w.git.filled == 1);
@@ -1329,7 +1376,7 @@ mod tests {
     fn resume_keeps_answers() {
         let mut w = wizard();
         let acc = w.account_edited("@octo").unwrap();
-        w.git_answer(acc, git::Lookup::Found(git::Found { name: Some("Octo".into()), keys: 1, dotfiles: false, avatar: None }));
+        w.git_answer(acc, git::Lookup::Found(git::Found { name: Some("Octo".into()), keys: 1, dotfiles: false, avatar: None, ..Default::default() }));
         w.username_edited("cat");
         let resume: BTreeMap<String, String> =
             w.resume_text(PAGE_ACCOUNT).lines().filter_map(|l| l.split_once('=')).map(|(k, v)| (k.into(), v.into())).collect();
