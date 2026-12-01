@@ -149,6 +149,7 @@ fn pull(ui: &AppWindow, w: &mut Wizard) {
     f.shell = ui.get_shell().into();
     f.import_keys = ui.get_import_keys();
     f.import_dotfiles = ui.get_import_dotfiles();
+    f.root_ssh_key_only = ui.get_root_ssh_key_only();
 }
 
 /// Show the wizard in the window. A text property changes only when its value changes:
@@ -168,6 +169,7 @@ fn push(ui: &AppWindow, st: &State) {
     text!(get_shell, set_shell, f.shell);
     ui.set_import_keys(f.import_keys);
     ui.set_import_dotfiles(f.import_dotfiles);
+    ui.set_root_ssh_key_only(f.root_ssh_key_only);
     text!(get_ip_address, set_ip_address, w.ip);
     ui.set_git_title(g.title.as_str().into());
     ui.set_git_detail(g.detail.as_str().into());
