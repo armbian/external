@@ -253,7 +253,13 @@ fn run_firstlogin(ui: &AppWindow, firstlogin: &str, github: Option<(github::Sign
         match result {
             Ok(true) if skipped.is_some() => {
                 // The account is ready, GitHub is not: the user reads why, then closes.
-                let text = format!("{}\n\n{}", skipped.unwrap_or_default(), tr("Later, as the user: gh auth login, then gh ssh-key add ~/.ssh/id_ed25519.pub --type signing"));
+                let text = format!("{}\n\n{}", skipped.unwrap_or_default(), tr("To set up GitHub later, run as the user:\n\
+sudo apt install gh\n\
+gh auth login -p ssh -s admin:ssh_signing_key  (creates and adds ~/.ssh/id_ed25519)\n\
+gh ssh-key add ~/.ssh/id_ed25519.pub --type signing\n\
+git config --global gpg.format ssh\n\
+git config --global user.signingkey ~/.ssh/id_ed25519.pub\n\
+git config --global commit.gpgSign true"));
                 let _ = weak.upgrade_in_event_loop(move |ui| {
                     ui.set_progress(1.0);
                     ui.set_log(text.into());
