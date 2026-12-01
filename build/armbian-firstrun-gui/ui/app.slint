@@ -978,33 +978,45 @@ component GitCard inherits Rectangle {
                 }
             }
 
+            // Three rows: where to go, the code, the wait.
             VerticalLayout {
                 alignment: center;
-                spacing: 4 * root.px;
-                Text {
-                    text: @tr("Scan the QR code, or open this page on a phone or computer:");
-                    color: Theme.dim;
-                    font-size: 14 * root.px;
-                    wrap: word-wrap;
+                spacing: 6 * root.px;
+                HorizontalLayout {
+                    spacing: 6 * root.px;
+                    alignment: start;
+                    Text {
+                        text: @tr("Scan the QR code, or open");
+                        color: Theme.dim;
+                        font-size: 14 * root.px;
+                        vertical-alignment: center;
+                    }
+                    Text {
+                        text: root.uri;
+                        color: Theme.text;
+                        font-size: 15 * root.px;
+                        font-weight: 600;
+                        vertical-alignment: center;
+                        overflow: elide;
+                    }
                 }
-                Text {
-                    text: root.uri;
-                    color: Theme.text;
-                    font-size: 16 * root.px;
-                    font-weight: 600;
-                    overflow: elide;
-                }
-                Text {
-                    text: @tr("Enter the code:");
-                    color: Theme.dim;
-                    font-size: 14 * root.px;
-                }
-                Text {
-                    text: root.code;
-                    color: Theme.text;
-                    font-size: 30 * root.px;
-                    font-weight: 700;
-                    letter-spacing: 2 * root.px;
+                HorizontalLayout {
+                    spacing: 10 * root.px;
+                    alignment: start;
+                    Text {
+                        text: @tr("Code:");
+                        color: Theme.dim;
+                        font-size: 14 * root.px;
+                        vertical-alignment: center;
+                    }
+                    Text {
+                        text: root.code;
+                        color: Theme.text;
+                        font-size: 28 * root.px;
+                        font-weight: 700;
+                        letter-spacing: 2 * root.px;
+                        vertical-alignment: center;
+                    }
                 }
                 Bar {
                     px: root.px;
@@ -1835,7 +1847,8 @@ export component AppWindow inherits Window {
                             px: root.px;
                             small: root.dense;
                             title: @tr("Quick setup");
-                            subtitle: root.dense ? "" : @tr("Create your account and finish the setup.");
+                            // A found account explains itself: the page stays short.
+                            subtitle: root.dense || root.git-found ? "" : @tr("Create your account and finish the setup.");
                         }
 
                         HorizontalLayout {
