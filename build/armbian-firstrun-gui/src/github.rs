@@ -12,7 +12,7 @@ use std::process::{Command, Stdio};
 /// OAuth App "Armbian" of the armbian organization, with the device flow on.
 pub const CLIENT_ID: &str = "Ov23lijQfnF4EHSNL3lJ";
 /// Push to public repositories, add the SSH key of the device, read the verified emails.
-pub const SCOPES: &str = "public_repo admin:public_key write:ssh_signing_key user:email";
+pub const SCOPES: &str = "public_repo write:public_key write:ssh_signing_key user:email";
 
 /// Files for armbian-firstlogin. Only root can read them.
 pub const BUNDLE: &str = "/run/armbian-firstrun-gui.git";
