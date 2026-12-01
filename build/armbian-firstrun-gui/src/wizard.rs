@@ -25,6 +25,8 @@ pub const PAGE_ACCOUNT: i32 = 2;
 pub const PAGE_REGION: i32 = 3;
 pub const PAGE_APPLY: i32 = 4;
 
+/// Root logs in over SSH with a key only. The wizard writes it only when the option is on.
+pub const ROOT_SSH_VAR: &str = "PRESET_DISABLE_ROOT_SSH_PASSWORD";
 /// Presets from the git account. The wizard writes them only after a successful lookup.
 pub const GIT_VARS: [&str; 3] = ["PRESET_USER_KEY", "PRESET_DOTFILES_URL", "PRESET_GIT_ACCOUNT"];
 /// Pause after the last key press in the git field, before the lookup.
@@ -215,7 +217,8 @@ pub fn write_preset(path: &str, vars: &[(&str, String)]) -> std::io::Result<()> 
     let mut out = String::new();
     for line in fs::read_to_string(path).unwrap_or_default().lines() {
         let key = line.split('=').next().unwrap_or("").trim();
-        if !vars.iter().any(|(k, _)| *k == key) && !GIT_VARS.contains(&key) {
+        // An option that is off removes the value of the image too.
+        if !vars.iter().any(|(k, _)| *k == key) && !GIT_VARS.contains(&key) && key != ROOT_SSH_VAR {
             out.push_str(line);
             out.push('\n');
         }
@@ -314,6 +317,8 @@ pub struct Form {
     pub shell: String,
     pub import_keys: bool,
     pub import_dotfiles: bool,
+    /// Disable root password login over SSH: root logs in with a key only.
+    pub root_ssh_key_only: bool,
 }
 
 /// What the git account line shows.
@@ -429,6 +434,7 @@ impl Wizard {
             shell: resume.get("SHELL").filter(|v| !v.is_empty()).cloned().unwrap_or_else(|| (if zsh { "zsh" } else { "bash" }).into()),
             import_keys: resume.get("IMPORT_KEYS").is_none_or(|v| v != "0"),
             import_dotfiles: resume.get("IMPORT_DOTFILES").is_none_or(|v| v != "0"),
+            root_ssh_key_only: resume.get("ROOT_SSH_KEY_ONLY").map_or_else(|| preset.get(ROOT_SSH_VAR).is_some_and(|v| v == "yes"), |v| v == "1"),
             ..Default::default()
         };
         let git_result = resume.get("GIT").map(|g| git::parse(g)).and_then(|i| match i {
@@ -874,6 +880,9 @@ impl Wizard {
             ("PRESET_KEYBOARD_VARIANT", variant.into()),
             ("PRESET_USER_SHELL", if self.has_zsh && f.shell == "zsh" { "zsh".into() } else { "bash".into() }),
         ];
+        if f.root_ssh_key_only {
+            vars.push((ROOT_SSH_VAR, "yes".into()));
+        }
         vars.extend(self.git_vars());
         vars
     }
@@ -905,7 +914,7 @@ impl Wizard {
         let one = |s: &str| s.replace('\n', " ");
         let (f, g) = (&self.form, &self.git);
         format!(
-            "NEXT={next}\nTZ={}\nLOCALE={}\nKB={}\nACCOUNT={}\nNAME_AUTO={}\nUSER_AUTO={}\nIMPORT_KEYS={}\nIMPORT_DOTFILES={}\nNAME={}\nUSER={}\nSHELL={}\nGIT={git}\nGIT_KEYS={keys}\nGIT_DOTFILES={dotfiles}\nGIT_NAME={}\nGIT_USERNAME={}\nGIT_SOURCE={}\n",
+            "NEXT={next}\nTZ={}\nLOCALE={}\nKB={}\nACCOUNT={}\nNAME_AUTO={}\nUSER_AUTO={}\nIMPORT_KEYS={}\nIMPORT_DOTFILES={}\nROOT_SSH_KEY_ONLY={}\nNAME={}\nUSER={}\nSHELL={}\nGIT={git}\nGIT_KEYS={keys}\nGIT_DOTFILES={dotfiles}\nGIT_NAME={}\nGIT_USERNAME={}\nGIT_SOURCE={}\n",
             self.tz.value,
             self.locale.value,
             self.kb.value,
@@ -914,6 +923,7 @@ impl Wizard {
             u8::from(self.username_auto),
             u8::from(f.import_keys),
             u8::from(f.import_dotfiles),
+            u8::from(f.root_ssh_key_only),
             one(&f.realname),
             one(&f.username),
             f.shell,
@@ -1028,6 +1038,36 @@ mod tests {
         let vars = w.preset_vars();
         assert!(vars.contains(&("PRESET_USER_NAME", "newuser".into())));
         assert!(vars.contains(&("PRESET_DEFAULT_REALNAME", "Newuser".into())));
+    }
+
+    #[test]
+    fn root_ssh_option() {
+        let mut w = wizard();
+        w.account_edited("ana");
+        w.form.password = "x".into();
+        w.form.password2 = "x".into();
+        // Off by default: no preset value.
+        assert!(!w.preset_vars().iter().any(|(k, _)| *k == ROOT_SSH_VAR));
+        w.form.root_ssh_key_only = true;
+        assert!(w.preset_vars().contains(&(ROOT_SSH_VAR, "yes".into())));
+        // Off: the value of the image goes too.
+        let path = "/tmp/frg-root-ssh-test";
+        std::fs::write(path, "PRESET_DISABLE_ROOT_SSH_PASSWORD=yes\nKEEP=1\n").unwrap();
+        w.form.root_ssh_key_only = false;
+        write_preset(path, &w.preset_vars()).unwrap();
+        let text = std::fs::read_to_string(path).unwrap();
+        assert!(!text.contains(ROOT_SSH_VAR) && text.contains("KEEP=1"));
+        // The image preset turns it on at the start, and a restart keeps the choice.
+        let (tx, _rx) = std::sync::mpsc::channel();
+        let preset = BTreeMap::from([(ROOT_SSH_VAR.to_string(), "yes".to_string())]);
+        assert!(Wizard::new(&preset, &BTreeMap::new(), tx.clone(), true).form.root_ssh_key_only);
+        let resume = read_vars_text(&w.resume_text(PAGE_ACCOUNT));
+        assert!(!Wizard::new(&preset, &resume, tx, true).form.root_ssh_key_only);
+        let _ = std::fs::remove_file(path);
+    }
+
+    fn read_vars_text(text: &str) -> BTreeMap<String, String> {
+        text.lines().filter_map(|l| l.split_once('=')).map(|(k, v)| (k.to_string(), v.to_string())).collect()
     }
 
     #[test]

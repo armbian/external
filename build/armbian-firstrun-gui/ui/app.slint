@@ -1159,6 +1159,8 @@ export component AppWindow inherits Window {
     in property <string> git-dotfiles-url;
     in-out property <bool> import-keys: true;
     in-out property <bool> import-dotfiles: true;
+    // Disable root password login over SSH. Off by default.
+    in-out property <bool> root-ssh-key-only;
     // Rust adds 1 after it fills the fields from a git account: the password gets the focus.
     in property <int> git-filled;
     // Page 3 with the keyboard list only, opened from the Wi-Fi page.
@@ -1873,6 +1875,16 @@ export component AppWindow inherits Window {
                                     root.change-region();
                                 }
                             }
+                        }
+
+                        CheckRow {
+                            reveal(y, h) => {
+                                root.reveal(y, h);
+                            }
+                            px: root.px;
+                            text: @tr("Disable root password login over SSH");
+                            detail: @tr("Root logs in over SSH with a key only: the imported SSH keys work for root too.");
+                            checked <=> root.root-ssh-key-only;
                         }
 
                         if root.git-found && (root.git-keys > 0 || root.git-dotfiles-url != ""): HorizontalLayout {
