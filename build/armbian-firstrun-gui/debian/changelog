@@ -1,8 +1,14 @@
-armbian-firstrun-gui (0.1.15) unstable; urgency=medium
+armbian-firstrun-gui (0.1.14) unstable; urgency=medium
 
   * The text wizard ends when its terminal hangs up.
 
  -- Armbian <info@armbian.com>  Tue, 01 Dec 2026 10:52:51 +0100
+
+armbian-firstrun-gui (0.1.13) unstable; urgency=medium
+
+  * The keyboard input uses the system layout from the start.
+
+ -- Armbian <info@armbian.com>  Tue, 01 Dec 2026 08:56:34 +0100
 
 armbian-firstrun-gui (0.1.12) unstable; urgency=medium
 
