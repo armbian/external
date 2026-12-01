@@ -11,236 +11,296 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: ui/app.slint:728
+#: ui/app.slint:730
 msgctxt "NetStatus"
 msgid "Connected"
 msgstr "已连接"
 
-#: ui/app.slint:728
+#: ui/app.slint:730
 msgctxt "NetStatus"
 msgid "Not connected"
 msgstr "未连接"
 
-#: ui/app.slint:1094
+#: ui/app.slint:906
+msgctxt "GitCard"
+msgid "Sign in to push and sign commits from this device."
+msgstr "登录后即可从此设备推送并签名提交。"
+
+#: ui/app.slint:933
+msgctxt "GitCard"
+msgid "Sign in"
+msgstr "登录"
+
+#: ui/app.slint:933
+msgctxt "GitCard"
+msgid "Try again"
+msgstr "重试"
+
+#: ui/app.slint:943
+msgctxt "GitCard"
+msgid "Cancel"
+msgstr "取消"
+
+#: ui/app.slint:953
+msgctxt "GitCard"
+msgid "Sign out"
+msgstr "退出登录"
+
+#: ui/app.slint:989
+msgctxt "GitCard"
+msgid "Scan the QR code, or open"
+msgstr "扫描二维码，或打开"
+
+#: ui/app.slint:1007
+msgctxt "GitCard"
+msgid "Code:"
+msgstr "代码："
+
+#: ui/app.slint:1241
 msgctxt "AppWindow"
 msgid "Armbian setup"
 msgstr "Armbian 设置"
 
-#: ui/app.slint:1225
+#: ui/app.slint:1385
 msgctxt "AppWindow"
 msgid "Setup failed"
 msgstr "设置失败"
 
-#: ui/app.slint:1225
+#: ui/app.slint:1385
+msgctxt "AppWindow"
+msgid "Setup complete"
+msgstr "设置完成"
+
+#: ui/app.slint:1385
 msgctxt "AppWindow"
 msgid "Dry run complete"
 msgstr "试运行完成"
 
-#: ui/app.slint:1225
+#: ui/app.slint:1385
 msgctxt "AppWindow"
 msgid "Applying settings…"
 msgstr "正在应用设置……"
 
-#: ui/app.slint:1226
+#: ui/app.slint:1386
 msgctxt "AppWindow"
 msgid "The text setup asks the same questions on this screen."
 msgstr "文本模式设置会在此屏幕上询问相同的问题。"
 
-#: ui/app.slint:1226
+#: ui/app.slint:1386
+msgctxt "AppWindow"
+msgid "The GitHub setup was skipped. Press Enter to close."
+msgstr "已跳过 GitHub 设置。按 Enter 关闭。"
+
+#: ui/app.slint:1386
 msgctxt "AppWindow"
 msgid "Press Enter to close."
 msgstr "按 Enter 关闭。"
 
-#: ui/app.slint:1418
+#: ui/app.slint:1578
 msgctxt "AppWindow"
 msgid "Connect to Wi-Fi"
 msgstr "连接到 Wi-Fi"
 
-#: ui/app.slint:1419
+#: ui/app.slint:1579
 msgctxt "AppWindow"
 msgid "Choose a network and enter the password."
 msgstr "选择网络并输入密码。"
 
-#: ui/app.slint:1428 ui/app.slint:1869 ui/app.slint:2045
+#: ui/app.slint:1588 ui/app.slint:2070 ui/app.slint:2256
 msgctxt "AppWindow"
 msgid "Keyboard"
 msgstr "键盘"
 
-#: ui/app.slint:1449
+#: ui/app.slint:1609
 msgctxt "AppWindow"
 msgid "Change"
 msgstr "更改"
 
-#: ui/app.slint:1462
+#: ui/app.slint:1622
 msgctxt "AppWindow"
 msgid "Scan"
 msgstr "扫描"
 
-#: ui/app.slint:1520
+#: ui/app.slint:1680
 msgctxt "AppWindow"
 msgid "Open"
 msgstr "开放"
 
-#: ui/app.slint:1581 ui/app.slint:1727
+#: ui/app.slint:1741 ui/app.slint:1924
 msgctxt "AppWindow"
 msgid "Password"
 msgstr "密码"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:1585
+#: ui/app.slint:1745
 msgctxt "AppWindow"
 msgid "Password for {}"
 msgstr "{} 的密码"
 
-#: ui/app.slint:1619
+#: ui/app.slint:1779
 msgctxt "AppWindow"
 msgid "Connect  →"
 msgstr "连接  →"
 
-#: ui/app.slint:1633
+#: ui/app.slint:1793
 msgctxt "AppWindow"
 msgid "Skip for now"
 msgstr "暂时跳过"
 
-#: ui/app.slint:1680
+#: ui/app.slint:1853
 msgctxt "AppWindow"
 msgid "Quick setup"
 msgstr "快速设置"
 
-#: ui/app.slint:1681
+#: ui/app.slint:1855
 msgctxt "AppWindow"
 msgid "Create your account and finish the setup."
 msgstr "创建您的账户并完成设置。"
 
-#: ui/app.slint:1696
+#: ui/app.slint:1870
 msgctxt "AppWindow"
 msgid "Username"
 msgstr "用户名"
 
-#: ui/app.slint:1697
+#: ui/app.slint:1871
 msgctxt "AppWindow"
 msgid "username or @github-user"
 msgstr "用户名或 @github-user"
 
-#: ui/app.slint:1697
+#: ui/app.slint:1871
 msgctxt "AppWindow"
 msgid "username"
 msgstr "用户名"
 
-#: ui/app.slint:1743
-msgctxt "AppWindow"
-msgid "Confirm password"
-msgstr "确认密码"
-
-#: ui/app.slint:1749
-msgctxt "AppWindow"
-msgid "The passwords are not the same."
-msgstr "两次输入的密码不一致。"
-
-#: ui/app.slint:1750
+#: ui/app.slint:1927
 msgctxt "AppWindow"
 msgid "This password is also the root password."
 msgstr "此密码也用作 root 密码。"
 
-#: ui/app.slint:1766
+#: ui/app.slint:1944
+msgctxt "AppWindow"
+msgid "Confirm password"
+msgstr "确认密码"
+
+#: ui/app.slint:1949
+msgctxt "AppWindow"
+msgid "The passwords are not the same."
+msgstr "两次输入的密码不一致。"
+
+#: ui/app.slint:1967
 msgctxt "AppWindow"
 msgid "Customize"
 msgstr "自定义"
 
-#: ui/app.slint:1778
+#: ui/app.slint:1979
 msgctxt "AppWindow"
 msgid "Full name"
 msgstr "全名"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:1779 ui/app.slint:1797
+#: ui/app.slint:1980 ui/app.slint:1998
 msgctxt "AppWindow"
 msgid "from {}"
 msgstr "来自 {}"
 
-#: ui/app.slint:1796
+#: ui/app.slint:1997
 msgctxt "AppWindow"
 msgid "Local username"
 msgstr "本地用户名"
 
-#: ui/app.slint:1819 ui/app.slint:2011
+#: ui/app.slint:2020 ui/app.slint:2222
 msgctxt "AppWindow"
 msgid "Time zone"
 msgstr "时区"
 
-#: ui/app.slint:1832 ui/app.slint:2028
+#: ui/app.slint:2033 ui/app.slint:2239
 msgctxt "AppWindow"
 msgid "Language"
 msgstr "语言"
 
-#: ui/app.slint:1849
+#: ui/app.slint:2050
 msgctxt "AppWindow"
 msgid "Shell"
 msgstr "Shell"
 
+#: ui/app.slint:2084
+msgctxt "AppWindow"
+msgid "Disable root password login over SSH"
+msgstr "禁止 root 通过 SSH 使用密码登录"
+
+#: ui/app.slint:2085
+msgctxt "AppWindow"
+msgid "Root logs in over SSH with a key only: the imported SSH keys work for root too."
+msgstr "root 仅能用密钥通过 SSH 登录：导入的 SSH 密钥也适用于 root。"
+
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:1885
+#: ui/app.slint:2096
 msgctxt "AppWindow"
 msgid "Import {n} SSH key"
 msgid_plural "Import {n} SSH keys"
 msgstr[0] "导入 {n} 个 SSH 密钥"
 
-#: ui/app.slint:1894
+#: ui/app.slint:2105
 msgctxt "AppWindow"
 msgid "Apply armbian-dotfiles"
 msgstr "应用 armbian-dotfiles"
 
-#: ui/app.slint:1905
+#: ui/app.slint:2116
 msgctxt "AppWindow"
 msgid "Dry run: the settings go to a file only."
 msgstr "试运行：设置仅写入文件。"
 
-#: ui/app.slint:1915
+#: ui/app.slint:2126
 msgctxt "AppWindow"
 msgid "Set up  →"
 msgstr "开始设置  →"
 
-#: ui/app.slint:1930
+#: ui/app.slint:2141
 msgctxt "AppWindow"
 msgid "Choose your keyboard"
 msgstr "选择键盘"
 
-#: ui/app.slint:1930
+#: ui/app.slint:2141
 msgctxt "AppWindow"
 msgid "Region and keyboard"
 msgstr "地区和键盘"
 
-#: ui/app.slint:1931
+#: ui/app.slint:2142
 msgctxt "AppWindow"
 msgid "You type the Wi-Fi password with this keyboard."
 msgstr "您将使用此键盘输入 Wi-Fi 密码。"
 
-#: ui/app.slint:2063
+#: ui/app.slint:2274
 msgctxt "AppWindow"
 msgid "Search a time zone"
 msgstr "搜索时区"
 
-#: ui/app.slint:2080
+#: ui/app.slint:2291
 msgctxt "AppWindow"
 msgid "Search a language"
 msgstr "搜索语言"
 
-#: ui/app.slint:2097
+#: ui/app.slint:2308
 msgctxt "AppWindow"
 msgid "Search a keyboard"
 msgstr "搜索键盘"
 
-#: ui/app.slint:2126
+#: ui/app.slint:2337
 msgctxt "AppWindow"
 msgid "Cancel"
 msgstr "取消"
 
-#: ui/app.slint:2138
+#: ui/app.slint:2349
 msgctxt "AppWindow"
 msgid "Done"
 msgstr "完成"
 
-#: ui/app.slint:2209
+#: ui/app.slint:2420
+msgctxt "AppWindow"
+msgid "Close"
+msgstr "关闭"
+
+#: ui/app.slint:2433
 msgctxt "AppWindow"
 msgid "Continue in text mode"
 msgstr "以文本模式继续"
@@ -321,242 +381,327 @@ msgstr "请检查用户名，或删除 @ 以创建本地账户。"
 msgid "Check the network, or remove the @ for a local account."
 msgstr "请检查网络，或删除 @ 以创建本地账户。"
 
+#: src/github.rs:137
+msgid "Could not reach github.com"
+msgstr "无法连接 github.com"
+
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:251
+#: src/github.rs:139
+msgid "GitHub did not give a code (HTTP {})."
+msgstr "GitHub 未返回代码（HTTP {}）。"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/github.rs:172
+msgid "GitHub did not give the account (HTTP {})."
+msgstr "GitHub 未返回账户（HTTP {}）。"
+
+#: src/github.rs:216
+msgid "Cannot make an SSH key (ssh-keygen)."
+msgstr "无法创建 SSH 密钥（ssh-keygen）。"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/github.rs:226
+msgid "GitHub did not give its SSH host keys (HTTP {})."
+msgstr "GitHub 未返回其 SSH 主机密钥（HTTP {}）。"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/github.rs:233
+msgid "GitHub did not add the SSH key (HTTP {}): {}"
+msgstr "GitHub 未添加 SSH 密钥（HTTP {}）：{}"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/main.rs:206
+msgid "Signed in as {}. Commits use {}."
+msgstr "已登录为 {}。提交使用 {}。"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/main.rs:241 src/tui.rs:1335
+msgid "GitHub setup skipped: {}"
+msgstr "已跳过 GitHub 设置：{}"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/main.rs:306
 msgid "Cannot save the answers: {}"
 msgstr "无法保存回答：{}"
 
-#: src/main.rs:296 src/tui.rs:708
+#: src/main.rs:351 src/tui.rs:775
 msgid "Searching for networks…"
 msgstr "正在搜索网络……"
 
-#: src/main.rs:323 src/tui.rs:735
+#: src/main.rs:378 src/tui.rs:804
 msgid "No networks found."
 msgstr "未找到网络。"
 
-#: src/main.rs:787 src/tui.rs:1129
+#: src/main.rs:897 src/tui.rs:1236
 msgid "Enter the password of the network."
 msgstr "请输入网络密码。"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:792 src/tui.rs:1134 src/tui.rs:1306
+#: src/main.rs:902 src/tui.rs:1241 src/tui.rs:1451
 msgid "Connecting to {}…"
 msgstr "正在连接到 {}……"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:870 src/tui.rs:1177
+#: src/main.rs:987 src/tui.rs:1297
+msgid "Not done in a dry run: add an SSH key of this device to the GitHub account {}."
+msgstr "试运行中不执行：将此设备的 SSH 密钥添加到 GitHub 账户 {}。"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/main.rs:990 src/tui.rs:1294
 msgid "Dry run. Written to {}:"
 msgstr "试运行。已写入 {}："
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:871 src/main.rs:875 src/tui.rs:1181 src/tui.rs:1192 src/wifi.rs:320 src/wifi.rs:338
+#: src/main.rs:991 src/main.rs:995 src/tui.rs:1301 src/tui.rs:1312 src/wifi.rs:320 src/wifi.rs:338
 msgid "Cannot write {}: {}"
 msgstr "无法写入 {}：{}"
 
-#: src/main.rs:964 src/tui.rs:1432
+#: src/main.rs:1085 src/tui.rs:1583
 msgid "Checking the network…"
 msgstr "正在检查网络……"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1643
+#: src/tui.rs:1885
 msgid "{n} key from {} · user {}"
 msgid_plural "{n} keys from {} · user {}"
 msgstr[0] "来自 {} 的 {n} 个密钥 · 用户 {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:358
+#: src/tui.rs:400
 msgid "The setup continues on {}."
 msgstr "设置在 {} 上继续。"
 
-#: src/tui.rs:938 src/wizard.rs:853
+#: src/tui.rs:1040 src/wizard.rs:1019
 msgid "Enter a password."
 msgstr "请输入密码。"
 
-#: src/tui.rs:961 src/tui.rs:1275
+#: src/tui.rs:1063 src/tui.rs:1420
 msgid "the passwords do not match"
 msgstr "两次输入的密码不一致"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1159
+#: src/tui.rs:1267
 msgid "Cannot load the keyboard layout {}. The keyboard stays as it is."
 msgstr "无法加载键盘布局 {}。键盘保持不变。"
 
-#: src/tui.rs:1313 src/wizard.rs:394
+#: src/tui.rs:1458 src/wizard.rs:469
 msgid "Setting the language"
 msgstr "正在设置语言"
 
-#: src/tui.rs:1352 src/tui.rs:1354 src/tui.rs:1360
+#: src/tui.rs:1498 src/tui.rs:1500 src/tui.rs:1511
 msgid "next"
 msgstr "下一步"
 
-#: src/tui.rs:1352 src/tui.rs:1360 src/tui.rs:1361 src/tui.rs:1362 src/tui.rs:1363 src/tui.rs:1364 src/tui.rs:1372
+#: src/tui.rs:1498 src/tui.rs:1509 src/tui.rs:1511 src/tui.rs:1512 src/tui.rs:1513 src/tui.rs:1514 src/tui.rs:1515 src/tui.rs:1523
 msgid "back"
 msgstr "返回"
 
-#: src/tui.rs:1352
+#: src/tui.rs:1498
 msgid "quit"
 msgstr "退出"
 
-#: src/tui.rs:1354
+#: src/tui.rs:1500
 msgid "customize"
 msgstr "自定义"
 
-#: src/tui.rs:1361 src/tui.rs:1375
+#: src/tui.rs:1502
+msgid "sign in to GitHub"
+msgstr "登录 GitHub"
+
+#: src/tui.rs:1509
+msgid "try again"
+msgstr "重试"
+
+#: src/tui.rs:1510
+msgid "cancel"
+msgstr "取消"
+
+#: src/tui.rs:1512 src/tui.rs:1526
 msgid "finish"
 msgstr "完成"
 
-#: src/tui.rs:1362 src/tui.rs:1363 src/tui.rs:1366
+#: src/tui.rs:1513 src/tui.rs:1514 src/tui.rs:1517
 msgid "choose"
 msgstr "选择"
 
-#: src/tui.rs:1362
+#: src/tui.rs:1513
 msgid "change"
 msgstr "更改"
 
-#: src/tui.rs:1363
+#: src/tui.rs:1514
 msgid "select"
 msgstr "选中"
 
-#: src/tui.rs:1364
+#: src/tui.rs:1515
 msgid "save"
 msgstr "保存"
 
-#: src/tui.rs:1367 src/tui.rs:1372
+#: src/tui.rs:1518 src/tui.rs:1523
 msgid "connect"
 msgstr "连接"
 
-#: src/tui.rs:1368
+#: src/tui.rs:1519
 msgid "scan"
 msgstr "扫描"
 
-#: src/tui.rs:1369 src/tui.rs:1519 src/tui.rs:1672
+#: src/tui.rs:1520 src/tui.rs:1671 src/tui.rs:1914
 msgid "keyboard"
 msgstr "键盘"
 
-#: src/tui.rs:1370
+#: src/tui.rs:1521
 msgid "skip"
 msgstr "跳过"
 
-#: src/tui.rs:1373
+#: src/tui.rs:1524
 msgid "text setup"
 msgstr "文本设置"
 
-#: src/tui.rs:1374
+#: src/tui.rs:1525
 msgid "login"
 msgstr "登录"
 
-#: src/tui.rs:1444
+#: src/tui.rs:1595
 msgid "Welcome to Armbian."
 msgstr "欢迎使用 Armbian。"
 
-#: src/tui.rs:1448
+#: src/tui.rs:1599
 msgid "@name"
 msgstr "@用户名"
 
-#: src/tui.rs:1449
+#: src/tui.rs:1600
 msgid "Create a new account – or type @name and I look up your GitHub."
 msgstr "创建新账户 – 或输入 @用户名，我来查找你的 GitHub。"
 
-#: src/tui.rs:1462
+#: src/tui.rs:1613
 msgid "username"
 msgstr "用户名"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1469 src/tui.rs:1579
+#: src/tui.rs:1621 src/tui.rs:1734
 msgid "password for {}"
 msgstr "{} 的密码"
 
-#: src/tui.rs:1472
+#: src/tui.rs:1624
 msgid "also for root"
 msgstr "同时用于 root"
 
-#: src/tui.rs:1476
+#: src/tui.rs:1628
 msgid "repeat the password"
 msgstr "再次输入密码"
 
-#: src/tui.rs:1508 src/tui.rs:1673
+#: src/tui.rs:1660 src/tui.rs:1915
 msgid "name"
 msgstr "全名"
 
-#: src/tui.rs:1509 src/tui.rs:1674
+#: src/tui.rs:1661 src/tui.rs:1916
 msgid "local username"
 msgstr "本地用户名"
 
-#: src/tui.rs:1519 src/tui.rs:1671
+#: src/tui.rs:1671 src/tui.rs:1913
 msgid "time zone"
 msgstr "时区"
 
-#: src/tui.rs:1519 src/tui.rs:1670
+#: src/tui.rs:1671 src/tui.rs:1912
 msgid "language"
 msgstr "语言"
 
-#: src/tui.rs:1531
+#: src/tui.rs:1683
 msgid "Nothing found."
 msgstr "未找到结果。"
 
-#: src/tui.rs:1551
+#: src/tui.rs:1706
 msgid "Wi-Fi network"
 msgstr "Wi-Fi 网络"
 
-#: src/tui.rs:1564 src/tui.rs:1565
+#: src/tui.rs:1719 src/tui.rs:1720
 msgid "open"
 msgstr "开放"
 
-#: src/tui.rs:1589
+#: src/tui.rs:1744
 msgid "Setup failed"
 msgstr "设置失败"
 
-#: src/tui.rs:1596
+#: src/tui.rs:1751
 msgid "setting up…"
 msgstr "正在设置…"
 
-#: src/tui.rs:1612
+#: src/tui.rs:1767
 msgid "ready"
 msgstr "就绪"
 
-#: src/tui.rs:1625
+#: src/tui.rs:1780
 msgid "Dry run: nothing changed."
 msgstr "试运行：未做任何更改。"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1645
+#: src/tui.rs:1791
+msgid "sign in to GitHub as {}"
+msgstr "以 {} 身份登录 GitHub"
+
+#: src/tui.rs:1800
+msgid "Asking GitHub for a code…"
+msgstr "正在向 GitHub 请求代码…"
+
+#: src/tui.rs:1807
+msgid "On a phone or a computer, open"
+msgstr "在手机或电脑上打开"
+
+#: src/tui.rs:1809
+msgid "and enter the code"
+msgstr "并输入代码"
+
+#: src/tui.rs:1813
+msgid "Waiting for GitHub…"
+msgstr "正在等待 GitHub…"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/tui.rs:1879
+msgid "signed in to GitHub as {} · user {}"
+msgstr "已以 {} 身份登录 GitHub · 用户 {}"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/tui.rs:1887
 msgid "found on {} · user {}"
 msgstr "在 {} 上找到 · 用户 {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1656
+#: src/tui.rs:1898
 msgid "enter looks up the account on {}"
 msgstr "enter 在 {} 上查找账户"
 
-#: src/tui.rs:1661
+#: src/tui.rs:1903
 msgid "only lowercase letters, digits, - and _"
 msgstr "仅限小写字母、数字、- 和 _"
 
-#: src/tui.rs:1664
+#: src/tui.rs:1906
 msgid "e.g. linus · @torvalds"
 msgstr "例如 linus · @torvalds"
 
-#: src/tui.rs:1669
+#: src/tui.rs:1911
 msgid "shell"
 msgstr "shell"
 
-#: src/tui.rs:1675
+#: src/tui.rs:1917
 msgid "SSH keys"
 msgstr "SSH 密钥"
 
-#: src/tui.rs:1676
+#: src/tui.rs:1918
 msgid "dotfiles"
 msgstr "dotfiles"
 
-#: src/tui.rs:1682
+#: src/tui.rs:1919
+msgid "disable root SSH password"
+msgstr "禁止 root SSH 密码"
+
+#: src/tui.rs:1925
 msgid "yes"
 msgstr "是"
 
-#: src/tui.rs:1682
+#: src/tui.rs:1925
 msgid "no"
 msgstr "否"
 
-#: src/tui.rs:1700
+#: src/tui.rs:1944
 msgid "The terminal is too small: 60x16 or more."
 msgstr "终端太小：至少需要 60x16。"
 
@@ -568,76 +713,94 @@ msgstr "无线网络已关闭：请使用设备上的开关或按键将其打开
 msgid "Cannot connect: wrong password, or the network is out of range."
 msgstr "无法连接：密码错误，或网络超出范围。"
 
-#: src/wizard.rs:154
+#: src/wizard.rs:176 src/wizard.rs:183
+msgid "The code expired. Sign in again."
+msgstr "代码已过期。请重新登录。"
+
+#: src/wizard.rs:182
+msgid "The sign-in was cancelled on GitHub."
+msgstr "已在 GitHub 上取消登录。"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/wizard.rs:184
+msgid "GitHub sign-in failed: {}"
+msgstr "GitHub 登录失败：{}"
+
+#: src/wizard.rs:203
 msgid "Username: start with a lower case letter. Use only a-z, 0-9, - and _."
 msgstr "用户名：以小写字母开头。只能使用 a-z、0-9、- 和 _。"
 
-#: src/wizard.rs:157
+#: src/wizard.rs:206
 msgid "This username exists already."
 msgstr "此用户名已存在。"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/wizard.rs:285
+#: src/wizard.rs:335
 msgid "Cannot start {}: {}"
 msgstr "无法启动 {}：{}"
 
-#: src/wizard.rs:389
+#: src/wizard.rs:464
 msgid "Waiting for the system to start"
 msgstr "正在等待系统启动"
 
-#: src/wizard.rs:390
+#: src/wizard.rs:465
 msgid "Waiting for the network"
 msgstr "正在等待网络"
 
-#: src/wizard.rs:391
+#: src/wizard.rs:466
 msgid "Setting the shell"
 msgstr "正在设置 Shell"
 
-#: src/wizard.rs:392
+#: src/wizard.rs:467
 msgid "Account created"
 msgstr "账户已创建"
 
-#: src/wizard.rs:393
+#: src/wizard.rs:468
 msgid "Setting the time zone"
 msgstr "正在设置时区"
 
-#: src/wizard.rs:395
+#: src/wizard.rs:470
 msgid "Setting the keyboard"
 msgstr "正在设置键盘"
 
-#: src/wizard.rs:396
+#: src/wizard.rs:471
 msgid "Applying dotfiles"
 msgstr "正在应用 dotfiles"
 
-#: src/wizard.rs:397
+#: src/wizard.rs:472
 msgid "Starting the desktop"
 msgstr "正在启动桌面"
 
-#: src/wizard.rs:713
+#: src/wizard.rs:800
 msgid "A git account needs a network connection"
 msgstr "git 账户需要网络连接"
 
-#: src/wizard.rs:713
+#: src/wizard.rs:800
 msgid "Remove the @ to create a local account."
 msgstr "删除 @ 以创建本地账户。"
 
-#: src/wizard.rs:718
+#: src/wizard.rs:805
 msgid "Type your GitHub username"
 msgstr "输入您的 GitHub 用户名"
 
-#: src/wizard.rs:718
+#: src/wizard.rs:805
 msgid "For another server: @user@server"
 msgstr "其他服务器：@user@server"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/wizard.rs:736
+#: src/wizard.rs:823
 msgid "Looking up {} on {}…"
 msgstr "正在查找 {}（位于 {}）……"
 
-#: src/wizard.rs:841
+#. Keep the {} and {n} places: the program fills them.
+#: src/wizard.rs:977
+msgid "You signed in as {}, not as {}. Sign in again."
+msgstr "你以 {} 身份登录，而不是 {}。请重新登录。"
+
+#: src/wizard.rs:1007
 msgid "Wait for the git account, or remove the @ for a local account."
 msgstr "请等待 git 账户，或删除 @ 以创建本地账户。"
 
-#: src/wizard.rs:856
+#: src/wizard.rs:1022
 msgid "The passwords are not the same."
 msgstr "两次输入的密码不一致。"
