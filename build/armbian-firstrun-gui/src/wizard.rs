@@ -4,12 +4,14 @@
 
 use crate::data::{self, Item, Location};
 use crate::i18n::{fill, n_, tr};
-use crate::{git, wifi};
+use crate::{git, github, wifi};
 use std::collections::{BTreeMap, HashMap};
 use std::fs;
 use std::io::{BufRead, BufReader};
 use std::process::{Command, Stdio};
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::Sender;
+use std::sync::Arc;
 
 pub const PRESET: &str = "/root/.not_logged_in_yet";
 pub const CONFIG: &str = "/etc/armbian/firstrun-gui.conf";
@@ -26,7 +28,7 @@ pub const PAGE_REGION: i32 = 3;
 pub const PAGE_APPLY: i32 = 4;
 
 /// Presets from the git account. The wizard writes them only after a successful lookup.
-pub const GIT_VARS: [&str; 3] = ["PRESET_USER_KEY", "PRESET_DOTFILES_URL", "PRESET_GIT_ACCOUNT"];
+pub const GIT_VARS: [&str; 4] = ["PRESET_USER_KEY", "PRESET_DOTFILES_URL", "PRESET_GIT_ACCOUNT", "PRESET_GIT_HOME"];
 /// Pause after the last key press in the git field, before the lookup.
 pub const GIT_DEBOUNCE: std::time::Duration = std::time::Duration::from_millis(600);
 
@@ -114,6 +116,9 @@ pub enum Msg {
     Scanned(Result<Vec<wifi::Net>, String>),
     Connected(Result<(), String>),
     Git { acc: git::Account, result: git::Lookup },
+    /// GitHub sign-in: the code to show. `id`: the sign-in that it is for.
+    Device { id: u64, result: Result<github::DeviceCode, String> },
+    SignedIn { id: u64, result: Result<github::SignedIn, String> },
 }
 
 /// Wi-Fi scan in a thread.
@@ -138,6 +143,47 @@ pub fn spawn_lookup(tx: &Sender<Msg>, acc: git::Account) {
     std::thread::spawn(move || {
         let result = git::lookup(&acc);
         let _ = tx.send(Msg::Git { acc, result });
+    });
+}
+
+/// GitHub sign-in in a thread: get a code, then poll until the user enters it, the code
+/// expires or `cancel` is set.
+pub fn spawn_signin(tx: &Sender<Msg>, id: u64, cancel: Arc<AtomicBool>) {
+    let tx = tx.clone();
+    std::thread::spawn(move || {
+        let dev = match github::device_code() {
+            Ok(d) => d,
+            Err(e) => {
+                let _ = tx.send(Msg::Device { id, result: Err(e) });
+                return;
+            }
+        };
+        let _ = tx.send(Msg::Device { id, result: Ok(dev.clone()) });
+        let start = std::time::Instant::now();
+        let mut interval = dev.interval;
+        let result = loop {
+            // Sleep in small steps: Cancel must stop the poll soon.
+            for _ in 0..interval * 4 {
+                std::thread::sleep(std::time::Duration::from_millis(250));
+                if cancel.load(Ordering::Relaxed) {
+                    return;
+                }
+            }
+            if start.elapsed().as_secs() > dev.expires_in {
+                break Err(tr("The code expired. Sign in again."));
+            }
+            match github::poll(&dev) {
+                github::Poll::Pending => {}
+                github::Poll::SlowDown => interval += 5,
+                github::Poll::Token(t) => break github::account(&t),
+                github::Poll::Denied => break Err(tr("The sign-in was cancelled on GitHub.")),
+                github::Poll::Expired => break Err(tr("The code expired. Sign in again.")),
+                github::Poll::Failed(e) => break Err(fill(&tr("GitHub sign-in failed: {}"), &[&e])),
+            }
+        };
+        if !cancel.load(Ordering::Relaxed) {
+            let _ = tx.send(Msg::SignedIn { id, result });
+        }
     });
 }
 
@@ -337,8 +383,28 @@ pub struct GitView {
     pub filled: i32,
 }
 
+/// GitHub sign-in, as the account page shows it.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub enum SignIn {
+    /// Not started. The page offers it for a GitHub account.
+    #[default]
+    Idle,
+    /// Waiting for the code.
+    Starting,
+    /// The user enters the code.
+    Code(github::DeviceCode),
+    Done(github::SignedIn),
+    Failed(String),
+}
+
 pub struct Wizard {
     pub form: Form,
+    pub signin: SignIn,
+    /// Number of the newest sign-in: answers of older ones are ignored.
+    signin_id: u64,
+    signin_cancel: Option<Arc<AtomicBool>>,
+    /// The account of the sign-in. Another account in the first field ends the sign-in.
+    signin_acc: Option<git::Account>,
     pub git: GitView,
     pub tz: List,
     pub locale: List,
@@ -445,6 +511,10 @@ impl Wizard {
         });
         let mut w = Wizard {
             form,
+            signin: SignIn::Idle,
+            signin_id: 0,
+            signin_cancel: None,
+            signin_acc: None,
             git: GitView { name: get("GIT_NAME"), username: get("GIT_USERNAME"), source: get("GIT_SOURCE"), ..Default::default() },
             tz: {
                 let value = start("PRESET_TIMEZONE", "TZ", tz);
@@ -702,6 +772,10 @@ impl Wizard {
     /// up after a pause in the typing. None: a local account, or the result is known.
     pub fn git_changed(&mut self) -> Option<git::Account> {
         self.git_current = None;
+        // Another account ends the sign-in. A network change keeps it.
+        if self.signin_acc.is_some() && !matches!(git::parse(&self.form.account), git::Input::Ok(a) if Some(&a) == self.signin_acc.as_ref()) {
+            self.signin_stop();
+        }
         let acc = match git::parse(&self.form.account) {
             // A local account.
             git::Input::Name => {
@@ -819,6 +893,66 @@ impl Wizard {
         }
         self.git_result = Some((acc.clone(), f));
         self.git.filled += 1;
+    }
+
+    /// The account page offers the GitHub sign-in: a found GitHub account, and a network.
+    pub fn signin_offered(&self) -> bool {
+        matches!(&self.git_result, Some((acc, _)) if acc.kind == git::Kind::GitHub) && !self.ip.is_empty()
+    }
+
+    /// Start the sign-in. Returns its number and its cancel flag for spawn_signin().
+    pub fn signin_start(&mut self) -> Option<(u64, Arc<AtomicBool>)> {
+        if !self.signin_offered() {
+            return None;
+        }
+        self.signin_stop();
+        self.signin_id += 1;
+        let cancel = Arc::new(AtomicBool::new(false));
+        self.signin_cancel = Some(cancel.clone());
+        self.signin_acc = self.git_result.as_ref().map(|(a, _)| a.clone());
+        self.signin = SignIn::Starting;
+        Some((self.signin_id, cancel))
+    }
+
+    /// End the sign-in, or forget the signed-in account.
+    pub fn signin_stop(&mut self) {
+        if let Some(c) = self.signin_cancel.take() {
+            c.store(true, Ordering::Relaxed);
+        }
+        self.signin_acc = None;
+        self.signin = SignIn::Idle;
+    }
+
+    pub fn signin_code(&mut self, id: u64, result: Result<github::DeviceCode, String>) {
+        if id != self.signin_id || self.signin != SignIn::Starting {
+            return;
+        }
+        self.signin = match result {
+            Ok(d) => SignIn::Code(d),
+            Err(e) => SignIn::Failed(e),
+        };
+    }
+
+    /// The sign-in ended. The account must be the one in the first field.
+    pub fn signin_done(&mut self, id: u64, result: Result<github::SignedIn, String>) {
+        if id != self.signin_id || !matches!(self.signin, SignIn::Code(_)) {
+            return;
+        }
+        self.signin_cancel = None;
+        let want = self.signin_acc.as_ref().map(|a| a.user.clone()).unwrap_or_default();
+        self.signin = match result {
+            Ok(s) if s.login.eq_ignore_ascii_case(&want) => SignIn::Done(s),
+            Ok(s) => SignIn::Failed(fill(&tr("You signed in as {}, not as {}. Sign in again."), &[&s.login, &want])),
+            Err(e) => SignIn::Failed(e),
+        };
+    }
+
+    /// The signed-in account, when the sign-in belongs to the account that filled the fields.
+    pub fn signed_in(&self) -> Option<&github::SignedIn> {
+        match (&self.signin, &self.git_result, &self.signin_acc) {
+            (SignIn::Done(s), Some((acc, _)), Some(sacc)) if acc == sacc => Some(s),
+            _ => None,
+        }
     }
 
     /// The form can be sent: a username without an error, and no "@user" that is still

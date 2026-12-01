@@ -23,6 +23,7 @@ Depends: ${shlibs:Depends},
  fonts-dejavu-core,
  git,
  libfontconfig1,
+ openssh-client,
  tzdata,
  xkb-data
 Recommends: console-setup,

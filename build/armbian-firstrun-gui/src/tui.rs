@@ -778,6 +778,8 @@ impl App {
                 }
                 self.w.git_answer(acc, result);
             }
+            // The text mode has no GitHub sign-in yet.
+            Msg::Device { .. } | Msg::SignedIn { .. } => {}
         }
     }
 

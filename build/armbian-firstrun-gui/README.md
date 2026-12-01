@@ -12,6 +12,8 @@ Order: with a network, Quick setup comes first: the username or "@user", the pas
 
 Git account (optional, needs a network): type `@user` in the username field for GitHub, or `@user@host` for GitLab, Codeberg or another server. The wizard reads public data only: the SSH keys (`https://<host>/<user>.keys`), the display name, and a public repository with the name `armbian-dotfiles`. The fixed name keeps it apart from a `dotfiles` repository for other systems. The account fills in the name and username. The wizard writes `PRESET_USER_KEY` (the keys URL) and `PRESET_DOTFILES_URL` (the repository), only for the items that exist. `armbian-firstlogin` puts the keys into `authorized_keys`. It clones and applies the repository as the user only when it supports `PRESET_DOTFILES_URL` (armbian/build#11435); an older one ignores the preset.
 
+GitHub sign-in (optional, graphical mode): a found GitHub account offers "Sign in". The wizard shows the code, the page and a QR code of the page (OAuth device flow, app "Armbian"). On Set up, it makes an SSH key of the device and adds it to the account as an authentication key and as a signing key. It writes `PRESET_GIT_HOME`: a root-only directory in `/run` with the key, `known_hosts`, the gh login and the commit email. `armbian-firstlogin` installs them for the user (armbian/build). A dry run signs in, but adds no key.
+
 ## Use
 
 - Image: install the package, for example in the package list of a desktop. The service starts only while `/root/.not_logged_in_yet` exists.

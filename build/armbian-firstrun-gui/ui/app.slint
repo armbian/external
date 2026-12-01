@@ -1090,6 +1090,146 @@ component LinkButton inherits Rectangle {
     }
 }
 
+// GitHub sign-in. state: 0 offer, 1 getting a code, 2 the code to enter, 3 signed in, 4 failed.
+// The code shows as text and as a QR code of the page, for a phone.
+component GitHubSignIn inherits Rectangle {
+    callback reveal(length, length);
+    callback sign-in;
+    callback cancel;
+    in property <int> state;
+    in property <string> code;
+    in property <string> uri;
+    in property <image> qr;
+    in property <string> message;
+    in property <length> px: 1px;
+    border-radius: 10 * root.px;
+    background: Theme.surface;
+    border-width: 1px;
+    border-color: root.state == 2 ? Theme.accent-line : Theme.border;
+    HorizontalLayout {
+        padding: 12 * root.px;
+        padding-left: 14 * root.px;
+        spacing: 14 * root.px;
+        if root.state == 2: Rectangle {
+            width: 132 * root.px;
+            height: 132 * root.px;
+            border-radius: 6 * root.px;
+            background: white;
+            Image {
+                width: parent.width;
+                height: parent.height;
+                source: root.qr;
+                image-fit: contain;
+                image-rendering: pixelated;
+            }
+        }
+        if root.state == 3 || root.state == 4: VerticalLayout {
+            alignment: center;
+            horizontal-stretch: 0;
+            Rectangle {
+                width: 28 * root.px;
+                height: 28 * root.px;
+                border-radius: 14 * root.px;
+                background: root.state == 3 ? Theme.success : Theme.warning;
+                Icon {
+                    source: root.state == 3 ? @image-url("icons/check.svg") : @image-url("icons/alert.svg");
+                    colorize: root.state == 3 ? white : Theme.bg;
+                    size: 16 * root.px;
+                }
+            }
+        }
+
+        VerticalLayout {
+            alignment: center;
+            spacing: 4 * root.px;
+            if root.state == 0 || root.state == 1: Text {
+                text: @tr("Push and sign commits from this device");
+                color: Theme.text;
+                font-size: 15 * root.px;
+                font-weight: 600;
+                overflow: elide;
+            }
+            if root.state == 0: Text {
+                text: @tr("Sign in to GitHub. The setup adds an SSH key of this device to your account.");
+                color: Theme.dim;
+                font-size: 14 * root.px;
+                wrap: word-wrap;
+            }
+            if root.state == 2: Text {
+                text: @tr("Scan the QR code, or open this page on a phone or computer:");
+                color: Theme.dim;
+                font-size: 14 * root.px;
+                wrap: word-wrap;
+            }
+            if root.state == 2: Text {
+                text: root.uri;
+                color: Theme.text;
+                font-size: 16 * root.px;
+                font-weight: 600;
+                overflow: elide;
+            }
+            if root.state == 2: Text {
+                text: @tr("Enter the code:");
+                color: Theme.dim;
+                font-size: 14 * root.px;
+            }
+            if root.state == 2: Text {
+                text: root.code;
+                color: Theme.text;
+                font-size: 30 * root.px;
+                font-weight: 700;
+                letter-spacing: 2 * root.px;
+            }
+            if root.state == 3 || root.state == 4: Text {
+                text: root.message;
+                color: Theme.text;
+                font-size: 14 * root.px;
+                wrap: word-wrap;
+            }
+            if root.state == 1 || root.state == 2: Bar {
+                px: root.px;
+                indeterminate: true;
+            }
+        }
+
+        VerticalLayout {
+            alignment: center;
+            horizontal-stretch: 0;
+            if root.state == 0 || root.state == 4: PillButton {
+                px: root.px;
+                small: true;
+                text: root.state == 0 ? @tr("Sign in") : @tr("Try again");
+                reveal(y, h) => {
+                    root.reveal(y, h);
+                }
+                clicked => {
+                    root.sign-in();
+                }
+            }
+            if root.state == 1 || root.state == 2: LinkButton {
+                px: root.px;
+                text: @tr("Cancel");
+                reveal(y, h) => {
+                    root.reveal(y, h);
+                }
+                clicked => {
+                    root.cancel();
+                }
+            }
+            if root.state == 3: LinkButton {
+                px: root.px;
+                text: @tr("Sign out");
+                reveal(y, h) => {
+                    root.reveal(y, h);
+                }
+                clicked => {
+                    root.cancel();
+                }
+            }
+        }
+    }
+}
+
 export component AppWindow inherits Window {
     title: @tr("Armbian setup");
     preferred-width: 1280px;
@@ -1159,6 +1299,13 @@ export component AppWindow inherits Window {
     in property <string> git-dotfiles-url;
     in-out property <bool> import-keys: true;
     in-out property <bool> import-dotfiles: true;
+    // GitHub sign-in: see GitHubSignIn.
+    in property <bool> gh-offered;
+    in property <int> gh-state;
+    in property <string> gh-code;
+    in property <string> gh-uri;
+    in property <image> gh-qr;
+    in property <string> gh-message;
     // Rust adds 1 after it fills the fields from a git account: the password gets the focus.
     in property <int> git-filled;
     // Page 3 with the keyboard list only, opened from the Wi-Fi page.
@@ -1185,6 +1332,8 @@ export component AppWindow inherits Window {
     callback realname-edited(string);
     callback username-edited(string);
     callback git-changed();
+    callback gh-signin();
+    callback gh-cancel();
     callback change-region();
     callback change-keyboard();
     callback region-done();
@@ -1719,6 +1868,24 @@ export component AppWindow inherits Window {
                         found: root.git-found;
                         warn: root.git-warn;
                         checking: root.git-checking;
+                    }
+
+                    if root.git-found && root.gh-offered && !root.typing: GitHubSignIn {
+                        px: root.px;
+                        state: root.gh-state;
+                        code: root.gh-code;
+                        uri: root.gh-uri;
+                        qr: root.gh-qr;
+                        message: root.gh-message;
+                        reveal(y, h) => {
+                            root.reveal(y, h);
+                        }
+                        sign-in => {
+                            root.gh-signin();
+                        }
+                        cancel => {
+                            root.gh-cancel();
+                        }
                     }
 
                     password-field := Field {

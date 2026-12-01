@@ -7,6 +7,7 @@
 
 mod data;
 mod git;
+mod github;
 mod i18n;
 mod osk;
 mod tui;
@@ -195,18 +196,47 @@ fn push(ui: &AppWindow, st: &State) {
     if ui.get_git_filled() != g.filled {
         ui.set_git_filled(g.filled);
     }
+    ui.set_gh_offered(w.signin_offered());
+    let (state, code, uri, message) = match &w.signin {
+        wizard::SignIn::Idle => (0, "", "", String::new()),
+        wizard::SignIn::Starting => (1, "", "", String::new()),
+        wizard::SignIn::Code(d) => (2, d.user_code.as_str(), d.uri.as_str(), String::new()),
+        wizard::SignIn::Done(s) => (3, "", "", fill(&tr("Signed in as {}. Commits use {}."), &[&s.login, &s.email])),
+        wizard::SignIn::Failed(e) => (4, "", "", e.clone()),
+    };
+    if ui.get_gh_code().as_str() != code {
+        ui.set_gh_code(code.into());
+        if let Some(img) = (!uri.is_empty()).then(|| qr_image(uri)).flatten() {
+            ui.set_gh_qr(img);
+        }
+    }
+    // The page without "https://": shorter to read and to type.
+    ui.set_gh_uri(uri.trim_start_matches("https://").into());
+    ui.set_gh_state(state);
+    ui.set_gh_message(message.into());
     ui.set_account_error(w.account_error.as_str().into());
     ui.set_can_apply(w.can_apply);
 }
 
 /// Run armbian-firstlogin. Its last lines go to the log on the page.
-fn run_firstlogin(ui: &AppWindow, firstlogin: &str) {
+/// `github`: the signed-in account, the username, the preset file and its variables. The
+/// SSH key of the device goes to the account first. A failure there does not stop the setup.
+fn run_firstlogin(ui: &AppWindow, firstlogin: &str, github: Option<(github::SignedIn, String, String, Vec<(&'static str, String)>)>) {
     let weak = ui.as_weak();
     let firstlogin = firstlogin.to_string();
     std::thread::spawn(move || {
         let start = std::time::Instant::now();
         let _ = weak.upgrade_in_event_loop(move |ui| ui.set_progress(0.05));
         let mut lines: Vec<String> = Vec::new();
+        if let Some((g, user, preset, mut vars)) = github {
+            let done = github::prepare(&g, &user).and_then(|()| {
+                vars.push(("PRESET_GIT_HOME", github::BUNDLE.into()));
+                wizard::write_preset(&preset, &vars).map_err(|e| e.to_string())
+            });
+            if let Err(e) = done {
+                lines.push(fill(&tr("GitHub setup skipped: {}"), &[&e]));
+            }
+        }
         let result = wizard::run_firstlogin(&firstlogin, false, |progress, line| {
             lines.push(line.to_string());
             // The log shows only after a failure.
@@ -352,7 +382,26 @@ fn handle(ui: &AppWindow, st: &mut State, msg: Msg, debounce: &slint::Timer) {
         Msg::Git { acc, result } => {
             st.w.git_answer(acc, result);
         }
+        Msg::Device { id, result } => st.w.signin_code(id, result),
+        Msg::SignedIn { id, result } => st.w.signin_done(id, result),
     }
+}
+
+/// A QR code as an image: black modules on white, with a quiet zone of 2 modules.
+fn qr_image(text: &str) -> Option<slint::Image> {
+    let code = qrcode::QrCode::new(text.as_bytes()).ok()?;
+    let n = code.width();
+    let (quiet, scale) = (2usize, 8usize);
+    let side = (n + 2 * quiet) * scale;
+    let colors = code.to_colors();
+    let mut buf = slint::SharedPixelBuffer::<slint::Rgb8Pixel>::new(side as u32, side as u32);
+    for (i, px) in buf.make_mut_slice().iter_mut().enumerate() {
+        let (x, y) = ((i % side) / scale, (i / side) / scale);
+        let dark = x >= quiet && y >= quiet && x < n + quiet && y < n + quiet && colors[(y - quiet) * n + (x - quiet)] == qrcode::Color::Dark;
+        let v = if dark { 0 } else { 255 };
+        *px = slint::Rgb8Pixel { r: v, g: v, b: v };
+    }
+    Some(slint::Image::from_rgb8(buf))
 }
 
 /// The profile picture as a round image of 96x96 pixels: the corners are transparent.
@@ -775,6 +824,27 @@ fn main() {
         });
     }
 
+    // GitHub sign-in.
+    {
+        let (weak, st2) = (ui.as_weak(), st.clone());
+        ui.on_gh_signin(move || {
+            let ui = weak.unwrap();
+            let mut s = st2.borrow_mut();
+            pull(&ui, &mut s.w);
+            if let Some((id, cancel)) = s.w.signin_start() {
+                wizard::spawn_signin(&s.w.tx, id, cancel);
+            }
+            push(&ui, &s);
+        });
+        let (weak, st2) = (ui.as_weak(), st.clone());
+        ui.on_gh_cancel(move || {
+            let ui = weak.unwrap();
+            let mut s = st2.borrow_mut();
+            s.w.signin_stop();
+            push(&ui, &s);
+        });
+    }
+
     // Wi-Fi page.
     {
         let (weak, st2) = (ui.as_weak(), st.clone());
@@ -875,12 +945,22 @@ fn main() {
                 return;
             }
             ui.set_error("".into());
-            let vars = s.w.preset_vars();
+            // A sign-in that did not end is not used.
+            let signed = s.w.signed_in().cloned();
+            if signed.is_none() {
+                s.w.signin_stop();
+            }
+            let mut vars = s.w.preset_vars();
             ui.set_page(PAGE_APPLY);
             if dry_run {
                 let out = wizard::DRY_RUN_OUT;
+                let mut note = String::new();
+                if let Some(g) = &signed {
+                    vars.push(("PRESET_GIT_HOME", github::BUNDLE.into()));
+                    note = format!("\n\n{}", fill(&tr("Not done in a dry run: add an SSH key of this device to the GitHub account {}."), &[&g.login]));
+                }
                 match wizard::write_preset(out, &vars) {
-                    Ok(()) => ui.set_log(format!("{}\n\n{}", fill(&tr("Dry run. Written to {}:"), &[out]), wizard::dry_run_lines(&vars).join("\n")).into()),
+                    Ok(()) => ui.set_log(format!("{}\n\n{}{note}", fill(&tr("Dry run. Written to {}:"), &[out]), wizard::dry_run_lines(&vars).join("\n")).into()),
                     Err(e) => ui.set_log(fill(&tr("Cannot write {}: {}"), &[out, &e.to_string()]).into()),
                 }
                 ui.set_finished(true);
@@ -889,7 +969,8 @@ fn main() {
                 ui.set_failed(true);
             } else {
                 ui.set_busy(true);
-                run_firstlogin(&ui, &firstlogin);
+                let github = signed.map(|g| (g, s.w.form.username.clone(), preset_path.clone(), vars));
+                run_firstlogin(&ui, &firstlogin, github);
             }
         });
     }
