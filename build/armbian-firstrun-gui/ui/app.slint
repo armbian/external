@@ -805,6 +805,8 @@ component GitCard inherits Rectangle {
     // GitHub sign-in in the same card. state: 0 offer, 1 getting a code, 2 the code to
     // enter, 3 signed in, 4 failed. The code shows as text and as a QR code of the page.
     in property <bool> signin;
+    // Push from this device too. Else the sign-in only lets the device sign commits.
+    in property <bool> push;
     in property <int> state;
     in property <string> code;
     in property <string> uri;
@@ -903,7 +905,7 @@ component GitCard inherits Rectangle {
                 }
                 // The sign-in line: what it does, or how it ended.
                 if root.signin && (root.state == 0 || root.state == 1): Text {
-                    text: @tr("Sign in to push and sign commits from this device.");
+                    text: root.push ? @tr("Sign in to push and sign commits from this device.") : @tr("Sign in to sign commits from this device.");
                     color: Theme.dim;
                     font-size: 14 * root.px;
                     overflow: elide;
@@ -1315,6 +1317,8 @@ export component AppWindow inherits Window {
     in property <string> gh-message;
     // Disable root password login over SSH. On by default.
     in-out property <bool> root-ssh-key-only: true;
+    // GitHub: push from this device too. Off by default: the device only signs commits.
+    in-out property <bool> gh-push: false;
     // Rust adds 1 after it fills the fields from a git account: the password gets the focus.
     in property <int> git-filled;
     // Page 3 with the keyboard list only, opened from the Wi-Fi page.
@@ -1345,6 +1349,11 @@ export component AppWindow inherits Window {
     callback git-changed();
     callback gh-signin();
     callback gh-cancel();
+    // The push option changed: Rust ends a sign-in, whose scopes were for the other mode.
+    callback gh-push-changed();
+    changed gh-push => {
+        root.gh-push-changed();
+    }
     callback change-region();
     callback change-keyboard();
     callback region-done();
@@ -1894,6 +1903,7 @@ export component AppWindow inherits Window {
                         warn: root.git-warn;
                         checking: root.git-checking;
                         signin: root.git-found && root.gh-offered && !root.typing;
+                        push: root.gh-push;
                         state: root.gh-state;
                         code: root.gh-code;
                         uri: root.gh-uri;
@@ -2084,6 +2094,17 @@ export component AppWindow inherits Window {
                             text: @tr("Disable root password login over SSH");
                             detail: @tr("Root logs in over SSH with a key only: the imported SSH keys work for root too.");
                             checked <=> root.root-ssh-key-only;
+                        }
+
+                        // A change signs out: the sign-in asks GitHub for the scopes of one mode.
+                        if root.gh-offered: CheckRow {
+                            reveal(y, h) => {
+                                root.reveal(y, h);
+                            }
+                            px: root.px;
+                            text: @tr("Push from this device");
+                            detail: @tr("Adds the key of this device to the GitHub account for login: it can push to all your repositories. Off: the device only signs commits.");
+                            checked <=> root.gh-push;
                         }
 
                         if root.git-found && (root.git-keys > 0 || root.git-dotfiles-url != ""): HorizontalLayout {

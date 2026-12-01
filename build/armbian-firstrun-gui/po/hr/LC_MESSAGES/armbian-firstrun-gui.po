@@ -21,220 +21,235 @@ msgctxt "NetStatus"
 msgid "Not connected"
 msgstr "Nije povezano"
 
-#: ui/app.slint:906
+#: ui/app.slint:908
 msgctxt "GitCard"
 msgid "Sign in to push and sign commits from this device."
 msgstr "Prijavi se kako bi s ovog uređaja mogao slati (push) i potpisivati commitove."
 
-#: ui/app.slint:933
+#: ui/app.slint:908
+msgctxt "GitCard"
+msgid "Sign in to sign commits from this device."
+msgstr "Prijavi se kako bi s ovog uređaja mogao potpisivati commitove."
+
+#: ui/app.slint:935
 msgctxt "GitCard"
 msgid "Sign in"
 msgstr "Prijava"
 
-#: ui/app.slint:933
+#: ui/app.slint:935
 msgctxt "GitCard"
 msgid "Try again"
 msgstr "Pokušaj ponovno"
 
-#: ui/app.slint:943
+#: ui/app.slint:945
 msgctxt "GitCard"
 msgid "Cancel"
 msgstr "Odustani"
 
-#: ui/app.slint:953
+#: ui/app.slint:955
 msgctxt "GitCard"
 msgid "Sign out"
 msgstr "Odjava"
 
-#: ui/app.slint:989
+#: ui/app.slint:991
 msgctxt "GitCard"
 msgid "Scan the QR code, or open"
 msgstr "Skeniraj QR kod ili otvori"
 
-#: ui/app.slint:1007
+#: ui/app.slint:1009
 msgctxt "GitCard"
 msgid "Code:"
 msgstr "Kod:"
 
-#: ui/app.slint:1241
+#: ui/app.slint:1243
 msgctxt "AppWindow"
 msgid "Armbian setup"
 msgstr "Postavljanje Armbiana"
 
-#: ui/app.slint:1385
+#: ui/app.slint:1394
 msgctxt "AppWindow"
 msgid "Setup failed"
 msgstr "Postavljanje nije uspjelo"
 
-#: ui/app.slint:1385
+#: ui/app.slint:1394
 msgctxt "AppWindow"
 msgid "Setup complete"
 msgstr "Postavljanje dovršeno"
 
-#: ui/app.slint:1385
+#: ui/app.slint:1394
 msgctxt "AppWindow"
 msgid "Dry run complete"
 msgstr "Probno pokretanje je završeno"
 
-#: ui/app.slint:1385
+#: ui/app.slint:1394
 msgctxt "AppWindow"
 msgid "Applying settings…"
 msgstr "Primjena postavki…"
 
-#: ui/app.slint:1386
+#: ui/app.slint:1395
 msgctxt "AppWindow"
 msgid "The text setup asks the same questions on this screen."
 msgstr "Tekstualno postavljanje postavlja ista pitanja na ovom zaslonu."
 
-#: ui/app.slint:1386
+#: ui/app.slint:1395
 msgctxt "AppWindow"
 msgid "The GitHub setup was skipped. Press Enter to close."
 msgstr "Postavljanje GitHuba je preskočeno. Pritisni Enter za zatvaranje."
 
-#: ui/app.slint:1386
+#: ui/app.slint:1395
 msgctxt "AppWindow"
 msgid "Press Enter to close."
 msgstr "Za zatvaranje pritisnite Enter."
 
-#: ui/app.slint:1578
+#: ui/app.slint:1587
 msgctxt "AppWindow"
 msgid "Connect to Wi-Fi"
 msgstr "Spajanje na Wi-Fi"
 
-#: ui/app.slint:1579
+#: ui/app.slint:1588
 msgctxt "AppWindow"
 msgid "Choose a network and enter the password."
 msgstr "Odaberite mrežu i unesite lozinku."
 
-#: ui/app.slint:1588 ui/app.slint:2070 ui/app.slint:2256
+#: ui/app.slint:1597 ui/app.slint:2080 ui/app.slint:2277
 msgctxt "AppWindow"
 msgid "Keyboard"
 msgstr "Tipkovnica"
 
-#: ui/app.slint:1609
+#: ui/app.slint:1618
 msgctxt "AppWindow"
 msgid "Change"
 msgstr "Promijeni"
 
-#: ui/app.slint:1622
+#: ui/app.slint:1631
 msgctxt "AppWindow"
 msgid "Scan"
 msgstr "Traži"
 
-#: ui/app.slint:1680
+#: ui/app.slint:1689
 msgctxt "AppWindow"
 msgid "Open"
 msgstr "Otvorena"
 
-#: ui/app.slint:1741 ui/app.slint:1924
+#: ui/app.slint:1750 ui/app.slint:1934
 msgctxt "AppWindow"
 msgid "Password"
 msgstr "Lozinka"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:1745
+#: ui/app.slint:1754
 msgctxt "AppWindow"
 msgid "Password for {}"
 msgstr "Lozinka za {}"
 
-#: ui/app.slint:1779
+#: ui/app.slint:1788
 msgctxt "AppWindow"
 msgid "Connect  →"
 msgstr "Spoji  →"
 
-#: ui/app.slint:1793
+#: ui/app.slint:1802
 msgctxt "AppWindow"
 msgid "Skip for now"
 msgstr "Preskoči za sada"
 
-#: ui/app.slint:1853
+#: ui/app.slint:1862
 msgctxt "AppWindow"
 msgid "Quick setup"
 msgstr "Brzo postavljanje"
 
-#: ui/app.slint:1855
+#: ui/app.slint:1864
 msgctxt "AppWindow"
 msgid "Create your account and finish the setup."
 msgstr "Stvorite račun i dovršite postavljanje."
 
-#: ui/app.slint:1870
+#: ui/app.slint:1879
 msgctxt "AppWindow"
 msgid "Username"
 msgstr "Korisničko ime"
 
-#: ui/app.slint:1871
+#: ui/app.slint:1880
 msgctxt "AppWindow"
 msgid "username or @github-user"
 msgstr "korisničko ime ili @github-user"
 
-#: ui/app.slint:1871
+#: ui/app.slint:1880
 msgctxt "AppWindow"
 msgid "username"
 msgstr "korisničko ime"
 
-#: ui/app.slint:1927
+#: ui/app.slint:1937
 msgctxt "AppWindow"
 msgid "This password is also the root password."
 msgstr "Ova lozinka je i lozinka za root."
 
-#: ui/app.slint:1944
+#: ui/app.slint:1954
 msgctxt "AppWindow"
 msgid "Confirm password"
 msgstr "Potvrdite lozinku"
 
-#: ui/app.slint:1949
+#: ui/app.slint:1959
 msgctxt "AppWindow"
 msgid "The passwords are not the same."
 msgstr "Lozinke se ne podudaraju."
 
-#: ui/app.slint:1967
+#: ui/app.slint:1977
 msgctxt "AppWindow"
 msgid "Customize"
 msgstr "Prilagodi"
 
-#: ui/app.slint:1979
+#: ui/app.slint:1989
 msgctxt "AppWindow"
 msgid "Full name"
 msgstr "Puno ime"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:1980 ui/app.slint:1998
+#: ui/app.slint:1990 ui/app.slint:2008
 msgctxt "AppWindow"
 msgid "from {}"
 msgstr "iz {}"
 
-#: ui/app.slint:1997
+#: ui/app.slint:2007
 msgctxt "AppWindow"
 msgid "Local username"
 msgstr "Lokalni korisnik"
 
-#: ui/app.slint:2020 ui/app.slint:2222
+#: ui/app.slint:2030 ui/app.slint:2243
 msgctxt "AppWindow"
 msgid "Time zone"
 msgstr "Vremenska zona"
 
-#: ui/app.slint:2033 ui/app.slint:2239
+#: ui/app.slint:2043 ui/app.slint:2260
 msgctxt "AppWindow"
 msgid "Language"
 msgstr "Jezik"
 
-#: ui/app.slint:2050
+#: ui/app.slint:2060
 msgctxt "AppWindow"
 msgid "Shell"
 msgstr "Ljuska"
 
-#: ui/app.slint:2084
+#: ui/app.slint:2094
 msgctxt "AppWindow"
 msgid "Disable root password login over SSH"
 msgstr "Onemogući prijavu roota lozinkom putem SSH-a"
 
-#: ui/app.slint:2085
+#: ui/app.slint:2095
 msgctxt "AppWindow"
 msgid "Root logs in over SSH with a key only: the imported SSH keys work for root too."
 msgstr "Root se putem SSH-a prijavljuje samo ključem: uvezeni SSH ključevi vrijede i za root."
 
+#: ui/app.slint:2105
+msgctxt "AppWindow"
+msgid "Push from this device"
+msgstr "Slanje (push) s ovog uređaja"
+
+#: ui/app.slint:2106
+msgctxt "AppWindow"
+msgid "Adds the key of this device to the GitHub account for login: it can push to all your repositories. Off: the device only signs commits."
+msgstr "Dodaje ključ ovog uređaja na GitHub račun za prijavu: njime se može slati u sve tvoje repozitorije. Isključeno: uređaj samo potpisuje commitove."
+
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2096
+#: ui/app.slint:2117
 msgctxt "AppWindow"
 msgid "Import {n} SSH key"
 msgid_plural "Import {n} SSH keys"
@@ -242,67 +257,67 @@ msgstr[0] "Uvezi {n} SSH ključ"
 msgstr[1] "Uvezi {n} SSH ključa"
 msgstr[2] "Uvezi {n} SSH ključeva"
 
-#: ui/app.slint:2105
+#: ui/app.slint:2126
 msgctxt "AppWindow"
 msgid "Apply armbian-dotfiles"
 msgstr "Primijeni armbian-dotfiles"
 
-#: ui/app.slint:2116
+#: ui/app.slint:2137
 msgctxt "AppWindow"
 msgid "Dry run: the settings go to a file only."
 msgstr "Probno pokretanje: postavke idu samo u datoteku."
 
-#: ui/app.slint:2126
+#: ui/app.slint:2147
 msgctxt "AppWindow"
 msgid "Set up  →"
 msgstr "Postavi  →"
 
-#: ui/app.slint:2141
+#: ui/app.slint:2162
 msgctxt "AppWindow"
 msgid "Choose your keyboard"
 msgstr "Odaberite tipkovnicu"
 
-#: ui/app.slint:2141
+#: ui/app.slint:2162
 msgctxt "AppWindow"
 msgid "Region and keyboard"
 msgstr "Regija i tipkovnica"
 
-#: ui/app.slint:2142
+#: ui/app.slint:2163
 msgctxt "AppWindow"
 msgid "You type the Wi-Fi password with this keyboard."
 msgstr "Ovom tipkovnicom upisujete lozinku za Wi-Fi."
 
-#: ui/app.slint:2274
+#: ui/app.slint:2295
 msgctxt "AppWindow"
 msgid "Search a time zone"
 msgstr "Traži vremensku zonu"
 
-#: ui/app.slint:2291
+#: ui/app.slint:2312
 msgctxt "AppWindow"
 msgid "Search a language"
 msgstr "Traži jezik"
 
-#: ui/app.slint:2308
+#: ui/app.slint:2329
 msgctxt "AppWindow"
 msgid "Search a keyboard"
 msgstr "Traži tipkovnicu"
 
-#: ui/app.slint:2337
+#: ui/app.slint:2358
 msgctxt "AppWindow"
 msgid "Cancel"
 msgstr "Odustani"
 
-#: ui/app.slint:2349
+#: ui/app.slint:2370
 msgctxt "AppWindow"
 msgid "Done"
 msgstr "Gotovo"
 
-#: ui/app.slint:2420
+#: ui/app.slint:2441
 msgctxt "AppWindow"
 msgid "Close"
 msgstr "Zatvori"
 
-#: ui/app.slint:2433
+#: ui/app.slint:2454
 msgctxt "AppWindow"
 msgid "Continue in text mode"
 msgstr "Nastavi u tekstualnom načinu"
@@ -385,92 +400,92 @@ msgstr "Provjerite korisničko ime ili uklonite @ za lokalni račun."
 msgid "Check the network, or remove the @ for a local account."
 msgstr "Provjerite mrežu ili uklonite @ za lokalni račun."
 
-#: src/github.rs:137
+#: src/github.rs:146
 msgid "Could not reach github.com"
 msgstr "Nije moguće doći do github.com"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/github.rs:139
+#: src/github.rs:148
 msgid "GitHub did not give a code (HTTP {})."
 msgstr "GitHub nije dao kod (HTTP {})."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/github.rs:172
+#: src/github.rs:181
 msgid "GitHub did not give the account (HTTP {})."
 msgstr "GitHub nije dao račun (HTTP {})."
 
-#: src/github.rs:229
+#: src/github.rs:239
 msgid "Cannot make an SSH key (ssh-keygen)."
 msgstr "Nije moguće stvoriti SSH ključ (ssh-keygen)."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/github.rs:239
+#: src/github.rs:249
 msgid "GitHub did not give its SSH host keys (HTTP {})."
 msgstr "GitHub nije dao svoje SSH ključeve poslužitelja (HTTP {})."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/github.rs:262
+#: src/github.rs:275
 msgid "GitHub did not add the SSH key (HTTP {}): {}"
 msgstr "GitHub nije dodao SSH ključ (HTTP {}): {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/github.rs:265
+#: src/github.rs:278
 msgid "GitHub added the key \"{}\" for login, but not for signing (HTTP {}): {}. Remove the key in the GitHub settings."
 msgstr "GitHub je dodao ključ \"{}\" za prijavu, ali ne i za potpisivanje (HTTP {}): {}. Ukloni ključ u postavkama GitHuba."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:206
+#: src/main.rs:209
 msgid "Signed in as {}. Commits use {}."
 msgstr "Prijavljen kao {}. Commitovi koriste {}."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:241 src/tui.rs:1347 src/tui.rs:1479
+#: src/main.rs:244 src/tui.rs:1353 src/tui.rs:1485
 msgid "GitHub setup skipped: {}"
 msgstr "Postavljanje GitHuba preskočeno: {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:298
+#: src/main.rs:301
 msgid "Cannot save the answers: {}"
 msgstr "Nije moguće spremiti odgovore: {}"
 
-#: src/main.rs:343 src/tui.rs:780
+#: src/main.rs:346 src/tui.rs:785
 msgid "Searching for networks…"
 msgstr "Traženje mreža…"
 
-#: src/main.rs:370 src/tui.rs:809
+#: src/main.rs:373 src/tui.rs:814
 msgid "No networks found."
 msgstr "Nije pronađena nijedna mreža."
 
-#: src/main.rs:889 src/tui.rs:1248
+#: src/main.rs:900 src/tui.rs:1254
 msgid "Enter the password of the network."
 msgstr "Unesite lozinku mreže."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:894 src/tui.rs:1253 src/tui.rs:1466
+#: src/main.rs:905 src/tui.rs:1259 src/tui.rs:1472
 msgid "Connecting to {}…"
 msgstr "Spajanje na {}…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:979 src/tui.rs:1309
+#: src/main.rs:990 src/tui.rs:1315
 msgid "Not done in a dry run: add an SSH key of this device to the GitHub account {}."
 msgstr "Nije učinjeno u probnom pokretanju: dodavanje SSH ključa ovog uređaja na GitHub račun {}."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:982 src/tui.rs:1306
+#: src/main.rs:993 src/tui.rs:1312
 msgid "Dry run. Written to {}:"
 msgstr "Probno pokretanje. Zapisano u {}:"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:983 src/main.rs:987 src/tui.rs:1313 src/tui.rs:1324 src/wifi.rs:320 src/wifi.rs:338
+#: src/main.rs:994 src/main.rs:998 src/tui.rs:1319 src/tui.rs:1330 src/wifi.rs:320 src/wifi.rs:338
 msgid "Cannot write {}: {}"
 msgstr "Nije moguće zapisati {}: {}"
 
-#: src/main.rs:1077 src/tui.rs:1604
+#: src/main.rs:1088 src/tui.rs:1610
 msgid "Checking the network…"
 msgstr "Provjera mreže…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1914
+#: src/tui.rs:1920
 msgid "{n} key from {} · user {}"
 msgid_plural "{n} keys from {} · user {}"
 msgstr[0] "{n} ključ s {} · korisnik {}"
@@ -478,241 +493,245 @@ msgstr[1] "{n} ključa s {} · korisnik {}"
 msgstr[2] "{n} ključeva s {} · korisnik {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:405
+#: src/tui.rs:406
 msgid "The setup continues on {}."
 msgstr "Postavljanje se nastavlja na {}."
 
-#: src/tui.rs:1052 src/wizard.rs:1019
+#: src/tui.rs:1057 src/wizard.rs:1032
 msgid "Enter a password."
 msgstr "Unesite lozinku."
 
-#: src/tui.rs:1075 src/tui.rs:1435
+#: src/tui.rs:1080 src/tui.rs:1441
 msgid "the passwords do not match"
 msgstr "lozinke se ne podudaraju"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1279
+#: src/tui.rs:1285
 msgid "Cannot load the keyboard layout {}. The keyboard stays as it is."
 msgstr "Nije moguće učitati raspored tipkovnice {}. Tipkovnica ostaje nepromijenjena."
 
-#: src/tui.rs:1473 src/wizard.rs:469
+#: src/tui.rs:1479 src/wizard.rs:472
 msgid "Setting the language"
 msgstr "Postavljanje jezika"
 
-#: src/tui.rs:1519 src/tui.rs:1521 src/tui.rs:1532
+#: src/tui.rs:1525 src/tui.rs:1527 src/tui.rs:1538
 msgid "next"
 msgstr "dalje"
 
-#: src/tui.rs:1519 src/tui.rs:1530 src/tui.rs:1532 src/tui.rs:1533 src/tui.rs:1534 src/tui.rs:1535 src/tui.rs:1536 src/tui.rs:1544
+#: src/tui.rs:1525 src/tui.rs:1536 src/tui.rs:1538 src/tui.rs:1539 src/tui.rs:1540 src/tui.rs:1541 src/tui.rs:1542 src/tui.rs:1550
 msgid "back"
 msgstr "natrag"
 
-#: src/tui.rs:1519
+#: src/tui.rs:1525
 msgid "quit"
 msgstr "izlaz"
 
-#: src/tui.rs:1521
+#: src/tui.rs:1527
 msgid "customize"
 msgstr "prilagodi"
 
-#: src/tui.rs:1523
+#: src/tui.rs:1529
 msgid "sign in to GitHub"
 msgstr "prijava na GitHub"
 
-#: src/tui.rs:1530
+#: src/tui.rs:1536
 msgid "try again"
 msgstr "pokušaj ponovno"
 
-#: src/tui.rs:1531
+#: src/tui.rs:1537
 msgid "cancel"
 msgstr "odustani"
 
-#: src/tui.rs:1533 src/tui.rs:1547
+#: src/tui.rs:1539 src/tui.rs:1553
 msgid "finish"
 msgstr "završi"
 
-#: src/tui.rs:1534 src/tui.rs:1535 src/tui.rs:1538
+#: src/tui.rs:1540 src/tui.rs:1541 src/tui.rs:1544
 msgid "choose"
 msgstr "odaberi"
 
-#: src/tui.rs:1534
+#: src/tui.rs:1540
 msgid "change"
 msgstr "promijeni"
 
-#: src/tui.rs:1535
+#: src/tui.rs:1541
 msgid "select"
 msgstr "izaberi"
 
-#: src/tui.rs:1536
+#: src/tui.rs:1542
 msgid "save"
 msgstr "spremi"
 
-#: src/tui.rs:1539 src/tui.rs:1544
+#: src/tui.rs:1545 src/tui.rs:1550
 msgid "connect"
 msgstr "poveži"
 
-#: src/tui.rs:1540
+#: src/tui.rs:1546
 msgid "scan"
 msgstr "traži"
 
-#: src/tui.rs:1541 src/tui.rs:1692 src/tui.rs:1943
+#: src/tui.rs:1547 src/tui.rs:1698 src/tui.rs:1949
 msgid "keyboard"
 msgstr "tipkovnica"
 
-#: src/tui.rs:1542
+#: src/tui.rs:1548
 msgid "skip"
 msgstr "preskoči"
 
-#: src/tui.rs:1545
+#: src/tui.rs:1551
 msgid "text setup"
 msgstr "tekstno postavljanje"
 
-#: src/tui.rs:1546
+#: src/tui.rs:1552
 msgid "login"
 msgstr "prijava"
 
-#: src/tui.rs:1616
+#: src/tui.rs:1622
 msgid "Welcome to Armbian."
 msgstr "Dobro došli u Armbian."
 
-#: src/tui.rs:1620
+#: src/tui.rs:1626
 msgid "@name"
 msgstr "@ime"
 
-#: src/tui.rs:1621
+#: src/tui.rs:1627
 msgid "Create a new account – or type @name and I look up your GitHub."
 msgstr "Izradi novi račun – ili upiši @ime i pronaći ću tvoj GitHub."
 
-#: src/tui.rs:1634
+#: src/tui.rs:1640
 msgid "username"
 msgstr "korisničko ime"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1642 src/tui.rs:1755
+#: src/tui.rs:1648 src/tui.rs:1761
 msgid "password for {}"
 msgstr "lozinka za {}"
 
-#: src/tui.rs:1645
+#: src/tui.rs:1651
 msgid "also for root"
 msgstr "vrijedi i za root"
 
-#: src/tui.rs:1649
+#: src/tui.rs:1655
 msgid "repeat the password"
 msgstr "ponovi lozinku"
 
-#: src/tui.rs:1681 src/tui.rs:1944
+#: src/tui.rs:1687 src/tui.rs:1950
 msgid "name"
 msgstr "ime i prezime"
 
-#: src/tui.rs:1682 src/tui.rs:1945
+#: src/tui.rs:1688 src/tui.rs:1951
 msgid "local username"
 msgstr "lokalno korisničko ime"
 
-#: src/tui.rs:1692 src/tui.rs:1942
+#: src/tui.rs:1698 src/tui.rs:1948
 msgid "time zone"
 msgstr "vremenska zona"
 
-#: src/tui.rs:1692 src/tui.rs:1941
+#: src/tui.rs:1698 src/tui.rs:1947
 msgid "language"
 msgstr "jezik"
 
-#: src/tui.rs:1704
+#: src/tui.rs:1710
 msgid "Nothing found."
 msgstr "Ništa nije pronađeno."
 
-#: src/tui.rs:1727
+#: src/tui.rs:1733
 msgid "Wi-Fi network"
 msgstr "Wi-Fi mreža"
 
-#: src/tui.rs:1740 src/tui.rs:1741
+#: src/tui.rs:1746 src/tui.rs:1747
 msgid "open"
 msgstr "otvorena"
 
-#: src/tui.rs:1765
+#: src/tui.rs:1771
 msgid "Setup failed"
 msgstr "Postavljanje nije uspjelo"
 
-#: src/tui.rs:1772
+#: src/tui.rs:1778
 msgid "setting up…"
 msgstr "postavljam…"
 
-#: src/tui.rs:1788
+#: src/tui.rs:1794
 msgid "ready"
 msgstr "spremno"
 
-#: src/tui.rs:1801
+#: src/tui.rs:1807
 msgid "Dry run: nothing changed."
 msgstr "Probno pokretanje: ništa nije promijenjeno."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1820
+#: src/tui.rs:1826
 msgid "sign in to GitHub as {}"
 msgstr "prijava na GitHub kao {}"
 
-#: src/tui.rs:1829
+#: src/tui.rs:1835
 msgid "Asking GitHub for a code…"
 msgstr "Tražim kod od GitHuba…"
 
-#: src/tui.rs:1836
+#: src/tui.rs:1842
 msgid "On a phone or a computer, open"
 msgstr "Na mobitelu ili računalu otvori"
 
-#: src/tui.rs:1838
+#: src/tui.rs:1844
 msgid "and enter the code"
 msgstr "i unesi kod"
 
-#: src/tui.rs:1842
+#: src/tui.rs:1848
 msgid "Waiting for GitHub…"
 msgstr "Čekam GitHub…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1908
+#: src/tui.rs:1914
 msgid "signed in to GitHub as {} · user {}"
 msgstr "prijavljen na GitHub kao {} · korisnik {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1916
+#: src/tui.rs:1922
 msgid "found on {} · user {}"
 msgstr "pronađen na {} · korisnik {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1927
+#: src/tui.rs:1933
 msgid "enter looks up the account on {}"
 msgstr "enter traži račun na {}"
 
-#: src/tui.rs:1932
+#: src/tui.rs:1938
 msgid "only lowercase letters, digits, - and _"
 msgstr "samo mala slova, znamenke, - i _"
 
-#: src/tui.rs:1935
+#: src/tui.rs:1941
 msgid "e.g. linus · @torvalds"
 msgstr "npr. linus · @torvalds"
 
-#: src/tui.rs:1940
+#: src/tui.rs:1946
 msgid "shell"
 msgstr "ljuska"
 
-#: src/tui.rs:1946
+#: src/tui.rs:1952
 msgid "SSH keys"
 msgstr "SSH ključevi"
 
-#: src/tui.rs:1947
+#: src/tui.rs:1953
 msgid "dotfiles"
 msgstr "dotfiles"
 
-#: src/tui.rs:1948
+#: src/tui.rs:1954
 msgid "disable root SSH password"
 msgstr "onemogući root SSH lozinku"
 
-#: src/tui.rs:1954
+#: src/tui.rs:1955
+msgid "push from this device"
+msgstr "slanje (push) s ovog uređaja"
+
+#: src/tui.rs:1961
 msgid "yes"
 msgstr "da"
 
-#: src/tui.rs:1954
+#: src/tui.rs:1961
 msgid "no"
 msgstr "ne"
 
-#: src/tui.rs:1973
+#: src/tui.rs:1981
 msgid "The terminal is too small: 60x16 or more."
 msgstr "Terminal je premalen: potrebno je 60x16 ili više."
 
@@ -724,94 +743,94 @@ msgstr "Bežična mreža je isključena: uključite je prekidačem ili tipkom na
 msgid "Cannot connect: wrong password, or the network is out of range."
 msgstr "Spajanje nije moguće: pogrešna lozinka ili je mreža izvan dometa."
 
-#: src/wizard.rs:176 src/wizard.rs:183
+#: src/wizard.rs:177 src/wizard.rs:184
 msgid "The code expired. Sign in again."
 msgstr "Kod je istekao. Prijavi se ponovno."
 
-#: src/wizard.rs:182
+#: src/wizard.rs:183
 msgid "The sign-in was cancelled on GitHub."
 msgstr "Prijava je otkazana na GitHubu."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/wizard.rs:184
+#: src/wizard.rs:185
 msgid "GitHub sign-in failed: {}"
 msgstr "Prijava na GitHub nije uspjela: {}"
 
-#: src/wizard.rs:203
+#: src/wizard.rs:204
 msgid "Username: start with a lower case letter. Use only a-z, 0-9, - and _."
 msgstr "Korisničko ime: počnite malim slovom. Koristite samo a-z, 0-9, - i _."
 
-#: src/wizard.rs:206
+#: src/wizard.rs:207
 msgid "This username exists already."
 msgstr "Ovo korisničko ime već postoji."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/wizard.rs:335
+#: src/wizard.rs:336
 msgid "Cannot start {}: {}"
 msgstr "Nije moguće pokrenuti {}: {}"
 
-#: src/wizard.rs:464
+#: src/wizard.rs:467
 msgid "Waiting for the system to start"
 msgstr "Čekanje na pokretanje sustava"
 
-#: src/wizard.rs:465
+#: src/wizard.rs:468
 msgid "Waiting for the network"
 msgstr "Čekanje na mrežu"
 
-#: src/wizard.rs:466
+#: src/wizard.rs:469
 msgid "Setting the shell"
 msgstr "Postavljanje ljuske"
 
-#: src/wizard.rs:467
+#: src/wizard.rs:470
 msgid "Account created"
 msgstr "Račun je stvoren"
 
-#: src/wizard.rs:468
+#: src/wizard.rs:471
 msgid "Setting the time zone"
 msgstr "Postavljanje vremenske zone"
 
-#: src/wizard.rs:470
+#: src/wizard.rs:473
 msgid "Setting the keyboard"
 msgstr "Postavljanje tipkovnice"
 
-#: src/wizard.rs:471
+#: src/wizard.rs:474
 msgid "Applying dotfiles"
 msgstr "Primjena dotfiles"
 
-#: src/wizard.rs:472
+#: src/wizard.rs:475
 msgid "Starting the desktop"
 msgstr "Pokretanje radne površine"
 
-#: src/wizard.rs:800
+#: src/wizard.rs:804
 msgid "A git account needs a network connection"
 msgstr "Git račun treba mrežnu vezu"
 
-#: src/wizard.rs:800
+#: src/wizard.rs:804
 msgid "Remove the @ to create a local account."
 msgstr "Uklonite @ za stvaranje lokalnog računa."
 
-#: src/wizard.rs:805
+#: src/wizard.rs:809
 msgid "Type your GitHub username"
 msgstr "Upišite svoje GitHub korisničko ime"
 
-#: src/wizard.rs:805
+#: src/wizard.rs:809
 msgid "For another server: @user@server"
 msgstr "Za drugi poslužitelj: @user@server"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/wizard.rs:823
+#: src/wizard.rs:827
 msgid "Looking up {} on {}…"
 msgstr "Traženje {} na {}…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/wizard.rs:977
+#: src/wizard.rs:990
 msgid "You signed in as {}, not as {}. Sign in again."
 msgstr "Prijavio si se kao {}, a ne kao {}. Prijavi se ponovno."
 
-#: src/wizard.rs:1007
+#: src/wizard.rs:1020
 msgid "Wait for the git account, or remove the @ for a local account."
 msgstr "Pričekajte git račun ili uklonite @ za lokalni račun."
 
-#: src/wizard.rs:1022
+#: src/wizard.rs:1035
 msgid "The passwords are not the same."
 msgstr "Lozinke se ne podudaraju."

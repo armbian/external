@@ -11,8 +11,16 @@ use std::process::{Command, Stdio};
 
 /// OAuth App "Armbian" of the armbian organization, with the device flow on.
 pub const CLIENT_ID: &str = "Ov23lijQfnF4EHSNL3lJ";
-/// Push to public repositories, add the SSH key of the device, read the verified emails.
-pub const SCOPES: &str = "public_repo write:public_key write:ssh_signing_key user:email";
+/// Sign commits: add the signing key of the device, read the verified emails.
+pub const SCOPES_SIGN: &str = "write:ssh_signing_key user:email";
+/// Push too: add the key of the device for login, and a GitHub CLI login that writes to
+/// public repositories. The login key can push to every repository of the account.
+pub const SCOPES_PUSH: &str = "public_repo write:public_key";
+
+/// The scopes of a sign-in: signing only, or signing and push.
+pub fn scopes(push: bool) -> String {
+    if push { format!("{SCOPES_PUSH} {SCOPES_SIGN}") } else { SCOPES_SIGN.to_string() }
+}
 
 /// Files for armbian-firstlogin. Only root can read them.
 pub const BUNDLE: &str = "/run/armbian-firstrun-gui.git";
@@ -131,8 +139,9 @@ pub fn parse_poll(code: u16, body: &str) -> Poll {
 }
 
 /// Ask for a device code.
-pub fn device_code() -> Result<DeviceCode, String> {
-    let (code, body) = post_form("https://github.com/login/device/code", &[("client_id", CLIENT_ID), ("scope", SCOPES)]);
+pub fn device_code(push: bool) -> Result<DeviceCode, String> {
+    let scope = scopes(push);
+    let (code, body) = post_form("https://github.com/login/device/code", &[("client_id", CLIENT_ID), ("scope", scope.as_str())]);
     if code == 0 {
         return Err(tr("Could not reach github.com"));
     }
@@ -211,9 +220,10 @@ fn cmd_out(cmd: &str, args: &[&str]) -> String {
 }
 
 /// Make the files for armbian-firstlogin in BUNDLE: a new SSH key of this device, added to
-/// the account for push and for signing, known_hosts and the gh login.
+/// the account for signing, and known_hosts. With `push`, the key is also added for login,
+/// and the gh login and the file "push" go to BUNDLE. Else the device only signs commits.
 /// `user`: the Linux username, for the key comment.
-pub fn prepare(s: &SignedIn, user: &str) -> Result<(), String> {
+pub fn prepare(s: &SignedIn, user: &str, push: bool) -> Result<(), String> {
     let dir = BUNDLE;
     let _ = fs::remove_dir_all(dir);
     fs::DirBuilder::new().mode(0o700).create(dir).map_err(|e| format!("{dir}: {e}"))?;
@@ -244,15 +254,18 @@ pub fn prepare(s: &SignedIn, user: &str) -> Result<(), String> {
         let path = format!("{dir}/{name}");
         fs::write(&path, text).and_then(|_| fs::set_permissions(&path, fs::Permissions::from_mode(0o600))).map_err(|e| format!("{path}: {e}"))
     };
+    // The token goes to the device only with push: it can write to the account.
     let files = write("known_hosts", &hosts)
-        .and_then(|()| write("hosts.yml", &gh_hosts(&s.login, &s.token)))
+        .and_then(|()| if push { write("hosts.yml", &gh_hosts(&s.login, &s.token)) } else { Ok(()) })
+        .and_then(|()| if push { write("push", "") } else { Ok(()) })
         .and_then(|()| write("email", &s.email))
         .and_then(|()| write("login", &s.login));
     if let Err(e) = files {
         let _ = fs::remove_dir_all(dir);
         return Err(e);
     }
-    for (i, path) in ["/user/keys", "/user/ssh_signing_keys"].iter().enumerate() {
+    let paths: &[&str] = if push { &["/user/keys", "/user/ssh_signing_keys"] } else { &["/user/ssh_signing_keys"] };
+    for (i, path) in paths.iter().enumerate() {
         let (code, answer) = api(&s.token, path, Some(&body));
         // Only 201 adds the key. 422 is also a validation error: the key is new here.
         if code != 201 {

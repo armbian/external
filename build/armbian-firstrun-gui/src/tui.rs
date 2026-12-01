@@ -151,6 +151,7 @@ enum Setting {
     Keys,
     Dotfiles,
     RootSsh,
+    GhPush,
 }
 
 enum Apply {
@@ -755,6 +756,10 @@ impl App {
             }
         }
         v.push(Setting::RootSsh);
+        // With the GitHub sign-in on offer: push from this device, or only sign commits.
+        if self.w.signin_offered() {
+            v.push(Setting::GhPush);
+        }
         v
     }
 
@@ -1029,7 +1034,7 @@ impl App {
     /// Start the GitHub sign-in: a code to enter on another device.
     fn signin(&mut self) {
         if let Some((id, cancel)) = self.w.signin_start() {
-            wizard::spawn_signin(&self.w.tx, id, cancel);
+            wizard::spawn_signin(&self.w.tx, id, cancel, self.w.form.gh_push);
             self.goto(Screen::SignIn);
         }
     }
@@ -1112,6 +1117,7 @@ impl App {
                 Setting::Keys => self.w.form.import_keys = !self.w.form.import_keys,
                 Setting::Dotfiles => self.w.form.import_dotfiles = !self.w.form.import_dotfiles,
                 Setting::RootSsh => self.w.form.root_ssh_key_only = !self.w.form.root_ssh_key_only,
+                Setting::GhPush => self.w.set_gh_push(!self.w.form.gh_push),
             },
             _ => {}
         }
@@ -1334,12 +1340,12 @@ impl App {
         let (tx, rx) = channel();
         self.apply_rx = Some(rx);
         let firstlogin = self.firstlogin.clone();
-        let (preset, user) = (self.preset_path.clone(), self.w.form.username.clone());
+        let (preset, user, push) = (self.preset_path.clone(), self.w.form.username.clone(), self.w.form.gh_push);
         std::thread::spawn(move || {
             // GitHub first: the SSH key of the device goes to the account, the files go to
             // PRESET_GIT_HOME for armbian-firstlogin. A failure does not stop the setup.
             if let Some(g) = signed {
-                let done = github::prepare(&g, &user).and_then(|()| {
+                let done = github::prepare(&g, &user, push).and_then(|()| {
                     vars.push(("PRESET_GIT_HOME", github::BUNDLE.into()));
                     wizard::write_preset(&preset, &vars).map_err(|e| e.to_string())
                 });
@@ -1946,6 +1952,7 @@ impl App {
             Setting::Keys => n_("SSH keys"),
             Setting::Dotfiles => n_("dotfiles"),
             Setting::RootSsh => n_("disable root SSH password"),
+            Setting::GhPush => n_("push from this device"),
         })
     }
 
@@ -1962,6 +1969,7 @@ impl App {
             Setting::Keys => yes(f.import_keys),
             Setting::Dotfiles => yes(f.import_dotfiles),
             Setting::RootSsh => yes(f.root_ssh_key_only),
+            Setting::GhPush => yes(f.gh_push),
         }
     }
 

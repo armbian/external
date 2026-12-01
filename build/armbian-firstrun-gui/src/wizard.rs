@@ -151,10 +151,11 @@ pub fn spawn_lookup(tx: &Sender<Msg>, acc: git::Account) {
 
 /// GitHub sign-in in a thread: get a code, then poll until the user enters it, the code
 /// expires or `cancel` is set.
-pub fn spawn_signin(tx: &Sender<Msg>, id: u64, cancel: Arc<AtomicBool>) {
+/// `push`: ask for the scopes of push too.
+pub fn spawn_signin(tx: &Sender<Msg>, id: u64, cancel: Arc<AtomicBool>, push: bool) {
     let tx = tx.clone();
     std::thread::spawn(move || {
-        let dev = match github::device_code() {
+        let dev = match github::device_code(push) {
             Ok(d) => d,
             Err(e) => {
                 let _ = tx.send(Msg::Device { id, result: Err(e) });
@@ -366,6 +367,8 @@ pub struct Form {
     pub import_dotfiles: bool,
     /// Disable root password login over SSH: root logs in with a key only. On by default.
     pub root_ssh_key_only: bool,
+    /// GitHub: push from this device too. Off by default: the device only signs commits.
+    pub gh_push: bool,
 }
 
 /// What the git account line shows.
@@ -506,6 +509,7 @@ impl Wizard {
             import_dotfiles: resume.get("IMPORT_DOTFILES").is_none_or(|v| v != "0"),
             // On, unless the image preset says otherwise.
             root_ssh_key_only: resume.get("ROOT_SSH_KEY_ONLY").map_or_else(|| preset.get(ROOT_SSH_VAR).is_none_or(|v| v == "yes" || v.is_empty()), |v| v == "1"),
+            gh_push: resume.get("GH_PUSH").is_some_and(|v| v == "1"),
             ..Default::default()
         };
         let git_result = resume.get("GIT").map(|g| git::parse(g)).and_then(|i| match i {
@@ -927,6 +931,15 @@ impl Wizard {
         Some((self.signin_id, cancel))
     }
 
+    /// Push from this device, or only sign commits. The sign-in asks GitHub for the scopes of
+    /// one of them: a change ends the sign-in, and the user signs in again.
+    pub fn set_gh_push(&mut self, on: bool) {
+        if self.form.gh_push != on {
+            self.form.gh_push = on;
+            self.signin_stop();
+        }
+    }
+
     /// End the sign-in, or forget the signed-in account.
     pub fn signin_stop(&mut self) {
         if let Some(c) = self.signin_cancel.take() {
@@ -1074,7 +1087,7 @@ impl Wizard {
         let one = |s: &str| s.replace('\n', " ");
         let (f, g) = (&self.form, &self.git);
         format!(
-            "NEXT={next}\nTZ={}\nLOCALE={}\nKB={}\nACCOUNT={}\nNAME_AUTO={}\nUSER_AUTO={}\nIMPORT_KEYS={}\nIMPORT_DOTFILES={}\nROOT_SSH_KEY_ONLY={}\nNAME={}\nUSER={}\nSHELL={}\nGIT={git}\nGIT_KEYS={keys}\nGIT_DOTFILES={dotfiles}\nGIT_NAME={}\nGIT_USERNAME={}\nGIT_SOURCE={}\n",
+            "NEXT={next}\nTZ={}\nLOCALE={}\nKB={}\nACCOUNT={}\nNAME_AUTO={}\nUSER_AUTO={}\nIMPORT_KEYS={}\nIMPORT_DOTFILES={}\nROOT_SSH_KEY_ONLY={}\nGH_PUSH={}\nNAME={}\nUSER={}\nSHELL={}\nGIT={git}\nGIT_KEYS={keys}\nGIT_DOTFILES={dotfiles}\nGIT_NAME={}\nGIT_USERNAME={}\nGIT_SOURCE={}\n",
             self.tz.value,
             self.locale.value,
             self.kb.value,
@@ -1084,6 +1097,7 @@ impl Wizard {
             u8::from(f.import_keys),
             u8::from(f.import_dotfiles),
             u8::from(f.root_ssh_key_only),
+            u8::from(f.gh_push),
             one(&f.realname),
             one(&f.username),
             f.shell,
@@ -1229,6 +1243,23 @@ mod tests {
         // Another account in the first field ends the sign-in.
         w.account_edited("@other");
         assert!(w.signed_in().is_none() && w.signin == SignIn::Idle);
+    }
+
+    #[test]
+    fn push_option() {
+        let mut w = wizard();
+        // Off by default: the sign-in asks only for signing.
+        assert!(!w.form.gh_push);
+        assert_eq!(github::scopes(false), "write:ssh_signing_key user:email");
+        assert!(github::scopes(true).contains("write:public_key") && github::scopes(true).contains("write:ssh_signing_key"));
+        // A change ends a sign-in: its scopes were for the other mode.
+        w.signin = SignIn::Failed("x".into());
+        w.set_gh_push(true);
+        assert!(w.form.gh_push && w.signin == SignIn::Idle);
+        // A restart keeps the choice.
+        let resume = read_vars_text(&w.resume_text(PAGE_ACCOUNT));
+        let (tx, _rx) = std::sync::mpsc::channel();
+        assert!(Wizard::new(&BTreeMap::new(), &resume, tx, true).form.gh_push);
     }
 
     #[test]

@@ -150,6 +150,8 @@ fn pull(ui: &AppWindow, w: &mut Wizard) {
     f.import_keys = ui.get_import_keys();
     f.import_dotfiles = ui.get_import_dotfiles();
     f.root_ssh_key_only = ui.get_root_ssh_key_only();
+    // A change ends the sign-in: its scopes were for the other mode.
+    w.set_gh_push(ui.get_gh_push());
 }
 
 /// Show the wizard in the window. A text property changes only when its value changes:
@@ -170,6 +172,7 @@ fn push(ui: &AppWindow, st: &State) {
     ui.set_import_keys(f.import_keys);
     ui.set_import_dotfiles(f.import_dotfiles);
     ui.set_root_ssh_key_only(f.root_ssh_key_only);
+    ui.set_gh_push(f.gh_push);
     text!(get_ip_address, set_ip_address, w.ip);
     ui.set_git_title(g.title.as_str().into());
     ui.set_git_detail(g.detail.as_str().into());
@@ -223,7 +226,7 @@ fn push(ui: &AppWindow, st: &State) {
 /// Run armbian-firstlogin. Its last lines go to the log on the page.
 /// `github`: the signed-in account, the username, the preset file and its variables. The
 /// SSH key of the device goes to the account first. A failure there does not stop the setup.
-fn run_firstlogin(ui: &AppWindow, firstlogin: &str, github: Option<(github::SignedIn, String, String, Vec<(&'static str, String)>)>) {
+fn run_firstlogin(ui: &AppWindow, firstlogin: &str, github: Option<(github::SignedIn, String, String, Vec<(&'static str, String)>, bool)>) {
     let weak = ui.as_weak();
     let firstlogin = firstlogin.to_string();
     std::thread::spawn(move || {
@@ -232,8 +235,8 @@ fn run_firstlogin(ui: &AppWindow, firstlogin: &str, github: Option<(github::Sign
         let mut lines: Vec<String> = Vec::new();
         // A skipped GitHub setup: the account setup goes on, the page shows why at the end.
         let mut skipped = None;
-        if let Some((g, user, preset, mut vars)) = github {
-            let done = github::prepare(&g, &user).and_then(|()| {
+        if let Some((g, user, preset, mut vars, gh_push)) = github {
+            let done = github::prepare(&g, &user, gh_push).and_then(|()| {
                 vars.push(("PRESET_GIT_HOME", github::BUNDLE.into()));
                 wizard::write_preset(&preset, &vars).map_err(|e| e.to_string())
             });
@@ -851,7 +854,7 @@ fn main() {
             let mut s = st2.borrow_mut();
             pull(&ui, &mut s.w);
             if let Some((id, cancel)) = s.w.signin_start() {
-                wizard::spawn_signin(&s.w.tx, id, cancel);
+                wizard::spawn_signin(&s.w.tx, id, cancel, s.w.form.gh_push);
             }
             push(&ui, &s);
         });
@@ -860,6 +863,14 @@ fn main() {
             let ui = weak.unwrap();
             let mut s = st2.borrow_mut();
             s.w.signin_stop();
+            push(&ui, &s);
+        });
+        // At once: a sign-in that ends later would drop the GitHub setup without a word.
+        let (weak, st2) = (ui.as_weak(), st.clone());
+        ui.on_gh_push_changed(move || {
+            let ui = weak.unwrap();
+            let Ok(mut s) = st2.try_borrow_mut() else { return };
+            s.w.set_gh_push(ui.get_gh_push());
             push(&ui, &s);
         });
     }
@@ -988,7 +999,7 @@ fn main() {
                 ui.set_failed(true);
             } else {
                 ui.set_busy(true);
-                let github = signed.map(|g| (g, s.w.form.username.clone(), preset_path.clone(), vars));
+                let github = signed.map(|g| (g, s.w.form.username.clone(), preset_path.clone(), vars, s.w.form.gh_push));
                 run_firstlogin(&ui, &firstlogin, github);
             }
         });
