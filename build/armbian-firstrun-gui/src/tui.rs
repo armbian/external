@@ -199,6 +199,35 @@ impl Drop for Session {
     }
 }
 
+/// Input on the terminal (standard input).
+#[derive(Debug, PartialEq, Eq)]
+enum Input {
+    Ready,
+    /// No input in the time, or a signal: the loop checks QUIT.
+    None,
+    /// The terminal hung up or failed.
+    Gone,
+}
+
+/// Wait for input, at most `ms` milliseconds.
+fn wait_input(ms: i32) -> Input {
+    use nix::libc::{poll, pollfd, POLLERR, POLLHUP, POLLIN, POLLNVAL};
+    let mut p = pollfd { fd: 0, events: POLLIN, revents: 0 };
+    // SAFETY: one pollfd that lives during the call.
+    let n = unsafe { poll(&mut p, 1, ms) };
+    if n <= 0 {
+        return Input::None;
+    }
+    if p.revents & (POLLHUP | POLLERR | POLLNVAL) != 0 {
+        return Input::Gone;
+    }
+    if p.revents & POLLIN != 0 {
+        Input::Ready
+    } else {
+        Input::None
+    }
+}
+
 /// SIGTERM or SIGHUP: the wizard ends, and the terminal comes back as it was.
 static QUIT: AtomicBool = AtomicBool::new(false);
 
@@ -388,16 +417,37 @@ pub fn run(preset: &BTreeMap<String, String>, preset_path: &str, firstlogin: &st
         if term.draw(|f| app.draw(f)).is_err() {
             break app.wait_for_setup();
         }
-        match event::poll(Duration::from_millis(120)) {
-            Ok(true) => match event::read() {
-                Ok(Event::Key(k)) if k.kind != KeyEventKind::Release => app.key(k),
-                // SIGWINCH: everything draws again.
-                Ok(Event::Resize(..)) => app.redraw = true,
-                Ok(_) => {}
-                Err(_) => break app.wait_for_setup(),
+        // Wait here, not in crossterm: on a terminal that hung up, crossterm reads end of
+        // file again and again and never returns. Then no signal ends the wizard.
+        match wait_input(120) {
+            Input::Gone => {
+                // The restore at the end writes errors to stderr, the dead terminal: a
+                // failed write panics.
+                if let Ok(null) = std::fs::OpenOptions::new().write(true).open("/dev/null") {
+                    use std::os::fd::AsRawFd;
+                    // SAFETY: dup2 of an open descriptor onto stderr.
+                    unsafe { nix::libc::dup2(null.as_raw_fd(), 2) };
+                }
+                break app.wait_for_setup();
+            }
+            Input::None => {}
+            // All events: crossterm keeps the rest of a read (a paste) for the next calls.
+            // A hangup between the calls must not reach crossterm.
+            Input::Ready => loop {
+                match event::poll(Duration::ZERO) {
+                    Ok(true) => match event::read() {
+                        Ok(Event::Key(k)) if k.kind != KeyEventKind::Release => app.key(k),
+                        // SIGWINCH: everything draws again.
+                        Ok(Event::Resize(..)) => app.redraw = true,
+                        Ok(_) => {}
+                        Err(_) => break,
+                    },
+                    _ => break,
+                }
+                if wait_input(0) == Input::Gone {
+                    break;
+                }
             },
-            Ok(false) => {}
-            Err(_) => break app.wait_for_setup(),
         }
         if app.demo.is_none() {
             while let Ok(msg) = rx.try_recv() {
