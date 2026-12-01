@@ -25,7 +25,8 @@ pub const PAGE_ACCOUNT: i32 = 2;
 pub const PAGE_REGION: i32 = 3;
 pub const PAGE_APPLY: i32 = 4;
 
-/// Root logs in over SSH with a key only. The wizard writes it only when the option is on.
+/// Root logs in over SSH with a key only. On by default. The wizard writes it only when
+/// the option is on: off keeps root password login, as without the wizard.
 pub const ROOT_SSH_VAR: &str = "PRESET_DISABLE_ROOT_SSH_PASSWORD";
 /// Presets from the git account. The wizard writes them only after a successful lookup.
 pub const GIT_VARS: [&str; 3] = ["PRESET_USER_KEY", "PRESET_DOTFILES_URL", "PRESET_GIT_ACCOUNT"];
@@ -317,7 +318,7 @@ pub struct Form {
     pub shell: String,
     pub import_keys: bool,
     pub import_dotfiles: bool,
-    /// Disable root password login over SSH: root logs in with a key only.
+    /// Disable root password login over SSH: root logs in with a key only. On by default.
     pub root_ssh_key_only: bool,
 }
 
@@ -434,7 +435,8 @@ impl Wizard {
             shell: resume.get("SHELL").filter(|v| !v.is_empty()).cloned().unwrap_or_else(|| (if zsh { "zsh" } else { "bash" }).into()),
             import_keys: resume.get("IMPORT_KEYS").is_none_or(|v| v != "0"),
             import_dotfiles: resume.get("IMPORT_DOTFILES").is_none_or(|v| v != "0"),
-            root_ssh_key_only: resume.get("ROOT_SSH_KEY_ONLY").map_or_else(|| preset.get(ROOT_SSH_VAR).is_some_and(|v| v == "yes"), |v| v == "1"),
+            // On, unless the image preset says otherwise.
+            root_ssh_key_only: resume.get("ROOT_SSH_KEY_ONLY").map_or_else(|| preset.get(ROOT_SSH_VAR).is_none_or(|v| v == "yes" || v.is_empty()), |v| v == "1"),
             ..Default::default()
         };
         let git_result = resume.get("GIT").map(|g| git::parse(g)).and_then(|i| match i {
@@ -1046,10 +1048,12 @@ mod tests {
         w.account_edited("ana");
         w.form.password = "x".into();
         w.form.password2 = "x".into();
-        // Off by default: no preset value.
-        assert!(!w.preset_vars().iter().any(|(k, _)| *k == ROOT_SSH_VAR));
-        w.form.root_ssh_key_only = true;
+        // On by default.
+        assert!(w.form.root_ssh_key_only);
         assert!(w.preset_vars().contains(&(ROOT_SSH_VAR, "yes".into())));
+        // Off: no value, root keeps password login.
+        w.form.root_ssh_key_only = false;
+        assert!(!w.preset_vars().iter().any(|(k, _)| *k == ROOT_SSH_VAR));
         // Off: the value of the image goes too.
         let path = "/tmp/frg-root-ssh-test";
         std::fs::write(path, "PRESET_DISABLE_ROOT_SSH_PASSWORD=yes\nKEEP=1\n").unwrap();
@@ -1057,12 +1061,13 @@ mod tests {
         write_preset(path, &w.preset_vars()).unwrap();
         let text = std::fs::read_to_string(path).unwrap();
         assert!(!text.contains(ROOT_SSH_VAR) && text.contains("KEEP=1"));
-        // The image preset turns it on at the start, and a restart keeps the choice.
+        // The image preset "no" turns it off at the start, and a restart keeps the choice.
         let (tx, _rx) = std::sync::mpsc::channel();
-        let preset = BTreeMap::from([(ROOT_SSH_VAR.to_string(), "yes".to_string())]);
-        assert!(Wizard::new(&preset, &BTreeMap::new(), tx.clone(), true).form.root_ssh_key_only);
+        let preset = BTreeMap::from([(ROOT_SSH_VAR.to_string(), "no".to_string())]);
+        assert!(!Wizard::new(&preset, &BTreeMap::new(), tx.clone(), true).form.root_ssh_key_only);
+        w.form.root_ssh_key_only = true;
         let resume = read_vars_text(&w.resume_text(PAGE_ACCOUNT));
-        assert!(!Wizard::new(&preset, &resume, tx, true).form.root_ssh_key_only);
+        assert!(Wizard::new(&preset, &resume, tx, true).form.root_ssh_key_only);
         let _ = std::fs::remove_file(path);
     }
 
