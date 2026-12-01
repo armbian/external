@@ -220,18 +220,23 @@ pub fn prepare(s: &SignedIn, user: &str) -> Result<(), String> {
     let body = serde_json::json!({ "title": title, "key": public }).to_string();
     for path in ["/user/keys", "/user/ssh_signing_keys"] {
         let (code, answer) = api(&s.token, path, Some(&body));
-        // 422: the key is there already.
-        if code != 201 && code != 422 {
+        // Only 201 adds the key. 422 is also a validation error: the key is new here.
+        if code != 201 {
             let msg = json(&answer).get("message").and_then(|v| v.as_str()).unwrap_or("").to_string();
             return Err(fill(&tr("GitHub did not add the SSH key (HTTP {}): {}"), &[&code.to_string(), &msg]));
         }
     }
-    let (_, meta) = run_curl(&["-sS".into(), "--proto".into(), "=https".into(), "--max-time".into(), "10".into(), "-w".into(), "\n%{http_code}".into(), "https://api.github.com/meta".into()], None);
+    let (code, meta) = run_curl(&["-sS".into(), "--proto".into(), "=https".into(), "--max-time".into(), "10".into(), "-w".into(), "\n%{http_code}".into(), "https://api.github.com/meta".into()], None);
+    // The host keys of github.com from the API: SSH then trusts no first answer.
+    let hosts = known_hosts(&meta);
+    if code != 200 || hosts.is_empty() {
+        return Err(fill(&tr("GitHub did not give its SSH host keys (HTTP {})."), &[&code.to_string()]));
+    }
     let write = |name: &str, text: &str| -> Result<(), String> {
         let path = format!("{dir}/{name}");
         fs::write(&path, text).and_then(|_| fs::set_permissions(&path, fs::Permissions::from_mode(0o600))).map_err(|e| format!("{path}: {e}"))
     };
-    write("known_hosts", &known_hosts(&meta))?;
+    write("known_hosts", &hosts)?;
     write("hosts.yml", &gh_hosts(&s.login, &s.token))?;
     write("email", &s.email)?;
     write("login", &s.login)?;

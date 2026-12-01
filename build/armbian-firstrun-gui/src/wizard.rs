@@ -405,6 +405,9 @@ pub struct Wizard {
     signin_cancel: Option<Arc<AtomicBool>>,
     /// The account of the sign-in. Another account in the first field ends the sign-in.
     signin_acc: Option<git::Account>,
+    /// armbian-firstlogin installs PRESET_GIT_HOME. Else the sign-in is not offered: the key
+    /// would go to the account, but not to the device.
+    pub git_home_ok: bool,
     pub git: GitView,
     pub tz: List,
     pub locale: List,
@@ -515,6 +518,8 @@ impl Wizard {
             signin_id: 0,
             signin_cancel: None,
             signin_acc: None,
+            // A dry run installs nothing. The front end checks armbian-firstlogin.
+            git_home_ok: dry_run,
             git: GitView { name: get("GIT_NAME"), username: get("GIT_USERNAME"), source: get("GIT_SOURCE"), ..Default::default() },
             tz: {
                 let value = start("PRESET_TIMEZONE", "TZ", tz);
@@ -897,7 +902,7 @@ impl Wizard {
 
     /// The account page offers the GitHub sign-in: a found GitHub account, and a network.
     pub fn signin_offered(&self) -> bool {
-        matches!(&self.git_result, Some((acc, _)) if acc.kind == git::Kind::GitHub) && !self.ip.is_empty()
+        matches!(&self.git_result, Some((acc, _)) if acc.kind == git::Kind::GitHub) && !self.ip.is_empty() && self.git_home_ok
     }
 
     /// Start the sign-in. Returns its number and its cancel flag for spawn_signin().
@@ -1183,6 +1188,10 @@ mod tests {
         assert!(w.git_answer(acc, git::Lookup::Found(found)));
         assert_eq!(w.form.realname, "octo");
         assert!(w.signin_offered());
+        // An armbian-firstlogin without PRESET_GIT_HOME: no sign-in.
+        w.git_home_ok = false;
+        assert!(!w.signin_offered() && w.signin_start().is_none());
+        w.git_home_ok = true;
         let dev = github::DeviceCode { device_code: "d".into(), user_code: "AB-12".into(), uri: "u".into(), interval: 5, expires_in: 900 };
         let signed = |login: &str| github::SignedIn { token: "t".into(), login: login.into(), name: Some("Octo Cat".into()), email: "e".into() };
         // Another GitHub account signed in: refused.

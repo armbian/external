@@ -228,13 +228,17 @@ fn run_firstlogin(ui: &AppWindow, firstlogin: &str, github: Option<(github::Sign
         let start = std::time::Instant::now();
         let _ = weak.upgrade_in_event_loop(move |ui| ui.set_progress(0.05));
         let mut lines: Vec<String> = Vec::new();
+        // A skipped GitHub setup: the account setup goes on, the page shows why at the end.
+        let mut skipped = None;
         if let Some((g, user, preset, mut vars)) = github {
             let done = github::prepare(&g, &user).and_then(|()| {
                 vars.push(("PRESET_GIT_HOME", github::BUNDLE.into()));
                 wizard::write_preset(&preset, &vars).map_err(|e| e.to_string())
             });
             if let Err(e) = done {
-                lines.push(fill(&tr("GitHub setup skipped: {}"), &[&e]));
+                let text = fill(&tr("GitHub setup skipped: {}"), &[&e]);
+                lines.push(text.clone());
+                skipped = Some(text);
             }
         }
         let result = wizard::run_firstlogin(&firstlogin, false, |progress, line| {
@@ -247,6 +251,17 @@ fn run_firstlogin(ui: &AppWindow, firstlogin: &str, github: Option<(github::Sign
             });
         });
         match result {
+            Ok(true) if skipped.is_some() => {
+                // The account is ready, GitHub is not: the user reads why, then closes.
+                let text = format!("{}\n\n{}", skipped.unwrap_or_default(), tr("Later, as the user: gh auth login, then gh ssh-key add ~/.ssh/id_ed25519.pub --type signing"));
+                let _ = weak.upgrade_in_event_loop(move |ui| {
+                    ui.set_progress(1.0);
+                    ui.set_log(text.into());
+                    ui.set_busy(false);
+                    ui.set_warned(true);
+                    ui.set_finished(true);
+                });
+            }
             Ok(true) => {
                 // Success: the line goes to its end, then the wizard gives the screen to tty1
                 // or to the display manager. A very fast setup stays in view for a moment.
@@ -672,7 +687,9 @@ fn main() {
     let _ = fs::remove_file(wizard::RESUME);
     let resumed = !resume.is_empty();
     let (tx, rx): (Sender<Msg>, Receiver<Msg>) = channel();
-    let w = Wizard::new(&preset, &resume, tx, a.dry_run);
+    let mut w = Wizard::new(&preset, &resume, tx, a.dry_run);
+    // The GitHub sign-in needs an armbian-firstlogin that installs PRESET_GIT_HOME.
+    w.git_home_ok = a.dry_run || fs::read_to_string(&a.firstlogin).is_ok_and(|t| t.contains("PRESET_GIT_HOME"));
 
     // The on-screen keyboard follows the layout of the physical keyboard.
     {

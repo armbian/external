@@ -1325,6 +1325,8 @@ export component AppWindow inherits Window {
     in property <bool> busy;
     in property <bool> failed;
     in property <bool> finished;
+    // The setup is complete, but the GitHub setup was skipped: the log says why.
+    in property <bool> warned;
 
     callback wifi-rescan();
     callback wifi-connect();
@@ -1377,9 +1379,9 @@ export component AppWindow inherits Window {
     // Password labels go left of the box when the column is wide enough.
     property <length> inline-w: self.col-w >= 520 * self.px ? 170 * self.px : 0px;
     property <length> logo-size: (self.dense ? 30 : 40) * self.px;
-    property <bool> with-log: self.page == 4 && (self.failed || self.dry-run);
-    property <string> apply-title: self.failed ? @tr("Setup failed") : self.dry-run ? @tr("Dry run complete") : @tr("Applying settings…");
-    property <string> apply-status: self.failed ? @tr("The text setup asks the same questions on this screen.") : self.dry-run ? @tr("Press Enter to close.") : "";
+    property <bool> with-log: self.page == 4 && (self.failed || self.dry-run || self.warned);
+    property <string> apply-title: self.failed ? @tr("Setup failed") : self.warned ? @tr("Setup complete") : self.dry-run ? @tr("Dry run complete") : @tr("Applying settings…");
+    property <string> apply-status: self.failed ? @tr("The text setup asks the same questions on this screen.") : self.warned ? @tr("The GitHub setup was skipped. Press Enter to close.") : self.dry-run ? @tr("Press Enter to close.") : "";
     // Which region list shows: 0 time zone, 1 language, 2 keyboard. Set before change-region().
     in-out property <int> region-tab: 0;
     property <bool> customize-open;
@@ -2393,6 +2395,19 @@ export component AppWindow inherits Window {
                                     wrap: word-wrap;
                                     vertical-alignment: bottom;
                                 }
+                            }
+                        }
+
+                        if root.warned: PillButton {
+                            reveal(y, h) => {
+                                root.reveal(y, h);
+                            }
+                            px: root.px;
+                            primary: true;
+                            wide: true;
+                            text: @tr("Close");
+                            clicked => {
+                                root.finish();
                             }
                         }
 
