@@ -65,6 +65,9 @@ component PillButton inherits Rectangle {
         }
     }
     out property <bool> has-keyboard-focus: focus.has-focus;
+    public function grab() {
+        focus.focus();
+    }
     horizontal-stretch: root.wide ? 1 : 0;
     vertical-stretch: 0;
     height: (root.small ? 38 : 48) * root.px;
@@ -1101,6 +1104,8 @@ component GitHubSignIn inherits Rectangle {
     in property <string> uri;
     in property <image> qr;
     in property <string> message;
+    // The account filled the fields: Sign in gets the focus.
+    in property <bool> want-focus;
     in property <length> px: 1px;
     border-radius: 10 * root.px;
     background: Theme.surface;
@@ -1196,6 +1201,18 @@ component GitHubSignIn inherits Rectangle {
             alignment: center;
             horizontal-stretch: 0;
             if root.state == 0 || root.state == 4: PillButton {
+                // The card can show before or after the request: both cases take the focus.
+                property <bool> want: root.want-focus && root.state == 0;
+                init => {
+                    if self.want {
+                        self.grab();
+                    }
+                }
+                changed want => {
+                    if self.want {
+                        self.grab();
+                    }
+                }
                 px: root.px;
                 small: true;
                 text: root.state == 0 ? @tr("Sign in") : @tr("Try again");
@@ -1807,9 +1824,22 @@ export component AppWindow inherits Window {
                         }
                     }
                     // A git account filled the fields: the password is next, when the user is still in the account field.
+                    // With the GitHub sign-in on offer, Sign in is next.
                     property <int> filled: root.git-filled;
+                    property <int> signin-focus: -1;
                     changed filled => {
                         if account-field.focused {
+                            if root.gh-offered && root.gh-state == 0 {
+                                self.signin-focus = self.filled;
+                            } else {
+                                password-field.focus();
+                            }
+                        }
+                    }
+                    // Signed in: the password is next.
+                    property <int> gh-st: root.gh-state;
+                    changed gh-st => {
+                        if self.gh-st == 3 {
                             password-field.focus();
                         }
                     }
@@ -1877,6 +1907,7 @@ export component AppWindow inherits Window {
                         uri: root.gh-uri;
                         qr: root.gh-qr;
                         message: root.gh-message;
+                        want-focus: parent.signin-focus == root.git-filled;
                         reveal(y, h) => {
                             root.reveal(y, h);
                         }
@@ -1888,39 +1919,50 @@ export component AppWindow inherits Window {
                         }
                     }
 
-                    password-field := Field {
-                        px: root.px;
-                        dense: root.dense;
-                        label: @tr("Password");
-                        label-width: root.inline-w;
-                        text <=> root.password;
-                        password: true;
-                        watch: root.content-height;
-                        reveal(y, h) => {
-                            root.reveal(y, h);
+                    // Password and confirmation side by side: the page stays short.
+                    // Each column keeps its field at the top: help and error lines differ.
+                    HorizontalLayout {
+                        spacing: 16 * root.px;
+                        VerticalLayout {
+                            alignment: start;
+                            width: (root.col-w - 16 * root.px) / 2;
+                            password-field := Field {
+                                px: root.px;
+                                dense: root.dense;
+                                label: @tr("Password");
+                                text <=> root.password;
+                                password: true;
+                                help: root.typing || root.customize-open ? "" : @tr("This password is also the root password.");
+                                watch: root.content-height;
+                                reveal(y, h) => {
+                                    root.reveal(y, h);
+                                }
+                                accepted => {
+                                    root.apply();
+                                }
+                            }
                         }
-                        accepted => {
-                            root.apply();
-                        }
-                    }
 
-                    Field {
-                        px: root.px;
-                        dense: root.dense;
-                        label: @tr("Confirm password");
-                        label-width: root.inline-w;
-                        text <=> root.password2;
-                        password: true;
-                        // The two passwords are not the same.
-                        invalid: root.password2 != "" && root.password2 != root.password;
-                        error-text: self.invalid ? @tr("The passwords are not the same.") : "";
-                        help: root.typing || root.customize-open ? "" : @tr("This password is also the root password.");
-                        watch: root.content-height;
-                        reveal(y, h) => {
-                            root.reveal(y, h);
-                        }
-                        accepted => {
-                            root.apply();
+                        VerticalLayout {
+                            alignment: start;
+                            width: (root.col-w - 16 * root.px) / 2;
+                            Field {
+                                px: root.px;
+                                dense: root.dense;
+                                label: @tr("Confirm password");
+                                text <=> root.password2;
+                                password: true;
+                                // The two passwords are not the same.
+                                invalid: root.password2 != "" && root.password2 != root.password;
+                                error-text: self.invalid ? @tr("The passwords are not the same.") : "";
+                                watch: root.content-height;
+                                reveal(y, h) => {
+                                    root.reveal(y, h);
+                                }
+                                accepted => {
+                                    root.apply();
+                                }
+                            }
                         }
                     }
 
