@@ -395,19 +395,24 @@ msgstr "GitHub에서 코드를 받지 못했습니다 (HTTP {})."
 msgid "GitHub did not give the account (HTTP {})."
 msgstr "GitHub에서 계정을 받지 못했습니다 (HTTP {})."
 
-#: src/github.rs:216
+#: src/github.rs:229
 msgid "Cannot make an SSH key (ssh-keygen)."
 msgstr "SSH 키를 만들 수 없습니다 (ssh-keygen)."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/github.rs:226
+#: src/github.rs:239
 msgid "GitHub did not give its SSH host keys (HTTP {})."
 msgstr "GitHub에서 SSH 호스트 키를 받지 못했습니다 (HTTP {})."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/github.rs:233
+#: src/github.rs:262
 msgid "GitHub did not add the SSH key (HTTP {}): {}"
 msgstr "GitHub에 SSH 키를 추가하지 못했습니다 (HTTP {}): {}"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/github.rs:265
+msgid "GitHub added the key \"{}\" for login, but not for signing (HTTP {}): {}. Remove the key in the GitHub settings."
+msgstr "GitHub가 키 \"{}\"를 로그인용으로 추가했지만 서명용으로는 추가하지 않았습니다 (HTTP {}): {}. GitHub 설정에서 키를 삭제하세요."
 
 #. Keep the {} and {n} places: the program fills them.
 #: src/main.rs:206
@@ -415,293 +420,293 @@ msgid "Signed in as {}. Commits use {}."
 msgstr "{}(으)로 로그인했습니다. 커밋에는 {}을(를) 사용합니다."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:241 src/tui.rs:1335
+#: src/main.rs:241 src/tui.rs:1347 src/tui.rs:1479
 msgid "GitHub setup skipped: {}"
 msgstr "GitHub 설정 건너뜀: {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:306
+#: src/main.rs:298
 msgid "Cannot save the answers: {}"
 msgstr "응답을 저장할 수 없습니다: {}"
 
-#: src/main.rs:351 src/tui.rs:775
+#: src/main.rs:343 src/tui.rs:780
 msgid "Searching for networks…"
 msgstr "네트워크 검색 중…"
 
-#: src/main.rs:378 src/tui.rs:804
+#: src/main.rs:370 src/tui.rs:809
 msgid "No networks found."
 msgstr "네트워크를 찾을 수 없습니다."
 
-#: src/main.rs:897 src/tui.rs:1236
+#: src/main.rs:889 src/tui.rs:1248
 msgid "Enter the password of the network."
 msgstr "네트워크 비밀번호를 입력하세요."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:902 src/tui.rs:1241 src/tui.rs:1451
+#: src/main.rs:894 src/tui.rs:1253 src/tui.rs:1466
 msgid "Connecting to {}…"
 msgstr "{}에 연결 중…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:987 src/tui.rs:1297
+#: src/main.rs:979 src/tui.rs:1309
 msgid "Not done in a dry run: add an SSH key of this device to the GitHub account {}."
 msgstr "시험 실행에서는 하지 않음: 이 기기의 SSH 키를 GitHub 계정 {}에 추가."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:990 src/tui.rs:1294
+#: src/main.rs:982 src/tui.rs:1306
 msgid "Dry run. Written to {}:"
 msgstr "시험 실행. {}에 기록됨:"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:991 src/main.rs:995 src/tui.rs:1301 src/tui.rs:1312 src/wifi.rs:320 src/wifi.rs:338
+#: src/main.rs:983 src/main.rs:987 src/tui.rs:1313 src/tui.rs:1324 src/wifi.rs:320 src/wifi.rs:338
 msgid "Cannot write {}: {}"
 msgstr "{}에 쓸 수 없습니다: {}"
 
-#: src/main.rs:1085 src/tui.rs:1583
+#: src/main.rs:1077 src/tui.rs:1604
 msgid "Checking the network…"
 msgstr "네트워크 확인 중…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1885
+#: src/tui.rs:1914
 msgid "{n} key from {} · user {}"
 msgid_plural "{n} keys from {} · user {}"
 msgstr[0] "{}의 키 {n}개 · 사용자 {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:400
+#: src/tui.rs:405
 msgid "The setup continues on {}."
 msgstr "설정은 {}에서 계속됩니다."
 
-#: src/tui.rs:1040 src/wizard.rs:1019
+#: src/tui.rs:1052 src/wizard.rs:1019
 msgid "Enter a password."
 msgstr "비밀번호를 입력하세요."
 
-#: src/tui.rs:1063 src/tui.rs:1420
+#: src/tui.rs:1075 src/tui.rs:1435
 msgid "the passwords do not match"
 msgstr "비밀번호가 일치하지 않습니다"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1267
+#: src/tui.rs:1279
 msgid "Cannot load the keyboard layout {}. The keyboard stays as it is."
 msgstr "키보드 레이아웃 {}을(를) 불러올 수 없습니다. 키보드는 그대로 유지됩니다."
 
-#: src/tui.rs:1458 src/wizard.rs:469
+#: src/tui.rs:1473 src/wizard.rs:469
 msgid "Setting the language"
 msgstr "언어 설정 중"
 
-#: src/tui.rs:1498 src/tui.rs:1500 src/tui.rs:1511
+#: src/tui.rs:1519 src/tui.rs:1521 src/tui.rs:1532
 msgid "next"
 msgstr "다음"
 
-#: src/tui.rs:1498 src/tui.rs:1509 src/tui.rs:1511 src/tui.rs:1512 src/tui.rs:1513 src/tui.rs:1514 src/tui.rs:1515 src/tui.rs:1523
+#: src/tui.rs:1519 src/tui.rs:1530 src/tui.rs:1532 src/tui.rs:1533 src/tui.rs:1534 src/tui.rs:1535 src/tui.rs:1536 src/tui.rs:1544
 msgid "back"
 msgstr "뒤로"
 
-#: src/tui.rs:1498
+#: src/tui.rs:1519
 msgid "quit"
 msgstr "종료"
 
-#: src/tui.rs:1500
+#: src/tui.rs:1521
 msgid "customize"
 msgstr "사용자 지정"
 
-#: src/tui.rs:1502
+#: src/tui.rs:1523
 msgid "sign in to GitHub"
 msgstr "GitHub에 로그인"
 
-#: src/tui.rs:1509
+#: src/tui.rs:1530
 msgid "try again"
 msgstr "다시 시도"
 
-#: src/tui.rs:1510
+#: src/tui.rs:1531
 msgid "cancel"
 msgstr "취소"
 
-#: src/tui.rs:1512 src/tui.rs:1526
+#: src/tui.rs:1533 src/tui.rs:1547
 msgid "finish"
 msgstr "완료"
 
-#: src/tui.rs:1513 src/tui.rs:1514 src/tui.rs:1517
+#: src/tui.rs:1534 src/tui.rs:1535 src/tui.rs:1538
 msgid "choose"
 msgstr "고르기"
 
-#: src/tui.rs:1513
+#: src/tui.rs:1534
 msgid "change"
 msgstr "변경"
 
-#: src/tui.rs:1514
+#: src/tui.rs:1535
 msgid "select"
 msgstr "선택"
 
-#: src/tui.rs:1515
+#: src/tui.rs:1536
 msgid "save"
 msgstr "저장"
 
-#: src/tui.rs:1518 src/tui.rs:1523
+#: src/tui.rs:1539 src/tui.rs:1544
 msgid "connect"
 msgstr "연결"
 
-#: src/tui.rs:1519
+#: src/tui.rs:1540
 msgid "scan"
 msgstr "검색"
 
-#: src/tui.rs:1520 src/tui.rs:1671 src/tui.rs:1914
+#: src/tui.rs:1541 src/tui.rs:1692 src/tui.rs:1943
 msgid "keyboard"
 msgstr "키보드"
 
-#: src/tui.rs:1521
+#: src/tui.rs:1542
 msgid "skip"
 msgstr "건너뛰기"
 
-#: src/tui.rs:1524
+#: src/tui.rs:1545
 msgid "text setup"
 msgstr "텍스트 설정"
 
-#: src/tui.rs:1525
+#: src/tui.rs:1546
 msgid "login"
 msgstr "로그인"
 
-#: src/tui.rs:1595
+#: src/tui.rs:1616
 msgid "Welcome to Armbian."
 msgstr "Armbian에 오신 것을 환영합니다."
 
-#: src/tui.rs:1599
+#: src/tui.rs:1620
 msgid "@name"
 msgstr "@이름"
 
-#: src/tui.rs:1600
+#: src/tui.rs:1621
 msgid "Create a new account – or type @name and I look up your GitHub."
 msgstr "새 계정을 만들거나 – @이름을 입력하면 GitHub를 찾아 드립니다."
 
-#: src/tui.rs:1613
+#: src/tui.rs:1634
 msgid "username"
 msgstr "사용자 이름"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1621 src/tui.rs:1734
+#: src/tui.rs:1642 src/tui.rs:1755
 msgid "password for {}"
 msgstr "{}의 비밀번호"
 
-#: src/tui.rs:1624
+#: src/tui.rs:1645
 msgid "also for root"
 msgstr "root에도 적용"
 
-#: src/tui.rs:1628
+#: src/tui.rs:1649
 msgid "repeat the password"
 msgstr "비밀번호 다시 입력"
 
-#: src/tui.rs:1660 src/tui.rs:1915
+#: src/tui.rs:1681 src/tui.rs:1944
 msgid "name"
 msgstr "전체 이름"
 
-#: src/tui.rs:1661 src/tui.rs:1916
+#: src/tui.rs:1682 src/tui.rs:1945
 msgid "local username"
 msgstr "로컬 사용자 이름"
 
-#: src/tui.rs:1671 src/tui.rs:1913
+#: src/tui.rs:1692 src/tui.rs:1942
 msgid "time zone"
 msgstr "시간대"
 
-#: src/tui.rs:1671 src/tui.rs:1912
+#: src/tui.rs:1692 src/tui.rs:1941
 msgid "language"
 msgstr "언어"
 
-#: src/tui.rs:1683
+#: src/tui.rs:1704
 msgid "Nothing found."
 msgstr "결과가 없습니다."
 
-#: src/tui.rs:1706
+#: src/tui.rs:1727
 msgid "Wi-Fi network"
 msgstr "Wi-Fi 네트워크"
 
-#: src/tui.rs:1719 src/tui.rs:1720
+#: src/tui.rs:1740 src/tui.rs:1741
 msgid "open"
 msgstr "개방"
 
-#: src/tui.rs:1744
+#: src/tui.rs:1765
 msgid "Setup failed"
 msgstr "설정 실패"
 
-#: src/tui.rs:1751
+#: src/tui.rs:1772
 msgid "setting up…"
 msgstr "설정 중…"
 
-#: src/tui.rs:1767
+#: src/tui.rs:1788
 msgid "ready"
 msgstr "준비 완료"
 
-#: src/tui.rs:1780
+#: src/tui.rs:1801
 msgid "Dry run: nothing changed."
 msgstr "시험 실행: 변경된 내용이 없습니다."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1791
+#: src/tui.rs:1820
 msgid "sign in to GitHub as {}"
 msgstr "{}(으)로 GitHub에 로그인"
 
-#: src/tui.rs:1800
+#: src/tui.rs:1829
 msgid "Asking GitHub for a code…"
 msgstr "GitHub에 코드를 요청하는 중…"
 
-#: src/tui.rs:1807
+#: src/tui.rs:1836
 msgid "On a phone or a computer, open"
 msgstr "휴대폰이나 컴퓨터에서"
 
-#: src/tui.rs:1809
+#: src/tui.rs:1838
 msgid "and enter the code"
 msgstr "을(를) 열고 코드를 입력하세요"
 
-#: src/tui.rs:1813
+#: src/tui.rs:1842
 msgid "Waiting for GitHub…"
 msgstr "GitHub을 기다리는 중…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1879
+#: src/tui.rs:1908
 msgid "signed in to GitHub as {} · user {}"
 msgstr "{}(으)로 GitHub에 로그인됨 · 사용자 {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1887
+#: src/tui.rs:1916
 msgid "found on {} · user {}"
 msgstr "{}에서 찾음 · 사용자 {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1898
+#: src/tui.rs:1927
 msgid "enter looks up the account on {}"
 msgstr "enter를 누르면 {}에서 계정을 찾습니다"
 
-#: src/tui.rs:1903
+#: src/tui.rs:1932
 msgid "only lowercase letters, digits, - and _"
 msgstr "영문 소문자, 숫자, -, _만 사용"
 
-#: src/tui.rs:1906
+#: src/tui.rs:1935
 msgid "e.g. linus · @torvalds"
 msgstr "예: linus · @torvalds"
 
-#: src/tui.rs:1911
+#: src/tui.rs:1940
 msgid "shell"
 msgstr "셸"
 
-#: src/tui.rs:1917
+#: src/tui.rs:1946
 msgid "SSH keys"
 msgstr "SSH 키"
 
-#: src/tui.rs:1918
+#: src/tui.rs:1947
 msgid "dotfiles"
 msgstr "dotfiles"
 
-#: src/tui.rs:1919
+#: src/tui.rs:1948
 msgid "disable root SSH password"
 msgstr "root SSH 암호 비활성화"
 
-#: src/tui.rs:1925
+#: src/tui.rs:1954
 msgid "yes"
 msgstr "예"
 
-#: src/tui.rs:1925
+#: src/tui.rs:1954
 msgid "no"
 msgstr "아니요"
 
-#: src/tui.rs:1944
+#: src/tui.rs:1973
 msgid "The terminal is too small: 60x16 or more."
 msgstr "터미널이 너무 작습니다: 60x16 이상이 필요합니다."
 

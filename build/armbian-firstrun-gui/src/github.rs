@@ -193,6 +193,19 @@ pub fn key_title(hostname: &str, date: &str) -> String {
     format!("{hostname} (Armbian) {date}")
 }
 
+/// The manual steps when the GitHub setup was skipped. Both wizards show them.
+pub fn later_steps() -> String {
+    tr("To set up GitHub later, run as the user:\n\
+sudo apt install gh\n\
+ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519  (another key: use its path below)\n\
+gh auth login -p ssh --skip-ssh-key -s admin:public_key,admin:ssh_signing_key\n\
+gh ssh-key add ~/.ssh/id_ed25519.pub --type authentication\n\
+gh ssh-key add ~/.ssh/id_ed25519.pub --type signing\n\
+git config --global gpg.format ssh\n\
+git config --global user.signingkey ~/.ssh/id_ed25519.pub\n\
+git config --global commit.gpgSign true")
+}
+
 fn cmd_out(cmd: &str, args: &[&str]) -> String {
     Command::new(cmd).args(args).output().ok().map(|o| String::from_utf8_lossy(&o.stdout).trim().to_string()).unwrap_or_default()
 }
@@ -225,22 +238,34 @@ pub fn prepare(s: &SignedIn, user: &str) -> Result<(), String> {
     if code != 200 || hosts.is_empty() {
         return Err(fill(&tr("GitHub did not give its SSH host keys (HTTP {})."), &[&code.to_string()]));
     }
-    for path in ["/user/keys", "/user/ssh_signing_keys"] {
-        let (code, answer) = api(&s.token, path, Some(&body));
-        // Only 201 adds the key. 422 is also a validation error: the key is new here.
-        if code != 201 {
-            let msg = json(&answer).get("message").and_then(|v| v.as_str()).unwrap_or("").to_string();
-            return Err(fill(&tr("GitHub did not add the SSH key (HTTP {}): {}"), &[&code.to_string(), &msg]));
-        }
-    }
+    // The files first: a write that fails then leaves no key in the account. The token
+    // cannot delete a key (write:public_key), so a key on GitHub cannot be taken back.
     let write = |name: &str, text: &str| -> Result<(), String> {
         let path = format!("{dir}/{name}");
         fs::write(&path, text).and_then(|_| fs::set_permissions(&path, fs::Permissions::from_mode(0o600))).map_err(|e| format!("{path}: {e}"))
     };
-    write("known_hosts", &hosts)?;
-    write("hosts.yml", &gh_hosts(&s.login, &s.token))?;
-    write("email", &s.email)?;
-    write("login", &s.login)?;
+    let files = write("known_hosts", &hosts)
+        .and_then(|()| write("hosts.yml", &gh_hosts(&s.login, &s.token)))
+        .and_then(|()| write("email", &s.email))
+        .and_then(|()| write("login", &s.login));
+    if let Err(e) = files {
+        let _ = fs::remove_dir_all(dir);
+        return Err(e);
+    }
+    for (i, path) in ["/user/keys", "/user/ssh_signing_keys"].iter().enumerate() {
+        let (code, answer) = api(&s.token, path, Some(&body));
+        // Only 201 adds the key. 422 is also a validation error: the key is new here.
+        if code != 201 {
+            let _ = fs::remove_dir_all(dir);
+            let msg = json(&answer).get("message").and_then(|v| v.as_str()).unwrap_or("").to_string();
+            return Err(if i == 0 {
+                fill(&tr("GitHub did not add the SSH key (HTTP {}): {}"), &[&code.to_string(), &msg])
+            } else {
+                // The login key is on the account already: name it, so the user can remove it.
+                fill(&tr("GitHub added the key \"{}\" for login, but not for signing (HTTP {}): {}. Remove the key in the GitHub settings."), &[&title, &code.to_string(), &msg])
+            });
+        }
+    }
     Ok(())
 }
 

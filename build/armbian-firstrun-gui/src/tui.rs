@@ -161,6 +161,8 @@ enum Apply {
 
 enum ApplyMsg {
     Line(f32, String),
+    /// The GitHub setup was skipped: the reason. Done shows it before the wizard ends.
+    Skipped(String),
     End(Result<bool, String>),
 }
 
@@ -279,6 +281,8 @@ struct App {
     step_text: &'static str,
     log: Vec<String>,
     apply_rx: Option<Receiver<ApplyMsg>>,
+    /// Why the GitHub setup was skipped. The account setup goes on.
+    skipped: Option<String>,
     preset_path: String,
     firstlogin: String,
     /// The Linux console: font, keymap and palette follow the wizard.
@@ -354,6 +358,7 @@ pub fn run(preset: &BTreeMap<String, String>, preset_path: &str, firstlogin: &st
         step_text: "",
         log: vec![],
         apply_rx: None,
+        skipped: None,
         preset_path: preset_path.into(),
         firstlogin: firstlogin.into(),
         console,
@@ -876,10 +881,17 @@ impl App {
                     }
                     self.log.push(l);
                 }
+                ApplyMsg::Skipped(s) => self.skipped = Some(s),
                 ApplyMsg::End(r) => end = Some(r),
             }
         }
         match end {
+            // The account is ready, GitHub is not: Done shows why and waits for Enter.
+            Some(Ok(true)) if self.skipped.is_some() => {
+                self.progress = 1.0;
+                self.apply = Apply::Done;
+                self.goto(Screen::Done);
+            }
             Some(Ok(true)) => {
                 // The setup is complete: the wizard ends, and tty1 shows the login prompt.
                 self.progress = 1.0;
@@ -1332,7 +1344,9 @@ impl App {
                     wizard::write_preset(&preset, &vars).map_err(|e| e.to_string())
                 });
                 if let Err(e) = done {
-                    let _ = tx.send(ApplyMsg::Line(0.05, fill(&tr("GitHub setup skipped: {}"), &[&e])));
+                    let text = fill(&tr("GitHub setup skipped: {}"), &[&e]);
+                    let _ = tx.send(ApplyMsg::Line(0.05, text.clone()));
+                    let _ = tx.send(ApplyMsg::Skipped(text));
                 }
             }
             let r = wizard::run_firstlogin(&firstlogin, true, |p, l| {
@@ -1345,7 +1359,7 @@ impl App {
     // --demo: every screen and state with fake data. No setup, no network.
 
     fn demo_state(&mut self, i: usize) {
-        const LAST: usize = 15;
+        const LAST: usize = 16;
         let i = i.min(LAST);
         self.demo = Some(i);
         self.error.clear();
@@ -1371,6 +1385,7 @@ impl App {
         self.w.form.password.clear();
         self.w.form.password2.clear();
         self.w.signin_stop();
+        self.skipped = None;
         match i {
             0 => {
                 self.start = Instant::now() - Duration::from_secs(5);
@@ -1457,6 +1472,12 @@ impl App {
                 self.progress = 0.6;
                 self.step_text = n_("Setting the language");
                 self.screen = Screen::Apply;
+            }
+            16 => {
+                github(self, true);
+                self.apply = Apply::Done;
+                self.skipped = Some(fill(&tr("GitHub setup skipped: {}"), &["GitHub did not add the SSH key (HTTP 422): key is already in use"]));
+                self.screen = Screen::Done;
             }
             _ => {
                 github(self, true);
@@ -1778,6 +1799,14 @@ impl App {
                 if self.w.dry_run && self.demo.is_none() {
                     b.push(None);
                     b.extend(self.para(&tr("Dry run: nothing changed."), p.dim, max).into_iter().map(Some));
+                }
+                if let Some(s) = &self.skipped {
+                    b.push(None);
+                    b.extend(self.para(s, p.err, max).into_iter().map(Some));
+                    b.push(None);
+                    for line in github::later_steps().lines() {
+                        b.extend(self.para(line, p.dim, max).into_iter().map(Some));
+                    }
                 }
             }
         }

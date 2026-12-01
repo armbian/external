@@ -399,19 +399,24 @@ msgstr "GitHub не видав код (HTTP {})."
 msgid "GitHub did not give the account (HTTP {})."
 msgstr "GitHub не видав обліковий запис (HTTP {})."
 
-#: src/github.rs:216
+#: src/github.rs:229
 msgid "Cannot make an SSH key (ssh-keygen)."
 msgstr "Не вдалося створити SSH-ключ (ssh-keygen)."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/github.rs:226
+#: src/github.rs:239
 msgid "GitHub did not give its SSH host keys (HTTP {})."
 msgstr "GitHub не видав свої SSH-ключі хоста (HTTP {})."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/github.rs:233
+#: src/github.rs:262
 msgid "GitHub did not add the SSH key (HTTP {}): {}"
 msgstr "GitHub не додав SSH-ключ (HTTP {}): {}"
+
+#. Keep the {} and {n} places: the program fills them.
+#: src/github.rs:265
+msgid "GitHub added the key \"{}\" for login, but not for signing (HTTP {}): {}. Remove the key in the GitHub settings."
+msgstr "GitHub додав ключ \"{}\" для входу, але не для підпису (HTTP {}): {}. Видали ключ у налаштуваннях GitHub."
 
 #. Keep the {} and {n} places: the program fills them.
 #: src/main.rs:206
@@ -419,53 +424,53 @@ msgid "Signed in as {}. Commits use {}."
 msgstr "Вхід виконано як {}. Коміти використовують {}."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:241 src/tui.rs:1335
+#: src/main.rs:241 src/tui.rs:1347 src/tui.rs:1479
 msgid "GitHub setup skipped: {}"
 msgstr "Налаштування GitHub пропущено: {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:306
+#: src/main.rs:298
 msgid "Cannot save the answers: {}"
 msgstr "Не вдалося зберегти відповіді: {}"
 
-#: src/main.rs:351 src/tui.rs:775
+#: src/main.rs:343 src/tui.rs:780
 msgid "Searching for networks…"
 msgstr "Пошук мереж…"
 
-#: src/main.rs:378 src/tui.rs:804
+#: src/main.rs:370 src/tui.rs:809
 msgid "No networks found."
 msgstr "Мережі не знайдено."
 
-#: src/main.rs:897 src/tui.rs:1236
+#: src/main.rs:889 src/tui.rs:1248
 msgid "Enter the password of the network."
 msgstr "Введіть пароль мережі."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:902 src/tui.rs:1241 src/tui.rs:1451
+#: src/main.rs:894 src/tui.rs:1253 src/tui.rs:1466
 msgid "Connecting to {}…"
 msgstr "Підключення до {}…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:987 src/tui.rs:1297
+#: src/main.rs:979 src/tui.rs:1309
 msgid "Not done in a dry run: add an SSH key of this device to the GitHub account {}."
 msgstr "Не виконується під час пробного запуску: додавання SSH-ключа цього пристрою до облікового запису GitHub {}."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:990 src/tui.rs:1294
+#: src/main.rs:982 src/tui.rs:1306
 msgid "Dry run. Written to {}:"
 msgstr "Пробний запуск. Записано в {}:"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:991 src/main.rs:995 src/tui.rs:1301 src/tui.rs:1312 src/wifi.rs:320 src/wifi.rs:338
+#: src/main.rs:983 src/main.rs:987 src/tui.rs:1313 src/tui.rs:1324 src/wifi.rs:320 src/wifi.rs:338
 msgid "Cannot write {}: {}"
 msgstr "Не вдалося записати {}: {}"
 
-#: src/main.rs:1085 src/tui.rs:1583
+#: src/main.rs:1077 src/tui.rs:1604
 msgid "Checking the network…"
 msgstr "Перевірка мережі…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1885
+#: src/tui.rs:1914
 msgid "{n} key from {} · user {}"
 msgid_plural "{n} keys from {} · user {}"
 msgstr[0] "{n} ключ з {} · користувач {}"
@@ -473,241 +478,241 @@ msgstr[1] "{n} ключі з {} · користувач {}"
 msgstr[2] "{n} ключів з {} · користувач {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:400
+#: src/tui.rs:405
 msgid "The setup continues on {}."
 msgstr "Налаштування продовжується на {}."
 
-#: src/tui.rs:1040 src/wizard.rs:1019
+#: src/tui.rs:1052 src/wizard.rs:1019
 msgid "Enter a password."
 msgstr "Введіть пароль."
 
-#: src/tui.rs:1063 src/tui.rs:1420
+#: src/tui.rs:1075 src/tui.rs:1435
 msgid "the passwords do not match"
 msgstr "паролі не збігаються"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1267
+#: src/tui.rs:1279
 msgid "Cannot load the keyboard layout {}. The keyboard stays as it is."
 msgstr "Не вдалося завантажити розкладку {}. Розкладка не зміниться."
 
-#: src/tui.rs:1458 src/wizard.rs:469
+#: src/tui.rs:1473 src/wizard.rs:469
 msgid "Setting the language"
 msgstr "Налаштування мови"
 
-#: src/tui.rs:1498 src/tui.rs:1500 src/tui.rs:1511
+#: src/tui.rs:1519 src/tui.rs:1521 src/tui.rs:1532
 msgid "next"
 msgstr "далі"
 
-#: src/tui.rs:1498 src/tui.rs:1509 src/tui.rs:1511 src/tui.rs:1512 src/tui.rs:1513 src/tui.rs:1514 src/tui.rs:1515 src/tui.rs:1523
+#: src/tui.rs:1519 src/tui.rs:1530 src/tui.rs:1532 src/tui.rs:1533 src/tui.rs:1534 src/tui.rs:1535 src/tui.rs:1536 src/tui.rs:1544
 msgid "back"
 msgstr "назад"
 
-#: src/tui.rs:1498
+#: src/tui.rs:1519
 msgid "quit"
 msgstr "вихід"
 
-#: src/tui.rs:1500
+#: src/tui.rs:1521
 msgid "customize"
 msgstr "налаштувати"
 
-#: src/tui.rs:1502
+#: src/tui.rs:1523
 msgid "sign in to GitHub"
 msgstr "увійти в GitHub"
 
-#: src/tui.rs:1509
+#: src/tui.rs:1530
 msgid "try again"
 msgstr "спробувати ще раз"
 
-#: src/tui.rs:1510
+#: src/tui.rs:1531
 msgid "cancel"
 msgstr "скасувати"
 
-#: src/tui.rs:1512 src/tui.rs:1526
+#: src/tui.rs:1533 src/tui.rs:1547
 msgid "finish"
 msgstr "завершити"
 
-#: src/tui.rs:1513 src/tui.rs:1514 src/tui.rs:1517
+#: src/tui.rs:1534 src/tui.rs:1535 src/tui.rs:1538
 msgid "choose"
 msgstr "вибрати"
 
-#: src/tui.rs:1513
+#: src/tui.rs:1534
 msgid "change"
 msgstr "змінити"
 
-#: src/tui.rs:1514
+#: src/tui.rs:1535
 msgid "select"
 msgstr "позначити"
 
-#: src/tui.rs:1515
+#: src/tui.rs:1536
 msgid "save"
 msgstr "зберегти"
 
-#: src/tui.rs:1518 src/tui.rs:1523
+#: src/tui.rs:1539 src/tui.rs:1544
 msgid "connect"
 msgstr "підключити"
 
-#: src/tui.rs:1519
+#: src/tui.rs:1540
 msgid "scan"
 msgstr "пошук"
 
-#: src/tui.rs:1520 src/tui.rs:1671 src/tui.rs:1914
+#: src/tui.rs:1541 src/tui.rs:1692 src/tui.rs:1943
 msgid "keyboard"
 msgstr "клавіатура"
 
-#: src/tui.rs:1521
+#: src/tui.rs:1542
 msgid "skip"
 msgstr "пропустити"
 
-#: src/tui.rs:1524
+#: src/tui.rs:1545
 msgid "text setup"
 msgstr "текстовий режим"
 
-#: src/tui.rs:1525
+#: src/tui.rs:1546
 msgid "login"
 msgstr "вхід"
 
-#: src/tui.rs:1595
+#: src/tui.rs:1616
 msgid "Welcome to Armbian."
 msgstr "Ласкаво просимо до Armbian."
 
-#: src/tui.rs:1599
+#: src/tui.rs:1620
 msgid "@name"
 msgstr "@ім'я"
 
-#: src/tui.rs:1600
+#: src/tui.rs:1621
 msgid "Create a new account – or type @name and I look up your GitHub."
 msgstr "Створи новий обліковий запис – або введи @ім'я, і я знайду твій GitHub."
 
-#: src/tui.rs:1613
+#: src/tui.rs:1634
 msgid "username"
 msgstr "ім'я користувача"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1621 src/tui.rs:1734
+#: src/tui.rs:1642 src/tui.rs:1755
 msgid "password for {}"
 msgstr "пароль для {}"
 
-#: src/tui.rs:1624
+#: src/tui.rs:1645
 msgid "also for root"
 msgstr "також для root"
 
-#: src/tui.rs:1628
+#: src/tui.rs:1649
 msgid "repeat the password"
 msgstr "повтори пароль"
 
-#: src/tui.rs:1660 src/tui.rs:1915
+#: src/tui.rs:1681 src/tui.rs:1944
 msgid "name"
 msgstr "повне ім'я"
 
-#: src/tui.rs:1661 src/tui.rs:1916
+#: src/tui.rs:1682 src/tui.rs:1945
 msgid "local username"
 msgstr "локальне ім'я користувача"
 
-#: src/tui.rs:1671 src/tui.rs:1913
+#: src/tui.rs:1692 src/tui.rs:1942
 msgid "time zone"
 msgstr "часовий пояс"
 
-#: src/tui.rs:1671 src/tui.rs:1912
+#: src/tui.rs:1692 src/tui.rs:1941
 msgid "language"
 msgstr "мова"
 
-#: src/tui.rs:1683
+#: src/tui.rs:1704
 msgid "Nothing found."
 msgstr "Нічого не знайдено."
 
-#: src/tui.rs:1706
+#: src/tui.rs:1727
 msgid "Wi-Fi network"
 msgstr "мережа Wi-Fi"
 
-#: src/tui.rs:1719 src/tui.rs:1720
+#: src/tui.rs:1740 src/tui.rs:1741
 msgid "open"
 msgstr "відкрита"
 
-#: src/tui.rs:1744
+#: src/tui.rs:1765
 msgid "Setup failed"
 msgstr "Помилка налаштування"
 
-#: src/tui.rs:1751
+#: src/tui.rs:1772
 msgid "setting up…"
 msgstr "налаштування…"
 
-#: src/tui.rs:1767
+#: src/tui.rs:1788
 msgid "ready"
 msgstr "готово"
 
-#: src/tui.rs:1780
+#: src/tui.rs:1801
 msgid "Dry run: nothing changed."
 msgstr "Пробний запуск: нічого не змінено."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1791
+#: src/tui.rs:1820
 msgid "sign in to GitHub as {}"
 msgstr "вхід у GitHub як {}"
 
-#: src/tui.rs:1800
+#: src/tui.rs:1829
 msgid "Asking GitHub for a code…"
 msgstr "Запитую код у GitHub…"
 
-#: src/tui.rs:1807
+#: src/tui.rs:1836
 msgid "On a phone or a computer, open"
 msgstr "На телефоні або комп'ютері відкрий"
 
-#: src/tui.rs:1809
+#: src/tui.rs:1838
 msgid "and enter the code"
 msgstr "і введи код"
 
-#: src/tui.rs:1813
+#: src/tui.rs:1842
 msgid "Waiting for GitHub…"
 msgstr "Чекаю на GitHub…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1879
+#: src/tui.rs:1908
 msgid "signed in to GitHub as {} · user {}"
 msgstr "вхід у GitHub як {} · користувач {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1887
+#: src/tui.rs:1916
 msgid "found on {} · user {}"
 msgstr "знайдено на {} · користувач {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1898
+#: src/tui.rs:1927
 msgid "enter looks up the account on {}"
 msgstr "enter шукає обліковий запис на {}"
 
-#: src/tui.rs:1903
+#: src/tui.rs:1932
 msgid "only lowercase letters, digits, - and _"
 msgstr "лише малі літери, цифри, - і _"
 
-#: src/tui.rs:1906
+#: src/tui.rs:1935
 msgid "e.g. linus · @torvalds"
 msgstr "напр. linus · @torvalds"
 
-#: src/tui.rs:1911
+#: src/tui.rs:1940
 msgid "shell"
 msgstr "оболонка"
 
-#: src/tui.rs:1917
+#: src/tui.rs:1946
 msgid "SSH keys"
 msgstr "ключі SSH"
 
-#: src/tui.rs:1918
+#: src/tui.rs:1947
 msgid "dotfiles"
 msgstr "dotfiles"
 
-#: src/tui.rs:1919
+#: src/tui.rs:1948
 msgid "disable root SSH password"
 msgstr "заборонити пароль root через SSH"
 
-#: src/tui.rs:1925
+#: src/tui.rs:1954
 msgid "yes"
 msgstr "так"
 
-#: src/tui.rs:1925
+#: src/tui.rs:1954
 msgid "no"
 msgstr "ні"
 
-#: src/tui.rs:1944
+#: src/tui.rs:1973
 msgid "The terminal is too small: 60x16 or more."
 msgstr "Термінал замалий: потрібно 60x16 або більше."
 
