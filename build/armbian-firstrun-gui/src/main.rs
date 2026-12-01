@@ -572,6 +572,14 @@ fn main() {
     if kms && !has_drm && std::path::Path::new("/dev/fb0").exists() {
         std::env::set_var("SLINT_BACKEND_LINUXFB", "1");
     }
+    // KMS input: libxkbcommon uses "us" without these, not /etc/default/keyboard. The
+    // wizard takes the system layout as the active one: the input must use it too.
+    if kms && std::env::var_os("XKB_DEFAULT_LAYOUT").is_none() {
+        let (_, _, kb) = data::system_defaults();
+        let (layout, variant) = kb.split_once(':').unwrap_or((&kb, ""));
+        std::env::set_var("XKB_DEFAULT_LAYOUT", layout);
+        std::env::set_var("XKB_DEFAULT_VARIANT", variant);
+    }
 
     // Large screens: a mode of 1200 lines or less, else a scale factor. The software
     // renderer draws every pixel: 2880x1800 is slow on small CPUs.
