@@ -1104,8 +1104,19 @@ component GitHubSignIn inherits Rectangle {
     in property <string> uri;
     in property <image> qr;
     in property <string> message;
-    // The account filled the fields: Sign in gets the focus.
-    in property <bool> want-focus;
+    // The account filled the fields: Sign in gets the focus. -1: no request.
+    in property <int> focus-token: -1;
+    property <int> focused-token: -1;
+    // A change moves the focus to Sign in. Not in init: the layout is not ready then.
+    property <int> focus-tick;
+    Timer {
+        interval: 50ms;
+        running: root.focus-token >= 0 && root.focus-token != root.focused-token && root.state == 0;
+        triggered => {
+            root.focused-token = root.focus-token;
+            root.focus-tick += 1;
+        }
+    }
     in property <length> px: 1px;
     border-radius: 10 * root.px;
     background: Theme.surface;
@@ -1201,17 +1212,9 @@ component GitHubSignIn inherits Rectangle {
             alignment: center;
             horizontal-stretch: 0;
             if root.state == 0 || root.state == 4: PillButton {
-                // The card can show before or after the request: both cases take the focus.
-                property <bool> want: root.want-focus && root.state == 0;
-                init => {
-                    if self.want {
-                        self.grab();
-                    }
-                }
-                changed want => {
-                    if self.want {
-                        self.grab();
-                    }
+                property <int> tick: root.focus-tick;
+                changed tick => {
+                    self.grab();
                 }
                 px: root.px;
                 small: true;
@@ -1907,7 +1910,7 @@ export component AppWindow inherits Window {
                         uri: root.gh-uri;
                         qr: root.gh-qr;
                         message: root.gh-message;
-                        want-focus: parent.signin-focus == root.git-filled;
+                        focus-token: parent.signin-focus;
                         reveal(y, h) => {
                             root.reveal(y, h);
                         }
