@@ -61,261 +61,266 @@ msgctxt "GitCard"
 msgid "Code:"
 msgstr "코드:"
 
-#: ui/app.slint:1243
+#: ui/app.slint:1246
 msgctxt "AppWindow"
 msgid "Armbian setup"
 msgstr "Armbian 설정"
 
-#: ui/app.slint:1394
+#: ui/app.slint:1397
 msgctxt "AppWindow"
 msgid "Setup failed"
 msgstr "설정 실패"
 
-#: ui/app.slint:1394
+#: ui/app.slint:1397
 msgctxt "AppWindow"
 msgid "Setup complete"
 msgstr "설정 완료"
 
-#: ui/app.slint:1394
+#: ui/app.slint:1397
 msgctxt "AppWindow"
 msgid "Dry run complete"
 msgstr "시험 실행 완료"
 
-#: ui/app.slint:1394
+#: ui/app.slint:1397
 msgctxt "AppWindow"
 msgid "Applying settings…"
 msgstr "설정 적용 중…"
 
-#: ui/app.slint:1395
+#: ui/app.slint:1398
 msgctxt "AppWindow"
 msgid "The text setup asks the same questions on this screen."
 msgstr "텍스트 설정이 이 화면에서 같은 질문을 합니다."
 
-#: ui/app.slint:1395
+#: ui/app.slint:1398
 msgctxt "AppWindow"
 msgid "The GitHub setup was skipped. Press Enter to close."
 msgstr "GitHub 설정을 건너뛰었습니다. 닫으려면 Enter를 누르세요."
 
-#: ui/app.slint:1395
+#: ui/app.slint:1398
 msgctxt "AppWindow"
 msgid "Press Enter to close."
 msgstr "닫으려면 Enter를 누르세요."
 
-#: ui/app.slint:1587
+#: ui/app.slint:1590
 msgctxt "AppWindow"
 msgid "Connect to Wi-Fi"
 msgstr "Wi-Fi 연결"
 
-#: ui/app.slint:1588
+#: ui/app.slint:1591
 msgctxt "AppWindow"
 msgid "Choose a network and enter the password."
 msgstr "네트워크를 선택하고 비밀번호를 입력하세요."
 
-#: ui/app.slint:1597 ui/app.slint:2080 ui/app.slint:2277
+#: ui/app.slint:1600 ui/app.slint:2083 ui/app.slint:2282
 msgctxt "AppWindow"
 msgid "Keyboard"
 msgstr "키보드"
 
-#: ui/app.slint:1618
+#: ui/app.slint:1621
 msgctxt "AppWindow"
 msgid "Change"
 msgstr "변경"
 
-#: ui/app.slint:1631
+#: ui/app.slint:1634
 msgctxt "AppWindow"
 msgid "Scan"
 msgstr "스캔"
 
-#: ui/app.slint:1689
+#: ui/app.slint:1692
 msgctxt "AppWindow"
 msgid "Open"
 msgstr "개방"
 
-#: ui/app.slint:1750 ui/app.slint:1934
+#: ui/app.slint:1753 ui/app.slint:1937
 msgctxt "AppWindow"
 msgid "Password"
 msgstr "비밀번호"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:1754
+#: ui/app.slint:1757
 msgctxt "AppWindow"
 msgid "Password for {}"
 msgstr "{}의 비밀번호"
 
-#: ui/app.slint:1788
+#: ui/app.slint:1791
 msgctxt "AppWindow"
 msgid "Connect  →"
 msgstr "연결  →"
 
-#: ui/app.slint:1802
+#: ui/app.slint:1805
 msgctxt "AppWindow"
 msgid "Skip for now"
 msgstr "지금은 건너뛰기"
 
-#: ui/app.slint:1862
+#: ui/app.slint:1865
 msgctxt "AppWindow"
 msgid "Quick setup"
 msgstr "빠른 설정"
 
-#: ui/app.slint:1864
+#: ui/app.slint:1867
 msgctxt "AppWindow"
 msgid "Create your account and finish the setup."
 msgstr "계정을 만들고 설정을 완료하세요."
 
-#: ui/app.slint:1879
+#: ui/app.slint:1882
 msgctxt "AppWindow"
 msgid "Username"
 msgstr "사용자 이름"
 
-#: ui/app.slint:1880
+#: ui/app.slint:1883
 msgctxt "AppWindow"
 msgid "username or @github-user"
 msgstr "사용자 이름 또는 @github-user"
 
-#: ui/app.slint:1880
+#: ui/app.slint:1883
 msgctxt "AppWindow"
 msgid "username"
 msgstr "사용자 이름"
 
-#: ui/app.slint:1937
+#: ui/app.slint:1884
+msgctxt "AppWindow"
+msgid "Use username for a local account or @username to import your GitHub profile."
+msgstr "로컬 계정은 사용자 이름을, GitHub 프로필을 가져오려면 @사용자이름을 입력하세요."
+
+#: ui/app.slint:1940
 msgctxt "AppWindow"
 msgid "This password is also the root password."
 msgstr "이 비밀번호는 root 비밀번호로도 사용됩니다."
 
-#: ui/app.slint:1954
+#: ui/app.slint:1957
 msgctxt "AppWindow"
 msgid "Confirm password"
 msgstr "비밀번호 확인"
 
-#: ui/app.slint:1959
+#: ui/app.slint:1962
 msgctxt "AppWindow"
 msgid "The passwords are not the same."
 msgstr "비밀번호가 일치하지 않습니다."
 
-#: ui/app.slint:1977
+#: ui/app.slint:1980
 msgctxt "AppWindow"
 msgid "Customize"
 msgstr "사용자 지정"
 
-#: ui/app.slint:1989
+#: ui/app.slint:1992
 msgctxt "AppWindow"
 msgid "Full name"
 msgstr "전체 이름"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:1990 ui/app.slint:2008
+#: ui/app.slint:1993 ui/app.slint:2011
 msgctxt "AppWindow"
 msgid "from {}"
 msgstr "{}에서"
 
-#: ui/app.slint:2007
+#: ui/app.slint:2010
 msgctxt "AppWindow"
 msgid "Local username"
 msgstr "로컬 사용자 이름"
 
-#: ui/app.slint:2030 ui/app.slint:2243
+#: ui/app.slint:2033 ui/app.slint:2248
 msgctxt "AppWindow"
 msgid "Time zone"
 msgstr "시간대"
 
-#: ui/app.slint:2043 ui/app.slint:2260
+#: ui/app.slint:2046 ui/app.slint:2265
 msgctxt "AppWindow"
 msgid "Language"
 msgstr "언어"
 
-#: ui/app.slint:2060
+#: ui/app.slint:2063
 msgctxt "AppWindow"
 msgid "Shell"
 msgstr "셸"
 
-#: ui/app.slint:2094
+#: ui/app.slint:2097
 msgctxt "AppWindow"
 msgid "Disable root password login over SSH"
 msgstr "SSH를 통한 root 암호 로그인 비활성화"
 
-#: ui/app.slint:2095
+#: ui/app.slint:2099
 msgctxt "AppWindow"
 msgid "Root logs in over SSH with a key only: the imported SSH keys work for root too."
 msgstr "root는 SSH에서 키로만 로그인합니다: 가져온 SSH 키는 root에도 사용됩니다."
 
-#: ui/app.slint:2105
+#: ui/app.slint:2109
 msgctxt "AppWindow"
 msgid "Push from this device"
 msgstr "이 기기에서 push"
 
-#: ui/app.slint:2106
+#: ui/app.slint:2111
 msgctxt "AppWindow"
 msgid "Adds the key of this device to the GitHub account for login: it can push to all your repositories. Off: the device only signs commits."
 msgstr "이 기기의 키를 로그인용으로 GitHub 계정에 추가합니다: 모든 저장소에 push할 수 있습니다. 끄면: 기기는 커밋에 서명만 합니다."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2117
+#: ui/app.slint:2122
 msgctxt "AppWindow"
 msgid "Import {n} SSH key"
 msgid_plural "Import {n} SSH keys"
 msgstr[0] "SSH 키 {n}개 가져오기"
 
-#: ui/app.slint:2126
+#: ui/app.slint:2131
 msgctxt "AppWindow"
 msgid "Apply armbian-dotfiles"
 msgstr "armbian-dotfiles 적용"
 
-#: ui/app.slint:2137
+#: ui/app.slint:2142
 msgctxt "AppWindow"
 msgid "Dry run: the settings go to a file only."
 msgstr "시험 실행: 설정은 파일에만 기록됩니다."
 
-#: ui/app.slint:2147
+#: ui/app.slint:2152
 msgctxt "AppWindow"
 msgid "Set up  →"
 msgstr "설정 시작  →"
 
-#: ui/app.slint:2162
+#: ui/app.slint:2167
 msgctxt "AppWindow"
 msgid "Choose your keyboard"
 msgstr "키보드 선택"
 
-#: ui/app.slint:2162
+#: ui/app.slint:2167
 msgctxt "AppWindow"
 msgid "Region and keyboard"
 msgstr "지역 및 키보드"
 
-#: ui/app.slint:2163
+#: ui/app.slint:2168
 msgctxt "AppWindow"
 msgid "You type the Wi-Fi password with this keyboard."
 msgstr "이 키보드로 Wi-Fi 비밀번호를 입력합니다."
 
-#: ui/app.slint:2295
+#: ui/app.slint:2300
 msgctxt "AppWindow"
 msgid "Search a time zone"
 msgstr "시간대 검색"
 
-#: ui/app.slint:2312
+#: ui/app.slint:2317
 msgctxt "AppWindow"
 msgid "Search a language"
 msgstr "언어 검색"
 
-#: ui/app.slint:2329
+#: ui/app.slint:2334
 msgctxt "AppWindow"
 msgid "Search a keyboard"
 msgstr "키보드 검색"
 
-#: ui/app.slint:2358
+#: ui/app.slint:2363
 msgctxt "AppWindow"
 msgid "Cancel"
 msgstr "취소"
 
-#: ui/app.slint:2370
+#: ui/app.slint:2375
 msgctxt "AppWindow"
 msgid "Done"
 msgstr "완료"
 
-#: ui/app.slint:2441
+#: ui/app.slint:2446
 msgctxt "AppWindow"
 msgid "Close"
 msgstr "닫기"
 
-#: ui/app.slint:2454
+#: ui/app.slint:2459
 msgctxt "AppWindow"
 msgid "Continue in text mode"
 msgstr "텍스트 모드로 계속"
@@ -351,48 +356,48 @@ msgid "Hide"
 msgstr "숨기기"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/git.rs:326
+#: src/git.rs:347
 msgid "{n} SSH key"
 msgid_plural "{n} SSH keys"
 msgstr[0] "SSH 키 {n}개"
 
-#: src/git.rs:115
+#: src/git.rs:120
 msgid "Not a valid username"
 msgstr "올바른 사용자 이름이 아닙니다"
 
-#: src/git.rs:121
+#: src/git.rs:126
 msgid "Not a valid server"
 msgstr "올바른 서버가 아닙니다"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/git.rs:315
+#: src/git.rs:336
 msgid "{} profile found"
 msgstr "{} 프로필을 찾았습니다"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/git.rs:316
+#: src/git.rs:337
 msgid "No account {} on {}"
 msgstr "{} 계정이 {}에 없습니다"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/git.rs:317
+#: src/git.rs:338
 msgid "Could not reach {}"
 msgstr "{}에 연결할 수 없습니다"
 
-#: src/git.rs:326
+#: src/git.rs:347
 msgid "no SSH keys"
 msgstr "SSH 키 없음"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/git.rs:327
+#: src/git.rs:348
 msgid "no {}"
 msgstr "{} 없음"
 
-#: src/git.rs:330
+#: src/git.rs:351
 msgid "Check the username, or remove the @ for a local account."
 msgstr "사용자 이름을 확인하거나, 로컬 계정을 만들려면 @를 삭제하세요."
 
-#: src/git.rs:331
+#: src/git.rs:352
 msgid "Check the network, or remove the @ for a local account."
 msgstr "네트워크를 확인하거나, 로컬 계정을 만들려면 @를 삭제하세요."
 
@@ -435,7 +440,7 @@ msgid "Signed in as {}. Commits use {}."
 msgstr "{}(으)로 로그인했습니다. 커밋에는 {}을(를) 사용합니다."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:244 src/tui.rs:1353 src/tui.rs:1485
+#: src/main.rs:244 src/tui.rs:1356 src/tui.rs:1488
 msgid "GitHub setup skipped: {}"
 msgstr "GitHub 설정 건너뜀: {}"
 
@@ -457,31 +462,31 @@ msgid "Enter the password of the network."
 msgstr "네트워크 비밀번호를 입력하세요."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:905 src/tui.rs:1259 src/tui.rs:1472
+#: src/main.rs:905 src/tui.rs:1259 src/tui.rs:1475
 msgid "Connecting to {}…"
 msgstr "{}에 연결 중…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:990 src/tui.rs:1315
+#: src/main.rs:993 src/tui.rs:1318
 msgid "Not done in a dry run: add an SSH key of this device to the GitHub account {}."
 msgstr "시험 실행에서는 하지 않음: 이 기기의 SSH 키를 GitHub 계정 {}에 추가."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:993 src/tui.rs:1312
+#: src/main.rs:996 src/tui.rs:1315
 msgid "Dry run. Written to {}:"
 msgstr "시험 실행. {}에 기록됨:"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:994 src/main.rs:998 src/tui.rs:1319 src/tui.rs:1330 src/wifi.rs:320 src/wifi.rs:338
+#: src/main.rs:997 src/main.rs:1001 src/tui.rs:1322 src/tui.rs:1333 src/wifi.rs:320 src/wifi.rs:338
 msgid "Cannot write {}: {}"
 msgstr "{}에 쓸 수 없습니다: {}"
 
-#: src/main.rs:1088 src/tui.rs:1610
+#: src/main.rs:1091 src/tui.rs:1613
 msgid "Checking the network…"
 msgstr "네트워크 확인 중…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1920
+#: src/tui.rs:1923
 msgid "{n} key from {} · user {}"
 msgid_plural "{n} keys from {} · user {}"
 msgstr[0] "{}의 키 {n}개 · 사용자 {}"
@@ -491,11 +496,11 @@ msgstr[0] "{}의 키 {n}개 · 사용자 {}"
 msgid "The setup continues on {}."
 msgstr "설정은 {}에서 계속됩니다."
 
-#: src/tui.rs:1057 src/wizard.rs:1032
+#: src/tui.rs:1057 src/wizard.rs:1042
 msgid "Enter a password."
 msgstr "비밀번호를 입력하세요."
 
-#: src/tui.rs:1080 src/tui.rs:1441
+#: src/tui.rs:1080 src/tui.rs:1444
 msgid "the passwords do not match"
 msgstr "비밀번호가 일치하지 않습니다"
 
@@ -504,228 +509,228 @@ msgstr "비밀번호가 일치하지 않습니다"
 msgid "Cannot load the keyboard layout {}. The keyboard stays as it is."
 msgstr "키보드 레이아웃 {}을(를) 불러올 수 없습니다. 키보드는 그대로 유지됩니다."
 
-#: src/tui.rs:1479 src/wizard.rs:472
+#: src/tui.rs:1482 src/wizard.rs:478
 msgid "Setting the language"
 msgstr "언어 설정 중"
 
-#: src/tui.rs:1525 src/tui.rs:1527 src/tui.rs:1538
+#: src/tui.rs:1528 src/tui.rs:1530 src/tui.rs:1541
 msgid "next"
 msgstr "다음"
 
-#: src/tui.rs:1525 src/tui.rs:1536 src/tui.rs:1538 src/tui.rs:1539 src/tui.rs:1540 src/tui.rs:1541 src/tui.rs:1542 src/tui.rs:1550
+#: src/tui.rs:1528 src/tui.rs:1539 src/tui.rs:1541 src/tui.rs:1542 src/tui.rs:1543 src/tui.rs:1544 src/tui.rs:1545 src/tui.rs:1553
 msgid "back"
 msgstr "뒤로"
 
-#: src/tui.rs:1525
+#: src/tui.rs:1528
 msgid "quit"
 msgstr "종료"
 
-#: src/tui.rs:1527
+#: src/tui.rs:1530
 msgid "customize"
 msgstr "사용자 지정"
 
-#: src/tui.rs:1529
+#: src/tui.rs:1532
 msgid "sign in to GitHub"
 msgstr "GitHub에 로그인"
 
-#: src/tui.rs:1536
+#: src/tui.rs:1539
 msgid "try again"
 msgstr "다시 시도"
 
-#: src/tui.rs:1537
+#: src/tui.rs:1540
 msgid "cancel"
 msgstr "취소"
 
-#: src/tui.rs:1539 src/tui.rs:1553
+#: src/tui.rs:1542 src/tui.rs:1556
 msgid "finish"
 msgstr "완료"
 
-#: src/tui.rs:1540 src/tui.rs:1541 src/tui.rs:1544
+#: src/tui.rs:1543 src/tui.rs:1544 src/tui.rs:1547
 msgid "choose"
 msgstr "고르기"
 
-#: src/tui.rs:1540
+#: src/tui.rs:1543
 msgid "change"
 msgstr "변경"
 
-#: src/tui.rs:1541
+#: src/tui.rs:1544
 msgid "select"
 msgstr "선택"
 
-#: src/tui.rs:1542
+#: src/tui.rs:1545
 msgid "save"
 msgstr "저장"
 
-#: src/tui.rs:1545 src/tui.rs:1550
+#: src/tui.rs:1548 src/tui.rs:1553
 msgid "connect"
 msgstr "연결"
 
-#: src/tui.rs:1546
+#: src/tui.rs:1549
 msgid "scan"
 msgstr "검색"
 
-#: src/tui.rs:1547 src/tui.rs:1698 src/tui.rs:1949
+#: src/tui.rs:1550 src/tui.rs:1701 src/tui.rs:1952
 msgid "keyboard"
 msgstr "키보드"
 
-#: src/tui.rs:1548
+#: src/tui.rs:1551
 msgid "skip"
 msgstr "건너뛰기"
 
-#: src/tui.rs:1551
+#: src/tui.rs:1554
 msgid "text setup"
 msgstr "텍스트 설정"
 
-#: src/tui.rs:1552
+#: src/tui.rs:1555
 msgid "login"
 msgstr "로그인"
 
-#: src/tui.rs:1622
+#: src/tui.rs:1625
 msgid "Welcome to Armbian."
 msgstr "Armbian에 오신 것을 환영합니다."
 
-#: src/tui.rs:1626
+#: src/tui.rs:1629
 msgid "@name"
 msgstr "@이름"
 
-#: src/tui.rs:1627
+#: src/tui.rs:1630
 msgid "Create a new account – or type @name and I look up your GitHub."
 msgstr "새 계정을 만들거나 – @이름을 입력하면 GitHub를 찾아 드립니다."
 
-#: src/tui.rs:1640
+#: src/tui.rs:1643
 msgid "username"
 msgstr "사용자 이름"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1648 src/tui.rs:1761
+#: src/tui.rs:1651 src/tui.rs:1764
 msgid "password for {}"
 msgstr "{}의 비밀번호"
 
-#: src/tui.rs:1651
+#: src/tui.rs:1654
 msgid "also for root"
 msgstr "root에도 적용"
 
-#: src/tui.rs:1655
+#: src/tui.rs:1658
 msgid "repeat the password"
 msgstr "비밀번호 다시 입력"
 
-#: src/tui.rs:1687 src/tui.rs:1950
+#: src/tui.rs:1690 src/tui.rs:1953
 msgid "name"
 msgstr "전체 이름"
 
-#: src/tui.rs:1688 src/tui.rs:1951
+#: src/tui.rs:1691 src/tui.rs:1954
 msgid "local username"
 msgstr "로컬 사용자 이름"
 
-#: src/tui.rs:1698 src/tui.rs:1948
+#: src/tui.rs:1701 src/tui.rs:1951
 msgid "time zone"
 msgstr "시간대"
 
-#: src/tui.rs:1698 src/tui.rs:1947
+#: src/tui.rs:1701 src/tui.rs:1950
 msgid "language"
 msgstr "언어"
 
-#: src/tui.rs:1710
+#: src/tui.rs:1713
 msgid "Nothing found."
 msgstr "결과가 없습니다."
 
-#: src/tui.rs:1733
+#: src/tui.rs:1736
 msgid "Wi-Fi network"
 msgstr "Wi-Fi 네트워크"
 
-#: src/tui.rs:1746 src/tui.rs:1747
+#: src/tui.rs:1749 src/tui.rs:1750
 msgid "open"
 msgstr "개방"
 
-#: src/tui.rs:1771
+#: src/tui.rs:1774
 msgid "Setup failed"
 msgstr "설정 실패"
 
-#: src/tui.rs:1778
+#: src/tui.rs:1781
 msgid "setting up…"
 msgstr "설정 중…"
 
-#: src/tui.rs:1794
+#: src/tui.rs:1797
 msgid "ready"
 msgstr "준비 완료"
 
-#: src/tui.rs:1807
+#: src/tui.rs:1810
 msgid "Dry run: nothing changed."
 msgstr "시험 실행: 변경된 내용이 없습니다."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1826
+#: src/tui.rs:1829
 msgid "sign in to GitHub as {}"
 msgstr "{}(으)로 GitHub에 로그인"
 
-#: src/tui.rs:1835
+#: src/tui.rs:1838
 msgid "Asking GitHub for a code…"
 msgstr "GitHub에 코드를 요청하는 중…"
 
-#: src/tui.rs:1842
+#: src/tui.rs:1845
 msgid "On a phone or a computer, open"
 msgstr "휴대폰이나 컴퓨터에서"
 
-#: src/tui.rs:1844
+#: src/tui.rs:1847
 msgid "and enter the code"
 msgstr "을(를) 열고 코드를 입력하세요"
 
-#: src/tui.rs:1848
+#: src/tui.rs:1851
 msgid "Waiting for GitHub…"
 msgstr "GitHub을 기다리는 중…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1914
+#: src/tui.rs:1917
 msgid "signed in to GitHub as {} · user {}"
 msgstr "{}(으)로 GitHub에 로그인됨 · 사용자 {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1922
+#: src/tui.rs:1925
 msgid "found on {} · user {}"
 msgstr "{}에서 찾음 · 사용자 {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1933
+#: src/tui.rs:1936
 msgid "enter looks up the account on {}"
 msgstr "enter를 누르면 {}에서 계정을 찾습니다"
 
-#: src/tui.rs:1938
+#: src/tui.rs:1941
 msgid "only lowercase letters, digits, - and _"
 msgstr "영문 소문자, 숫자, -, _만 사용"
 
-#: src/tui.rs:1941
+#: src/tui.rs:1944
 msgid "e.g. linus · @torvalds"
 msgstr "예: linus · @torvalds"
 
-#: src/tui.rs:1946
+#: src/tui.rs:1949
 msgid "shell"
 msgstr "셸"
 
-#: src/tui.rs:1952
+#: src/tui.rs:1955
 msgid "SSH keys"
 msgstr "SSH 키"
 
-#: src/tui.rs:1953
+#: src/tui.rs:1956
 msgid "dotfiles"
 msgstr "dotfiles"
 
-#: src/tui.rs:1954
+#: src/tui.rs:1957
 msgid "disable root SSH password"
 msgstr "root SSH 암호 비활성화"
 
-#: src/tui.rs:1955
+#: src/tui.rs:1958
 msgid "push from this device"
 msgstr "이 기기에서 push"
 
-#: src/tui.rs:1961
+#: src/tui.rs:1964
 msgid "yes"
 msgstr "예"
 
-#: src/tui.rs:1961
+#: src/tui.rs:1964
 msgid "no"
 msgstr "아니요"
 
-#: src/tui.rs:1981
+#: src/tui.rs:1984
 msgid "The terminal is too small: 60x16 or more."
 msgstr "터미널이 너무 작습니다: 60x16 이상이 필요합니다."
 
@@ -737,94 +742,94 @@ msgstr "무선이 꺼져 있습니다: 장치의 스위치나 키로 켜세요."
 msgid "Cannot connect: wrong password, or the network is out of range."
 msgstr "연결할 수 없습니다: 비밀번호가 틀렸거나 네트워크가 범위를 벗어났습니다."
 
-#: src/wizard.rs:177 src/wizard.rs:184
+#: src/wizard.rs:181 src/wizard.rs:188
 msgid "The code expired. Sign in again."
 msgstr "코드가 만료되었습니다. 다시 로그인하세요."
 
-#: src/wizard.rs:183
+#: src/wizard.rs:187
 msgid "The sign-in was cancelled on GitHub."
 msgstr "GitHub에서 로그인이 취소되었습니다."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/wizard.rs:185
+#: src/wizard.rs:189
 msgid "GitHub sign-in failed: {}"
 msgstr "GitHub 로그인 실패: {}"
 
-#: src/wizard.rs:204
+#: src/wizard.rs:208
 msgid "Username: start with a lower case letter. Use only a-z, 0-9, - and _."
 msgstr "사용자 이름: 소문자로 시작하세요. a-z, 0-9, - 및 _만 사용할 수 있습니다."
 
-#: src/wizard.rs:207
+#: src/wizard.rs:211
 msgid "This username exists already."
 msgstr "이 사용자 이름은 이미 있습니다."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/wizard.rs:336
+#: src/wizard.rs:340
 msgid "Cannot start {}: {}"
 msgstr "{}을(를) 시작할 수 없습니다: {}"
 
-#: src/wizard.rs:467
+#: src/wizard.rs:473
 msgid "Waiting for the system to start"
 msgstr "시스템 시작 대기 중"
 
-#: src/wizard.rs:468
+#: src/wizard.rs:474
 msgid "Waiting for the network"
 msgstr "네트워크 대기 중"
 
-#: src/wizard.rs:469
+#: src/wizard.rs:475
 msgid "Setting the shell"
 msgstr "셸 설정 중"
 
-#: src/wizard.rs:470
+#: src/wizard.rs:476
 msgid "Account created"
 msgstr "계정 생성됨"
 
-#: src/wizard.rs:471
+#: src/wizard.rs:477
 msgid "Setting the time zone"
 msgstr "시간대 설정 중"
 
-#: src/wizard.rs:473
+#: src/wizard.rs:479
 msgid "Setting the keyboard"
 msgstr "키보드 설정 중"
 
-#: src/wizard.rs:474
+#: src/wizard.rs:480
 msgid "Applying dotfiles"
 msgstr "dotfiles 적용 중"
 
-#: src/wizard.rs:475
+#: src/wizard.rs:481
 msgid "Starting the desktop"
 msgstr "데스크톱 시작 중"
 
-#: src/wizard.rs:804
+#: src/wizard.rs:814
 msgid "A git account needs a network connection"
 msgstr "git 계정에는 네트워크 연결이 필요합니다"
 
-#: src/wizard.rs:804
+#: src/wizard.rs:814
 msgid "Remove the @ to create a local account."
 msgstr "로컬 계정을 만들려면 @를 삭제하세요."
 
-#: src/wizard.rs:809
+#: src/wizard.rs:819
 msgid "Type your GitHub username"
 msgstr "GitHub 사용자 이름을 입력하세요"
 
-#: src/wizard.rs:809
+#: src/wizard.rs:819
 msgid "For another server: @user@server"
 msgstr "다른 서버: @user@server"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/wizard.rs:827
+#: src/wizard.rs:837
 msgid "Looking up {} on {}…"
 msgstr "{}을(를) {}에서 찾는 중…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/wizard.rs:990
+#: src/wizard.rs:1000
 msgid "You signed in as {}, not as {}. Sign in again."
 msgstr "{}(으)로 로그인했습니다. {}이(가) 아닙니다. 다시 로그인하세요."
 
-#: src/wizard.rs:1020
+#: src/wizard.rs:1030
 msgid "Wait for the git account, or remove the @ for a local account."
 msgstr "git 계정을 기다리거나, 로컬 계정을 만들려면 @를 삭제하세요."
 
-#: src/wizard.rs:1035
+#: src/wizard.rs:1045
 msgid "The passwords are not the same."
 msgstr "비밀번호가 일치하지 않습니다."

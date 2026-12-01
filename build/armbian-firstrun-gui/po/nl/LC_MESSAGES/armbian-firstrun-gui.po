@@ -61,262 +61,267 @@ msgctxt "GitCard"
 msgid "Code:"
 msgstr "Code:"
 
-#: ui/app.slint:1243
+#: ui/app.slint:1246
 msgctxt "AppWindow"
 msgid "Armbian setup"
 msgstr "Armbian instellen"
 
-#: ui/app.slint:1394
+#: ui/app.slint:1397
 msgctxt "AppWindow"
 msgid "Setup failed"
 msgstr "Instellen mislukt"
 
-#: ui/app.slint:1394
+#: ui/app.slint:1397
 msgctxt "AppWindow"
 msgid "Setup complete"
 msgstr "Installatie voltooid"
 
-#: ui/app.slint:1394
+#: ui/app.slint:1397
 msgctxt "AppWindow"
 msgid "Dry run complete"
 msgstr "Proefrun voltooid"
 
-#: ui/app.slint:1394
+#: ui/app.slint:1397
 msgctxt "AppWindow"
 msgid "Applying settings…"
 msgstr "Instellingen toepassen…"
 
-#: ui/app.slint:1395
+#: ui/app.slint:1398
 msgctxt "AppWindow"
 msgid "The text setup asks the same questions on this screen."
 msgstr "De tekstmodus stelt dezelfde vragen op dit scherm."
 
-#: ui/app.slint:1395
+#: ui/app.slint:1398
 msgctxt "AppWindow"
 msgid "The GitHub setup was skipped. Press Enter to close."
 msgstr "De GitHub-installatie is overgeslagen. Druk op Enter om te sluiten."
 
-#: ui/app.slint:1395
+#: ui/app.slint:1398
 msgctxt "AppWindow"
 msgid "Press Enter to close."
 msgstr "Druk op Enter om te sluiten."
 
-#: ui/app.slint:1587
+#: ui/app.slint:1590
 msgctxt "AppWindow"
 msgid "Connect to Wi-Fi"
 msgstr "Verbinden met Wi-Fi"
 
-#: ui/app.slint:1588
+#: ui/app.slint:1591
 msgctxt "AppWindow"
 msgid "Choose a network and enter the password."
 msgstr "Kies een netwerk en voer het wachtwoord in."
 
-#: ui/app.slint:1597 ui/app.slint:2080 ui/app.slint:2277
+#: ui/app.slint:1600 ui/app.slint:2083 ui/app.slint:2282
 msgctxt "AppWindow"
 msgid "Keyboard"
 msgstr "Toetsenbord"
 
-#: ui/app.slint:1618
+#: ui/app.slint:1621
 msgctxt "AppWindow"
 msgid "Change"
 msgstr "Wijzigen"
 
-#: ui/app.slint:1631
+#: ui/app.slint:1634
 msgctxt "AppWindow"
 msgid "Scan"
 msgstr "Scannen"
 
-#: ui/app.slint:1689
+#: ui/app.slint:1692
 msgctxt "AppWindow"
 msgid "Open"
 msgstr "Open"
 
-#: ui/app.slint:1750 ui/app.slint:1934
+#: ui/app.slint:1753 ui/app.slint:1937
 msgctxt "AppWindow"
 msgid "Password"
 msgstr "Wachtwoord"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:1754
+#: ui/app.slint:1757
 msgctxt "AppWindow"
 msgid "Password for {}"
 msgstr "Wachtwoord voor {}"
 
-#: ui/app.slint:1788
+#: ui/app.slint:1791
 msgctxt "AppWindow"
 msgid "Connect  →"
 msgstr "Verbinden  →"
 
-#: ui/app.slint:1802
+#: ui/app.slint:1805
 msgctxt "AppWindow"
 msgid "Skip for now"
 msgstr "Nu overslaan"
 
-#: ui/app.slint:1862
+#: ui/app.slint:1865
 msgctxt "AppWindow"
 msgid "Quick setup"
 msgstr "Snel instellen"
 
-#: ui/app.slint:1864
+#: ui/app.slint:1867
 msgctxt "AppWindow"
 msgid "Create your account and finish the setup."
 msgstr "Maak je account aan en rond het instellen af."
 
-#: ui/app.slint:1879
+#: ui/app.slint:1882
 msgctxt "AppWindow"
 msgid "Username"
 msgstr "Gebruikersnaam"
 
-#: ui/app.slint:1880
+#: ui/app.slint:1883
 msgctxt "AppWindow"
 msgid "username or @github-user"
 msgstr "gebruikersnaam of @github-user"
 
-#: ui/app.slint:1880
+#: ui/app.slint:1883
 msgctxt "AppWindow"
 msgid "username"
 msgstr "gebruikersnaam"
 
-#: ui/app.slint:1937
+#: ui/app.slint:1884
+msgctxt "AppWindow"
+msgid "Use username for a local account or @username to import your GitHub profile."
+msgstr "Typ een gebruikersnaam voor een lokaal account of @gebruikersnaam om je GitHub-profiel te importeren."
+
+#: ui/app.slint:1940
 msgctxt "AppWindow"
 msgid "This password is also the root password."
 msgstr "Dit wachtwoord is ook het root-wachtwoord."
 
-#: ui/app.slint:1954
+#: ui/app.slint:1957
 msgctxt "AppWindow"
 msgid "Confirm password"
 msgstr "Herhaal wachtwoord"
 
-#: ui/app.slint:1959
+#: ui/app.slint:1962
 msgctxt "AppWindow"
 msgid "The passwords are not the same."
 msgstr "De wachtwoorden komen niet overeen."
 
-#: ui/app.slint:1977
+#: ui/app.slint:1980
 msgctxt "AppWindow"
 msgid "Customize"
 msgstr "Aanpassen"
 
-#: ui/app.slint:1989
+#: ui/app.slint:1992
 msgctxt "AppWindow"
 msgid "Full name"
 msgstr "Volledige naam"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:1990 ui/app.slint:2008
+#: ui/app.slint:1993 ui/app.slint:2011
 msgctxt "AppWindow"
 msgid "from {}"
 msgstr "van {}"
 
-#: ui/app.slint:2007
+#: ui/app.slint:2010
 msgctxt "AppWindow"
 msgid "Local username"
 msgstr "Lokale gebruiker"
 
-#: ui/app.slint:2030 ui/app.slint:2243
+#: ui/app.slint:2033 ui/app.slint:2248
 msgctxt "AppWindow"
 msgid "Time zone"
 msgstr "Tijdzone"
 
-#: ui/app.slint:2043 ui/app.slint:2260
+#: ui/app.slint:2046 ui/app.slint:2265
 msgctxt "AppWindow"
 msgid "Language"
 msgstr "Taal"
 
-#: ui/app.slint:2060
+#: ui/app.slint:2063
 msgctxt "AppWindow"
 msgid "Shell"
 msgstr "Shell"
 
-#: ui/app.slint:2094
+#: ui/app.slint:2097
 msgctxt "AppWindow"
 msgid "Disable root password login over SSH"
 msgstr "Root-aanmelding met wachtwoord via SSH uitschakelen"
 
-#: ui/app.slint:2095
+#: ui/app.slint:2099
 msgctxt "AppWindow"
 msgid "Root logs in over SSH with a key only: the imported SSH keys work for root too."
 msgstr "Root meldt zich via SSH alleen met een sleutel aan: de geïmporteerde SSH-sleutels werken ook voor root."
 
-#: ui/app.slint:2105
+#: ui/app.slint:2109
 msgctxt "AppWindow"
 msgid "Push from this device"
 msgstr "Pushen vanaf dit apparaat"
 
-#: ui/app.slint:2106
+#: ui/app.slint:2111
 msgctxt "AppWindow"
 msgid "Adds the key of this device to the GitHub account for login: it can push to all your repositories. Off: the device only signs commits."
 msgstr "Voegt de sleutel van dit apparaat toe aan het GitHub-account om aan te melden: daarmee kan het naar al je repository's pushen. Uit: het apparaat ondertekent alleen commits."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2117
+#: ui/app.slint:2122
 msgctxt "AppWindow"
 msgid "Import {n} SSH key"
 msgid_plural "Import {n} SSH keys"
 msgstr[0] "{n} SSH-sleutel importeren"
 msgstr[1] "{n} SSH-sleutels importeren"
 
-#: ui/app.slint:2126
+#: ui/app.slint:2131
 msgctxt "AppWindow"
 msgid "Apply armbian-dotfiles"
 msgstr "armbian-dotfiles toepassen"
 
-#: ui/app.slint:2137
+#: ui/app.slint:2142
 msgctxt "AppWindow"
 msgid "Dry run: the settings go to a file only."
 msgstr "Proefrun: de instellingen gaan alleen naar een bestand."
 
-#: ui/app.slint:2147
+#: ui/app.slint:2152
 msgctxt "AppWindow"
 msgid "Set up  →"
 msgstr "Instellen  →"
 
-#: ui/app.slint:2162
+#: ui/app.slint:2167
 msgctxt "AppWindow"
 msgid "Choose your keyboard"
 msgstr "Kies je toetsenbord"
 
-#: ui/app.slint:2162
+#: ui/app.slint:2167
 msgctxt "AppWindow"
 msgid "Region and keyboard"
 msgstr "Regio en toetsenbord"
 
-#: ui/app.slint:2163
+#: ui/app.slint:2168
 msgctxt "AppWindow"
 msgid "You type the Wi-Fi password with this keyboard."
 msgstr "Je typt het Wi-Fi-wachtwoord met dit toetsenbord."
 
-#: ui/app.slint:2295
+#: ui/app.slint:2300
 msgctxt "AppWindow"
 msgid "Search a time zone"
 msgstr "Zoek een tijdzone"
 
-#: ui/app.slint:2312
+#: ui/app.slint:2317
 msgctxt "AppWindow"
 msgid "Search a language"
 msgstr "Zoek een taal"
 
-#: ui/app.slint:2329
+#: ui/app.slint:2334
 msgctxt "AppWindow"
 msgid "Search a keyboard"
 msgstr "Zoek een toetsenbord"
 
-#: ui/app.slint:2358
+#: ui/app.slint:2363
 msgctxt "AppWindow"
 msgid "Cancel"
 msgstr "Annuleren"
 
-#: ui/app.slint:2370
+#: ui/app.slint:2375
 msgctxt "AppWindow"
 msgid "Done"
 msgstr "Klaar"
 
-#: ui/app.slint:2441
+#: ui/app.slint:2446
 msgctxt "AppWindow"
 msgid "Close"
 msgstr "Sluiten"
 
-#: ui/app.slint:2454
+#: ui/app.slint:2459
 msgctxt "AppWindow"
 msgid "Continue in text mode"
 msgstr "Doorgaan in tekstmodus"
@@ -352,49 +357,49 @@ msgid "Hide"
 msgstr "Verbergen"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/git.rs:326
+#: src/git.rs:347
 msgid "{n} SSH key"
 msgid_plural "{n} SSH keys"
 msgstr[0] "{n} SSH-sleutel"
 msgstr[1] "{n} SSH-sleutels"
 
-#: src/git.rs:115
+#: src/git.rs:120
 msgid "Not a valid username"
 msgstr "Geen geldige gebruikersnaam"
 
-#: src/git.rs:121
+#: src/git.rs:126
 msgid "Not a valid server"
 msgstr "Geen geldige server"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/git.rs:315
+#: src/git.rs:336
 msgid "{} profile found"
 msgstr "Profiel {} gevonden"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/git.rs:316
+#: src/git.rs:337
 msgid "No account {} on {}"
 msgstr "Geen account {} op {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/git.rs:317
+#: src/git.rs:338
 msgid "Could not reach {}"
 msgstr "Kan {} niet bereiken"
 
-#: src/git.rs:326
+#: src/git.rs:347
 msgid "no SSH keys"
 msgstr "geen SSH-sleutels"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/git.rs:327
+#: src/git.rs:348
 msgid "no {}"
 msgstr "geen {}"
 
-#: src/git.rs:330
+#: src/git.rs:351
 msgid "Check the username, or remove the @ for a local account."
 msgstr "Controleer de gebruikersnaam, of verwijder de @ voor een lokaal account."
 
-#: src/git.rs:331
+#: src/git.rs:352
 msgid "Check the network, or remove the @ for a local account."
 msgstr "Controleer het netwerk, of verwijder de @ voor een lokaal account."
 
@@ -437,7 +442,7 @@ msgid "Signed in as {}. Commits use {}."
 msgstr "Aangemeld als {}. Commits gebruiken {}."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:244 src/tui.rs:1353 src/tui.rs:1485
+#: src/main.rs:244 src/tui.rs:1356 src/tui.rs:1488
 msgid "GitHub setup skipped: {}"
 msgstr "GitHub-installatie overgeslagen: {}"
 
@@ -459,31 +464,31 @@ msgid "Enter the password of the network."
 msgstr "Voer het wachtwoord van het netwerk in."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:905 src/tui.rs:1259 src/tui.rs:1472
+#: src/main.rs:905 src/tui.rs:1259 src/tui.rs:1475
 msgid "Connecting to {}…"
 msgstr "Verbinden met {}…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:990 src/tui.rs:1315
+#: src/main.rs:993 src/tui.rs:1318
 msgid "Not done in a dry run: add an SSH key of this device to the GitHub account {}."
 msgstr "Niet uitgevoerd bij een proefrun: een SSH-sleutel van dit apparaat toevoegen aan GitHub-account {}."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:993 src/tui.rs:1312
+#: src/main.rs:996 src/tui.rs:1315
 msgid "Dry run. Written to {}:"
 msgstr "Proefrun. Geschreven naar {}:"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:994 src/main.rs:998 src/tui.rs:1319 src/tui.rs:1330 src/wifi.rs:320 src/wifi.rs:338
+#: src/main.rs:997 src/main.rs:1001 src/tui.rs:1322 src/tui.rs:1333 src/wifi.rs:320 src/wifi.rs:338
 msgid "Cannot write {}: {}"
 msgstr "Kan {} niet schrijven: {}"
 
-#: src/main.rs:1088 src/tui.rs:1610
+#: src/main.rs:1091 src/tui.rs:1613
 msgid "Checking the network…"
 msgstr "Netwerk controleren…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1920
+#: src/tui.rs:1923
 msgid "{n} key from {} · user {}"
 msgid_plural "{n} keys from {} · user {}"
 msgstr[0] "{n} sleutel van {} · gebruiker {}"
@@ -494,11 +499,11 @@ msgstr[1] "{n} sleutels van {} · gebruiker {}"
 msgid "The setup continues on {}."
 msgstr "De installatie gaat verder op {}."
 
-#: src/tui.rs:1057 src/wizard.rs:1032
+#: src/tui.rs:1057 src/wizard.rs:1042
 msgid "Enter a password."
 msgstr "Voer een wachtwoord in."
 
-#: src/tui.rs:1080 src/tui.rs:1441
+#: src/tui.rs:1080 src/tui.rs:1444
 msgid "the passwords do not match"
 msgstr "de wachtwoorden komen niet overeen"
 
@@ -507,228 +512,228 @@ msgstr "de wachtwoorden komen niet overeen"
 msgid "Cannot load the keyboard layout {}. The keyboard stays as it is."
 msgstr "Kan de toetsenbordindeling {} niet laden. Het toetsenbord blijft ongewijzigd."
 
-#: src/tui.rs:1479 src/wizard.rs:472
+#: src/tui.rs:1482 src/wizard.rs:478
 msgid "Setting the language"
 msgstr "Taal instellen"
 
-#: src/tui.rs:1525 src/tui.rs:1527 src/tui.rs:1538
+#: src/tui.rs:1528 src/tui.rs:1530 src/tui.rs:1541
 msgid "next"
 msgstr "volgende"
 
-#: src/tui.rs:1525 src/tui.rs:1536 src/tui.rs:1538 src/tui.rs:1539 src/tui.rs:1540 src/tui.rs:1541 src/tui.rs:1542 src/tui.rs:1550
+#: src/tui.rs:1528 src/tui.rs:1539 src/tui.rs:1541 src/tui.rs:1542 src/tui.rs:1543 src/tui.rs:1544 src/tui.rs:1545 src/tui.rs:1553
 msgid "back"
 msgstr "terug"
 
-#: src/tui.rs:1525
+#: src/tui.rs:1528
 msgid "quit"
 msgstr "afsluiten"
 
-#: src/tui.rs:1527
+#: src/tui.rs:1530
 msgid "customize"
 msgstr "aanpassen"
 
-#: src/tui.rs:1529
+#: src/tui.rs:1532
 msgid "sign in to GitHub"
 msgstr "aanmelden bij GitHub"
 
-#: src/tui.rs:1536
+#: src/tui.rs:1539
 msgid "try again"
 msgstr "opnieuw proberen"
 
-#: src/tui.rs:1537
+#: src/tui.rs:1540
 msgid "cancel"
 msgstr "annuleren"
 
-#: src/tui.rs:1539 src/tui.rs:1553
+#: src/tui.rs:1542 src/tui.rs:1556
 msgid "finish"
 msgstr "voltooien"
 
-#: src/tui.rs:1540 src/tui.rs:1541 src/tui.rs:1544
+#: src/tui.rs:1543 src/tui.rs:1544 src/tui.rs:1547
 msgid "choose"
 msgstr "kiezen"
 
-#: src/tui.rs:1540
+#: src/tui.rs:1543
 msgid "change"
 msgstr "wijzigen"
 
-#: src/tui.rs:1541
+#: src/tui.rs:1544
 msgid "select"
 msgstr "selecteren"
 
-#: src/tui.rs:1542
+#: src/tui.rs:1545
 msgid "save"
 msgstr "opslaan"
 
-#: src/tui.rs:1545 src/tui.rs:1550
+#: src/tui.rs:1548 src/tui.rs:1553
 msgid "connect"
 msgstr "verbinden"
 
-#: src/tui.rs:1546
+#: src/tui.rs:1549
 msgid "scan"
 msgstr "zoeken"
 
-#: src/tui.rs:1547 src/tui.rs:1698 src/tui.rs:1949
+#: src/tui.rs:1550 src/tui.rs:1701 src/tui.rs:1952
 msgid "keyboard"
 msgstr "toetsenbord"
 
-#: src/tui.rs:1548
+#: src/tui.rs:1551
 msgid "skip"
 msgstr "overslaan"
 
-#: src/tui.rs:1551
+#: src/tui.rs:1554
 msgid "text setup"
 msgstr "tekstmodus"
 
-#: src/tui.rs:1552
+#: src/tui.rs:1555
 msgid "login"
 msgstr "inloggen"
 
-#: src/tui.rs:1622
+#: src/tui.rs:1625
 msgid "Welcome to Armbian."
 msgstr "Welkom bij Armbian."
 
-#: src/tui.rs:1626
+#: src/tui.rs:1629
 msgid "@name"
 msgstr "@naam"
 
-#: src/tui.rs:1627
+#: src/tui.rs:1630
 msgid "Create a new account – or type @name and I look up your GitHub."
 msgstr "Maak een nieuw account – of typ @naam en ik zoek je GitHub op."
 
-#: src/tui.rs:1640
+#: src/tui.rs:1643
 msgid "username"
 msgstr "gebruikersnaam"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1648 src/tui.rs:1761
+#: src/tui.rs:1651 src/tui.rs:1764
 msgid "password for {}"
 msgstr "wachtwoord voor {}"
 
-#: src/tui.rs:1651
+#: src/tui.rs:1654
 msgid "also for root"
 msgstr "ook voor root"
 
-#: src/tui.rs:1655
+#: src/tui.rs:1658
 msgid "repeat the password"
 msgstr "herhaal het wachtwoord"
 
-#: src/tui.rs:1687 src/tui.rs:1950
+#: src/tui.rs:1690 src/tui.rs:1953
 msgid "name"
 msgstr "volledige naam"
 
-#: src/tui.rs:1688 src/tui.rs:1951
+#: src/tui.rs:1691 src/tui.rs:1954
 msgid "local username"
 msgstr "lokale gebruikersnaam"
 
-#: src/tui.rs:1698 src/tui.rs:1948
+#: src/tui.rs:1701 src/tui.rs:1951
 msgid "time zone"
 msgstr "tijdzone"
 
-#: src/tui.rs:1698 src/tui.rs:1947
+#: src/tui.rs:1701 src/tui.rs:1950
 msgid "language"
 msgstr "taal"
 
-#: src/tui.rs:1710
+#: src/tui.rs:1713
 msgid "Nothing found."
 msgstr "Niets gevonden."
 
-#: src/tui.rs:1733
+#: src/tui.rs:1736
 msgid "Wi-Fi network"
 msgstr "wifi-netwerk"
 
-#: src/tui.rs:1746 src/tui.rs:1747
+#: src/tui.rs:1749 src/tui.rs:1750
 msgid "open"
 msgstr "open"
 
-#: src/tui.rs:1771
+#: src/tui.rs:1774
 msgid "Setup failed"
 msgstr "Instellen mislukt"
 
-#: src/tui.rs:1778
+#: src/tui.rs:1781
 msgid "setting up…"
 msgstr "instellen…"
 
-#: src/tui.rs:1794
+#: src/tui.rs:1797
 msgid "ready"
 msgstr "klaar"
 
-#: src/tui.rs:1807
+#: src/tui.rs:1810
 msgid "Dry run: nothing changed."
 msgstr "Proefrun: niets gewijzigd."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1826
+#: src/tui.rs:1829
 msgid "sign in to GitHub as {}"
 msgstr "aanmelden bij GitHub als {}"
 
-#: src/tui.rs:1835
+#: src/tui.rs:1838
 msgid "Asking GitHub for a code…"
 msgstr "Code opvragen bij GitHub…"
 
-#: src/tui.rs:1842
+#: src/tui.rs:1845
 msgid "On a phone or a computer, open"
 msgstr "Open op een telefoon of computer"
 
-#: src/tui.rs:1844
+#: src/tui.rs:1847
 msgid "and enter the code"
 msgstr "en voer de code in"
 
-#: src/tui.rs:1848
+#: src/tui.rs:1851
 msgid "Waiting for GitHub…"
 msgstr "Wachten op GitHub…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1914
+#: src/tui.rs:1917
 msgid "signed in to GitHub as {} · user {}"
 msgstr "aangemeld bij GitHub als {} · gebruiker {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1922
+#: src/tui.rs:1925
 msgid "found on {} · user {}"
 msgstr "gevonden op {} · gebruiker {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1933
+#: src/tui.rs:1936
 msgid "enter looks up the account on {}"
 msgstr "enter zoekt het account op {}"
 
-#: src/tui.rs:1938
+#: src/tui.rs:1941
 msgid "only lowercase letters, digits, - and _"
 msgstr "alleen kleine letters, cijfers, - en _"
 
-#: src/tui.rs:1941
+#: src/tui.rs:1944
 msgid "e.g. linus · @torvalds"
 msgstr "bijv. linus · @torvalds"
 
-#: src/tui.rs:1946
+#: src/tui.rs:1949
 msgid "shell"
 msgstr "shell"
 
-#: src/tui.rs:1952
+#: src/tui.rs:1955
 msgid "SSH keys"
 msgstr "SSH-sleutels"
 
-#: src/tui.rs:1953
+#: src/tui.rs:1956
 msgid "dotfiles"
 msgstr "dotfiles"
 
-#: src/tui.rs:1954
+#: src/tui.rs:1957
 msgid "disable root SSH password"
 msgstr "root-SSH-wachtwoord uitschakelen"
 
-#: src/tui.rs:1955
+#: src/tui.rs:1958
 msgid "push from this device"
 msgstr "pushen vanaf dit apparaat"
 
-#: src/tui.rs:1961
+#: src/tui.rs:1964
 msgid "yes"
 msgstr "ja"
 
-#: src/tui.rs:1961
+#: src/tui.rs:1964
 msgid "no"
 msgstr "nee"
 
-#: src/tui.rs:1981
+#: src/tui.rs:1984
 msgid "The terminal is too small: 60x16 or more."
 msgstr "De terminal is te klein: 60x16 of groter."
 
@@ -740,94 +745,94 @@ msgstr "Draadloos staat uit: zet het aan met de schakelaar of toets van het appa
 msgid "Cannot connect: wrong password, or the network is out of range."
 msgstr "Kan niet verbinden: verkeerd wachtwoord, of het netwerk is buiten bereik."
 
-#: src/wizard.rs:177 src/wizard.rs:184
+#: src/wizard.rs:181 src/wizard.rs:188
 msgid "The code expired. Sign in again."
 msgstr "De code is verlopen. Meld je opnieuw aan."
 
-#: src/wizard.rs:183
+#: src/wizard.rs:187
 msgid "The sign-in was cancelled on GitHub."
 msgstr "De aanmelding is op GitHub geannuleerd."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/wizard.rs:185
+#: src/wizard.rs:189
 msgid "GitHub sign-in failed: {}"
 msgstr "Aanmelden bij GitHub mislukt: {}"
 
-#: src/wizard.rs:204
+#: src/wizard.rs:208
 msgid "Username: start with a lower case letter. Use only a-z, 0-9, - and _."
 msgstr "Gebruikersnaam: begin met een kleine letter. Gebruik alleen a-z, 0-9, - en _."
 
-#: src/wizard.rs:207
+#: src/wizard.rs:211
 msgid "This username exists already."
 msgstr "Deze gebruikersnaam bestaat al."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/wizard.rs:336
+#: src/wizard.rs:340
 msgid "Cannot start {}: {}"
 msgstr "Kan {} niet starten: {}"
 
-#: src/wizard.rs:467
+#: src/wizard.rs:473
 msgid "Waiting for the system to start"
 msgstr "Wachten tot het systeem is gestart"
 
-#: src/wizard.rs:468
+#: src/wizard.rs:474
 msgid "Waiting for the network"
 msgstr "Wachten op het netwerk"
 
-#: src/wizard.rs:469
+#: src/wizard.rs:475
 msgid "Setting the shell"
 msgstr "Shell instellen"
 
-#: src/wizard.rs:470
+#: src/wizard.rs:476
 msgid "Account created"
 msgstr "Account aangemaakt"
 
-#: src/wizard.rs:471
+#: src/wizard.rs:477
 msgid "Setting the time zone"
 msgstr "Tijdzone instellen"
 
-#: src/wizard.rs:473
+#: src/wizard.rs:479
 msgid "Setting the keyboard"
 msgstr "Toetsenbord instellen"
 
-#: src/wizard.rs:474
+#: src/wizard.rs:480
 msgid "Applying dotfiles"
 msgstr "Dotfiles toepassen"
 
-#: src/wizard.rs:475
+#: src/wizard.rs:481
 msgid "Starting the desktop"
 msgstr "Bureaublad starten"
 
-#: src/wizard.rs:804
+#: src/wizard.rs:814
 msgid "A git account needs a network connection"
 msgstr "Een git-account heeft een netwerkverbinding nodig"
 
-#: src/wizard.rs:804
+#: src/wizard.rs:814
 msgid "Remove the @ to create a local account."
 msgstr "Verwijder de @ om een lokaal account te maken."
 
-#: src/wizard.rs:809
+#: src/wizard.rs:819
 msgid "Type your GitHub username"
 msgstr "Typ je GitHub-gebruikersnaam"
 
-#: src/wizard.rs:809
+#: src/wizard.rs:819
 msgid "For another server: @user@server"
 msgstr "Voor een andere server: @user@server"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/wizard.rs:827
+#: src/wizard.rs:837
 msgid "Looking up {} on {}…"
 msgstr "{} zoeken op {}…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/wizard.rs:990
+#: src/wizard.rs:1000
 msgid "You signed in as {}, not as {}. Sign in again."
 msgstr "Je bent aangemeld als {}, niet als {}. Meld je opnieuw aan."
 
-#: src/wizard.rs:1020
+#: src/wizard.rs:1030
 msgid "Wait for the git account, or remove the @ for a local account."
 msgstr "Wacht op het git-account, of verwijder de @ voor een lokaal account."
 
-#: src/wizard.rs:1035
+#: src/wizard.rs:1045
 msgid "The passwords are not the same."
 msgstr "De wachtwoorden komen niet overeen."

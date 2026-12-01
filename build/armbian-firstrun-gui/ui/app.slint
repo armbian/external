@@ -1040,6 +1040,8 @@ component CheckRow inherits Rectangle {
     }
     in property <string> text;
     in property <string> detail;
+    // Long explanations wrap: an elided one could hide what the option does.
+    in property <bool> wrap-detail;
     in-out property <bool> checked;
     in property <length> px: 1px;
     min-height: 48 * root.px;
@@ -1081,7 +1083,8 @@ component CheckRow inherits Rectangle {
                 text: root.detail;
                 color: Theme.dim;
                 font-size: 13 * root.px;
-                overflow: elide;
+                wrap: root.wrap-detail ? TextWrap.word-wrap : TextWrap.no-wrap;
+                overflow: root.wrap-detail ? TextOverflow.clip : TextOverflow.elide;
             }
         }
     }
@@ -1878,7 +1881,7 @@ export component AppWindow inherits Window {
                         dense: root.dense;
                         label: @tr("Username");
                         placeholder: root.ip-address != "" ? @tr("username or @github-user") : @tr("username");
-                        help: root.typing || root.customize-open || root.git-found ? "" : "Use username for a local account or @username to import your GitHub profile.";
+                        help: root.typing || root.customize-open || root.git-found ? "" : @tr("Use username for a local account or @username to import your GitHub profile.");
                         error-text: root.account-error;
                         text <=> root.account;
                         watch: root.content-height;
@@ -2092,6 +2095,7 @@ export component AppWindow inherits Window {
                             }
                             px: root.px;
                             text: @tr("Disable root password login over SSH");
+                            wrap-detail: true;
                             detail: @tr("Root logs in over SSH with a key only: the imported SSH keys work for root too.");
                             checked <=> root.root-ssh-key-only;
                         }
@@ -2103,6 +2107,7 @@ export component AppWindow inherits Window {
                             }
                             px: root.px;
                             text: @tr("Push from this device");
+                            wrap-detail: true;
                             detail: @tr("Adds the key of this device to the GitHub account for login: it can push to all your repositories. Off: the device only signs commits.");
                             checked <=> root.gh-push;
                         }

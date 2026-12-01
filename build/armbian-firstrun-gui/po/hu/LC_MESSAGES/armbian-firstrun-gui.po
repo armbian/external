@@ -61,262 +61,267 @@ msgctxt "GitCard"
 msgid "Code:"
 msgstr "Kód:"
 
-#: ui/app.slint:1243
+#: ui/app.slint:1246
 msgctxt "AppWindow"
 msgid "Armbian setup"
 msgstr "Armbian beállítása"
 
-#: ui/app.slint:1394
+#: ui/app.slint:1397
 msgctxt "AppWindow"
 msgid "Setup failed"
 msgstr "A beállítás sikertelen"
 
-#: ui/app.slint:1394
+#: ui/app.slint:1397
 msgctxt "AppWindow"
 msgid "Setup complete"
 msgstr "A beállítás kész"
 
-#: ui/app.slint:1394
+#: ui/app.slint:1397
 msgctxt "AppWindow"
 msgid "Dry run complete"
 msgstr "A próbafuttatás kész"
 
-#: ui/app.slint:1394
+#: ui/app.slint:1397
 msgctxt "AppWindow"
 msgid "Applying settings…"
 msgstr "Beállítások alkalmazása…"
 
-#: ui/app.slint:1395
+#: ui/app.slint:1398
 msgctxt "AppWindow"
 msgid "The text setup asks the same questions on this screen."
 msgstr "A szöveges beállítás ugyanezeket kérdezi ezen a képernyőn."
 
-#: ui/app.slint:1395
+#: ui/app.slint:1398
 msgctxt "AppWindow"
 msgid "The GitHub setup was skipped. Press Enter to close."
 msgstr "A GitHub beállítása kimaradt. A bezáráshoz nyomd meg az Entert."
 
-#: ui/app.slint:1395
+#: ui/app.slint:1398
 msgctxt "AppWindow"
 msgid "Press Enter to close."
 msgstr "A bezáráshoz nyomja meg az Enter billentyűt."
 
-#: ui/app.slint:1587
+#: ui/app.slint:1590
 msgctxt "AppWindow"
 msgid "Connect to Wi-Fi"
 msgstr "Csatlakozás Wi-Fi-hez"
 
-#: ui/app.slint:1588
+#: ui/app.slint:1591
 msgctxt "AppWindow"
 msgid "Choose a network and enter the password."
 msgstr "Válasszon hálózatot, és adja meg a jelszót."
 
-#: ui/app.slint:1597 ui/app.slint:2080 ui/app.slint:2277
+#: ui/app.slint:1600 ui/app.slint:2083 ui/app.slint:2282
 msgctxt "AppWindow"
 msgid "Keyboard"
 msgstr "Billentyűzet"
 
-#: ui/app.slint:1618
+#: ui/app.slint:1621
 msgctxt "AppWindow"
 msgid "Change"
 msgstr "Módosítás"
 
-#: ui/app.slint:1631
+#: ui/app.slint:1634
 msgctxt "AppWindow"
 msgid "Scan"
 msgstr "Keresés"
 
-#: ui/app.slint:1689
+#: ui/app.slint:1692
 msgctxt "AppWindow"
 msgid "Open"
 msgstr "Nyílt"
 
-#: ui/app.slint:1750 ui/app.slint:1934
+#: ui/app.slint:1753 ui/app.slint:1937
 msgctxt "AppWindow"
 msgid "Password"
 msgstr "Jelszó"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:1754
+#: ui/app.slint:1757
 msgctxt "AppWindow"
 msgid "Password for {}"
 msgstr "{} jelszava"
 
-#: ui/app.slint:1788
+#: ui/app.slint:1791
 msgctxt "AppWindow"
 msgid "Connect  →"
 msgstr "Csatlakozás  →"
 
-#: ui/app.slint:1802
+#: ui/app.slint:1805
 msgctxt "AppWindow"
 msgid "Skip for now"
 msgstr "Most kihagyom"
 
-#: ui/app.slint:1862
+#: ui/app.slint:1865
 msgctxt "AppWindow"
 msgid "Quick setup"
 msgstr "Gyors beállítás"
 
-#: ui/app.slint:1864
+#: ui/app.slint:1867
 msgctxt "AppWindow"
 msgid "Create your account and finish the setup."
 msgstr "Hozza létre a fiókját, és fejezze be a beállítást."
 
-#: ui/app.slint:1879
+#: ui/app.slint:1882
 msgctxt "AppWindow"
 msgid "Username"
 msgstr "Felhasználónév"
 
-#: ui/app.slint:1880
+#: ui/app.slint:1883
 msgctxt "AppWindow"
 msgid "username or @github-user"
 msgstr "felhasználónév vagy @github-user"
 
-#: ui/app.slint:1880
+#: ui/app.slint:1883
 msgctxt "AppWindow"
 msgid "username"
 msgstr "felhasználónév"
 
-#: ui/app.slint:1937
+#: ui/app.slint:1884
+msgctxt "AppWindow"
+msgid "Use username for a local account or @username to import your GitHub profile."
+msgstr "Írj be egy felhasználónevet helyi fiókhoz, vagy @felhasználó-t a GitHub-profilod importálásához."
+
+#: ui/app.slint:1940
 msgctxt "AppWindow"
 msgid "This password is also the root password."
 msgstr "Ez a jelszó egyben a root jelszava is."
 
-#: ui/app.slint:1954
+#: ui/app.slint:1957
 msgctxt "AppWindow"
 msgid "Confirm password"
 msgstr "Jelszó újra"
 
-#: ui/app.slint:1959
+#: ui/app.slint:1962
 msgctxt "AppWindow"
 msgid "The passwords are not the same."
 msgstr "A jelszavak nem egyeznek."
 
-#: ui/app.slint:1977
+#: ui/app.slint:1980
 msgctxt "AppWindow"
 msgid "Customize"
 msgstr "Testreszabás"
 
-#: ui/app.slint:1989
+#: ui/app.slint:1992
 msgctxt "AppWindow"
 msgid "Full name"
 msgstr "Teljes név"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:1990 ui/app.slint:2008
+#: ui/app.slint:1993 ui/app.slint:2011
 msgctxt "AppWindow"
 msgid "from {}"
 msgstr "innen: {}"
 
-#: ui/app.slint:2007
+#: ui/app.slint:2010
 msgctxt "AppWindow"
 msgid "Local username"
 msgstr "Helyi felhasználó"
 
-#: ui/app.slint:2030 ui/app.slint:2243
+#: ui/app.slint:2033 ui/app.slint:2248
 msgctxt "AppWindow"
 msgid "Time zone"
 msgstr "Időzóna"
 
-#: ui/app.slint:2043 ui/app.slint:2260
+#: ui/app.slint:2046 ui/app.slint:2265
 msgctxt "AppWindow"
 msgid "Language"
 msgstr "Nyelv"
 
-#: ui/app.slint:2060
+#: ui/app.slint:2063
 msgctxt "AppWindow"
 msgid "Shell"
 msgstr "Parancsértelmező"
 
-#: ui/app.slint:2094
+#: ui/app.slint:2097
 msgctxt "AppWindow"
 msgid "Disable root password login over SSH"
 msgstr "Root jelszavas SSH-bejelentkezés tiltása"
 
-#: ui/app.slint:2095
+#: ui/app.slint:2099
 msgctxt "AppWindow"
 msgid "Root logs in over SSH with a key only: the imported SSH keys work for root too."
 msgstr "A root SSH-n csak kulccsal jelentkezik be: az importált SSH-kulcsok a rootra is érvényesek."
 
-#: ui/app.slint:2105
+#: ui/app.slint:2109
 msgctxt "AppWindow"
 msgid "Push from this device"
 msgstr "Push erről az eszközről"
 
-#: ui/app.slint:2106
+#: ui/app.slint:2111
 msgctxt "AppWindow"
 msgid "Adds the key of this device to the GitHub account for login: it can push to all your repositories. Off: the device only signs commits."
 msgstr "Hozzáadja az eszköz kulcsát a GitHub-fiókhoz bejelentkezéshez: minden tárolódba pusholhat vele. Kikapcsolva: az eszköz csak aláírja a commitokat."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2117
+#: ui/app.slint:2122
 msgctxt "AppWindow"
 msgid "Import {n} SSH key"
 msgid_plural "Import {n} SSH keys"
 msgstr[0] "{n} SSH-kulcs importálása"
 msgstr[1] "{n} SSH-kulcs importálása"
 
-#: ui/app.slint:2126
+#: ui/app.slint:2131
 msgctxt "AppWindow"
 msgid "Apply armbian-dotfiles"
 msgstr "armbian-dotfiles alkalmazása"
 
-#: ui/app.slint:2137
+#: ui/app.slint:2142
 msgctxt "AppWindow"
 msgid "Dry run: the settings go to a file only."
 msgstr "Próbafuttatás: a beállítások csak fájlba kerülnek."
 
-#: ui/app.slint:2147
+#: ui/app.slint:2152
 msgctxt "AppWindow"
 msgid "Set up  →"
 msgstr "Beállítás  →"
 
-#: ui/app.slint:2162
+#: ui/app.slint:2167
 msgctxt "AppWindow"
 msgid "Choose your keyboard"
 msgstr "Válassza ki a billentyűzetet"
 
-#: ui/app.slint:2162
+#: ui/app.slint:2167
 msgctxt "AppWindow"
 msgid "Region and keyboard"
 msgstr "Régió és billentyűzet"
 
-#: ui/app.slint:2163
+#: ui/app.slint:2168
 msgctxt "AppWindow"
 msgid "You type the Wi-Fi password with this keyboard."
 msgstr "Ezzel a billentyűzettel írja be a Wi-Fi jelszót."
 
-#: ui/app.slint:2295
+#: ui/app.slint:2300
 msgctxt "AppWindow"
 msgid "Search a time zone"
 msgstr "Időzóna keresése"
 
-#: ui/app.slint:2312
+#: ui/app.slint:2317
 msgctxt "AppWindow"
 msgid "Search a language"
 msgstr "Nyelv keresése"
 
-#: ui/app.slint:2329
+#: ui/app.slint:2334
 msgctxt "AppWindow"
 msgid "Search a keyboard"
 msgstr "Billentyűzet keresése"
 
-#: ui/app.slint:2358
+#: ui/app.slint:2363
 msgctxt "AppWindow"
 msgid "Cancel"
 msgstr "Mégse"
 
-#: ui/app.slint:2370
+#: ui/app.slint:2375
 msgctxt "AppWindow"
 msgid "Done"
 msgstr "Kész"
 
-#: ui/app.slint:2441
+#: ui/app.slint:2446
 msgctxt "AppWindow"
 msgid "Close"
 msgstr "Bezárás"
 
-#: ui/app.slint:2454
+#: ui/app.slint:2459
 msgctxt "AppWindow"
 msgid "Continue in text mode"
 msgstr "Folytatás szöveges módban"
@@ -352,49 +357,49 @@ msgid "Hide"
 msgstr "Elrejtés"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/git.rs:326
+#: src/git.rs:347
 msgid "{n} SSH key"
 msgid_plural "{n} SSH keys"
 msgstr[0] "{n} SSH-kulcs"
 msgstr[1] "{n} SSH-kulcs"
 
-#: src/git.rs:115
+#: src/git.rs:120
 msgid "Not a valid username"
 msgstr "Érvénytelen felhasználónév"
 
-#: src/git.rs:121
+#: src/git.rs:126
 msgid "Not a valid server"
 msgstr "Érvénytelen szerver"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/git.rs:315
+#: src/git.rs:336
 msgid "{} profile found"
 msgstr "{} profil megtalálva"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/git.rs:316
+#: src/git.rs:337
 msgid "No account {} on {}"
 msgstr "Nincs {} fiók itt: {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/git.rs:317
+#: src/git.rs:338
 msgid "Could not reach {}"
 msgstr "{} nem érhető el"
 
-#: src/git.rs:326
+#: src/git.rs:347
 msgid "no SSH keys"
 msgstr "nincs SSH-kulcs"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/git.rs:327
+#: src/git.rs:348
 msgid "no {}"
 msgstr "nincs {}"
 
-#: src/git.rs:330
+#: src/git.rs:351
 msgid "Check the username, or remove the @ for a local account."
 msgstr "Ellenőrizze a felhasználónevet, vagy helyi fiókhoz törölje a @ jelet."
 
-#: src/git.rs:331
+#: src/git.rs:352
 msgid "Check the network, or remove the @ for a local account."
 msgstr "Ellenőrizze a hálózatot, vagy helyi fiókhoz törölje a @ jelet."
 
@@ -437,7 +442,7 @@ msgid "Signed in as {}. Commits use {}."
 msgstr "Bejelentkezve: {}. A commitok ezt használják: {}."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:244 src/tui.rs:1353 src/tui.rs:1485
+#: src/main.rs:244 src/tui.rs:1356 src/tui.rs:1488
 msgid "GitHub setup skipped: {}"
 msgstr "A GitHub beállítása kimaradt: {}"
 
@@ -459,31 +464,31 @@ msgid "Enter the password of the network."
 msgstr "Adja meg a hálózat jelszavát."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:905 src/tui.rs:1259 src/tui.rs:1472
+#: src/main.rs:905 src/tui.rs:1259 src/tui.rs:1475
 msgid "Connecting to {}…"
 msgstr "Csatlakozás: {}…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:990 src/tui.rs:1315
+#: src/main.rs:993 src/tui.rs:1318
 msgid "Not done in a dry run: add an SSH key of this device to the GitHub account {}."
 msgstr "Próbafuttatásban nem történik meg: az eszköz SSH-kulcsának hozzáadása a(z) {} GitHub-fiókhoz."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:993 src/tui.rs:1312
+#: src/main.rs:996 src/tui.rs:1315
 msgid "Dry run. Written to {}:"
 msgstr "Próbafuttatás. Kiírva ide: {}:"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:994 src/main.rs:998 src/tui.rs:1319 src/tui.rs:1330 src/wifi.rs:320 src/wifi.rs:338
+#: src/main.rs:997 src/main.rs:1001 src/tui.rs:1322 src/tui.rs:1333 src/wifi.rs:320 src/wifi.rs:338
 msgid "Cannot write {}: {}"
 msgstr "{} nem írható: {}"
 
-#: src/main.rs:1088 src/tui.rs:1610
+#: src/main.rs:1091 src/tui.rs:1613
 msgid "Checking the network…"
 msgstr "Hálózat ellenőrzése…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1920
+#: src/tui.rs:1923
 msgid "{n} key from {} · user {}"
 msgid_plural "{n} keys from {} · user {}"
 msgstr[0] "{n} kulcs innen: {} · felhasználó {}"
@@ -494,11 +499,11 @@ msgstr[1] "{n} kulcs innen: {} · felhasználó {}"
 msgid "The setup continues on {}."
 msgstr "A beállítás itt folytatódik: {}."
 
-#: src/tui.rs:1057 src/wizard.rs:1032
+#: src/tui.rs:1057 src/wizard.rs:1042
 msgid "Enter a password."
 msgstr "Adjon meg egy jelszót."
 
-#: src/tui.rs:1080 src/tui.rs:1441
+#: src/tui.rs:1080 src/tui.rs:1444
 msgid "the passwords do not match"
 msgstr "a jelszavak nem egyeznek"
 
@@ -507,228 +512,228 @@ msgstr "a jelszavak nem egyeznek"
 msgid "Cannot load the keyboard layout {}. The keyboard stays as it is."
 msgstr "A(z) {} billentyűzetkiosztás nem tölthető be. A billentyűzet nem változik."
 
-#: src/tui.rs:1479 src/wizard.rs:472
+#: src/tui.rs:1482 src/wizard.rs:478
 msgid "Setting the language"
 msgstr "Nyelv beállítása"
 
-#: src/tui.rs:1525 src/tui.rs:1527 src/tui.rs:1538
+#: src/tui.rs:1528 src/tui.rs:1530 src/tui.rs:1541
 msgid "next"
 msgstr "tovább"
 
-#: src/tui.rs:1525 src/tui.rs:1536 src/tui.rs:1538 src/tui.rs:1539 src/tui.rs:1540 src/tui.rs:1541 src/tui.rs:1542 src/tui.rs:1550
+#: src/tui.rs:1528 src/tui.rs:1539 src/tui.rs:1541 src/tui.rs:1542 src/tui.rs:1543 src/tui.rs:1544 src/tui.rs:1545 src/tui.rs:1553
 msgid "back"
 msgstr "vissza"
 
-#: src/tui.rs:1525
+#: src/tui.rs:1528
 msgid "quit"
 msgstr "kilépés"
 
-#: src/tui.rs:1527
+#: src/tui.rs:1530
 msgid "customize"
 msgstr "testreszabás"
 
-#: src/tui.rs:1529
+#: src/tui.rs:1532
 msgid "sign in to GitHub"
 msgstr "bejelentkezés a GitHubra"
 
-#: src/tui.rs:1536
+#: src/tui.rs:1539
 msgid "try again"
 msgstr "újra"
 
-#: src/tui.rs:1537
+#: src/tui.rs:1540
 msgid "cancel"
 msgstr "mégse"
 
-#: src/tui.rs:1539 src/tui.rs:1553
+#: src/tui.rs:1542 src/tui.rs:1556
 msgid "finish"
 msgstr "befejezés"
 
-#: src/tui.rs:1540 src/tui.rs:1541 src/tui.rs:1544
+#: src/tui.rs:1543 src/tui.rs:1544 src/tui.rs:1547
 msgid "choose"
 msgstr "kiválasztás"
 
-#: src/tui.rs:1540
+#: src/tui.rs:1543
 msgid "change"
 msgstr "módosítás"
 
-#: src/tui.rs:1541
+#: src/tui.rs:1544
 msgid "select"
 msgstr "kijelölés"
 
-#: src/tui.rs:1542
+#: src/tui.rs:1545
 msgid "save"
 msgstr "mentés"
 
-#: src/tui.rs:1545 src/tui.rs:1550
+#: src/tui.rs:1548 src/tui.rs:1553
 msgid "connect"
 msgstr "csatlakozás"
 
-#: src/tui.rs:1546
+#: src/tui.rs:1549
 msgid "scan"
 msgstr "keresés"
 
-#: src/tui.rs:1547 src/tui.rs:1698 src/tui.rs:1949
+#: src/tui.rs:1550 src/tui.rs:1701 src/tui.rs:1952
 msgid "keyboard"
 msgstr "billentyűzet"
 
-#: src/tui.rs:1548
+#: src/tui.rs:1551
 msgid "skip"
 msgstr "kihagyás"
 
-#: src/tui.rs:1551
+#: src/tui.rs:1554
 msgid "text setup"
 msgstr "szöveges beállítás"
 
-#: src/tui.rs:1552
+#: src/tui.rs:1555
 msgid "login"
 msgstr "bejelentkezés"
 
-#: src/tui.rs:1622
+#: src/tui.rs:1625
 msgid "Welcome to Armbian."
 msgstr "Üdvözöl az Armbian."
 
-#: src/tui.rs:1626
+#: src/tui.rs:1629
 msgid "@name"
 msgstr "@név"
 
-#: src/tui.rs:1627
+#: src/tui.rs:1630
 msgid "Create a new account – or type @name and I look up your GitHub."
 msgstr "Hozz létre egy új fiókot – vagy írd be: @név, és megkeresem a GitHubodat."
 
-#: src/tui.rs:1640
+#: src/tui.rs:1643
 msgid "username"
 msgstr "felhasználónév"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1648 src/tui.rs:1761
+#: src/tui.rs:1651 src/tui.rs:1764
 msgid "password for {}"
 msgstr "{} jelszava"
 
-#: src/tui.rs:1651
+#: src/tui.rs:1654
 msgid "also for root"
 msgstr "a root jelszava is"
 
-#: src/tui.rs:1655
+#: src/tui.rs:1658
 msgid "repeat the password"
 msgstr "ismételd meg a jelszót"
 
-#: src/tui.rs:1687 src/tui.rs:1950
+#: src/tui.rs:1690 src/tui.rs:1953
 msgid "name"
 msgstr "teljes név"
 
-#: src/tui.rs:1688 src/tui.rs:1951
+#: src/tui.rs:1691 src/tui.rs:1954
 msgid "local username"
 msgstr "helyi felhasználónév"
 
-#: src/tui.rs:1698 src/tui.rs:1948
+#: src/tui.rs:1701 src/tui.rs:1951
 msgid "time zone"
 msgstr "időzóna"
 
-#: src/tui.rs:1698 src/tui.rs:1947
+#: src/tui.rs:1701 src/tui.rs:1950
 msgid "language"
 msgstr "nyelv"
 
-#: src/tui.rs:1710
+#: src/tui.rs:1713
 msgid "Nothing found."
 msgstr "Nincs találat."
 
-#: src/tui.rs:1733
+#: src/tui.rs:1736
 msgid "Wi-Fi network"
 msgstr "Wi-Fi hálózat"
 
-#: src/tui.rs:1746 src/tui.rs:1747
+#: src/tui.rs:1749 src/tui.rs:1750
 msgid "open"
 msgstr "nyílt"
 
-#: src/tui.rs:1771
+#: src/tui.rs:1774
 msgid "Setup failed"
 msgstr "A beállítás sikertelen"
 
-#: src/tui.rs:1778
+#: src/tui.rs:1781
 msgid "setting up…"
 msgstr "beállítás…"
 
-#: src/tui.rs:1794
+#: src/tui.rs:1797
 msgid "ready"
 msgstr "kész"
 
-#: src/tui.rs:1807
+#: src/tui.rs:1810
 msgid "Dry run: nothing changed."
 msgstr "Próbafuttatás: semmi sem változott."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1826
+#: src/tui.rs:1829
 msgid "sign in to GitHub as {}"
 msgstr "bejelentkezés a GitHubra mint {}"
 
-#: src/tui.rs:1835
+#: src/tui.rs:1838
 msgid "Asking GitHub for a code…"
 msgstr "Kód kérése a GitHubtól…"
 
-#: src/tui.rs:1842
+#: src/tui.rs:1845
 msgid "On a phone or a computer, open"
 msgstr "Telefonon vagy számítógépen nyisd meg:"
 
-#: src/tui.rs:1844
+#: src/tui.rs:1847
 msgid "and enter the code"
 msgstr "és írd be a kódot"
 
-#: src/tui.rs:1848
+#: src/tui.rs:1851
 msgid "Waiting for GitHub…"
 msgstr "Várakozás a GitHubra…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1914
+#: src/tui.rs:1917
 msgid "signed in to GitHub as {} · user {}"
 msgstr "GitHubra bejelentkezve: {} · felhasználó {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1922
+#: src/tui.rs:1925
 msgid "found on {} · user {}"
 msgstr "megtalálva itt: {} · felhasználó {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1933
+#: src/tui.rs:1936
 msgid "enter looks up the account on {}"
 msgstr "enter megkeresi a fiókot itt: {}"
 
-#: src/tui.rs:1938
+#: src/tui.rs:1941
 msgid "only lowercase letters, digits, - and _"
 msgstr "csak kisbetűk, számjegyek, - és _"
 
-#: src/tui.rs:1941
+#: src/tui.rs:1944
 msgid "e.g. linus · @torvalds"
 msgstr "pl. linus · @torvalds"
 
-#: src/tui.rs:1946
+#: src/tui.rs:1949
 msgid "shell"
 msgstr "shell"
 
-#: src/tui.rs:1952
+#: src/tui.rs:1955
 msgid "SSH keys"
 msgstr "SSH-kulcsok"
 
-#: src/tui.rs:1953
+#: src/tui.rs:1956
 msgid "dotfiles"
 msgstr "dotfiles"
 
-#: src/tui.rs:1954
+#: src/tui.rs:1957
 msgid "disable root SSH password"
 msgstr "root SSH-jelszó tiltása"
 
-#: src/tui.rs:1955
+#: src/tui.rs:1958
 msgid "push from this device"
 msgstr "push erről az eszközről"
 
-#: src/tui.rs:1961
+#: src/tui.rs:1964
 msgid "yes"
 msgstr "igen"
 
-#: src/tui.rs:1961
+#: src/tui.rs:1964
 msgid "no"
 msgstr "nem"
 
-#: src/tui.rs:1981
+#: src/tui.rs:1984
 msgid "The terminal is too small: 60x16 or more."
 msgstr "A terminál túl kicsi: legalább 60x16 kell."
 
@@ -740,94 +745,94 @@ msgstr "A vezeték nélküli hálózat ki van kapcsolva: kapcsolja be az eszköz
 msgid "Cannot connect: wrong password, or the network is out of range."
 msgstr "Nem sikerült csatlakozni: hibás jelszó, vagy a hálózat hatótávolságon kívül van."
 
-#: src/wizard.rs:177 src/wizard.rs:184
+#: src/wizard.rs:181 src/wizard.rs:188
 msgid "The code expired. Sign in again."
 msgstr "A kód lejárt. Jelentkezz be újra."
 
-#: src/wizard.rs:183
+#: src/wizard.rs:187
 msgid "The sign-in was cancelled on GitHub."
 msgstr "A bejelentkezést a GitHubon megszakították."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/wizard.rs:185
+#: src/wizard.rs:189
 msgid "GitHub sign-in failed: {}"
 msgstr "A GitHub-bejelentkezés sikertelen: {}"
 
-#: src/wizard.rs:204
+#: src/wizard.rs:208
 msgid "Username: start with a lower case letter. Use only a-z, 0-9, - and _."
 msgstr "Felhasználónév: kisbetűvel kezdődjön. Csak a-z, 0-9, - és _ használható."
 
-#: src/wizard.rs:207
+#: src/wizard.rs:211
 msgid "This username exists already."
 msgstr "Ez a felhasználónév már létezik."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/wizard.rs:336
+#: src/wizard.rs:340
 msgid "Cannot start {}: {}"
 msgstr "{} nem indítható: {}"
 
-#: src/wizard.rs:467
+#: src/wizard.rs:473
 msgid "Waiting for the system to start"
 msgstr "Várakozás a rendszer indulására"
 
-#: src/wizard.rs:468
+#: src/wizard.rs:474
 msgid "Waiting for the network"
 msgstr "Várakozás a hálózatra"
 
-#: src/wizard.rs:469
+#: src/wizard.rs:475
 msgid "Setting the shell"
 msgstr "Parancsértelmező beállítása"
 
-#: src/wizard.rs:470
+#: src/wizard.rs:476
 msgid "Account created"
 msgstr "Fiók létrehozva"
 
-#: src/wizard.rs:471
+#: src/wizard.rs:477
 msgid "Setting the time zone"
 msgstr "Időzóna beállítása"
 
-#: src/wizard.rs:473
+#: src/wizard.rs:479
 msgid "Setting the keyboard"
 msgstr "Billentyűzet beállítása"
 
-#: src/wizard.rs:474
+#: src/wizard.rs:480
 msgid "Applying dotfiles"
 msgstr "Dotfiles alkalmazása"
 
-#: src/wizard.rs:475
+#: src/wizard.rs:481
 msgid "Starting the desktop"
 msgstr "Asztal indítása"
 
-#: src/wizard.rs:804
+#: src/wizard.rs:814
 msgid "A git account needs a network connection"
 msgstr "A git-fiókhoz hálózati kapcsolat kell"
 
-#: src/wizard.rs:804
+#: src/wizard.rs:814
 msgid "Remove the @ to create a local account."
 msgstr "Helyi fiókhoz törölje a @ jelet."
 
-#: src/wizard.rs:809
+#: src/wizard.rs:819
 msgid "Type your GitHub username"
 msgstr "Írja be a GitHub-felhasználónevét"
 
-#: src/wizard.rs:809
+#: src/wizard.rs:819
 msgid "For another server: @user@server"
 msgstr "Másik szerverhez: @user@server"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/wizard.rs:827
+#: src/wizard.rs:837
 msgid "Looking up {} on {}…"
 msgstr "{} keresése itt: {}…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/wizard.rs:990
+#: src/wizard.rs:1000
 msgid "You signed in as {}, not as {}. Sign in again."
 msgstr "{} néven jelentkeztél be, nem {} néven. Jelentkezz be újra."
 
-#: src/wizard.rs:1020
+#: src/wizard.rs:1030
 msgid "Wait for the git account, or remove the @ for a local account."
 msgstr "Várjon a git-fiókra, vagy helyi fiókhoz törölje a @ jelet."
 
-#: src/wizard.rs:1035
+#: src/wizard.rs:1045
 msgid "The passwords are not the same."
 msgstr "A jelszavak nem egyeznek."
