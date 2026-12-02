@@ -28,6 +28,11 @@ override_dh_auto_install:
 	# configures the backend and enables it.
 	install -D -m644 contrib/whisrs.service $(PKG)/usr/lib/systemd/user/whisrs.service
 
+# Do not enable the user service for all users: without a backend the daemon
+# fails and restarts. "whisrs setup" enables it.
+override_dh_installsystemduser:
+	dh_installsystemduser --no-enable
+
 override_dh_auto_configure override_dh_auto_test:
 
 override_dh_auto_clean:
