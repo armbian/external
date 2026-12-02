@@ -8,6 +8,8 @@ upstream:
   url: https://github.com/moonlight-stream/moonlight-qt
   ref: v6.2.0
   submodules: true
+# Rebuild for forky libplacebo 7.387 (libplacebo360 left forky).
+revision: 2
 releases:
 - forky
 - sid
