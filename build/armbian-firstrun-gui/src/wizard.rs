@@ -26,6 +26,7 @@ pub const PAGE_WIFI: i32 = 1;
 pub const PAGE_ACCOUNT: i32 = 2;
 pub const PAGE_REGION: i32 = 3;
 pub const PAGE_APPLY: i32 = 4;
+pub const PAGE_INSTALL: i32 = 5;
 
 /// Root logs in over SSH with a key only. On by default. The wizard writes it only when
 /// the option is on: off keeps root password login, as without the wizard.

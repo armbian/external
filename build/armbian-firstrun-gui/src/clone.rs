@@ -1,0 +1,191 @@
+//! Copy this system to an internal drive, after the setup: `armbian-install clone`
+//! (armbian-config). The copy is the boot media as it is, up to the end of its last
+//! partition, so it must still be small: the build defers the root filesystem resize
+//! (/root/.defer_rootfs_resize) until the wizard decides.
+//!
+//! The first supported systems are UEFI ones: the copy holds the EFI partition with the
+//! fallback boot loader, so the firmware starts it without a boot entry.
+
+use std::io::{BufRead, BufReader, Read};
+use std::path::Path;
+use std::process::{Command, Stdio};
+use std::sync::OnceLock;
+
+/// Written by the build (armbian-firstrun-gui extension). Removed when the resize may run.
+pub const DEFER_FLAG: &str = "/root/.defer_rootfs_resize";
+/// armbian-firstlogin keeps the resize deferred with this preset.
+pub const DEFER_VAR: &str = "PRESET_DEFER_ROOTFS_RESIZE";
+const INSTALL: &str = "armbian-install";
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Target {
+    /// "/dev/nvme0n1"
+    pub dev: String,
+    /// "Samsung SSD 980 · 500 GB · /dev/nvme0n1"
+    pub label: String,
+}
+
+/// A size for people: GB with one decimal under 100.
+pub fn size_text(bytes: u64) -> String {
+    let gb = bytes as f64 / 1e9;
+    if gb < 100.0 {
+        format!("{:.1} GB", gb)
+    } else {
+        format!("{:.0} GB", gb)
+    }
+}
+
+/// The drives from `armbian-install --api detect` (TSV: name role size sector bus rota
+/// model) that hold `need` bytes. USB drives are left out: the copy goes to internal storage.
+pub fn parse_targets(detect: &str, need: u64) -> Vec<Target> {
+    detect
+        .lines()
+        .filter_map(|l| {
+            let f: Vec<&str> = l.split('\t').collect();
+            if f.len() < 7 || f[1] == "usb" {
+                return None;
+            }
+            let size: u64 = f[2].parse().ok()?;
+            if size < need || need == 0 {
+                return None;
+            }
+            let dev = format!("/dev/{}", f[0]);
+            let model = f[6].trim();
+            let kind = match f[1] {
+                "nvme" => "NVMe",
+                "mmc" => "eMMC",
+                "sata" => "SATA",
+                "ufs" => "UFS",
+                _ => "disk",
+            };
+            let name = if model.is_empty() || model == "-" { kind } else { model };
+            Some(Target { label: format!("{name} · {} · {dev}", size_text(size)), dev })
+        })
+        .collect()
+}
+
+fn output(args: &[&str]) -> Option<String> {
+    let o = Command::new(INSTALL).args(args).stdin(Stdio::null()).stderr(Stdio::null()).output().ok()?;
+    o.status.success().then(|| String::from_utf8_lossy(&o.stdout).into_owned())
+}
+
+fn scan() -> Vec<Target> {
+    if !Path::new("/sys/firmware/efi").exists() || !Path::new(DEFER_FLAG).exists() {
+        return vec![];
+    }
+    // An armbian-install without the clone mode answers with an error: no offer.
+    let Some(need) = output(&["--api", "clone-size"]).and_then(|s| s.trim().parse::<u64>().ok()) else {
+        return vec![];
+    };
+    output(&["--api", "detect"]).map(|d| parse_targets(&d, need)).unwrap_or_default()
+}
+
+static TARGETS: OnceLock<Vec<Target>> = OnceLock::new();
+
+/// Find the drives in the background, at the start: the answer is ready at the end.
+pub fn probe() {
+    std::thread::spawn(|| {
+        TARGETS.get_or_init(scan);
+    });
+}
+
+/// The drives that the wizard offers. Empty: no copy, the wizard ends as before.
+pub fn targets() -> &'static [Target] {
+    TARGETS.get_or_init(scan)
+}
+
+/// The disk of the running system, for people: "/dev/sda · 16.0 GB".
+pub fn source_label() -> String {
+    let out = |cmd: &str, args: &[&str]| {
+        Command::new(cmd).args(args).output().ok().map(|o| String::from_utf8_lossy(&o.stdout).trim().to_string()).unwrap_or_default()
+    };
+    let part = out("findmnt", &["-no", "SOURCE", "--nofsroot", "/"]);
+    let disk = out("lsblk", &["-ndo", "PKNAME", &part]);
+    let disk = disk.lines().next().unwrap_or("").to_string();
+    if disk.is_empty() {
+        return String::new();
+    }
+    let size = out("lsblk", &["-bndo", "SIZE", &format!("/dev/{disk}")]).parse::<u64>().map(size_text).unwrap_or_default();
+    if size.is_empty() {
+        format!("/dev/{disk}")
+    } else {
+        format!("/dev/{disk} · {size}")
+    }
+}
+
+/// Copy to `dev`. `progress`: 0 to 1. Err: the end of the output of armbian-install.
+pub fn run(dev: &str, mut progress: impl FnMut(f32)) -> Result<(), String> {
+    let mut child = Command::new(INSTALL)
+        .args(["clone", "--target", dev, "--progress", "--yes"])
+        .stdin(Stdio::null())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
+        .map_err(|e| format!("{INSTALL}: {e}"))?;
+    let mut err = child.stderr.take();
+    let errors = std::thread::spawn(move || {
+        let mut s = String::new();
+        if let Some(e) = err.as_mut() {
+            let _ = e.read_to_string(&mut s);
+        }
+        s
+    });
+    if let Some(out) = child.stdout.take() {
+        for line in BufReader::new(out).lines().map_while(Result::ok) {
+            if let Ok(p) = line.trim().parse::<f32>() {
+                progress((p / 100.0).clamp(0.0, 1.0));
+            }
+        }
+    }
+    let ok = child.wait().map(|s| s.success()).unwrap_or(false);
+    let text = errors.join().unwrap_or_default();
+    if ok {
+        Ok(())
+    } else {
+        let tail: Vec<&str> = text.lines().filter(|l| !l.trim().is_empty()).collect();
+        Err(tail[tail.len().saturating_sub(6)..].join("\n"))
+    }
+}
+
+/// Keep running from this media: the deferred resize runs now.
+pub fn keep() {
+    let _ = std::fs::remove_file(DEFER_FLAG);
+    let _ = Command::new("systemctl").args(["--no-block", "restart", "armbian-resize-filesystem"]).status();
+}
+
+pub fn poweroff() {
+    let _ = Command::new("systemctl").arg("poweroff").status();
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const DETECT: &str = "nvme0n1\tnvme\t500107862016\t512\tnvme\tfalse\tSamsung SSD 980\n\
+sda\tusb\t64000000000\t512\tusb\tfalse\tSanDisk\n\
+mmcblk0\tmmc\t31268536320\t512\t-\tfalse\t-\n\
+sdb\tsata\t1000000000\t512\tsata\ttrue\tSmall\n";
+
+    #[test]
+    fn targets_hold_the_copy_and_are_internal() {
+        let t = parse_targets(DETECT, 2_000_000_000);
+        let devs: Vec<&str> = t.iter().map(|t| t.dev.as_str()).collect();
+        assert_eq!(devs, ["/dev/nvme0n1", "/dev/mmcblk0"]);
+        assert_eq!(t[0].label, "Samsung SSD 980 · 500 GB · /dev/nvme0n1");
+        // No model: the kind of drive.
+        assert_eq!(t[1].label, "eMMC · 31.3 GB · /dev/mmcblk0");
+    }
+
+    #[test]
+    fn no_size_no_targets() {
+        assert!(parse_targets(DETECT, 0).is_empty());
+        assert!(parse_targets("", 1).is_empty());
+        assert!(parse_targets("short\tline", 1).is_empty());
+    }
+
+    #[test]
+    fn sizes() {
+        assert_eq!(size_text(16_000_000_000), "16.0 GB");
+        assert_eq!(size_text(500_107_862_016), "500 GB");
+    }
+}

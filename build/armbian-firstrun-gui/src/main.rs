@@ -5,6 +5,7 @@
 //! Network is optional: without it, the values start from the image defaults.
 //! The logic is in the wizard module. This file shows it with Slint.
 
+mod clone;
 mod data;
 mod git;
 mod github;
@@ -25,7 +26,7 @@ use std::process::Command;
 use std::rc::Rc;
 use std::sync::mpsc::{channel, Receiver, Sender};
 use i18n::{fill, tr};
-use wizard::{Msg, Wizard, PAGE_ACCOUNT, PAGE_APPLY, PAGE_CHECK, PAGE_REGION, PAGE_WIFI};
+use wizard::{Msg, Wizard, PAGE_ACCOUNT, PAGE_APPLY, PAGE_CHECK, PAGE_INSTALL, PAGE_REGION, PAGE_WIFI};
 
 slint::include_modules!();
 
@@ -275,6 +276,11 @@ fn run_firstlogin(ui: &AppWindow, firstlogin: &str, github: Option<(github::Sign
                 let _ = weak.upgrade_in_event_loop(|ui| ui.set_progress(1.0));
                 let end = std::time::Duration::from_millis(600);
                 std::thread::sleep(end.max(APPLY_MIN.saturating_sub(start.elapsed())));
+                // An internal drive for a copy: the user chooses first.
+                if !clone::targets().is_empty() {
+                    let _ = weak.upgrade_in_event_loop(|ui| show_install(&ui));
+                    return;
+                }
                 std::process::exit(0);
             }
             Ok(false) => {
@@ -292,6 +298,64 @@ fn run_firstlogin(ui: &AppWindow, firstlogin: &str, github: Option<(github::Sign
             }
         }
     });
+}
+
+/// Page 5: copy this system to an internal drive, or keep running from this media.
+fn show_install(ui: &AppWindow) {
+    let mut rows = vec![SharedString::from(clone::source_label())];
+    rows.extend(clone::targets().iter().map(|t| SharedString::from(t.label.as_str())));
+    ui.set_install_rows(ModelRc::new(VecModel::from(rows)));
+    ui.set_install_choice(0);
+    ui.set_install_state(0);
+    ui.set_install_sure(false);
+    ui.set_install_error("".into());
+    ui.set_progress(0.0);
+    ui.set_page(PAGE_INSTALL);
+}
+
+/// The button of page 5: the choice, the confirmation, the copy, the power-off.
+fn install_go(ui: &AppWindow) {
+    let targets = clone::targets();
+    match ui.get_install_state() {
+        0 => {
+            let choice = ui.get_install_choice();
+            match usize::try_from(choice - 1).ok().and_then(|i| targets.get(i)) {
+                Some(t) => {
+                    ui.set_install_dev(t.dev.as_str().into());
+                    ui.set_install_sure(false);
+                    ui.set_install_state(1);
+                }
+                None => {
+                    clone::keep();
+                    std::process::exit(0);
+                }
+            }
+        }
+        1 if ui.get_install_sure() => {
+            let dev = ui.get_install_dev().to_string();
+            ui.set_install_state(2);
+            ui.set_progress(0.0);
+            let weak = ui.as_weak();
+            std::thread::spawn(move || {
+                let w = weak.clone();
+                let r = clone::run(&dev, move |p| {
+                    let _ = w.upgrade_in_event_loop(move |ui| ui.set_progress(p));
+                });
+                let _ = weak.upgrade_in_event_loop(move |ui| match r {
+                    Ok(()) => {
+                        ui.set_progress(1.0);
+                        ui.set_install_state(3);
+                    }
+                    Err(e) => {
+                        ui.set_install_error(fill(&tr("The copy failed: {}"), &[&e]).into());
+                        ui.set_install_state(0);
+                    }
+                });
+            });
+        }
+        3 => clone::poweroff(),
+        _ => {}
+    }
 }
 
 /// Restart with the chosen keyboard layout, so that the passwords use it.
@@ -607,6 +671,10 @@ fn main() {
     if !a.dry_run && (has("PRESET_ROOT_PASSWORD") || has("PRESET_USER_NAME")) {
         println!("{}: presets found, armbian-firstlogin runs unattended", a.preset);
         return;
+    }
+    // The drives for a copy of this system, ready at the end of the setup.
+    if !a.dry_run && !a.demo {
+        clone::probe();
     }
     let conf = wizard::read_vars(&a.config);
     if text {
@@ -988,6 +1056,10 @@ fn main() {
                 s.w.write_keys();
             }
             let mut vars = s.w.preset_vars();
+            // A copy to an internal drive needs the small system: the wizard resizes later.
+            if !dry_run && !clone::targets().is_empty() {
+                vars.push((clone::DEFER_VAR, "1".into()));
+            }
             ui.set_page(PAGE_APPLY);
             if dry_run {
                 let out = wizard::DRY_RUN_OUT;
@@ -1012,7 +1084,28 @@ fn main() {
         });
     }
     // Exit at once: quit_event_loop() does not end the linuxkms event loop.
-    ui.on_finish(|| std::process::exit(0));
+    {
+        let weak = ui.as_weak();
+        ui.on_finish(move || {
+            // The GitHub warning is read: the copy is offered next, if any.
+            let ui = weak.unwrap();
+            if ui.get_page() == PAGE_APPLY && ui.get_warned() && !clone::targets().is_empty() {
+                show_install(&ui);
+                return;
+            }
+            std::process::exit(0);
+        });
+    }
+    {
+        let weak = ui.as_weak();
+        ui.on_install_go(move || install_go(&weak.unwrap()));
+        let weak = ui.as_weak();
+        ui.on_install_back(move || {
+            let ui = weak.unwrap();
+            ui.set_install_sure(false);
+            ui.set_install_state(0);
+        });
+    }
     ui.on_text_mode(|| std::process::exit(1));
 
     // Mark screen-key events to prevent their releases from hiding the keyboard.

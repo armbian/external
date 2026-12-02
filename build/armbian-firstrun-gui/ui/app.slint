@@ -1336,6 +1336,16 @@ export component AppWindow inherits Window {
     in property <bool> finished;
     // The setup is complete, but the GitHub setup was skipped: the log says why.
     in property <bool> warned;
+    // Page 5: copy this system to an internal drive. Row 0: keep running from this media.
+    in property <[string]> install-rows;
+    in-out property <int> install-choice: 0;
+    // 0 choose, 1 confirm, 2 copying, 3 copied.
+    in property <int> install-state: 0;
+    in-out property <bool> install-sure;
+    in property <string> install-dev;
+    in property <string> install-error;
+    callback install-go();
+    callback install-back();
 
     callback wifi-rescan();
     callback wifi-connect();
@@ -2459,6 +2469,138 @@ export component AppWindow inherits Window {
                             text: @tr("Continue in text mode");
                             clicked => {
                                 root.text-mode();
+                            }
+                        }
+                    }
+                }
+
+                // 5: copy this system to an internal drive, or keep running from this media.
+                if root.page == 5: install := FocusScope {
+                    vertical-stretch: 1;
+                    key-pressed(event) => {
+                        if root.install-state == 0 && event.text == Key.UpArrow {
+                            root.install-choice = max(0, root.install-choice - 1);
+                            return accept;
+                        }
+                        if root.install-state == 0 && event.text == Key.DownArrow {
+                            root.install-choice = min(root.install-rows.length - 1, root.install-choice + 1);
+                            return accept;
+                        }
+                        if root.install-state == 1 && event.text == " " {
+                            root.install-sure = !root.install-sure;
+                            return accept;
+                        }
+                        if root.install-state == 1 && event.text == Key.Escape {
+                            root.install-back();
+                            return accept;
+                        }
+                        if event.text == Key.Return && root.install-state != 2 {
+                            root.install-go();
+                            return accept;
+                        }
+                        return reject;
+                    }
+                    Timer {
+                        interval: 1ms;
+                        running: true;
+                        triggered => {
+                            self.running = false;
+                            install.focus();
+                        }
+                    }
+
+                    VerticalLayout {
+                        spacing: root.gap;
+                        alignment: center;
+                        Logo {
+                            logo: root.logo;
+                            product: root.product;
+                            size: root.logo-size;
+                            limit: root.col-w;
+                        }
+
+                        Heading {
+                            px: root.px;
+                            small: true;
+                            title: root.install-state == 0 ? @tr("Setup complete")
+                                : root.install-state == 1 ? @tr("Erase {}?", root.install-dev)
+                                : root.install-state == 2 ? @tr("Copying to {}…", root.install-dev)
+                                : @tr("Copy complete");
+                            subtitle: root.install-state == 0 ? @tr("Copy this system to an internal drive, or keep running from this media.")
+                                : root.install-state == 1 ? @tr("The copy is this system as it is. For your own partitions, encryption or file system, keep running from this media and use armbian-install later.")
+                                : root.install-state == 2 ? @tr("Do not power off.")
+                                : @tr("Power off, remove the install media, then start the computer again.");
+                        }
+
+                        if root.install-state == 0: VerticalLayout {
+                            spacing: 10 * root.px;
+                            for row[i] in root.install-rows: RegionTab {
+                                px: root.px;
+                                dense: root.dense;
+                                label: i == 0 ? @tr("Keep running from this media") : @tr("Copy this system to");
+                                value: row;
+                                active: i == root.install-choice;
+                                focused: install.has-focus;
+                                clicked => {
+                                    root.install-choice = i;
+                                    install.focus();
+                                }
+                            }
+                        }
+
+                        if root.install-state == 0 && root.install-error != "": Note {
+                            px: root.px;
+                            error: true;
+                            text: root.install-error;
+                        }
+
+                        if root.install-state == 1: Note {
+                            px: root.px;
+                            error: true;
+                            text: @tr("All partitions and all data on {} are lost.", root.install-dev);
+                        }
+
+                        if root.install-state == 1: CheckRow {
+                            px: root.px;
+                            text: @tr("Erase all data on {}", root.install-dev);
+                            checked <=> root.install-sure;
+                        }
+
+                        if root.install-state >= 2: HorizontalLayout {
+                            alignment: center;
+                            Bar {
+                                width: min(root.col-w, 320 * root.px);
+                                px: root.px;
+                                height: 4 * root.px;
+                                progress: root.progress;
+                            }
+                        }
+
+                        if root.install-state != 2: PillButton {
+                            reveal(y, h) => {
+                                root.reveal(y, h);
+                            }
+                            px: root.px;
+                            primary: true;
+                            wide: true;
+                            enabled: root.install-state != 1 || root.install-sure;
+                            text: root.install-state == 0 ? (root.install-choice == 0 ? @tr("Finish") : @tr("Next"))
+                                : root.install-state == 1 ? @tr("Erase and copy")
+                                : @tr("Power off");
+                            clicked => {
+                                root.install-go();
+                            }
+                        }
+
+                        if root.install-state == 1: PillButton {
+                            reveal(y, h) => {
+                                root.reveal(y, h);
+                            }
+                            px: root.px;
+                            wide: true;
+                            text: @tr("Back");
+                            clicked => {
+                                root.install-back();
                             }
                         }
                     }

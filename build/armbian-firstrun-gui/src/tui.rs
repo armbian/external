@@ -3,6 +3,7 @@
 //! the screen. No boxes and no background: text only, a dim header and footer, one
 //! accent color. Colors follow the terminal (truecolor, 256 or 16), symbols the font.
 
+use crate::clone;
 use crate::git;
 use crate::github;
 use crate::i18n::{fill, n_, tr, trn};
@@ -131,6 +132,23 @@ enum Screen {
     Pick,
     Apply,
     Done,
+    /// Copy this system to an internal drive, or keep running from this media.
+    Install,
+}
+
+/// The steps of Install.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+enum Inst {
+    Choose,
+    /// Type "yes": the whole drive is erased.
+    Confirm,
+    Copying,
+    Copied,
+}
+
+enum CloneMsg {
+    Progress(f32),
+    End(Result<(), String>),
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -303,6 +321,15 @@ struct App {
     run_config: bool,
     /// A notice in place of the screen: another console took the setup over.
     notice: String,
+    // Install: row 0 keeps running from this media, the others are clone::targets().
+    inst: Inst,
+    inst_sel: usize,
+    inst_rows: Vec<String>,
+    /// The device of each row: "" for row 0.
+    inst_devs: Vec<String>,
+    inst_typed: String,
+    inst_error: String,
+    inst_rx: Option<Receiver<CloneMsg>>,
     exit: Option<i32>,
 }
 
@@ -371,6 +398,13 @@ pub fn run(preset: &BTreeMap<String, String>, preset_path: &str, firstlogin: &st
         demo: demo.then_some(0),
         run_config: false,
         notice: String::new(),
+        inst: Inst::Choose,
+        inst_sel: 0,
+        inst_rows: vec![],
+        inst_devs: vec![],
+        inst_typed: String::new(),
+        inst_error: String::new(),
+        inst_rx: None,
         exit: None,
     };
     // Kernel messages on the console would scroll the screen: only emergencies show.
@@ -472,6 +506,7 @@ pub fn run(preset: &BTreeMap<String, String>, preset_path: &str, firstlogin: &st
                 app.handle(msg);
             }
             app.apply_messages();
+            app.install_messages();
             if last_ip.elapsed() >= Duration::from_secs(3) {
                 last_ip = Instant::now();
                 // A "@user" lookup needs the network.
@@ -792,7 +827,7 @@ impl App {
                 let page = match self.screen {
                     Screen::Check => PAGE_CHECK,
                     Screen::WifiList | Screen::WifiPass => PAGE_WIFI,
-                    Screen::Apply | Screen::Done => PAGE_APPLY,
+                    Screen::Apply | Screen::Done | Screen::Install => PAGE_APPLY,
                     _ => PAGE_ACCOUNT,
                 };
                 match self.w.checked(page, id, online, loc, quiet) {
@@ -899,9 +934,14 @@ impl App {
             }
             Some(Ok(true)) => {
                 // The setup is complete: the wizard ends, and tty1 shows the login prompt.
+                // With an internal drive for a copy, the user chooses first.
                 self.progress = 1.0;
                 self.apply = Apply::Done;
-                self.exit = Some(0);
+                if clone::targets().is_empty() {
+                    self.exit = Some(0);
+                } else {
+                    self.install_start();
+                }
             }
             Some(Ok(false)) => self.apply = Apply::Failed,
             Some(Err(e)) => {
@@ -911,6 +951,102 @@ impl App {
             None => return,
         }
         self.apply_rx = None;
+    }
+
+    /// Install: copy this system to an internal drive, or keep running from this media.
+    fn install_start(&mut self) {
+        self.inst_rows = std::iter::once(clone::source_label()).chain(clone::targets().iter().map(|t| t.label.clone())).collect();
+        self.inst_devs = std::iter::once(String::new()).chain(clone::targets().iter().map(|t| t.dev.clone())).collect();
+        self.inst = Inst::Choose;
+        self.inst_sel = 0;
+        self.inst_typed.clear();
+        self.inst_error.clear();
+        self.progress = 0.0;
+        self.goto(Screen::Install);
+    }
+
+    fn install_messages(&mut self) {
+        let Some(rx) = &self.inst_rx else { return };
+        let mut end = None;
+        while let Ok(m) = rx.try_recv() {
+            match m {
+                CloneMsg::Progress(p) => self.progress = p,
+                CloneMsg::End(r) => end = Some(r),
+            }
+        }
+        match end {
+            Some(Ok(())) => {
+                self.progress = 1.0;
+                self.inst = Inst::Copied;
+            }
+            Some(Err(e)) => {
+                self.inst_error = fill(&tr("The copy failed: {}"), &[&e]);
+                self.inst = Inst::Choose;
+            }
+            None => return,
+        }
+        self.inst_rx = None;
+    }
+
+    fn key_install(&mut self, k: KeyEvent) {
+        match self.inst {
+            Inst::Choose => match k.code {
+                KeyCode::Up => self.inst_sel = self.inst_sel.saturating_sub(1),
+                KeyCode::Down => self.inst_sel = (self.inst_sel + 1).min(self.inst_rows.len().saturating_sub(1)),
+                KeyCode::Enter if self.inst_sel == 0 => {
+                    clone::keep();
+                    self.exit = Some(0);
+                }
+                KeyCode::Enter => {
+                    self.inst_typed.clear();
+                    self.error.clear();
+                    self.inst = Inst::Confirm;
+                }
+                _ => {}
+            },
+            Inst::Confirm => match k.code {
+                KeyCode::Esc => {
+                    self.error.clear();
+                    self.inst = Inst::Choose;
+                }
+                KeyCode::Enter if self.inst_typed.trim() == "yes" => {
+                    let dev = self.inst_dev();
+                    if dev.is_empty() {
+                        return;
+                    }
+                    self.error.clear();
+                    self.inst_error.clear();
+                    self.inst = Inst::Copying;
+                    self.progress = 0.0;
+                    let (tx, rx) = channel();
+                    self.inst_rx = Some(rx);
+                    std::thread::spawn(move || {
+                        let p = tx.clone();
+                        let r = clone::run(&dev, move |x| {
+                            let _ = p.send(CloneMsg::Progress(x));
+                        });
+                        let _ = tx.send(CloneMsg::End(r));
+                    });
+                }
+                KeyCode::Enter => self.error = tr("Type yes to erase the drive."),
+                _ => {
+                    if Self::type_into(&mut self.inst_typed, &k) {
+                        self.error.clear();
+                    }
+                }
+            },
+            Inst::Copying => {}
+            Inst::Copied => {
+                if k.code == KeyCode::Enter {
+                    clone::poweroff();
+                }
+            }
+        }
+    }
+
+    /// The device of the chosen row, "/dev/nvme0n1".
+    fn inst_dev(&self) -> String {
+        self.inst_devs.get(self.inst_sel).cloned().unwrap_or_default()
     }
 
     // Input.
@@ -930,7 +1066,13 @@ impl App {
         }
         if ctrl && matches!(k.code, KeyCode::Char('c') | KeyCode::Char('d')) {
             // The setup runs: it must finish.
-            if self.screen != Screen::Apply || !matches!(self.apply, Apply::Running) {
+            if self.screen == Screen::Install {
+                // The setup is complete: Ctrl-C keeps this media, but never stops a copy.
+                if self.inst != Inst::Copying {
+                    clone::keep();
+                    self.exit = Some(0);
+                }
+            } else if self.screen != Screen::Apply || !matches!(self.apply, Apply::Running) {
                 self.exit = Some(1);
             }
             return;
@@ -960,7 +1102,10 @@ impl App {
                     self.exit = Some(if self.w.dry_run { 2 } else { 1 });
                 }
             }
+            Screen::Install => self.key_install(k),
             Screen::Done => match k.code {
+                // The GitHub warning is read: the copy is offered next, if any.
+                KeyCode::Enter if !self.w.dry_run && !clone::targets().is_empty() => self.install_start(),
                 KeyCode::Enter => self.exit = Some(0),
                 KeyCode::Char('c') if !self.w.dry_run => self.run_config = true,
                 _ => {}
@@ -1309,6 +1454,10 @@ impl App {
             self.w.write_keys();
         }
         let mut vars = self.w.preset_vars();
+        // A copy to an internal drive needs the small system: the wizard resizes later.
+        if !self.w.dry_run && !clone::targets().is_empty() {
+            vars.push((clone::DEFER_VAR, "1".into()));
+        }
         self.goto(Screen::Apply);
         self.log.clear();
         if self.w.dry_run {
@@ -1374,7 +1523,7 @@ impl App {
     // --demo: every screen and state with fake data. No setup, no network.
 
     fn demo_state(&mut self, i: usize) {
-        const LAST: usize = 16;
+        const LAST: usize = 20;
         let i = i.min(LAST);
         self.demo = Some(i);
         self.error.clear();
@@ -1494,6 +1643,18 @@ impl App {
                 self.skipped = Some(fill(&tr("GitHub setup skipped: {}"), &["GitHub did not add the SSH key (HTTP 422): key is already in use"]));
                 self.screen = Screen::Done;
             }
+            // Install: choose, confirm, copying, copied.
+            17..=20 => {
+                self.apply = Apply::Done;
+                self.inst_rows = vec!["/dev/sda · 16.0 GB".into(), "Samsung SSD 980 · 500 GB · /dev/nvme0n1".into(), "eMMC · 31.3 GB · /dev/mmcblk0".into()];
+                self.inst_devs = vec![String::new(), "/dev/nvme0n1".into(), "/dev/mmcblk0".into()];
+                self.inst_sel = 1;
+                self.inst_error.clear();
+                self.inst_typed = if i == 18 { "ye".into() } else { String::new() };
+                self.inst = [Inst::Choose, Inst::Confirm, Inst::Copying, Inst::Copied][i - 17];
+                self.progress = if i == 19 { 0.45 } else { 1.0 };
+                self.screen = Screen::Install;
+            }
             _ => {
                 github(self, true);
                 self.apply = Apply::Done;
@@ -1560,6 +1721,12 @@ impl App {
             Screen::Apply if matches!(self.apply, Apply::Failed) => vec![("enter".into(), tr("text setup"))],
             Screen::Done if !self.w.dry_run => vec![("enter".into(), tr("login")), ("c".into(), "armbian-config".into())],
             Screen::Done => vec![("enter".into(), tr("finish"))],
+            Screen::Install => match self.inst {
+                Inst::Choose => vec![(self.g.updown.into(), tr("choose")), ("enter".into(), tr("select"))],
+                Inst::Confirm => vec![("enter".into(), tr("erase and copy")), ("esc".into(), tr("back"))],
+                Inst::Copying => vec![],
+                Inst::Copied => vec![("enter".into(), tr("power off"))],
+            },
             _ => vec![],
         };
         let mut out = vec![];
@@ -1824,6 +1991,66 @@ impl App {
                     }
                 }
             }
+            Screen::Install => {
+                let dev = self.inst_dev();
+                match self.inst {
+                    Inst::Choose => {
+                        b.push(Some(vec![Span::styled(tr("ready"), self.st(p.dim))]));
+                        b.push(None);
+                        b.extend(self.para(&tr("Copy this system to an internal drive, or keep running from this media."), p.text, max).into_iter().map(Some));
+                        b.push(None);
+                        // One width for all rows: the block centers as one column.
+                        let whats: Vec<String> = (0..self.inst_rows.len()).map(|i| if i == 0 { tr("keep running from this media") } else { tr("copy to") }).collect();
+                        let lw = whats.iter().map(|w| w.width()).max().unwrap_or(0);
+                        let rw = self.inst_rows.iter().map(|r| r.width()).max().unwrap_or(0).min(max.saturating_sub(lw + 5));
+                        for (i, (row, what)) in self.inst_rows.iter().zip(&whats).enumerate() {
+                            let sel = i == self.inst_sel;
+                            let mark = if sel { format!("{} ", self.g.prompt) } else { "  ".into() };
+                            let mut row = row.clone();
+                            while row.width() > rw {
+                                row.pop();
+                            }
+                            b.push(Some(vec![
+                                Span::styled(mark, self.st(p.accent)),
+                                Span::styled(format!("{what:<lw$}   "), self.st(p.dim)),
+                                Span::styled(format!("{row:<rw$}"), self.st(if sel { p.bright } else { p.text })),
+                            ]));
+                        }
+                        if !self.inst_error.is_empty() {
+                            b.push(None);
+                            for l in self.inst_error.lines() {
+                                b.extend(self.para(l, p.err, max).into_iter().map(Some));
+                            }
+                        }
+                    }
+                    Inst::Confirm => {
+                        b.extend(self.para(&fill(&tr("All partitions and all data on {} are lost."), &[&dev]), p.err, max).into_iter().map(Some));
+                        b.push(None);
+                        b.extend(self.para(&tr("The copy is this system as it is. For your own partitions, encryption or file system, keep running from this media and use armbian-install later."), p.dim, max).into_iter().map(Some));
+                        b.push(None);
+                        b.push(Some(vec![Span::styled(fill(&tr("type yes to erase {}"), &[&dev]), self.st(p.dim))]));
+                        b.push(None);
+                        b.push(Some(self.input(&self.inst_typed, false, max)));
+                        if !self.error.is_empty() {
+                            self.hint_line(&self.error, p.err, max, &mut b);
+                        }
+                    }
+                    Inst::Copying | Inst::Copied => {
+                        let title = if self.inst == Inst::Copying { fill(&tr("copying to {}…"), &[&dev]).replace('…', more) } else { tr("copy complete") };
+                        b.push(Some(vec![Span::styled(title, self.st(p.dim))]));
+                        b.push(None);
+                        let bw = (max / 2).clamp(10, 48);
+                        let done = ((self.progress.clamp(0.0, 1.0)) * bw as f32) as usize;
+                        b.push(Some(vec![
+                            Span::styled(self.g.line.repeat(done), self.st(p.accent)),
+                            Span::styled(self.g.line.repeat(bw - done), Style::default().fg(p.dim).add_modifier(Modifier::DIM)),
+                        ]));
+                        b.push(None);
+                        let note = if self.inst == Inst::Copying { tr("Do not power off.") } else { tr("Power off, remove the install media, then start the computer again.") };
+                        b.extend(self.para(&note, p.dim, max).into_iter().map(Some));
+                    }
+                }
+            }
         }
         b
     }
@@ -2000,7 +2227,7 @@ impl App {
         // Header: the step (or a green check mark when done).
         let step = if !self.notice.is_empty() {
             None
-        } else if self.screen == Screen::Done {
+        } else if matches!(self.screen, Screen::Done | Screen::Install) {
             Some(Span::styled(self.g.check.to_string(), self.st(p.ok)))
         } else {
             self.step().map(|s| Span::styled(s, self.st(p.faint)))
@@ -2013,7 +2240,7 @@ impl App {
         let fy = area.height - 2;
         let keys = self.hints();
         let kw = width(&keys) as u16;
-        let show_defaults = self.notice.is_empty() && !matches!(self.screen, Screen::Customize | Screen::Done | Screen::Check | Screen::Apply | Screen::Edit(_) | Screen::Pick) && w >= 80 && h >= 24;
+        let show_defaults = self.notice.is_empty() && !matches!(self.screen, Screen::Customize | Screen::Done | Screen::Install | Screen::Check | Screen::Apply | Screen::Edit(_) | Screen::Pick) && w >= 80 && h >= 24;
         if show_defaults {
             let d = self.defaults();
             if d.width() as u16 + kw + 2 * side + 3 <= area.width {
