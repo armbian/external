@@ -91,7 +91,9 @@ fn installer() -> Command {
 
 fn failure(code: Option<i32>, stderr: &str) -> String {
     match code {
-        Some(PKEXEC_DISMISSED) | Some(PKEXEC_REFUSED) => "Authentication failed or was cancelled.".into(),
+        Some(PKEXEC_DISMISSED) | Some(PKEXEC_REFUSED) => {
+            "The administrator password was not given. If no password window opened, start a polkit authentication agent in this session, then click Refresh.".into()
+        }
         _ => {
             let text = stderr.trim();
             if text.is_empty() {

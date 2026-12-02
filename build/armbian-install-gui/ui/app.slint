@@ -315,7 +315,7 @@ export component AppWindow inherits Window {
                         title: @tr("Pick a disk");
                         text: @tr("The disk that holds the running system is not on the list.");
                     }
-                    if disks.length == 0 && !busy: Note {
+                    if disks.length == 0 && !busy && error == "": Note {
                         text: @tr("No disk found to install to. Connect a disk and click Refresh.");
                     }
                     ChoiceList {
