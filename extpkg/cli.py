@@ -6,7 +6,7 @@ import os
 import re
 import sys
 
-from . import builder, bump, config, depcheck, net, pipeline, published, site, status, upload
+from . import builder, bump, config, depcheck, net, pipeline, published, rebuild, site, status, upload
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BETA_URL = "https://fi.mirror.armbian.de/beta"
@@ -321,6 +321,28 @@ def cmd_bump(args):
     return 0
 
 
+def cmd_rebuild(args):
+    """Without --apply: find published packages with removed dependencies, write the plan.
+    With --apply: raise the revision of one config of the plan."""
+    if args.apply:
+        i = rebuild.apply_item(args.plan, args.apply)
+        print(f"{i['config']}: revision {i['old']} -> {i['new']}")
+        return 0
+    names = [n for n in args.only.split(",") if n]
+    pkgs = config.load_all(_configs(args), names or None)
+    releases = config.supported_releases(args.build_dir)
+    found, waiting = rebuild.find(_configs(args), pkgs, releases, args.build_dir, args.armbian_url)
+    items = rebuild.plan(found)
+    rebuild.write_plan(args.plan, items)
+    for i in items:
+        gone = sorted({d for m in i["missing"] for d in m["deps"]})
+        print(f"{i['config']}: revision {i['old']} -> {i['new']}; missing: {', '.join(gone)}")
+    for w in waiting:
+        print(f"{w}: newer revision not published yet: waiting")
+    print(f"rebuild: {len(items)} pull requests -> {args.plan}")
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="extpkg", description="Armbian external packages")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -388,6 +410,13 @@ def main(argv=None):
     p.add_argument("--plan", default="bump.json", help="groups to open pull requests for")
     p.add_argument("--apply", default="", metavar="GROUP", help="edit the configs of this group of --plan")
     p.set_defaults(fn=cmd_bump, default_configs="build")
+
+    p = sub.add_parser("rebuild", help="find published packages whose dependencies left the release")
+    _common(p)
+    p.add_argument("--plan", default="rebuild.json", help="configs to open pull requests for")
+    p.add_argument("--apply", default="", metavar="CONFIG", help="raise the revision of this config of --plan")
+    p.add_argument("--armbian-url", default=published.DEFAULT_URL, help="published Armbian repository")
+    p.set_defaults(fn=cmd_rebuild, default_configs="build")
 
     p = sub.add_parser("depcheck", help="check dependencies of the new files in an output tree")
     _common(p)

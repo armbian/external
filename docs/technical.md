@@ -324,6 +324,17 @@ It finds build configs whose `upstream.ref` tag has a newer release tag, and ope
 - Hook: an executable `build/<name>/bump-check <old> <new>` lists the manual work for the new tag. Its output goes into the pull request, and the pull request opens as a draft. The hook and the bump keys do not change the build identity.
 - Secret `ACCESS_TOKEN` pushes and opens the pull requests. With `GITHUB_TOKEN`, the Build workflow does not start on them.
 
+### Rebuild check (`.github/workflows/rebuild.yml`)
+
+Runs daily and by hand. Manual inputs: `only` and `dry_run` (default true).
+A library transition in the distribution (for example `libplacebo360` to `libplacebo387`) leaves a published build with a dependency that the release no longer has. The config does not change, so no build runs. This check finds such packages and opens one pull request per config that raises its `revision`. The Build workflow then builds the pull request. A person merges it.
+
+- Checked: the newest published binaries of each build config, per release and architecture. The config owns a binary through `Source:`: the config name, `packaging.package`, or `Source:` of `build/<name>/debian/control`.
+- A dependency is missing when no alternative names a package or a `Provides` of the distribution (release, `-updates`, `-security`) or of the Armbian repository. Version ranges are not checked.
+- A published revision older than the config revision waits: the rebuild is merged, but not published yet.
+- One branch per config: `rebuild/<config>`. A closed pull request with the same missing dependencies refuses the rebuild. A merged one tried it already: the next run shows a warning, not a second pull request.
+- Secret `ACCESS_TOKEN`, as for the upstream bump.
+
 ### Sync (`.github/workflows/sync.yml`)
 
 Runs every 2 hours (live), and by hand. Manual inputs: `only` (config names) and `dry_run` (default true).
@@ -431,7 +442,7 @@ Organisation secrets. The upload secrets are shared with armbian.github.io.
 | `HOST_UPLOAD` | Server name |
 | `HOST_UPLOAD_USER` | SSH user |
 | `HOST_UPLOAD_PORT` | SSH port. Default: 22. |
-| `ACCESS_TOKEN` | Upstream bump: push branches, open pull requests |
+| `ACCESS_TOKEN` | Upstream bump and rebuild check: push branches, open pull requests |
 
 `GITHUB_TOKEN` comes from Actions. It raises the GitHub API rate limit.
 
@@ -488,9 +499,11 @@ python3 -m extpkg run --configs build --shard build --plan plan.json --built bui
 python3 -m extpkg site --manifest dir/manifest.json ... [--out site] [--published url ...]
 python3 -m extpkg bump [--only a,b] [--plan bump.json]
 python3 -m extpkg bump --plan bump.json --apply <group>
+python3 -m extpkg rebuild [--only a,b] [--plan rebuild.json]
+python3 -m extpkg rebuild --plan rebuild.json --apply <config>
 ```
 
-`--configs`: the config directory. Default: `mirror/`; `build/` for `build-matrix`, `build` and `bump`. `validate` checks both.
+`--configs`: the config directory. Default: `mirror/`; `build/` for `build-matrix`, `build`, `bump` and `rebuild`. `validate` checks both.
 
 Common options: `--configs`, `--keys`, `--build-dir`, `--jobs`, `--published`.
 `--strict` exits 1 when a download or check fails. "No package matched" is not a failure.

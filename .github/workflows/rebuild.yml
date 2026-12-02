@@ -1,0 +1,112 @@
+name: "Rebuild check"
+
+# Daily: find published packages of build configs whose dependencies left the
+# release (a library transition, for example libplacebo360 -> libplacebo387).
+# Open one pull request per config that raises its revision: the build runs
+# again against the current libraries. The Build workflow checks each pull
+# request. A person merges.
+#
+# A pull request with the same missing dependencies that is closed refuses the
+# rebuild. One that is merged tried it already: no second pull request, a warning.
+#
+# Secrets:
+#   ACCESS_TOKEN  pushes the branches and opens the pull requests. With
+#                 GITHUB_TOKEN, the Build workflow does not start on them.
+
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Package configs, comma separated (empty: all)"
+        type: string
+        default: ""
+      dry_run:
+        description: "Dry run: show the rebuilds, push nothing"
+        type: boolean
+        default: true
+  schedule:
+    - cron: "10 6 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rebuild
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    if: ${{ github.repository_owner == 'armbian' }}
+    runs-on: ubuntu-latest
+    env:
+      ARMBIAN_BUILD_DIR: ${{ github.workspace }}/armbian-build
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && 'true' || 'false' }}
+      ONLY: ${{ inputs.only }}
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.ACCESS_TOKEN }}
+
+      - name: Checkout armbian/build (supported releases only)
+        uses: actions/checkout@v7
+        with:
+          repository: armbian/build
+          path: armbian-build
+          sparse-checkout: config/distributions
+
+      - name: Find packages with removed dependencies
+        run: |
+          args=()
+          [ -n "$ONLY" ] && args+=(--only "$ONLY")
+          python3 -m extpkg rebuild "${args[@]}" --plan "$RUNNER_TEMP/rebuild.json" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Open or update pull requests
+        env:
+          GH_TOKEN: ${{ secrets.ACCESS_TOKEN }}
+        run: |
+          set -euo pipefail
+          plan=$RUNNER_TEMP/rebuild.json
+          bot="41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "$bot"
+          base=$(git rev-parse HEAD)
+
+          for key in $(jq -r '.[].key' "$plan"); do
+            g=$(jq -c --arg k "$key" '.[] | select(.key == $k)' "$plan")
+            branch=$(jq -r .branch <<< "$g")
+            title=$(jq -r .title <<< "$g")
+            marker=$(jq -r .marker <<< "$g")
+            body=$(jq -r .body <<< "$g")
+
+            # The same missing dependencies in a pull request of any state:
+            # open is up to date, closed is refused, merged tried a rebuild already.
+            states=$(gh pr list --head "$branch" --state all --limit 50 --json state,body \
+              --jq ".[] | select(.body | contains(\"$marker\")) | .state")
+            if grep -qx MERGED <<< "$states"; then
+              echo "::warning::$key: a rebuild for the same dependencies is merged. The rebuild did not help: fix the config."
+              continue
+            fi
+            if [ -n "$states" ]; then
+              echo "$branch: up to date or refused"
+              continue
+            fi
+
+            git checkout -q -B "$branch" "$base"
+            python3 -m extpkg rebuild --plan "$plan" --apply "$key"
+            git commit -q -a -s -m "$title"
+            git --no-pager show --stat HEAD
+            if [ "$DRY_RUN" = "true" ]; then
+              echo "dry run: no push for $branch"
+              continue
+            fi
+
+            git push -q -f origin "$branch"
+            if [ -n "$(gh pr list --head "$branch" --state open --json number --jq '.[].number')" ]; then
+              gh pr edit "$branch" --title "$title" --body "$body"
+            else
+              gh pr create --head "$branch" --base "${GITHUB_REF_NAME}" --title "$title" --body "$body" \
+                --label Dependencies
+            fi
+          done
