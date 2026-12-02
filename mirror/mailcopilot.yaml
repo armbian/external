@@ -1,0 +1,13 @@
+name: mailcopilot
+method: github
+# MailCopilot email client with an optional AI assistant (AGPL-3.0). The
+# AI backend is the user's own key or a local model. Upstream ships a .deb
+# for amd64 only.
+source:
+  url: https://github.com/mailcopilot/mailcopilot
+releases: all
+architectures:
+- amd64
+target: desktop
+install:
+- mailcopilot
