@@ -1,0 +1,24 @@
+Source: whisrs
+Section: sound
+Priority: optional
+Maintainer: Armbian <info@armbian.com>
+Build-Depends: debhelper-compat (= 13),
+ cargo (>= 1.88) | cargo-web (>= 1.88) | cargo-1.91,
+ rustc (>= 1.88) | rustc-web (>= 1.88) | rustc-1.91,
+ libasound2-dev, libxkbcommon-dev, pkgconf | pkg-config,
+ libclang-dev, clang, cmake, git, ca-certificates
+Standards-Version: 4.7.0
+Homepage: https://github.com/y0sif/whisrs
+
+Package: whisrs
+Architecture: amd64 arm64 riscv64
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Recommends: acl
+Description: dictation for the Linux desktop, with offline whisper.cpp
+ Press a hotkey, speak, and the text appears at the cursor, in any
+ application. Works on Wayland (GNOME, KDE, Hyprland, Sway) and X11.
+ Speech recognition runs in the cloud (Groq, Deepgram, OpenAI) or
+ offline with whisper.cpp. Also reads text aloud and runs voice
+ commands through an LLM.
+ .
+ Set it up per user: whisrs setup

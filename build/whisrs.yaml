@@ -1,0 +1,17 @@
+name: whisrs
+method: build
+# whisrs (MIT): dictation for the Linux desktop. Press a hotkey, speak, and
+# the text appears at the cursor (Wayland and X11). Cloud speech services, or
+# offline whisper.cpp. Built from the tag, with all upstream default features.
+# Local packaging in build/whisrs/debian/. Rust 1.88 or newer: see debian/rules.
+upstream:
+  url: https://github.com/y0sif/whisrs
+  ref: v0.2.3
+releases: all
+architectures:
+- amd64
+- arm64
+- riscv64
+target: desktop
+install:
+- whisrs
