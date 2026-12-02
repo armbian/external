@@ -150,8 +150,10 @@ fn pull(ui: &AppWindow, w: &mut Wizard) {
     f.import_keys = ui.get_import_keys();
     f.import_dotfiles = ui.get_import_dotfiles();
     f.root_ssh_key_only = ui.get_root_ssh_key_only();
-    // A change ends the sign-in: its scopes were for the other mode.
-    w.set_gh_push(ui.get_gh_push());
+    // A change during a sign-in starts a new one: its scopes were for the other mode.
+    if let Some((id, cancel)) = w.set_gh_push(ui.get_gh_push()) {
+        wizard::spawn_signin(&w.tx, id, cancel, w.form.gh_push);
+    }
 }
 
 /// Show the wizard in the window. A text property changes only when its value changes:
@@ -870,7 +872,9 @@ fn main() {
         ui.on_gh_push_changed(move || {
             let ui = weak.unwrap();
             let Ok(mut s) = st2.try_borrow_mut() else { return };
-            s.w.set_gh_push(ui.get_gh_push());
+            if let Some((id, cancel)) = s.w.set_gh_push(ui.get_gh_push()) {
+                wizard::spawn_signin(&s.w.tx, id, cancel, s.w.form.gh_push);
+            }
             push(&ui, &s);
         });
     }

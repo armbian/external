@@ -1117,7 +1117,13 @@ impl App {
                 Setting::Keys => self.w.form.import_keys = !self.w.form.import_keys,
                 Setting::Dotfiles => self.w.form.import_dotfiles = !self.w.form.import_dotfiles,
                 Setting::RootSsh => self.w.form.root_ssh_key_only = !self.w.form.root_ssh_key_only,
-                Setting::GhPush => self.w.set_gh_push(!self.w.form.gh_push),
+                Setting::GhPush => {
+                    // A new sign-in: its code shows at once.
+                    if let Some((id, cancel)) = self.w.set_gh_push(!self.w.form.gh_push) {
+                        wizard::spawn_signin(&self.w.tx, id, cancel, self.w.form.gh_push);
+                        self.goto(Screen::SignIn);
+                    }
+                }
             },
             _ => {}
         }

@@ -942,12 +942,17 @@ impl Wizard {
     }
 
     /// Push from this device, or only sign commits. The sign-in asks GitHub for the scopes of
-    /// one of them: a change ends the sign-in, and the user signs in again.
-    pub fn set_gh_push(&mut self, on: bool) {
-        if self.form.gh_push != on {
-            self.form.gh_push = on;
-            self.signin_stop();
+    /// one of them: a change during or after a sign-in starts a new sign-in at once, with a
+    /// new code. Else the setup would continue without GitHub, and nothing would tell why.
+    /// Returns the new sign-in for spawn_signin().
+    pub fn set_gh_push(&mut self, on: bool) -> Option<(u64, Arc<AtomicBool>)> {
+        if self.form.gh_push == on {
+            return None;
         }
+        self.form.gh_push = on;
+        let active = !matches!(self.signin, SignIn::Idle | SignIn::Failed(_));
+        self.signin_stop();
+        if active { self.signin_start() } else { None }
     }
 
     /// End the sign-in, or forget the signed-in account.
@@ -1038,6 +1043,10 @@ impl Wizard {
     /// All answers are complete and valid. Else the error to show.
     pub fn check(&self) -> Result<(), String> {
         self.check_account()?;
+        // A sign-in that runs: apply would continue without GitHub.
+        if matches!(self.signin, SignIn::Starting | SignIn::Code(_)) {
+            return Err(tr("Finish the GitHub sign-in, or cancel it."));
+        }
         if self.form.password.is_empty() {
             return Err(tr("Enter a password."));
         }
@@ -1327,6 +1336,30 @@ mod tests {
         let resume = read_vars_text(&w.resume_text(PAGE_ACCOUNT));
         let (tx, _rx) = std::sync::mpsc::channel();
         assert!(Wizard::new(&BTreeMap::new(), &resume, tx, true).form.gh_push);
+    }
+
+    #[test]
+    fn push_change_restarts_signin() {
+        let mut w = wizard();
+        let acc = w.account_edited("@octo").expect("a lookup");
+        assert!(w.git_answer(acc, git::Lookup::Found(git::Found::default())));
+        w.form.password = "x".into();
+        w.form.password2 = "x".into();
+        let dev = github::DeviceCode { device_code: "d".into(), user_code: "AB-12".into(), uri: "u".into(), interval: 5, expires_in: 900 };
+        let signed = github::SignedIn { token: "t".into(), login: "octo".into(), name: None, email: "e".into() };
+        let (id, _) = w.signin_start().unwrap();
+        w.signin_code(id, Ok(dev));
+        w.signin_done(id, Ok(signed));
+        assert!(w.signed_in().is_some() && w.check().is_ok());
+        // Push after the sign-in: a new sign-in starts, and apply waits for it.
+        let (id2, _) = w.set_gh_push(true).expect("a new sign-in");
+        assert!(id2 > id && w.signin == SignIn::Starting && w.signed_in().is_none());
+        assert!(w.check().is_err());
+        // Cancel: apply continues without GitHub.
+        w.signin_stop();
+        assert!(w.check().is_ok());
+        // Without a sign-in, a change starts nothing.
+        assert!(w.set_gh_push(false).is_none() && w.signin == SignIn::Idle);
     }
 
     #[test]

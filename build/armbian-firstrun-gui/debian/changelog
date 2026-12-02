@@ -1,3 +1,11 @@
+armbian-firstrun-gui (0.1.18) unstable; urgency=medium
+
+  * "Push from this device" changed after the GitHub sign-in starts a new
+    sign-in at once. Before, the setup continued without GitHub, without a word.
+  * Apply waits while a GitHub sign-in runs: finish it, or cancel it.
+
+ -- Armbian <info@armbian.com>  Wed, 02 Dec 2026 06:00:00 +0100
+
 armbian-firstrun-gui (0.1.17) unstable; urgency=medium
 
   * GitHub sign-in: the device only signs commits by default. "Push from this

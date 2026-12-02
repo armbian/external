@@ -439,58 +439,58 @@ msgid "GitHub added the key \"{}\" for login, but not for signing (HTTP {}): {}.
 msgstr "GitHub přidal klíč \"{}\" pro přihlášení, ale ne pro podepisování (HTTP {}): {}. Odstraň klíč v nastavení GitHubu."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:209
+#: src/main.rs:211
 msgid "Signed in as {}. Commits use {}."
 msgstr "Přihlášen jako {}. Commity používají {}."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:244 src/tui.rs:1356 src/tui.rs:1488
+#: src/main.rs:246 src/tui.rs:1362 src/tui.rs:1494
 msgid "GitHub setup skipped: {}"
 msgstr "Nastavení GitHubu přeskočeno: {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:301
+#: src/main.rs:303
 msgid "Cannot save the answers: {}"
 msgstr "Nelze uložit odpovědi: {}"
 
-#: src/main.rs:346 src/tui.rs:785
+#: src/main.rs:348 src/tui.rs:785
 msgid "Searching for networks…"
 msgstr "Hledání sítí…"
 
-#: src/main.rs:373 src/tui.rs:814
+#: src/main.rs:375 src/tui.rs:814
 msgid "No networks found."
 msgstr "Nenalezeny žádné sítě."
 
-#: src/main.rs:900 src/tui.rs:1254
+#: src/main.rs:904 src/tui.rs:1260
 msgid "Enter the password of the network."
 msgstr "Zadejte heslo sítě."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:905 src/tui.rs:1259 src/tui.rs:1475
+#: src/main.rs:909 src/tui.rs:1265 src/tui.rs:1481
 msgid "Connecting to {}…"
 msgstr "Připojování k {}…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:993 src/tui.rs:1318
+#: src/main.rs:997 src/tui.rs:1324
 msgid "Not done in a dry run: add an SSH key of this device to the GitHub account {}."
 msgstr "Neprovedeno ve zkušebním běhu: přidání klíče SSH tohoto zařízení k účtu GitHub {}."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:996 src/tui.rs:1315
+#: src/main.rs:1000 src/tui.rs:1321
 msgid "Dry run. Written to {}:"
 msgstr "Zkušební běh. Zapsáno do {}:"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:997 src/main.rs:1001 src/tui.rs:1322 src/tui.rs:1333 src/wifi.rs:320 src/wifi.rs:338
+#: src/main.rs:1001 src/main.rs:1005 src/tui.rs:1328 src/tui.rs:1339 src/wifi.rs:320 src/wifi.rs:338
 msgid "Cannot write {}: {}"
 msgstr "Nelze zapsat {}: {}"
 
-#: src/main.rs:1091 src/tui.rs:1613
+#: src/main.rs:1095 src/tui.rs:1619
 msgid "Checking the network…"
 msgstr "Kontrola sítě…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1923
+#: src/tui.rs:1929
 msgid "{n} key from {} · user {}"
 msgid_plural "{n} keys from {} · user {}"
 msgstr[0] "{n} klíč z {} · uživatel {}"
@@ -502,241 +502,241 @@ msgstr[2] "{n} klíčů z {} · uživatel {}"
 msgid "The setup continues on {}."
 msgstr "Nastavení pokračuje na {}."
 
-#: src/tui.rs:1057 src/wizard.rs:1042
+#: src/tui.rs:1057 src/wizard.rs:1051
 msgid "Enter a password."
 msgstr "Zadejte heslo."
 
-#: src/tui.rs:1080 src/tui.rs:1444
+#: src/tui.rs:1080 src/tui.rs:1450
 msgid "the passwords do not match"
 msgstr "hesla se neshodují"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1285
+#: src/tui.rs:1291
 msgid "Cannot load the keyboard layout {}. The keyboard stays as it is."
 msgstr "Nelze načíst rozložení klávesnice {}. Klávesnice zůstane beze změny."
 
-#: src/tui.rs:1482 src/wizard.rs:478
+#: src/tui.rs:1488 src/wizard.rs:478
 msgid "Setting the language"
 msgstr "Nastavení jazyka"
 
-#: src/tui.rs:1528 src/tui.rs:1530 src/tui.rs:1541
+#: src/tui.rs:1534 src/tui.rs:1536 src/tui.rs:1547
 msgid "next"
 msgstr "další"
 
-#: src/tui.rs:1528 src/tui.rs:1539 src/tui.rs:1541 src/tui.rs:1542 src/tui.rs:1543 src/tui.rs:1544 src/tui.rs:1545 src/tui.rs:1553
+#: src/tui.rs:1534 src/tui.rs:1545 src/tui.rs:1547 src/tui.rs:1548 src/tui.rs:1549 src/tui.rs:1550 src/tui.rs:1551 src/tui.rs:1559
 msgid "back"
 msgstr "zpět"
 
-#: src/tui.rs:1528
+#: src/tui.rs:1534
 msgid "quit"
 msgstr "konec"
 
-#: src/tui.rs:1530
+#: src/tui.rs:1536
 msgid "customize"
 msgstr "přizpůsobit"
 
-#: src/tui.rs:1532
+#: src/tui.rs:1538
 msgid "sign in to GitHub"
 msgstr "přihlásit se ke GitHubu"
 
-#: src/tui.rs:1539
+#: src/tui.rs:1545
 msgid "try again"
 msgstr "zkusit znovu"
 
-#: src/tui.rs:1540
+#: src/tui.rs:1546
 msgid "cancel"
 msgstr "zrušit"
 
-#: src/tui.rs:1542 src/tui.rs:1556
+#: src/tui.rs:1548 src/tui.rs:1562
 msgid "finish"
 msgstr "dokončit"
 
-#: src/tui.rs:1543 src/tui.rs:1544 src/tui.rs:1547
+#: src/tui.rs:1549 src/tui.rs:1550 src/tui.rs:1553
 msgid "choose"
 msgstr "vybrat"
 
-#: src/tui.rs:1543
+#: src/tui.rs:1549
 msgid "change"
 msgstr "změnit"
 
-#: src/tui.rs:1544
+#: src/tui.rs:1550
 msgid "select"
 msgstr "zvolit"
 
-#: src/tui.rs:1545
+#: src/tui.rs:1551
 msgid "save"
 msgstr "uložit"
 
-#: src/tui.rs:1548 src/tui.rs:1553
+#: src/tui.rs:1554 src/tui.rs:1559
 msgid "connect"
 msgstr "připojit"
 
-#: src/tui.rs:1549
+#: src/tui.rs:1555
 msgid "scan"
 msgstr "hledat"
 
-#: src/tui.rs:1550 src/tui.rs:1701 src/tui.rs:1952
+#: src/tui.rs:1556 src/tui.rs:1707 src/tui.rs:1958
 msgid "keyboard"
 msgstr "klávesnice"
 
-#: src/tui.rs:1551
+#: src/tui.rs:1557
 msgid "skip"
 msgstr "přeskočit"
 
-#: src/tui.rs:1554
+#: src/tui.rs:1560
 msgid "text setup"
 msgstr "textové nastavení"
 
-#: src/tui.rs:1555
+#: src/tui.rs:1561
 msgid "login"
 msgstr "přihlášení"
 
-#: src/tui.rs:1625
+#: src/tui.rs:1631
 msgid "Welcome to Armbian."
 msgstr "Vítejte v Armbianu."
 
-#: src/tui.rs:1629
+#: src/tui.rs:1635
 msgid "@name"
 msgstr "@jméno"
 
-#: src/tui.rs:1630
+#: src/tui.rs:1636
 msgid "Create a new account – or type @name and I look up your GitHub."
 msgstr "Vytvoř nový účet – nebo napiš @jméno a vyhledám tvůj GitHub."
 
-#: src/tui.rs:1643
+#: src/tui.rs:1649
 msgid "username"
 msgstr "uživatelské jméno"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1651 src/tui.rs:1764
+#: src/tui.rs:1657 src/tui.rs:1770
 msgid "password for {}"
 msgstr "heslo pro {}"
 
-#: src/tui.rs:1654
+#: src/tui.rs:1660
 msgid "also for root"
 msgstr "platí i pro root"
 
-#: src/tui.rs:1658
+#: src/tui.rs:1664
 msgid "repeat the password"
 msgstr "zopakuj heslo"
 
-#: src/tui.rs:1690 src/tui.rs:1953
+#: src/tui.rs:1696 src/tui.rs:1959
 msgid "name"
 msgstr "celé jméno"
 
-#: src/tui.rs:1691 src/tui.rs:1954
+#: src/tui.rs:1697 src/tui.rs:1960
 msgid "local username"
 msgstr "místní uživatelské jméno"
 
-#: src/tui.rs:1701 src/tui.rs:1951
+#: src/tui.rs:1707 src/tui.rs:1957
 msgid "time zone"
 msgstr "časové pásmo"
 
-#: src/tui.rs:1701 src/tui.rs:1950
+#: src/tui.rs:1707 src/tui.rs:1956
 msgid "language"
 msgstr "jazyk"
 
-#: src/tui.rs:1713
+#: src/tui.rs:1719
 msgid "Nothing found."
 msgstr "Nic nenalezeno."
 
-#: src/tui.rs:1736
+#: src/tui.rs:1742
 msgid "Wi-Fi network"
 msgstr "síť Wi-Fi"
 
-#: src/tui.rs:1749 src/tui.rs:1750
+#: src/tui.rs:1755 src/tui.rs:1756
 msgid "open"
 msgstr "otevřená"
 
-#: src/tui.rs:1774
+#: src/tui.rs:1780
 msgid "Setup failed"
 msgstr "Nastavení selhalo"
 
-#: src/tui.rs:1781
+#: src/tui.rs:1787
 msgid "setting up…"
 msgstr "nastavuji…"
 
-#: src/tui.rs:1797
+#: src/tui.rs:1803
 msgid "ready"
 msgstr "připraveno"
 
-#: src/tui.rs:1810
+#: src/tui.rs:1816
 msgid "Dry run: nothing changed."
 msgstr "Zkušební běh: nic se nezměnilo."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1829
+#: src/tui.rs:1835
 msgid "sign in to GitHub as {}"
 msgstr "přihlášení ke GitHubu jako {}"
 
-#: src/tui.rs:1838
+#: src/tui.rs:1844
 msgid "Asking GitHub for a code…"
 msgstr "Žádám GitHub o kód…"
 
-#: src/tui.rs:1845
+#: src/tui.rs:1851
 msgid "On a phone or a computer, open"
 msgstr "Na telefonu nebo počítači otevři"
 
-#: src/tui.rs:1847
+#: src/tui.rs:1853
 msgid "and enter the code"
 msgstr "a zadej kód"
 
-#: src/tui.rs:1851
+#: src/tui.rs:1857
 msgid "Waiting for GitHub…"
 msgstr "Čekám na GitHub…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1917
+#: src/tui.rs:1923
 msgid "signed in to GitHub as {} · user {}"
 msgstr "přihlášen ke GitHubu jako {} · uživatel {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1925
+#: src/tui.rs:1931
 msgid "found on {} · user {}"
 msgstr "nalezen na {} · uživatel {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1936
+#: src/tui.rs:1942
 msgid "enter looks up the account on {}"
 msgstr "enter vyhledá účet na {}"
 
-#: src/tui.rs:1941
+#: src/tui.rs:1947
 msgid "only lowercase letters, digits, - and _"
 msgstr "jen malá písmena, číslice, - a _"
 
-#: src/tui.rs:1944
+#: src/tui.rs:1950
 msgid "e.g. linus · @torvalds"
 msgstr "např. linus · @torvalds"
 
-#: src/tui.rs:1949
+#: src/tui.rs:1955
 msgid "shell"
 msgstr "shell"
 
-#: src/tui.rs:1955
+#: src/tui.rs:1961
 msgid "SSH keys"
 msgstr "klíče SSH"
 
-#: src/tui.rs:1956
+#: src/tui.rs:1962
 msgid "dotfiles"
 msgstr "dotfiles"
 
-#: src/tui.rs:1957
+#: src/tui.rs:1963
 msgid "disable root SSH password"
 msgstr "zakázat heslo roota pro SSH"
 
-#: src/tui.rs:1958
+#: src/tui.rs:1964
 msgid "push from this device"
 msgstr "pushovat z tohoto zařízení"
 
-#: src/tui.rs:1964
+#: src/tui.rs:1970
 msgid "yes"
 msgstr "ano"
 
-#: src/tui.rs:1964
+#: src/tui.rs:1970
 msgid "no"
 msgstr "ne"
 
-#: src/tui.rs:1984
+#: src/tui.rs:1990
 msgid "The terminal is too small: 60x16 or more."
 msgstr "Terminál je příliš malý: potřeba 60x16 nebo více."
 
@@ -828,14 +828,18 @@ msgid "Looking up {} on {}…"
 msgstr "Hledání {} na {}…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/wizard.rs:1000
+#: src/wizard.rs:1005
 msgid "You signed in as {}, not as {}. Sign in again."
 msgstr "Přihlásil ses jako {}, ne jako {}. Přihlas se znovu."
 
-#: src/wizard.rs:1030
+#: src/wizard.rs:1035
 msgid "Wait for the git account, or remove the @ for a local account."
 msgstr "Počkejte na účet git, nebo odstraňte @ pro místní účet."
 
-#: src/wizard.rs:1045
+#: src/wizard.rs:1048
+msgid "Finish the GitHub sign-in, or cancel it."
+msgstr "Dokončete přihlášení ke GitHubu, nebo ho zrušte."
+
+#: src/wizard.rs:1054
 msgid "The passwords are not the same."
 msgstr "Hesla se neshodují."
