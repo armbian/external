@@ -378,8 +378,14 @@ fn install_go(ui: &AppWindow) {
             });
         }
         3 if !ui.get_install_off() => {
+            // The page shows "Powering off" at once. A failure enables the button again.
             ui.set_install_off(true);
-            clone::poweroff();
+            let weak = ui.as_weak();
+            std::thread::spawn(move || {
+                if !clone::poweroff() {
+                    let _ = weak.upgrade_in_event_loop(|ui| ui.set_install_off(false));
+                }
+            });
         }
         _ => {}
     }

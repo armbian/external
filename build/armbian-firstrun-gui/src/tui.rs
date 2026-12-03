@@ -1056,7 +1056,7 @@ impl App {
             Inst::Copying => {}
             Inst::Copied => {
                 if k.code == KeyCode::Enter {
-                    clone::poweroff();
+                    let _ = clone::poweroff();
                 }
             }
         }
