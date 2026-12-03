@@ -161,12 +161,14 @@ fn disk_of(tree: &str) -> String {
     tree.lines().find_map(|l| l.strip_suffix(" disk")).unwrap_or("").to_string()
 }
 
-/// Copy to `dev`. `progress`: 0 to 1. Err: the end of the output of armbian-install.
-pub fn run(dev: &str, mut progress: impl FnMut(f32)) -> Result<(), String> {
+/// Copy to `dev`. `progress`: 0 to 1. Ok: the seconds of the copy. Err: the end of the
+/// output of armbian-install.
+pub fn run(dev: &str, mut progress: impl FnMut(f32)) -> Result<u64, String> {
     COPYING.store(true, Ordering::SeqCst);
+    let start = std::time::Instant::now();
     let r = copy(dev, &mut progress);
     COPYING.store(false, Ordering::SeqCst);
-    r
+    r.map(|()| start.elapsed().as_secs())
 }
 
 fn copy(dev: &str, progress: &mut impl FnMut(f32)) -> Result<(), String> {

@@ -148,7 +148,7 @@ enum Inst {
 
 enum CloneMsg {
     Progress(f32),
-    End(Result<(), String>),
+    End(Result<u64, String>),
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -330,6 +330,8 @@ struct App {
     inst_typed: String,
     inst_error: String,
     inst_rx: Option<Receiver<CloneMsg>>,
+    // The seconds of the copy, for the last page.
+    inst_secs: u64,
     exit: Option<i32>,
 }
 
@@ -405,6 +407,7 @@ pub fn run(preset: &BTreeMap<String, String>, preset_path: &str, firstlogin: &st
         inst_typed: String::new(),
         inst_error: String::new(),
         inst_rx: None,
+        inst_secs: 0,
         exit: None,
     };
     // Kernel messages on the console would scroll the screen: only emergencies show.
@@ -990,8 +993,9 @@ impl App {
             }
         }
         match end {
-            Some(Ok(())) => {
+            Some(Ok(secs)) => {
                 self.progress = 1.0;
+                self.inst_secs = secs;
                 self.inst = Inst::Copied;
             }
             Some(Err(e)) => {
@@ -2095,7 +2099,10 @@ impl App {
                             tr("Checking the drives and saving open files. Do not power off.")
                         } else if self.inst == Inst::Copying {
                             tr("Do not power off.")
-                        } else { tr("Power off, remove the install media, then start the computer again.") };
+                        } else {
+                            let done = if clone::live() { tr("The install took {} s. Power off, remove the install media, then start the computer again.") } else { tr("The copy took {} s. Power off, remove the install media, then start the computer again.") };
+                            fill(&done, &[&self.inst_secs.to_string()])
+                        };
                         b.extend(self.para(&note, p.dim, max).into_iter().map(Some));
                     }
                 }

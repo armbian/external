@@ -13,6 +13,7 @@ armbian-firstrun-gui (0.1.22) unstable; urgency=medium
     percentage. The bar shows when the copy starts.
   * After the copy, Enter powers off: the Power off button has the focus.
     The button shows "Powering off" after the press.
+  * The last page shows how many seconds the copy took.
 
  -- Armbian <info@armbian.com>  Thu, 03 Dec 2026 18:00:00 +0100
 

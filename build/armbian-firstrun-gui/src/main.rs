@@ -368,8 +368,9 @@ fn install_go(ui: &AppWindow) {
                     std::process::exit(0);
                 }
                 let _ = weak.upgrade_in_event_loop(move |ui| match r {
-                    Ok(()) => {
+                    Ok(secs) => {
                         ui.set_progress(1.0);
+                        ui.set_install_seconds(secs.try_into().unwrap_or(i32::MAX));
                         ui.set_install_state(3);
                     }
                     Err(e) => {
