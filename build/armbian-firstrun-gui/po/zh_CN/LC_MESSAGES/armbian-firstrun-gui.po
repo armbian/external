@@ -11,421 +11,422 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: ui/app.slint:760
+#: ui/app.slint:771
 msgctxt "NetStatus"
 msgid "Connected"
 msgstr "已连接"
 
-#: ui/app.slint:760
+#: ui/app.slint:771
 msgctxt "NetStatus"
 msgid "Not connected"
 msgstr "未连接"
 
-#: ui/app.slint:938
+#: ui/app.slint:949
 msgctxt "GitCard"
 msgid "Sign in to push and sign commits from this device."
 msgstr "登录后即可从此设备推送并签名提交。"
 
-#: ui/app.slint:938
+#: ui/app.slint:949
 msgctxt "GitCard"
 msgid "Sign in to sign commits from this device."
 msgstr "登录后即可从此设备签名提交。"
 
-#: ui/app.slint:965
+#: ui/app.slint:976
 msgctxt "GitCard"
 msgid "Sign in"
 msgstr "登录"
 
-#: ui/app.slint:965
+#: ui/app.slint:976
 msgctxt "GitCard"
 msgid "Try again"
 msgstr "重试"
 
-#: ui/app.slint:975
+#: ui/app.slint:986
 msgctxt "GitCard"
 msgid "Cancel"
 msgstr "取消"
 
-#: ui/app.slint:985
+#: ui/app.slint:996
 msgctxt "GitCard"
 msgid "Sign out"
 msgstr "退出登录"
 
-#: ui/app.slint:1021
+#: ui/app.slint:1032
 msgctxt "GitCard"
 msgid "Scan the QR code, or open"
 msgstr "扫描二维码，或打开"
 
-#: ui/app.slint:1039
+#: ui/app.slint:1050
 msgctxt "GitCard"
 msgid "Code:"
 msgstr "代码："
 
-#: ui/app.slint:1276
+#: ui/app.slint:1287
 msgctxt "AppWindow"
 msgid "Armbian setup"
 msgstr "Armbian 设置"
 
-#: ui/app.slint:1442
+#: ui/app.slint:1455
 msgctxt "AppWindow"
 msgid "Setup failed"
 msgstr "设置失败"
 
-#: ui/app.slint:1442
+#: ui/app.slint:1455
 msgctxt "AppWindow"
 msgid "Setup complete"
 msgstr "设置完成"
 
-#: ui/app.slint:1442
+#: ui/app.slint:1455
 msgctxt "AppWindow"
 msgid "Dry run complete"
 msgstr "试运行完成"
 
-#: ui/app.slint:1442
+#: ui/app.slint:1455
 msgctxt "AppWindow"
 msgid "Applying settings…"
 msgstr "正在应用设置……"
 
-#: ui/app.slint:1443
+#: ui/app.slint:1456
 msgctxt "AppWindow"
 msgid "The text setup asks the same questions on this screen."
 msgstr "文本模式设置会在此屏幕上询问相同的问题。"
 
-#: ui/app.slint:1443
+#: ui/app.slint:1456
 msgctxt "AppWindow"
 msgid "The GitHub setup was skipped. Press Enter to close."
 msgstr "已跳过 GitHub 设置。按 Enter 关闭。"
 
-#: ui/app.slint:1443
+#: ui/app.slint:1456
 msgctxt "AppWindow"
 msgid "Press Enter to close."
 msgstr "按 Enter 关闭。"
 
-#: ui/app.slint:1635
+#: ui/app.slint:1648
 msgctxt "AppWindow"
 msgid "Connect to Wi-Fi"
 msgstr "连接到 Wi-Fi"
 
-#: ui/app.slint:1636
+#: ui/app.slint:1649
 msgctxt "AppWindow"
 msgid "Choose a network and enter the password."
 msgstr "选择网络并输入密码。"
 
-#: ui/app.slint:1645 ui/app.slint:2128 ui/app.slint:2327
+#: ui/app.slint:1658 ui/app.slint:2141 ui/app.slint:2340
 msgctxt "AppWindow"
 msgid "Keyboard"
 msgstr "键盘"
 
-#: ui/app.slint:1666
+#: ui/app.slint:1679
 msgctxt "AppWindow"
 msgid "Change"
 msgstr "更改"
 
-#: ui/app.slint:1679
+#: ui/app.slint:1692
 msgctxt "AppWindow"
 msgid "Scan"
 msgstr "扫描"
 
-#: ui/app.slint:1737
+#: ui/app.slint:1750
 msgctxt "AppWindow"
 msgid "Open"
 msgstr "开放"
 
-#: ui/app.slint:1798 ui/app.slint:1982
+#: ui/app.slint:1811 ui/app.slint:1995
 msgctxt "AppWindow"
 msgid "Password"
 msgstr "密码"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:1802
+#: ui/app.slint:1815
 msgctxt "AppWindow"
 msgid "Password for {}"
 msgstr "{} 的密码"
 
-#: ui/app.slint:1836
+#: ui/app.slint:1849
 msgctxt "AppWindow"
 msgid "Connect  →"
 msgstr "连接  →"
 
-#: ui/app.slint:1850
+#: ui/app.slint:1863
 msgctxt "AppWindow"
 msgid "Skip for now"
 msgstr "暂时跳过"
 
-#: ui/app.slint:1910
+#: ui/app.slint:1923
 msgctxt "AppWindow"
 msgid "Quick setup"
 msgstr "快速设置"
 
-#: ui/app.slint:1912
+#: ui/app.slint:1925
 msgctxt "AppWindow"
 msgid "Create your account and finish the setup."
 msgstr "创建您的账户并完成设置。"
 
-#: ui/app.slint:1927
+#: ui/app.slint:1940
 msgctxt "AppWindow"
 msgid "Username"
 msgstr "用户名"
 
-#: ui/app.slint:1928
+#: ui/app.slint:1941
 msgctxt "AppWindow"
 msgid "username or @github-user"
 msgstr "用户名或 @github-user"
 
-#: ui/app.slint:1928
+#: ui/app.slint:1941
 msgctxt "AppWindow"
 msgid "username"
 msgstr "用户名"
 
-#: ui/app.slint:1929
+#: ui/app.slint:1942
 msgctxt "AppWindow"
 msgid "Use username for a local account or @username to import your GitHub profile."
 msgstr "输入用户名创建本地账户，或输入 @用户名 导入你的 GitHub 资料。"
 
-#: ui/app.slint:1985
+#: ui/app.slint:1998
 msgctxt "AppWindow"
 msgid "This password is also the root password."
 msgstr "此密码也用作 root 密码。"
 
-#: ui/app.slint:2002
+#: ui/app.slint:2015
 msgctxt "AppWindow"
 msgid "Confirm password"
 msgstr "确认密码"
 
-#: ui/app.slint:2007
+#: ui/app.slint:2020
 msgctxt "AppWindow"
 msgid "The passwords are not the same."
 msgstr "两次输入的密码不一致。"
 
-#: ui/app.slint:2025
+#: ui/app.slint:2038
 msgctxt "AppWindow"
 msgid "Customize"
 msgstr "自定义"
 
-#: ui/app.slint:2037
+#: ui/app.slint:2050
 msgctxt "AppWindow"
 msgid "Full name"
 msgstr "全名"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2038 ui/app.slint:2056
+#: ui/app.slint:2051 ui/app.slint:2069
 msgctxt "AppWindow"
 msgid "from {}"
 msgstr "来自 {}"
 
-#: ui/app.slint:2055
+#: ui/app.slint:2068
 msgctxt "AppWindow"
 msgid "Local username"
 msgstr "本地用户名"
 
-#: ui/app.slint:2078 ui/app.slint:2293
+#: ui/app.slint:2091 ui/app.slint:2306
 msgctxt "AppWindow"
 msgid "Time zone"
 msgstr "时区"
 
-#: ui/app.slint:2091 ui/app.slint:2310
+#: ui/app.slint:2104 ui/app.slint:2323
 msgctxt "AppWindow"
 msgid "Language"
 msgstr "语言"
 
-#: ui/app.slint:2108
+#: ui/app.slint:2121
 msgctxt "AppWindow"
 msgid "Shell"
 msgstr "Shell"
 
-#: ui/app.slint:2142
+#: ui/app.slint:2155
 msgctxt "AppWindow"
 msgid "Disable root password login over SSH"
 msgstr "禁止 root 通过 SSH 使用密码登录"
 
-#: ui/app.slint:2144
+#: ui/app.slint:2157
 msgctxt "AppWindow"
 msgid "Root logs in over SSH with a key only: the imported SSH keys work for root too."
 msgstr "root 仅能用密钥通过 SSH 登录：导入的 SSH 密钥也适用于 root。"
 
-#: ui/app.slint:2154
+#: ui/app.slint:2167
 msgctxt "AppWindow"
 msgid "Push from this device"
 msgstr "从此设备推送"
 
-#: ui/app.slint:2156
+#: ui/app.slint:2169
 msgctxt "AppWindow"
 msgid "Adds the key of this device to the GitHub account for login: it can push to all your repositories. Off: the device only signs commits."
 msgstr "将此设备的密钥添加到 GitHub 账户用于登录：它可以推送到你的所有仓库。关闭时：设备只签名提交。"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2167
+#: ui/app.slint:2180
 msgctxt "AppWindow"
 msgid "Import {n} SSH key"
 msgid_plural "Import {n} SSH keys"
 msgstr[0] "导入 {n} 个 SSH 密钥"
 
-#: ui/app.slint:2176
+#: ui/app.slint:2189
 msgctxt "AppWindow"
 msgid "Apply armbian-dotfiles"
 msgstr "应用 armbian-dotfiles"
 
-#: ui/app.slint:2187
+#: ui/app.slint:2200
 msgctxt "AppWindow"
 msgid "Dry run: the settings go to a file only."
 msgstr "试运行：设置仅写入文件。"
 
-#: ui/app.slint:2197
+#: ui/app.slint:2210
 msgctxt "AppWindow"
 msgid "Set up  →"
 msgstr "开始设置  →"
 
-#: ui/app.slint:2212
+#: ui/app.slint:2225
 msgctxt "AppWindow"
 msgid "Choose your keyboard"
 msgstr "选择键盘"
 
-#: ui/app.slint:2212
+#: ui/app.slint:2225
 msgctxt "AppWindow"
 msgid "Region and keyboard"
 msgstr "地区和键盘"
 
-#: ui/app.slint:2213
+#: ui/app.slint:2226
 msgctxt "AppWindow"
 msgid "You type the Wi-Fi password with this keyboard."
 msgstr "您将使用此键盘输入 Wi-Fi 密码。"
 
-#: ui/app.slint:2345
+#: ui/app.slint:2358
 msgctxt "AppWindow"
 msgid "Search a time zone"
 msgstr "搜索时区"
 
-#: ui/app.slint:2362
+#: ui/app.slint:2375
 msgctxt "AppWindow"
 msgid "Search a language"
 msgstr "搜索语言"
 
-#: ui/app.slint:2379
+#: ui/app.slint:2392
 msgctxt "AppWindow"
 msgid "Search a keyboard"
 msgstr "搜索键盘"
 
-#: ui/app.slint:2408
+#: ui/app.slint:2421
 msgctxt "AppWindow"
 msgid "Cancel"
 msgstr "取消"
 
-#: ui/app.slint:2420
+#: ui/app.slint:2433
 msgctxt "AppWindow"
 msgid "Done"
 msgstr "完成"
 
-#: ui/app.slint:2491
+#: ui/app.slint:2504
 msgctxt "AppWindow"
 msgid "Close"
 msgstr "关闭"
 
-#: ui/app.slint:2504
+#: ui/app.slint:2517
 msgctxt "AppWindow"
 msgid "Continue in text mode"
 msgstr "以文本模式继续"
 
-#: ui/app.slint:2568
+#: ui/app.slint:2581
 msgctxt "AppWindow"
 msgid "Install to an internal drive?"
 msgstr "安装到内置驱动器?"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2569
+#: ui/app.slint:2582
 msgctxt "AppWindow"
 msgid "Erase {}?"
 msgstr "要擦除 {} 吗？"
 
-#: ui/app.slint:2570
+#: ui/app.slint:2583
 msgctxt "AppWindow"
 msgid "Preparing the copy…"
 msgstr "正在准备复制…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2571
+#: ui/app.slint:2584
 msgctxt "AppWindow"
 msgid "Copying to {}…"
 msgstr "正在复制到 {}…"
 
-#: ui/app.slint:2572
+#: ui/app.slint:2585
 msgctxt "AppWindow"
 msgid "Copy complete"
 msgstr "复制完成"
 
-#: ui/app.slint:2573
+#: ui/app.slint:2586
 msgctxt "AppWindow"
 msgid "Choose where this system runs."
 msgstr "选择此系统的运行位置。"
 
-#: ui/app.slint:2574
+#: ui/app.slint:2587
 msgctxt "AppWindow"
 msgid "The copy is this system as it is. For your own partitions, encryption or file system, keep running from this media and use armbian-install later."
 msgstr "副本就是此系统的当前状态。如需自定义分区、加密或文件系统，请继续从此介质运行，稍后使用 armbian-install。"
 
-#: ui/app.slint:2575
+#: ui/app.slint:2588
 msgctxt "AppWindow"
 msgid "Checking the drives and saving open files. Do not power off."
 msgstr "正在检查驱动器并保存打开的文件。请勿关机。"
 
-#: ui/app.slint:2576
+#: ui/app.slint:2589
 msgctxt "AppWindow"
 msgid "Do not power off."
 msgstr "请勿关机。"
 
-#: ui/app.slint:2577
+#. Keep the {} and {n} places: the program fills them.
+#: ui/app.slint:2590
 msgctxt "AppWindow"
-msgid "Power off, remove the install media, then start the computer again."
-msgstr "请关机，取出安装介质，然后重新启动计算机。"
+msgid "The copy took {} s. Power off, remove the install media, then start the computer again."
+msgstr "复制用时 {} 秒。请关机，取出安装介质，然后重新启动计算机。"
 
-#: ui/app.slint:2589
+#: ui/app.slint:2602
 msgctxt "AppWindow"
 msgid "Keep running from this media"
 msgstr "继续从此介质运行"
 
-#: ui/app.slint:2589
+#: ui/app.slint:2602
 msgctxt "AppWindow"
 msgid "Copy this system to"
 msgstr "将此系统复制到"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2609
+#: ui/app.slint:2622
 msgctxt "AppWindow"
 msgid "All partitions and all data on {} are lost."
 msgstr "{} 上的所有分区和数据都将丢失。"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2614
+#: ui/app.slint:2627
 msgctxt "AppWindow"
 msgid "Erase all data on {}"
 msgstr "擦除 {} 上的所有数据"
 
-#: ui/app.slint:2638
+#: ui/app.slint:2651
 msgctxt "AppWindow"
 msgid "Keep this media and start"
 msgstr "保留此介质并启动"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2638
+#: ui/app.slint:2651
 msgctxt "AppWindow"
 msgid "Copy to {}…"
 msgstr "复制到 {}…"
 
-#: ui/app.slint:2639
+#: ui/app.slint:2652
 msgctxt "AppWindow"
 msgid "Erase and copy"
 msgstr "擦除并复制"
 
-#: ui/app.slint:2640
+#: ui/app.slint:2653
 msgctxt "AppWindow"
 msgid "Powering off…"
 msgstr "正在关机…"
 
-#: ui/app.slint:2641
+#: ui/app.slint:2654
 msgctxt "AppWindow"
 msgid "Power off"
 msgstr "关机"
 
-#: ui/app.slint:2659
+#: ui/app.slint:2668
 msgctxt "AppWindow"
 msgid "Back"
 msgstr "返回"
@@ -545,369 +546,370 @@ msgid "Signed in as {}. Commits use {}."
 msgstr "已登录为 {}。提交使用 {}。"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:247 src/tui.rs:1528 src/tui.rs:1660
+#: src/main.rs:247 src/tui.rs:1532 src/tui.rs:1664
 msgid "GitHub setup skipped: {}"
 msgstr "已跳过 GitHub 设置：{}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:373 src/tui.rs:996
+#: src/main.rs:374 src/tui.rs:1000
 msgid "The copy failed: {}"
 msgstr "复制失败：{}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:393
+#: src/main.rs:394
 msgid "Cannot save the answers: {}"
 msgstr "无法保存回答：{}"
 
-#: src/main.rs:438 src/tui.rs:828
+#: src/main.rs:439 src/tui.rs:831
 msgid "Searching for networks…"
 msgstr "正在搜索网络……"
 
-#: src/main.rs:465 src/tui.rs:857
+#: src/main.rs:466 src/tui.rs:860
 msgid "No networks found."
 msgstr "未找到网络。"
 
-#: src/main.rs:1008 src/tui.rs:1422
+#: src/main.rs:1009 src/tui.rs:1426
 msgid "Enter the password of the network."
 msgstr "请输入网络密码。"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1013 src/tui.rs:1427 src/tui.rs:1647
+#: src/main.rs:1014 src/tui.rs:1431 src/tui.rs:1651
 msgid "Connecting to {}…"
 msgstr "正在连接到 {}……"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1105 src/tui.rs:1490
+#: src/main.rs:1106 src/tui.rs:1494
 msgid "Not done in a dry run: add an SSH key of this device to the GitHub account {}."
 msgstr "试运行中不执行：将此设备的 SSH 密钥添加到 GitHub 账户 {}。"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1108 src/tui.rs:1487
+#: src/main.rs:1109 src/tui.rs:1491
 msgid "Dry run. Written to {}:"
 msgstr "试运行。已写入 {}："
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1109 src/main.rs:1113 src/tui.rs:1494 src/tui.rs:1505 src/wifi.rs:320 src/wifi.rs:338
+#: src/main.rs:1110 src/main.rs:1114 src/tui.rs:1498 src/tui.rs:1509 src/wifi.rs:320 src/wifi.rs:338
 msgid "Cannot write {}: {}"
 msgstr "无法写入 {}：{}"
 
-#: src/main.rs:1224 src/tui.rs:1803
+#: src/main.rs:1225 src/tui.rs:1807
 msgid "Checking the network…"
 msgstr "正在检查网络……"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2188
+#: src/tui.rs:2194
 msgid "{n} key from {} · user {}"
 msgid_plural "{n} keys from {} · user {}"
 msgstr[0] "来自 {} 的 {n} 个密钥 · 用户 {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:448
+#: src/tui.rs:451
 msgid "The setup continues on {}."
 msgstr "设置在 {} 上继续。"
 
-#: src/tui.rs:1045
+#: src/tui.rs:1049
 msgid "Type yes to erase the drive."
 msgstr "输入 yes 以擦除硬盘。"
 
-#: src/tui.rs:1219 src/wizard.rs:1052
+#: src/tui.rs:1223 src/wizard.rs:1052
 msgid "Enter a password."
 msgstr "请输入密码。"
 
-#: src/tui.rs:1242 src/tui.rs:1616
+#: src/tui.rs:1246 src/tui.rs:1620
 msgid "the passwords do not match"
 msgstr "两次输入的密码不一致"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1453
+#: src/tui.rs:1457
 msgid "Cannot load the keyboard layout {}. The keyboard stays as it is."
 msgstr "无法加载键盘布局 {}。键盘保持不变。"
 
-#: src/tui.rs:1654 src/wizard.rs:479
+#: src/tui.rs:1658 src/wizard.rs:479
 msgid "Setting the language"
 msgstr "正在设置语言"
 
-#: src/tui.rs:1712 src/tui.rs:1714 src/tui.rs:1725
+#: src/tui.rs:1716 src/tui.rs:1718 src/tui.rs:1729
 msgid "next"
 msgstr "下一步"
 
-#: src/tui.rs:1712 src/tui.rs:1723 src/tui.rs:1725 src/tui.rs:1726 src/tui.rs:1727 src/tui.rs:1728 src/tui.rs:1729 src/tui.rs:1737 src/tui.rs:1743
+#: src/tui.rs:1716 src/tui.rs:1727 src/tui.rs:1729 src/tui.rs:1730 src/tui.rs:1731 src/tui.rs:1732 src/tui.rs:1733 src/tui.rs:1741 src/tui.rs:1747
 msgid "back"
 msgstr "返回"
 
-#: src/tui.rs:1712
+#: src/tui.rs:1716
 msgid "quit"
 msgstr "退出"
 
-#: src/tui.rs:1714
+#: src/tui.rs:1718
 msgid "customize"
 msgstr "自定义"
 
-#: src/tui.rs:1716
+#: src/tui.rs:1720
 msgid "sign in to GitHub"
 msgstr "登录 GitHub"
 
-#: src/tui.rs:1723
+#: src/tui.rs:1727
 msgid "try again"
 msgstr "重试"
 
-#: src/tui.rs:1724
+#: src/tui.rs:1728
 msgid "cancel"
 msgstr "取消"
 
-#: src/tui.rs:1726 src/tui.rs:1740
+#: src/tui.rs:1730 src/tui.rs:1744
 msgid "finish"
 msgstr "完成"
 
-#: src/tui.rs:1727 src/tui.rs:1728 src/tui.rs:1731 src/tui.rs:1742
+#: src/tui.rs:1731 src/tui.rs:1732 src/tui.rs:1735 src/tui.rs:1746
 msgid "choose"
 msgstr "选择"
 
-#: src/tui.rs:1727
+#: src/tui.rs:1731
 msgid "change"
 msgstr "更改"
 
-#: src/tui.rs:1728 src/tui.rs:1742
+#: src/tui.rs:1732 src/tui.rs:1746
 msgid "select"
 msgstr "选中"
 
-#: src/tui.rs:1729
+#: src/tui.rs:1733
 msgid "save"
 msgstr "保存"
 
-#: src/tui.rs:1732 src/tui.rs:1737
+#: src/tui.rs:1736 src/tui.rs:1741
 msgid "connect"
 msgstr "连接"
 
-#: src/tui.rs:1733
+#: src/tui.rs:1737
 msgid "scan"
 msgstr "扫描"
 
-#: src/tui.rs:1734 src/tui.rs:1891 src/tui.rs:2217
+#: src/tui.rs:1738 src/tui.rs:1895 src/tui.rs:2223
 msgid "keyboard"
 msgstr "键盘"
 
-#: src/tui.rs:1735
+#: src/tui.rs:1739
 msgid "skip"
 msgstr "跳过"
 
-#: src/tui.rs:1738
+#: src/tui.rs:1742
 msgid "text setup"
 msgstr "文本设置"
 
-#: src/tui.rs:1739
+#: src/tui.rs:1743
 msgid "login"
 msgstr "登录"
 
-#: src/tui.rs:1743
+#: src/tui.rs:1747
 msgid "erase and copy"
 msgstr "擦除并复制"
 
-#: src/tui.rs:1745
+#: src/tui.rs:1749
 msgid "power off"
 msgstr "关机"
 
-#: src/tui.rs:1815
+#: src/tui.rs:1819
 msgid "Welcome to Armbian."
 msgstr "欢迎使用 Armbian。"
 
-#: src/tui.rs:1819
+#: src/tui.rs:1823
 msgid "@name"
 msgstr "@用户名"
 
-#: src/tui.rs:1820
+#: src/tui.rs:1824
 msgid "Create a new account – or type @name and I look up your GitHub."
 msgstr "创建新账户 – 或输入 @用户名，我来查找你的 GitHub。"
 
-#: src/tui.rs:1833
+#: src/tui.rs:1837
 msgid "username"
 msgstr "用户名"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:1841 src/tui.rs:1954
+#: src/tui.rs:1845 src/tui.rs:1958
 msgid "password for {}"
 msgstr "{} 的密码"
 
-#: src/tui.rs:1844
+#: src/tui.rs:1848
 msgid "also for root"
 msgstr "同时用于 root"
 
-#: src/tui.rs:1848
+#: src/tui.rs:1852
 msgid "repeat the password"
 msgstr "再次输入密码"
 
-#: src/tui.rs:1880 src/tui.rs:2218
+#: src/tui.rs:1884 src/tui.rs:2224
 msgid "name"
 msgstr "全名"
 
-#: src/tui.rs:1881 src/tui.rs:2219
+#: src/tui.rs:1885 src/tui.rs:2225
 msgid "local username"
 msgstr "本地用户名"
 
-#: src/tui.rs:1891 src/tui.rs:2216
+#: src/tui.rs:1895 src/tui.rs:2222
 msgid "time zone"
 msgstr "时区"
 
-#: src/tui.rs:1891 src/tui.rs:2215
+#: src/tui.rs:1895 src/tui.rs:2221
 msgid "language"
 msgstr "语言"
 
-#: src/tui.rs:1903
+#: src/tui.rs:1907
 msgid "Nothing found."
 msgstr "未找到结果。"
 
-#: src/tui.rs:1926
+#: src/tui.rs:1930
 msgid "Wi-Fi network"
 msgstr "Wi-Fi 网络"
 
-#: src/tui.rs:1939 src/tui.rs:1940
+#: src/tui.rs:1943 src/tui.rs:1944
 msgid "open"
 msgstr "开放"
 
-#: src/tui.rs:1964
+#: src/tui.rs:1968
 msgid "Setup failed"
 msgstr "设置失败"
 
-#: src/tui.rs:1971
+#: src/tui.rs:1975
 msgid "setting up…"
 msgstr "正在设置…"
 
-#: src/tui.rs:1987
+#: src/tui.rs:1991
 msgid "ready"
 msgstr "就绪"
 
-#: src/tui.rs:2000
+#: src/tui.rs:2004
 msgid "Dry run: nothing changed."
 msgstr "试运行：未做任何更改。"
 
-#: src/tui.rs:2015
+#: src/tui.rs:2019
 msgid "install to an internal drive?"
 msgstr "安装到内置驱动器?"
 
-#: src/tui.rs:2017
+#: src/tui.rs:2021
 msgid "Choose where this system runs."
 msgstr "选择此系统的运行位置。"
 
-#: src/tui.rs:2020
+#: src/tui.rs:2024
 msgid "keep running from this media"
 msgstr "继续从此介质运行"
 
-#: src/tui.rs:2020
+#: src/tui.rs:2024
 msgid "copy to"
 msgstr "复制到"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2044
+#: src/tui.rs:2048
 msgid "All partitions and all data on {} are lost."
 msgstr "{} 上的所有分区和数据都将丢失。"
 
-#: src/tui.rs:2046
+#: src/tui.rs:2050
 msgid "The copy is this system as it is. For your own partitions, encryption or file system, keep running from this media and use armbian-install later."
 msgstr "副本就是此系统的当前状态。如需自定义分区、加密或文件系统，请继续从此介质运行，稍后使用 armbian-install。"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2048
+#: src/tui.rs:2052
 msgid "type yes to erase {}"
 msgstr "输入 yes 以擦除 {}"
 
-#: src/tui.rs:2057
+#: src/tui.rs:2061
 msgid "copy complete"
 msgstr "复制完成"
 
-#: src/tui.rs:2059
+#: src/tui.rs:2063
 msgid "preparing the copy…"
 msgstr "正在准备复制…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2061
+#: src/tui.rs:2065
 msgid "copying to {}…"
 msgstr "正在复制到 {}…"
 
-#: src/tui.rs:2078
+#: src/tui.rs:2082
 msgid "Checking the drives and saving open files. Do not power off."
 msgstr "正在检查驱动器并保存打开的文件。请勿关机。"
 
-#: src/tui.rs:2080
+#: src/tui.rs:2084
 msgid "Do not power off."
 msgstr "请勿关机。"
 
-#: src/tui.rs:2081
-msgid "Power off, remove the install media, then start the computer again."
-msgstr "请关机，取出安装介质，然后重新启动计算机。"
+#. Keep the {} and {n} places: the program fills them.
+#: src/tui.rs:2086
+msgid "The copy took {} s. Power off, remove the install media, then start the computer again."
+msgstr "复制用时 {} 秒。请关机，取出安装介质，然后重新启动计算机。"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2094
+#: src/tui.rs:2100
 msgid "sign in to GitHub as {}"
 msgstr "以 {} 身份登录 GitHub"
 
-#: src/tui.rs:2103
+#: src/tui.rs:2109
 msgid "Asking GitHub for a code…"
 msgstr "正在向 GitHub 请求代码…"
 
-#: src/tui.rs:2110
+#: src/tui.rs:2116
 msgid "On a phone or a computer, open"
 msgstr "在手机或电脑上打开"
 
-#: src/tui.rs:2112
+#: src/tui.rs:2118
 msgid "and enter the code"
 msgstr "并输入代码"
 
-#: src/tui.rs:2116
+#: src/tui.rs:2122
 msgid "Waiting for GitHub…"
 msgstr "正在等待 GitHub…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2182
+#: src/tui.rs:2188
 msgid "signed in to GitHub as {} · user {}"
 msgstr "已以 {} 身份登录 GitHub · 用户 {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2190
+#: src/tui.rs:2196
 msgid "found on {} · user {}"
 msgstr "在 {} 上找到 · 用户 {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2201
+#: src/tui.rs:2207
 msgid "enter looks up the account on {}"
 msgstr "enter 在 {} 上查找账户"
 
-#: src/tui.rs:2206
+#: src/tui.rs:2212
 msgid "only lowercase letters, digits, - and _"
 msgstr "仅限小写字母、数字、- 和 _"
 
-#: src/tui.rs:2209
+#: src/tui.rs:2215
 msgid "e.g. linus · @torvalds"
 msgstr "例如 linus · @torvalds"
 
-#: src/tui.rs:2214
+#: src/tui.rs:2220
 msgid "shell"
 msgstr "shell"
 
-#: src/tui.rs:2220
+#: src/tui.rs:2226
 msgid "SSH keys"
 msgstr "SSH 密钥"
 
-#: src/tui.rs:2221
+#: src/tui.rs:2227
 msgid "dotfiles"
 msgstr "dotfiles"
 
-#: src/tui.rs:2222
+#: src/tui.rs:2228
 msgid "disable root SSH password"
 msgstr "禁止 root SSH 密码"
 
-#: src/tui.rs:2223
+#: src/tui.rs:2229
 msgid "push from this device"
 msgstr "从此设备推送"
 
-#: src/tui.rs:2229
+#: src/tui.rs:2235
 msgid "yes"
 msgstr "是"
 
-#: src/tui.rs:2229
+#: src/tui.rs:2235
 msgid "no"
 msgstr "否"
 
-#: src/tui.rs:2249
+#: src/tui.rs:2255
 msgid "The terminal is too small: 60x16 or more."
 msgstr "终端太小：至少需要 60x16。"
 

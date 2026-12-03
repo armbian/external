@@ -65,8 +65,19 @@ component PillButton inherits Rectangle {
         }
     }
     out property <bool> has-keyboard-focus: focus.has-focus;
+    // Takes the focus once it shows. A focus change while Slint builds the element panics.
+    in property <bool> take-focus;
+    property <bool> took-focus;
     public function grab() {
         focus.focus();
+    }
+    Timer {
+        interval: 1ms;
+        running: root.take-focus && !root.took-focus;
+        triggered => {
+            root.took-focus = true;
+            focus.focus();
+        }
     }
     horizontal-stretch: root.wide ? 1 : 0;
     vertical-stretch: 0;
@@ -1376,6 +1387,8 @@ export component AppWindow inherits Window {
     in property <int> install-state: 0;
     // The power-off runs: the button waits.
     in property <bool> install-off;
+    // The seconds of the copy, for the last page.
+    in property <int> install-seconds;
     in-out property <bool> install-sure;
     in property <string> install-dev;
     in property <string> install-error;
@@ -2574,7 +2587,7 @@ export component AppWindow inherits Window {
                                 : root.install-state == 1 ? @tr("The copy is this system as it is. For your own partitions, encryption or file system, keep running from this media and use armbian-install later.")
                                 : root.install-state == 2 && root.progress < 0 ? @tr("Checking the drives and saving open files. Do not power off.")
                                 : root.install-state == 2 ? @tr("Do not power off.")
-                                : @tr("Power off, remove the install media, then start the computer again.");
+                                : @tr("The copy took {} s. Power off, remove the install media, then start the computer again.", root.install-seconds);
                         }
 
                         if root.install-state == 0: VerticalLayout {
@@ -2640,11 +2653,7 @@ export component AppWindow inherits Window {
                                 : root.install-off ? @tr("Powering off…")
                                 : @tr("Power off");
                             // The copy ends: Enter powers off.
-                            init => {
-                                if root.install-state == 3 {
-                                    self.grab();
-                                }
-                            }
+                            take-focus: root.install-state == 3;
                             clicked => {
                                 root.install-go();
                             }
