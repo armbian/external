@@ -968,7 +968,9 @@ impl App {
 
     /// Install: copy this system to an internal drive, or keep running from this media.
     fn install_start(&mut self) {
-        self.inst_rows = std::iter::once(clone::source_label()).chain(clone::targets().iter().map(|t| t.label.clone())).collect();
+        // A live ISO keeps nothing: row 0 says so.
+        let keep = if clone::live() { tr("Changes are lost at power-off.") } else { clone::source_label() };
+        self.inst_rows = std::iter::once(keep).chain(clone::targets().iter().map(|t| t.label.clone())).collect();
         self.inst_devs = std::iter::once(String::new()).chain(clone::targets().iter().map(|t| t.dev.clone())).collect();
         self.inst = Inst::Choose;
         self.inst_sel = 0;
@@ -1740,7 +1742,7 @@ impl App {
             Screen::Done => vec![("enter".into(), tr("finish"))],
             Screen::Install => match self.inst {
                 Inst::Choose => vec![(self.g.updown.into(), tr("choose")), ("enter".into(), tr("select"))],
-                Inst::Confirm => vec![("enter".into(), tr("erase and copy")), ("esc".into(), tr("back"))],
+                Inst::Confirm => vec![("enter".into(), if clone::live() { tr("erase and install") } else { tr("erase and copy") }), ("esc".into(), tr("back"))],
                 Inst::Copying => vec![],
                 Inst::Copied => vec![("enter".into(), tr("power off"))],
             },
@@ -2017,7 +2019,15 @@ impl App {
                         b.extend(self.para(&tr("Choose where this system runs."), p.text, max).into_iter().map(Some));
                         b.push(None);
                         // One width for all rows: the block centers as one column.
-                        let whats: Vec<String> = (0..self.inst_rows.len()).map(|i| if i == 0 { tr("keep running from this media") } else { tr("copy to") }).collect();
+                        let live = clone::live();
+                        let whats: Vec<String> = (0..self.inst_rows.len())
+                            .map(|i| match (i, live) {
+                                (0, true) => tr("try without installing"),
+                                (0, false) => tr("keep running from this media"),
+                                (_, true) => tr("install to"),
+                                (_, false) => tr("copy to"),
+                            })
+                            .collect();
                         let lw = whats.iter().map(|w| w.width()).max().unwrap_or(0);
                         let rw = self.inst_rows.iter().map(|r| r.width()).max().unwrap_or(0).min(max.saturating_sub(lw + 5));
                         for (i, (row, what)) in self.inst_rows.iter().zip(&whats).enumerate() {
@@ -2043,7 +2053,12 @@ impl App {
                     Inst::Confirm => {
                         b.extend(self.para(&fill(&tr("All partitions and all data on {} are lost."), &[&dev]), p.err, max).into_iter().map(Some));
                         b.push(None);
-                        b.extend(self.para(&tr("The copy is this system as it is. For your own partitions, encryption or file system, keep running from this media and use armbian-install later."), p.dim, max).into_iter().map(Some));
+                        let about = if clone::live() {
+                            tr("The install makes new partitions with an ext4 file system. For encryption or another file system, use armbian-install.")
+                        } else {
+                            tr("The copy is this system as it is. For your own partitions, encryption or file system, keep running from this media and use armbian-install later.")
+                        };
+                        b.extend(self.para(&about, p.dim, max).into_iter().map(Some));
                         b.push(None);
                         b.push(Some(vec![Span::styled(fill(&tr("type yes to erase {}"), &[&dev]), self.st(p.dim))]));
                         b.push(None);
@@ -2053,12 +2068,14 @@ impl App {
                         }
                     }
                     Inst::Copying | Inst::Copied => {
-                        let title = if self.inst == Inst::Copied {
-                            tr("copy complete")
-                        } else if self.progress < 0.0 {
-                            tr("preparing the copy…").replace('…', more)
-                        } else {
-                            fill(&tr("copying to {}…"), &[&dev]).replace('…', more)
+                        let live = clone::live();
+                        let title = match (self.inst == Inst::Copied, self.progress < 0.0, live) {
+                            (true, _, true) => tr("install complete"),
+                            (true, _, false) => tr("copy complete"),
+                            (false, true, true) => tr("preparing the install…").replace('…', more),
+                            (false, true, false) => tr("preparing the copy…").replace('…', more),
+                            (false, false, true) => fill(&tr("installing to {}…"), &[&dev]).replace('…', more),
+                            (false, false, false) => fill(&tr("copying to {}…"), &[&dev]).replace('…', more),
                         };
                         b.push(Some(vec![Span::styled(title, self.st(p.dim))]));
                         b.push(None);

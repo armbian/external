@@ -5,6 +5,9 @@
 //!
 //! The first supported systems are UEFI ones: the copy holds the EFI partition with the
 //! fallback boot loader, so the firmware starts it without a boot entry.
+//!
+//! A live ISO cannot be copied: its media is not an installed system. There the wizard
+//! installs: `armbian-install --target` makes new partitions and copies the files.
 
 use std::io::{BufRead, BufReader, Read};
 use std::os::unix::process::CommandExt;
@@ -77,14 +80,46 @@ fn output(args: &[&str]) -> Option<String> {
 }
 
 fn scan() -> Vec<Target> {
-    if !Path::new("/sys/firmware/efi").exists() || !Path::new(DEFER_FLAG).exists() {
+    if !Path::new(DEFER_FLAG).exists() {
         return vec![];
     }
-    // An armbian-install without the clone mode answers with an error: no offer.
-    let Some(need) = output(&["--api", "clone-size"]).and_then(|s| s.trim().parse::<u64>().ok()) else {
-        return vec![];
+    let need = if live() {
+        live_size()
+    } else {
+        if !efi() {
+            return vec![];
+        }
+        // An armbian-install without the clone mode answers with an error: no offer.
+        output(&["--api", "clone-size"]).and_then(|s| s.trim().parse::<u64>().ok())
     };
+    let Some(need) = need else { return vec![] };
     output(&["--api", "detect"]).map(|d| parse_targets(&d, need)).unwrap_or_default()
+}
+
+fn efi() -> bool {
+    Path::new("/sys/firmware/efi").exists()
+}
+
+/// A live ISO: `/` is an overlay over the squashfs of the boot media.
+pub fn live() -> bool {
+    static LIVE: OnceLock<bool> = OnceLock::new();
+    *LIVE.get_or_init(|| {
+        let fs = Command::new("findmnt").args(["-no", "FSTYPE", "/"]).output().ok();
+        let fs = fs.map(|o| String::from_utf8_lossy(&o.stdout).trim().to_string()).unwrap_or_default();
+        fs == "overlay" && Path::new("/run/live/medium").exists()
+    })
+}
+
+/// The smallest install target on a live ISO: the files, a quarter more, and 2 GB for
+/// the boot partitions.
+fn live_size() -> Option<u64> {
+    let o = Command::new("du").args(["-sxb", "/"]).stderr(Stdio::null()).output().ok()?;
+    install_size(&String::from_utf8_lossy(&o.stdout))
+}
+
+fn install_size(du: &str) -> Option<u64> {
+    let used: u64 = du.split_whitespace().next()?.parse().ok()?;
+    (used > 0).then(|| used + used / 4 + 2_000_000_000)
 }
 
 static TARGETS: OnceLock<Vec<Target>> = OnceLock::new();
@@ -136,7 +171,15 @@ pub fn run(dev: &str, mut progress: impl FnMut(f32)) -> Result<(), String> {
 
 fn copy(dev: &str, progress: &mut impl FnMut(f32)) -> Result<(), String> {
     let mut cmd = Command::new(INSTALL);
-    cmd.args(["clone", "--target", dev, "--progress", "--yes"]).stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::piped());
+    if live() {
+        // The installed system must not keep the resize deferred.
+        let _ = std::fs::remove_file(DEFER_FLAG);
+        let boot = if efi() { "uefi" } else { "bios" };
+        cmd.args(["--target", dev, "--boot", boot, "--fs", "ext4", "--yes"]);
+    } else {
+        cmd.args(["clone", "--target", dev, "--progress", "--yes"]);
+    }
+    cmd.stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::piped());
     // A stop of the wizard service signals all its processes. The copy ignores SIGTERM
     // and SIGHUP: the wizard waits for its end. A half-written drive does not start.
     // SAFETY: signal() is async-signal-safe.
@@ -173,8 +216,11 @@ fn copy(dev: &str, progress: &mut impl FnMut(f32)) -> Result<(), String> {
     }
 }
 
-/// Keep running from this media: the deferred resize runs now.
+/// Keep running from this media: the deferred resize runs now. A live ISO has no resize.
 pub fn keep() {
+    if live() {
+        return;
+    }
     let _ = std::fs::remove_file(DEFER_FLAG);
     let _ = Command::new("systemctl").args(["--no-block", "restart", "armbian-resize-filesystem"]).status();
 }
@@ -225,6 +271,13 @@ sdb\tsata\t1000000000\t512\tsata\ttrue\tSmall\n";
         assert_eq!(disk_of("armbian-root crypt\nvda3 part\nvda disk\n"), "vda");
         assert_eq!(disk_of("nvme0n1p2 part\nnvme0n1 disk\n"), "nvme0n1");
         assert_eq!(disk_of(""), "");
+    }
+
+    #[test]
+    fn live_install_size() {
+        assert_eq!(install_size("8000000000\t/\n"), Some(12_000_000_000));
+        assert_eq!(install_size(""), None);
+        assert_eq!(install_size("0\t/\n"), None);
     }
 
     #[test]

@@ -316,12 +316,15 @@ extern "C" fn on_stop(sig: nix::libc::c_int) {
 
 /// Page 5: copy this system to an internal drive, or keep running from this media.
 fn show_install(ui: &AppWindow) {
-    let mut rows = vec![SharedString::from(clone::source_label())];
+    // A live ISO keeps nothing: row 0 says so.
+    let keep = if clone::live() { tr("Changes are lost at power-off.") } else { clone::source_label() };
+    let mut rows = vec![SharedString::from(keep)];
     rows.extend(clone::targets().iter().map(|t| SharedString::from(t.label.as_str())));
     ui.set_install_rows(ModelRc::new(VecModel::from(rows)));
     let mut devs = vec![SharedString::new()];
     devs.extend(clone::targets().iter().map(|t| SharedString::from(t.dev.as_str())));
     ui.set_install_devs(ModelRc::new(VecModel::from(devs)));
+    ui.set_install_live(clone::live());
     ui.set_install_choice(0);
     ui.set_install_state(0);
     ui.set_install_sure(false);

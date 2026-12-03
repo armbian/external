@@ -1370,6 +1370,8 @@ export component AppWindow inherits Window {
     in property <[string]> install-rows;
     // The device of each row, "/dev/nvme0n1". Row 0: empty.
     in property <[string]> install-devs;
+    // A live ISO: the page installs, it does not copy the media.
+    in property <bool> install-live;
     in-out property <int> install-choice: 0;
     // 0 choose, 1 confirm, 2 copying, 3 copied. While copying, a negative progress: the
     // copy prepares the source and reports no percentage yet.
@@ -2557,10 +2559,11 @@ export component AppWindow inherits Window {
                             small: true;
                             title: root.install-state == 0 ? @tr("Install to an internal drive?")
                                 : root.install-state == 1 ? @tr("Erase {}?", root.install-dev)
-                                : root.install-state == 2 && root.progress < 0 ? @tr("Preparing the copy…")
-                                : root.install-state == 2 ? @tr("Copying to {}…", root.install-dev)
-                                : @tr("Copy complete");
+                                : root.install-state == 2 && root.progress < 0 ? (root.install-live ? @tr("Preparing the install…") : @tr("Preparing the copy…"))
+                                : root.install-state == 2 ? (root.install-live ? @tr("Installing to {}…", root.install-dev) : @tr("Copying to {}…", root.install-dev))
+                                : root.install-live ? @tr("Install complete") : @tr("Copy complete");
                             subtitle: root.install-state == 0 ? @tr("Choose where this system runs.")
+                                : root.install-state == 1 && root.install-live ? @tr("The install makes new partitions with an ext4 file system. For encryption or another file system, use armbian-install.")
                                 : root.install-state == 1 ? @tr("The copy is this system as it is. For your own partitions, encryption or file system, keep running from this media and use armbian-install later.")
                                 : root.install-state == 2 ? @tr("Do not power off.")
                                 : @tr("Power off, remove the install media, then start the computer again.");
@@ -2575,7 +2578,8 @@ export component AppWindow inherits Window {
                                 px: root.px;
                                 dense: root.dense;
                                 radio: true;
-                                label: i == 0 ? @tr("Keep running from this media") : @tr("Copy this system to");
+                                label: i == 0 ? (root.install-live ? @tr("Try without installing") : @tr("Keep running from this media"))
+                                    : root.install-live ? @tr("Install this system to") : @tr("Copy this system to");
                                 value: row;
                                 active: i == root.install-choice;
                                 focused: install.has-focus;
@@ -2623,8 +2627,9 @@ export component AppWindow inherits Window {
                             primary: true;
                             wide: true;
                             enabled: root.install-state != 1 || root.install-sure;
-                            text: root.install-state == 0 ? (root.install-choice == 0 ? @tr("Keep this media and start") : @tr("Copy to {}…", root.install-devs[root.install-choice]))
-                                : root.install-state == 1 ? @tr("Erase and copy")
+                            text: root.install-state == 0 ? (root.install-choice == 0 ? (root.install-live ? @tr("Start without installing") : @tr("Keep this media and start"))
+                                    : root.install-live ? @tr("Install to {}…", root.install-devs[root.install-choice]) : @tr("Copy to {}…", root.install-devs[root.install-choice]))
+                                : root.install-state == 1 ? (root.install-live ? @tr("Erase and install") : @tr("Erase and copy"))
                                 : @tr("Power off");
                             clicked => {
                                 root.install-go();
