@@ -1,3 +1,10 @@
+armbian-firstrun-gui (0.1.20) unstable; urgency=medium
+
+  * Cutefish desktop images get the graphical wizard. Before, cutefish-dm
+    was not a display manager for the wizard, and it ran the text wizard.
+
+ -- Armbian <info@armbian.com>  Thu, 03 Dec 2026 08:00:00 +0100
+
 armbian-firstrun-gui (0.1.19) unstable; urgency=medium
 
   * UEFI systems: after the setup, copy this system to an internal drive, or
