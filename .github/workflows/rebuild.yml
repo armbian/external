@@ -10,8 +10,9 @@ name: "Rebuild check"
 # rebuild. One that is merged tried it already: no second pull request, a warning.
 #
 # Secrets:
-#   ACCESS_TOKEN  pushes the branches and opens the pull requests. With
-#                 GITHUB_TOKEN, the Build workflow does not start on them.
+#   ACCESS_TOKEN_ARMBIANWORKER  pushes the branches and opens the pull
+#                 requests as armbianworker. With GITHUB_TOKEN, the Build
+#                 workflow does not start on them.
 
 on:
   workflow_dispatch:
@@ -47,7 +48,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-          token: ${{ secrets.ACCESS_TOKEN }}
+          token: ${{ secrets.ACCESS_TOKEN_ARMBIANWORKER }}
 
       - name: Checkout armbian/build (supported releases only)
         uses: actions/checkout@v7
@@ -64,7 +65,7 @@ jobs:
 
       - name: Open or update pull requests
         env:
-          GH_TOKEN: ${{ secrets.ACCESS_TOKEN }}
+          GH_TOKEN: ${{ secrets.ACCESS_TOKEN_ARMBIANWORKER }}
         run: |
           set -euo pipefail
           plan=$RUNNER_TEMP/rebuild.json
