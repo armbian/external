@@ -300,6 +300,20 @@ fn run_firstlogin(ui: &AppWindow, firstlogin: &str, github: Option<(github::Sign
     });
 }
 
+/// SIGTERM or SIGHUP in the graphical wizard. During a copy: the wizard ends after the
+/// copy. Else the default action.
+extern "C" fn on_stop(sig: nix::libc::c_int) {
+    if clone::COPYING.load(std::sync::atomic::Ordering::SeqCst) {
+        clone::STOPPED.store(true, std::sync::atomic::Ordering::SeqCst);
+        return;
+    }
+    // SAFETY: signal() and raise() are async-signal-safe.
+    unsafe {
+        nix::libc::signal(sig, nix::libc::SIG_DFL);
+        nix::libc::raise(sig);
+    }
+}
+
 /// Page 5: copy this system to an internal drive, or keep running from this media.
 fn show_install(ui: &AppWindow) {
     let mut rows = vec![SharedString::from(clone::source_label())];
@@ -341,6 +355,10 @@ fn install_go(ui: &AppWindow) {
                 let r = clone::run(&dev, move |p| {
                     let _ = w.upgrade_in_event_loop(move |ui| ui.set_progress(p));
                 });
+                // A stop signal came during the copy: the setup is complete, the wizard ends.
+                if clone::STOPPED.load(std::sync::atomic::Ordering::SeqCst) {
+                    std::process::exit(0);
+                }
                 let _ = weak.upgrade_in_event_loop(move |ui| match r {
                     Ok(()) => {
                         ui.set_progress(1.0);
@@ -725,6 +743,11 @@ fn main() {
     }
 
     let ui = AppWindow::new().expect("cannot create the window");
+    // SAFETY: the handler only reads and stores atomics, or restores the default action.
+    unsafe {
+        nix::libc::signal(nix::libc::SIGTERM, on_stop as nix::libc::sighandler_t);
+        nix::libc::signal(nix::libc::SIGHUP, on_stop as nix::libc::sighandler_t);
+    }
     ui.set_dry_run(a.dry_run);
     let weak = ui.as_weak();
     std::thread::spawn(move || {

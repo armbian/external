@@ -433,7 +433,7 @@ pub fn run(preset: &BTreeMap<String, String>, preset_path: &str, firstlogin: &st
         if QUIT.load(Ordering::SeqCst) {
             // A running setup ends first. Else another console took the setup over: this
             // screen says where it continues.
-            if app.apply_rx.is_some() {
+            if app.apply_rx.is_some() || app.inst_rx.is_some() {
                 break app.wait_for_setup();
             }
             if let Ok(holder) = std::fs::read_to_string(TAKEOVER) {
@@ -900,6 +900,11 @@ impl App {
     /// The terminal failed, or a signal came. A running setup must end first: its result
     /// is the exit code. Before the setup: 1, the text prompts.
     fn wait_for_setup(&mut self) -> i32 {
+        // A running copy ends first: the setup is complete then.
+        if let Some(rx) = self.inst_rx.take() {
+            while rx.recv().is_ok() {}
+            return 0;
+        }
         let Some(rx) = self.apply_rx.take() else { return 1 };
         while let Ok(m) = rx.recv() {
             if let ApplyMsg::End(r) = m {
@@ -1068,8 +1073,11 @@ impl App {
             // The setup runs: it must finish.
             if self.screen == Screen::Install {
                 // The setup is complete: Ctrl-C keeps this media, but never stops a copy.
+                // The demo changes nothing on the system.
                 if self.inst != Inst::Copying {
-                    clone::keep();
+                    if self.demo.is_none() {
+                        clone::keep();
+                    }
                     self.exit = Some(0);
                 }
             } else if self.screen != Screen::Apply || !matches!(self.apply, Apply::Running) {

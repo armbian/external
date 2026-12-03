@@ -7,9 +7,16 @@
 //! fallback boot loader, so the firmware starts it without a boot entry.
 
 use std::io::{BufRead, BufReader, Read};
+use std::os::unix::process::CommandExt;
 use std::path::Path;
 use std::process::{Command, Stdio};
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::OnceLock;
+
+/// A copy runs. A stop signal must not end the wizard before the copy ends.
+pub static COPYING: AtomicBool = AtomicBool::new(false);
+/// A stop signal came during the copy: the wizard ends after it.
+pub static STOPPED: AtomicBool = AtomicBool::new(false);
 
 /// Written by the build (armbian-firstrun-gui extension). Removed when the resize may run.
 pub const DEFER_FLAG: &str = "/root/.defer_rootfs_resize";
@@ -115,13 +122,26 @@ pub fn source_label() -> String {
 
 /// Copy to `dev`. `progress`: 0 to 1. Err: the end of the output of armbian-install.
 pub fn run(dev: &str, mut progress: impl FnMut(f32)) -> Result<(), String> {
-    let mut child = Command::new(INSTALL)
-        .args(["clone", "--target", dev, "--progress", "--yes"])
-        .stdin(Stdio::null())
-        .stdout(Stdio::piped())
-        .stderr(Stdio::piped())
-        .spawn()
-        .map_err(|e| format!("{INSTALL}: {e}"))?;
+    COPYING.store(true, Ordering::SeqCst);
+    let r = copy(dev, &mut progress);
+    COPYING.store(false, Ordering::SeqCst);
+    r
+}
+
+fn copy(dev: &str, progress: &mut impl FnMut(f32)) -> Result<(), String> {
+    let mut cmd = Command::new(INSTALL);
+    cmd.args(["clone", "--target", dev, "--progress", "--yes"]).stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::piped());
+    // A stop of the wizard service signals all its processes. The copy ignores SIGTERM
+    // and SIGHUP: the wizard waits for its end. A half-written drive does not start.
+    // SAFETY: signal() is async-signal-safe.
+    unsafe {
+        cmd.pre_exec(|| {
+            nix::libc::signal(nix::libc::SIGTERM, nix::libc::SIG_IGN);
+            nix::libc::signal(nix::libc::SIGHUP, nix::libc::SIG_IGN);
+            Ok(())
+        });
+    }
+    let mut child = cmd.spawn().map_err(|e| format!("{INSTALL}: {e}"))?;
     let mut err = child.stderr.take();
     let errors = std::thread::spawn(move || {
         let mut s = String::new();

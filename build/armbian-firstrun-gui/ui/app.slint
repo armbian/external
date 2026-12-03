@@ -448,6 +448,13 @@ component RegionTab inherits Rectangle {
     in property <bool> dense;
     in property <length> px: 1px;
     callback clicked;
+    // Asks the page to scroll this row into view: its window position and height.
+    callback reveal(length, length);
+    changed active => {
+        if self.active && self.focused {
+            root.reveal(self.absolute-position.y, self.height);
+        }
+    }
     height: (root.dense ? 54 : 72) * root.px;
     border-radius: 14 * root.px;
     background: root.active ? Theme.accent-soft : ta.has-hover ? Theme.field : transparent;
@@ -2535,6 +2542,9 @@ export component AppWindow inherits Window {
                         if root.install-state == 0: VerticalLayout {
                             spacing: 10 * root.px;
                             for row[i] in root.install-rows: RegionTab {
+                                reveal(y, h) => {
+                                    root.reveal(y, h);
+                                }
                                 px: root.px;
                                 dense: root.dense;
                                 label: i == 0 ? @tr("Keep running from this media") : @tr("Copy this system to");
