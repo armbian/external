@@ -17,6 +17,9 @@ ExecCondition=/usr/bin/armbian-firstrun-gui --should-run
 # getty@tty1 does not start while this file exists (drop-in of this package).
 ExecStartPre=/usr/bin/touch /run/armbian-firstrun-gui.active
 ExecStart=/usr/bin/armbian-firstrun-gui --service
+# A stop during a copy to an internal drive waits for the copy: a half-written drive does
+# not start. Without a copy, the wizard ends at once. A hung copy ends after 1 hour.
+TimeoutStopSec=1h
 # tty1 starts after the wizard: after a failure or Ctrl-C for the text setup, after a
 # success for the login prompt (armbian-firstlogin removed the automatic login). On a desktop image armbian-firstlogin starts the
 # display manager and links display-manager.service: getty@tty1 must not start
