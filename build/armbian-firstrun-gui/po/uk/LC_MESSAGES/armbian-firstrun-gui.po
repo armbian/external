@@ -387,84 +387,89 @@ msgstr "Копія — це система в поточному вигляді.
 
 #: ui/app.slint:2568
 msgctxt "AppWindow"
+msgid "Checking the drives and saving open files. Do not power off."
+msgstr "Перевірка дисків і збереження відкритих файлів. Не вимикайте комп’ютер."
+
+#: ui/app.slint:2569
+msgctxt "AppWindow"
 msgid "Do not power off."
 msgstr "Не вимикайте комп’ютер."
 
-#: ui/app.slint:2569
+#: ui/app.slint:2570
 msgctxt "AppWindow"
 msgid "Power off, remove the install media, then start the computer again."
 msgstr "Вимкніть комп’ютер, вийміть інсталяційний носій, потім знову увімкніть комп’ютер."
 
-#: ui/app.slint:2581
+#: ui/app.slint:2582
 msgctxt "AppWindow"
 msgid "Try without installing"
 msgstr "Спробувати без встановлення"
 
-#: ui/app.slint:2581
+#: ui/app.slint:2582
 msgctxt "AppWindow"
 msgid "Keep running from this media"
 msgstr "Залишитися на цьому носії"
 
-#: ui/app.slint:2582
+#: ui/app.slint:2583
 msgctxt "AppWindow"
 msgid "Install this system to"
 msgstr "Встановити систему на"
 
-#: ui/app.slint:2582
+#: ui/app.slint:2583
 msgctxt "AppWindow"
 msgid "Copy this system to"
 msgstr "Скопіювати систему на"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2602
+#: ui/app.slint:2603
 msgctxt "AppWindow"
 msgid "All partitions and all data on {} are lost."
 msgstr "Усі розділи й усі дані на {} буде втрачено."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2607
+#: ui/app.slint:2608
 msgctxt "AppWindow"
 msgid "Erase all data on {}"
 msgstr "Стерти всі дані на {}"
 
-#: ui/app.slint:2630
+#: ui/app.slint:2632
 msgctxt "AppWindow"
 msgid "Start without installing"
 msgstr "Запустити без встановлення"
 
-#: ui/app.slint:2630
+#: ui/app.slint:2632
 msgctxt "AppWindow"
 msgid "Keep this media and start"
 msgstr "Залишити цей носій і запустити"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2631
+#: ui/app.slint:2633
 msgctxt "AppWindow"
 msgid "Install to {}…"
 msgstr "Встановити на {}…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2631
+#: ui/app.slint:2633
 msgctxt "AppWindow"
 msgid "Copy to {}…"
 msgstr "Копіювати на {}…"
 
-#: ui/app.slint:2632
+#: ui/app.slint:2634
 msgctxt "AppWindow"
 msgid "Erase and install"
 msgstr "Стерти й встановити"
 
-#: ui/app.slint:2632
+#: ui/app.slint:2634
 msgctxt "AppWindow"
 msgid "Erase and copy"
 msgstr "Стерти й скопіювати"
 
-#: ui/app.slint:2633
+#: ui/app.slint:2635
 msgctxt "AppWindow"
 msgid "Power off"
 msgstr "Вимкнути"
 
-#: ui/app.slint:2645
+#: ui/app.slint:2647
 msgctxt "AppWindow"
 msgid "Back"
 msgstr "Назад"
@@ -641,7 +646,7 @@ msgid "Checking the network…"
 msgstr "Перевірка мережі…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2196
+#: src/tui.rs:2205
 msgid "{n} key from {} · user {}"
 msgid_plural "{n} keys from {} · user {}"
 msgstr[0] "{n} ключ з {} · користувач {}"
@@ -730,7 +735,7 @@ msgstr "підключити"
 msgid "scan"
 msgstr "пошук"
 
-#: src/tui.rs:1736 src/tui.rs:1893 src/tui.rs:2225
+#: src/tui.rs:1736 src/tui.rs:1893 src/tui.rs:2234
 msgid "keyboard"
 msgstr "клавіатура"
 
@@ -787,19 +792,19 @@ msgstr "також для root"
 msgid "repeat the password"
 msgstr "повтори пароль"
 
-#: src/tui.rs:1882 src/tui.rs:2226
+#: src/tui.rs:1882 src/tui.rs:2235
 msgid "name"
 msgstr "повне ім'я"
 
-#: src/tui.rs:1883 src/tui.rs:2227
+#: src/tui.rs:1883 src/tui.rs:2236
 msgid "local username"
 msgstr "локальне ім'я користувача"
 
-#: src/tui.rs:1893 src/tui.rs:2224
+#: src/tui.rs:1893 src/tui.rs:2233
 msgid "time zone"
 msgstr "часовий пояс"
 
-#: src/tui.rs:1893 src/tui.rs:2223
+#: src/tui.rs:1893 src/tui.rs:2232
 msgid "language"
 msgstr "мова"
 
@@ -899,87 +904,91 @@ msgstr "встановлення на {}…"
 msgid "copying to {}…"
 msgstr "копіювання на {}…"
 
-#: src/tui.rs:2089
+#: src/tui.rs:2095
+msgid "Checking the drives and saving open files. Do not power off."
+msgstr "Перевірка дисків і збереження відкритих файлів. Не вимикайте комп’ютер."
+
+#: src/tui.rs:2097
 msgid "Do not power off."
 msgstr "Не вимикайте комп’ютер."
 
-#: src/tui.rs:2089
+#: src/tui.rs:2098
 msgid "Power off, remove the install media, then start the computer again."
 msgstr "Вимкніть комп’ютер, вийміть інсталяційний носій, потім знову увімкніть комп’ютер."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2102
+#: src/tui.rs:2111
 msgid "sign in to GitHub as {}"
 msgstr "вхід у GitHub як {}"
 
-#: src/tui.rs:2111
+#: src/tui.rs:2120
 msgid "Asking GitHub for a code…"
 msgstr "Запитую код у GitHub…"
 
-#: src/tui.rs:2118
+#: src/tui.rs:2127
 msgid "On a phone or a computer, open"
 msgstr "На телефоні або комп'ютері відкрий"
 
-#: src/tui.rs:2120
+#: src/tui.rs:2129
 msgid "and enter the code"
 msgstr "і введи код"
 
-#: src/tui.rs:2124
+#: src/tui.rs:2133
 msgid "Waiting for GitHub…"
 msgstr "Чекаю на GitHub…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2190
+#: src/tui.rs:2199
 msgid "signed in to GitHub as {} · user {}"
 msgstr "вхід у GitHub як {} · користувач {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2198
+#: src/tui.rs:2207
 msgid "found on {} · user {}"
 msgstr "знайдено на {} · користувач {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2209
+#: src/tui.rs:2218
 msgid "enter looks up the account on {}"
 msgstr "enter шукає обліковий запис на {}"
 
-#: src/tui.rs:2214
+#: src/tui.rs:2223
 msgid "only lowercase letters, digits, - and _"
 msgstr "лише малі літери, цифри, - і _"
 
-#: src/tui.rs:2217
+#: src/tui.rs:2226
 msgid "e.g. linus · @torvalds"
 msgstr "напр. linus · @torvalds"
 
-#: src/tui.rs:2222
+#: src/tui.rs:2231
 msgid "shell"
 msgstr "оболонка"
 
-#: src/tui.rs:2228
+#: src/tui.rs:2237
 msgid "SSH keys"
 msgstr "ключі SSH"
 
-#: src/tui.rs:2229
+#: src/tui.rs:2238
 msgid "dotfiles"
 msgstr "dotfiles"
 
-#: src/tui.rs:2230
+#: src/tui.rs:2239
 msgid "disable root SSH password"
 msgstr "заборонити пароль root через SSH"
 
-#: src/tui.rs:2231
+#: src/tui.rs:2240
 msgid "push from this device"
 msgstr "push із цього пристрою"
 
-#: src/tui.rs:2237
+#: src/tui.rs:2246
 msgid "yes"
 msgstr "так"
 
-#: src/tui.rs:2237
+#: src/tui.rs:2246
 msgid "no"
 msgstr "ні"
 
-#: src/tui.rs:2257
+#: src/tui.rs:2266
 msgid "The terminal is too small: 60x16 or more."
 msgstr "Термінал замалий: потрібно 60x16 або більше."
 

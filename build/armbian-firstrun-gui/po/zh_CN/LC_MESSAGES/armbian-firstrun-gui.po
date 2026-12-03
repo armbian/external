@@ -385,84 +385,89 @@ msgstr "副本就是此系统的当前状态。如需自定义分区、加密或
 
 #: ui/app.slint:2568
 msgctxt "AppWindow"
+msgid "Checking the drives and saving open files. Do not power off."
+msgstr "正在检查驱动器并保存打开的文件。请勿关机。"
+
+#: ui/app.slint:2569
+msgctxt "AppWindow"
 msgid "Do not power off."
 msgstr "请勿关机。"
 
-#: ui/app.slint:2569
+#: ui/app.slint:2570
 msgctxt "AppWindow"
 msgid "Power off, remove the install media, then start the computer again."
 msgstr "请关机，取出安装介质，然后重新启动计算机。"
 
-#: ui/app.slint:2581
+#: ui/app.slint:2582
 msgctxt "AppWindow"
 msgid "Try without installing"
 msgstr "不安装直接试用"
 
-#: ui/app.slint:2581
+#: ui/app.slint:2582
 msgctxt "AppWindow"
 msgid "Keep running from this media"
 msgstr "继续从此介质运行"
 
-#: ui/app.slint:2582
+#: ui/app.slint:2583
 msgctxt "AppWindow"
 msgid "Install this system to"
 msgstr "将此系统安装到"
 
-#: ui/app.slint:2582
+#: ui/app.slint:2583
 msgctxt "AppWindow"
 msgid "Copy this system to"
 msgstr "将此系统复制到"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2602
+#: ui/app.slint:2603
 msgctxt "AppWindow"
 msgid "All partitions and all data on {} are lost."
 msgstr "{} 上的所有分区和数据都将丢失。"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2607
+#: ui/app.slint:2608
 msgctxt "AppWindow"
 msgid "Erase all data on {}"
 msgstr "擦除 {} 上的所有数据"
 
-#: ui/app.slint:2630
+#: ui/app.slint:2632
 msgctxt "AppWindow"
 msgid "Start without installing"
 msgstr "不安装直接启动"
 
-#: ui/app.slint:2630
+#: ui/app.slint:2632
 msgctxt "AppWindow"
 msgid "Keep this media and start"
 msgstr "保留此介质并启动"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2631
+#: ui/app.slint:2633
 msgctxt "AppWindow"
 msgid "Install to {}…"
 msgstr "安装到 {}…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2631
+#: ui/app.slint:2633
 msgctxt "AppWindow"
 msgid "Copy to {}…"
 msgstr "复制到 {}…"
 
-#: ui/app.slint:2632
+#: ui/app.slint:2634
 msgctxt "AppWindow"
 msgid "Erase and install"
 msgstr "擦除并安装"
 
-#: ui/app.slint:2632
+#: ui/app.slint:2634
 msgctxt "AppWindow"
 msgid "Erase and copy"
 msgstr "擦除并复制"
 
-#: ui/app.slint:2633
+#: ui/app.slint:2635
 msgctxt "AppWindow"
 msgid "Power off"
 msgstr "关机"
 
-#: ui/app.slint:2645
+#: ui/app.slint:2647
 msgctxt "AppWindow"
 msgid "Back"
 msgstr "返回"
@@ -637,7 +642,7 @@ msgid "Checking the network…"
 msgstr "正在检查网络……"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2196
+#: src/tui.rs:2205
 msgid "{n} key from {} · user {}"
 msgid_plural "{n} keys from {} · user {}"
 msgstr[0] "来自 {} 的 {n} 个密钥 · 用户 {}"
@@ -724,7 +729,7 @@ msgstr "连接"
 msgid "scan"
 msgstr "扫描"
 
-#: src/tui.rs:1736 src/tui.rs:1893 src/tui.rs:2225
+#: src/tui.rs:1736 src/tui.rs:1893 src/tui.rs:2234
 msgid "keyboard"
 msgstr "键盘"
 
@@ -781,19 +786,19 @@ msgstr "同时用于 root"
 msgid "repeat the password"
 msgstr "再次输入密码"
 
-#: src/tui.rs:1882 src/tui.rs:2226
+#: src/tui.rs:1882 src/tui.rs:2235
 msgid "name"
 msgstr "全名"
 
-#: src/tui.rs:1883 src/tui.rs:2227
+#: src/tui.rs:1883 src/tui.rs:2236
 msgid "local username"
 msgstr "本地用户名"
 
-#: src/tui.rs:1893 src/tui.rs:2224
+#: src/tui.rs:1893 src/tui.rs:2233
 msgid "time zone"
 msgstr "时区"
 
-#: src/tui.rs:1893 src/tui.rs:2223
+#: src/tui.rs:1893 src/tui.rs:2232
 msgid "language"
 msgstr "语言"
 
@@ -893,87 +898,91 @@ msgstr "正在安装到 {}…"
 msgid "copying to {}…"
 msgstr "正在复制到 {}…"
 
-#: src/tui.rs:2089
+#: src/tui.rs:2095
+msgid "Checking the drives and saving open files. Do not power off."
+msgstr "正在检查驱动器并保存打开的文件。请勿关机。"
+
+#: src/tui.rs:2097
 msgid "Do not power off."
 msgstr "请勿关机。"
 
-#: src/tui.rs:2089
+#: src/tui.rs:2098
 msgid "Power off, remove the install media, then start the computer again."
 msgstr "请关机，取出安装介质，然后重新启动计算机。"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2102
+#: src/tui.rs:2111
 msgid "sign in to GitHub as {}"
 msgstr "以 {} 身份登录 GitHub"
 
-#: src/tui.rs:2111
+#: src/tui.rs:2120
 msgid "Asking GitHub for a code…"
 msgstr "正在向 GitHub 请求代码…"
 
-#: src/tui.rs:2118
+#: src/tui.rs:2127
 msgid "On a phone or a computer, open"
 msgstr "在手机或电脑上打开"
 
-#: src/tui.rs:2120
+#: src/tui.rs:2129
 msgid "and enter the code"
 msgstr "并输入代码"
 
-#: src/tui.rs:2124
+#: src/tui.rs:2133
 msgid "Waiting for GitHub…"
 msgstr "正在等待 GitHub…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2190
+#: src/tui.rs:2199
 msgid "signed in to GitHub as {} · user {}"
 msgstr "已以 {} 身份登录 GitHub · 用户 {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2198
+#: src/tui.rs:2207
 msgid "found on {} · user {}"
 msgstr "在 {} 上找到 · 用户 {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2209
+#: src/tui.rs:2218
 msgid "enter looks up the account on {}"
 msgstr "enter 在 {} 上查找账户"
 
-#: src/tui.rs:2214
+#: src/tui.rs:2223
 msgid "only lowercase letters, digits, - and _"
 msgstr "仅限小写字母、数字、- 和 _"
 
-#: src/tui.rs:2217
+#: src/tui.rs:2226
 msgid "e.g. linus · @torvalds"
 msgstr "例如 linus · @torvalds"
 
-#: src/tui.rs:2222
+#: src/tui.rs:2231
 msgid "shell"
 msgstr "shell"
 
-#: src/tui.rs:2228
+#: src/tui.rs:2237
 msgid "SSH keys"
 msgstr "SSH 密钥"
 
-#: src/tui.rs:2229
+#: src/tui.rs:2238
 msgid "dotfiles"
 msgstr "dotfiles"
 
-#: src/tui.rs:2230
+#: src/tui.rs:2239
 msgid "disable root SSH password"
 msgstr "禁止 root SSH 密码"
 
-#: src/tui.rs:2231
+#: src/tui.rs:2240
 msgid "push from this device"
 msgstr "从此设备推送"
 
-#: src/tui.rs:2237
+#: src/tui.rs:2246
 msgid "yes"
 msgstr "是"
 
-#: src/tui.rs:2237
+#: src/tui.rs:2246
 msgid "no"
 msgstr "否"
 
-#: src/tui.rs:2257
+#: src/tui.rs:2266
 msgid "The terminal is too small: 60x16 or more."
 msgstr "终端太小：至少需要 60x16。"
 

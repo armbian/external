@@ -385,84 +385,89 @@ msgstr "복사본은 현재 상태 그대로의 이 시스템입니다. 파티�
 
 #: ui/app.slint:2568
 msgctxt "AppWindow"
+msgid "Checking the drives and saving open files. Do not power off."
+msgstr "드라이브를 확인하고 열린 파일을 저장하는 중입니다. 전원을 끄지 마세요."
+
+#: ui/app.slint:2569
+msgctxt "AppWindow"
 msgid "Do not power off."
 msgstr "전원을 끄지 마세요."
 
-#: ui/app.slint:2569
+#: ui/app.slint:2570
 msgctxt "AppWindow"
 msgid "Power off, remove the install media, then start the computer again."
 msgstr "전원을 끄고 설치 미디어를 제거한 다음 컴퓨터를 다시 시작하세요."
 
-#: ui/app.slint:2581
+#: ui/app.slint:2582
 msgctxt "AppWindow"
 msgid "Try without installing"
 msgstr "설치하지 않고 체험"
 
-#: ui/app.slint:2581
+#: ui/app.slint:2582
 msgctxt "AppWindow"
 msgid "Keep running from this media"
 msgstr "이 미디어에서 계속 실행"
 
-#: ui/app.slint:2582
+#: ui/app.slint:2583
 msgctxt "AppWindow"
 msgid "Install this system to"
 msgstr "이 시스템을 설치할 위치"
 
-#: ui/app.slint:2582
+#: ui/app.slint:2583
 msgctxt "AppWindow"
 msgid "Copy this system to"
 msgstr "이 시스템을 복사할 위치"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2602
+#: ui/app.slint:2603
 msgctxt "AppWindow"
 msgid "All partitions and all data on {} are lost."
 msgstr "{}의 모든 파티션과 데이터가 삭제됩니다."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2607
+#: ui/app.slint:2608
 msgctxt "AppWindow"
 msgid "Erase all data on {}"
 msgstr "{}의 모든 데이터 지우기"
 
-#: ui/app.slint:2630
+#: ui/app.slint:2632
 msgctxt "AppWindow"
 msgid "Start without installing"
 msgstr "설치하지 않고 시작"
 
-#: ui/app.slint:2630
+#: ui/app.slint:2632
 msgctxt "AppWindow"
 msgid "Keep this media and start"
 msgstr "이 미디어를 유지하고 시작"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2631
+#: ui/app.slint:2633
 msgctxt "AppWindow"
 msgid "Install to {}…"
 msgstr "{}에 설치…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2631
+#: ui/app.slint:2633
 msgctxt "AppWindow"
 msgid "Copy to {}…"
 msgstr "{}(으)로 복사…"
 
-#: ui/app.slint:2632
+#: ui/app.slint:2634
 msgctxt "AppWindow"
 msgid "Erase and install"
 msgstr "지우고 설치"
 
-#: ui/app.slint:2632
+#: ui/app.slint:2634
 msgctxt "AppWindow"
 msgid "Erase and copy"
 msgstr "지우고 복사"
 
-#: ui/app.slint:2633
+#: ui/app.slint:2635
 msgctxt "AppWindow"
 msgid "Power off"
 msgstr "전원 끄기"
 
-#: ui/app.slint:2645
+#: ui/app.slint:2647
 msgctxt "AppWindow"
 msgid "Back"
 msgstr "뒤로"
@@ -637,7 +642,7 @@ msgid "Checking the network…"
 msgstr "네트워크 확인 중…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2196
+#: src/tui.rs:2205
 msgid "{n} key from {} · user {}"
 msgid_plural "{n} keys from {} · user {}"
 msgstr[0] "{}의 키 {n}개 · 사용자 {}"
@@ -724,7 +729,7 @@ msgstr "연결"
 msgid "scan"
 msgstr "검색"
 
-#: src/tui.rs:1736 src/tui.rs:1893 src/tui.rs:2225
+#: src/tui.rs:1736 src/tui.rs:1893 src/tui.rs:2234
 msgid "keyboard"
 msgstr "키보드"
 
@@ -781,19 +786,19 @@ msgstr "root에도 적용"
 msgid "repeat the password"
 msgstr "비밀번호 다시 입력"
 
-#: src/tui.rs:1882 src/tui.rs:2226
+#: src/tui.rs:1882 src/tui.rs:2235
 msgid "name"
 msgstr "전체 이름"
 
-#: src/tui.rs:1883 src/tui.rs:2227
+#: src/tui.rs:1883 src/tui.rs:2236
 msgid "local username"
 msgstr "로컬 사용자 이름"
 
-#: src/tui.rs:1893 src/tui.rs:2224
+#: src/tui.rs:1893 src/tui.rs:2233
 msgid "time zone"
 msgstr "시간대"
 
-#: src/tui.rs:1893 src/tui.rs:2223
+#: src/tui.rs:1893 src/tui.rs:2232
 msgid "language"
 msgstr "언어"
 
@@ -893,87 +898,91 @@ msgstr "{}에 설치 중…"
 msgid "copying to {}…"
 msgstr "{}에 복사하는 중…"
 
-#: src/tui.rs:2089
+#: src/tui.rs:2095
+msgid "Checking the drives and saving open files. Do not power off."
+msgstr "드라이브를 확인하고 열린 파일을 저장하는 중입니다. 전원을 끄지 마세요."
+
+#: src/tui.rs:2097
 msgid "Do not power off."
 msgstr "전원을 끄지 마세요."
 
-#: src/tui.rs:2089
+#: src/tui.rs:2098
 msgid "Power off, remove the install media, then start the computer again."
 msgstr "전원을 끄고 설치 미디어를 제거한 다음 컴퓨터를 다시 시작하세요."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2102
+#: src/tui.rs:2111
 msgid "sign in to GitHub as {}"
 msgstr "{}(으)로 GitHub에 로그인"
 
-#: src/tui.rs:2111
+#: src/tui.rs:2120
 msgid "Asking GitHub for a code…"
 msgstr "GitHub에 코드를 요청하는 중…"
 
-#: src/tui.rs:2118
+#: src/tui.rs:2127
 msgid "On a phone or a computer, open"
 msgstr "휴대폰이나 컴퓨터에서"
 
-#: src/tui.rs:2120
+#: src/tui.rs:2129
 msgid "and enter the code"
 msgstr "을(를) 열고 코드를 입력하세요"
 
-#: src/tui.rs:2124
+#: src/tui.rs:2133
 msgid "Waiting for GitHub…"
 msgstr "GitHub을 기다리는 중…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2190
+#: src/tui.rs:2199
 msgid "signed in to GitHub as {} · user {}"
 msgstr "{}(으)로 GitHub에 로그인됨 · 사용자 {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2198
+#: src/tui.rs:2207
 msgid "found on {} · user {}"
 msgstr "{}에서 찾음 · 사용자 {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2209
+#: src/tui.rs:2218
 msgid "enter looks up the account on {}"
 msgstr "enter를 누르면 {}에서 계정을 찾습니다"
 
-#: src/tui.rs:2214
+#: src/tui.rs:2223
 msgid "only lowercase letters, digits, - and _"
 msgstr "영문 소문자, 숫자, -, _만 사용"
 
-#: src/tui.rs:2217
+#: src/tui.rs:2226
 msgid "e.g. linus · @torvalds"
 msgstr "예: linus · @torvalds"
 
-#: src/tui.rs:2222
+#: src/tui.rs:2231
 msgid "shell"
 msgstr "셸"
 
-#: src/tui.rs:2228
+#: src/tui.rs:2237
 msgid "SSH keys"
 msgstr "SSH 키"
 
-#: src/tui.rs:2229
+#: src/tui.rs:2238
 msgid "dotfiles"
 msgstr "dotfiles"
 
-#: src/tui.rs:2230
+#: src/tui.rs:2239
 msgid "disable root SSH password"
 msgstr "root SSH 암호 비활성화"
 
-#: src/tui.rs:2231
+#: src/tui.rs:2240
 msgid "push from this device"
 msgstr "이 기기에서 push"
 
-#: src/tui.rs:2237
+#: src/tui.rs:2246
 msgid "yes"
 msgstr "예"
 
-#: src/tui.rs:2237
+#: src/tui.rs:2246
 msgid "no"
 msgstr "아니요"
 
-#: src/tui.rs:2257
+#: src/tui.rs:2266
 msgid "The terminal is too small: 60x16 or more."
 msgstr "터미널이 너무 작습니다: 60x16 이상이 필요합니다."
 

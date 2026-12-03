@@ -2565,6 +2565,7 @@ export component AppWindow inherits Window {
                             subtitle: root.install-state == 0 ? @tr("Choose where this system runs.")
                                 : root.install-state == 1 && root.install-live ? @tr("The install makes new partitions with an ext4 file system. For encryption or another file system, use armbian-install.")
                                 : root.install-state == 1 ? @tr("The copy is this system as it is. For your own partitions, encryption or file system, keep running from this media and use armbian-install later.")
+                                : root.install-state == 2 && root.progress < 0 ? @tr("Checking the drives and saving open files. Do not power off.")
                                 : root.install-state == 2 ? @tr("Do not power off.")
                                 : @tr("Power off, remove the install media, then start the computer again.");
                         }
@@ -2615,7 +2616,8 @@ export component AppWindow inherits Window {
                                 px: root.px;
                                 height: 4 * root.px;
                                 progress: root.progress;
-                                indeterminate: root.install-state == 2 && root.progress < 0;
+                                // The bar shows when the copy starts. It keeps its place before.
+                                visible: root.progress >= 0;
                             }
                         }
 

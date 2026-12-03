@@ -2079,14 +2079,23 @@ impl App {
                         };
                         b.push(Some(vec![Span::styled(title, self.st(p.dim))]));
                         b.push(None);
-                        let bw = (max / 2).clamp(10, 48);
-                        let done = ((self.progress.clamp(0.0, 1.0)) * bw as f32) as usize;
-                        b.push(Some(vec![
-                            Span::styled(self.g.line.repeat(done), self.st(p.accent)),
-                            Span::styled(self.g.line.repeat(bw - done), Style::default().fg(p.dim).add_modifier(Modifier::DIM)),
-                        ]));
+                        // The bar shows when the copy starts. An empty line keeps its place before.
+                        if self.progress < 0.0 {
+                            b.push(Some(vec![]));
+                        } else {
+                            let bw = (max / 2).clamp(10, 48);
+                            let done = ((self.progress.clamp(0.0, 1.0)) * bw as f32) as usize;
+                            b.push(Some(vec![
+                                Span::styled(self.g.line.repeat(done), self.st(p.accent)),
+                                Span::styled(self.g.line.repeat(bw - done), Style::default().fg(p.dim).add_modifier(Modifier::DIM)),
+                            ]));
+                        }
                         b.push(None);
-                        let note = if self.inst == Inst::Copying { tr("Do not power off.") } else { tr("Power off, remove the install media, then start the computer again.") };
+                        let note = if self.inst == Inst::Copying && self.progress < 0.0 {
+                            tr("Checking the drives and saving open files. Do not power off.")
+                        } else if self.inst == Inst::Copying {
+                            tr("Do not power off.")
+                        } else { tr("Power off, remove the install media, then start the computer again.") };
                         b.extend(self.para(&note, p.dim, max).into_iter().map(Some));
                     }
                 }
