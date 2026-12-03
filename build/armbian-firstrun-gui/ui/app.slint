@@ -1374,6 +1374,8 @@ export component AppWindow inherits Window {
     // 0 choose, 1 confirm, 2 copying, 3 copied. While copying, a negative progress: the
     // copy prepares the source and reports no percentage yet.
     in property <int> install-state: 0;
+    // The power-off runs: the button waits.
+    in property <bool> install-off;
     in-out property <bool> install-sure;
     in property <string> install-dev;
     in property <string> install-error;
@@ -2510,6 +2512,14 @@ export component AppWindow inherits Window {
                 // 5: copy this system to an internal drive, or keep running from this media.
                 if root.page == 5: install := FocusScope {
                     vertical-stretch: 1;
+                    // A state change removes controls. The focus must not stay on a removed one:
+                    // Enter does nothing then. After the copy, the Power off button takes it.
+                    property <int> state: root.install-state;
+                    changed state => {
+                        if self.state != 3 {
+                            self.focus();
+                        }
+                    }
                     key-pressed(event) => {
                         if root.install-state == 0 && event.text == Key.UpArrow {
                             root.install-choice = max(0, root.install-choice - 1);
@@ -2624,10 +2634,17 @@ export component AppWindow inherits Window {
                             px: root.px;
                             primary: true;
                             wide: true;
-                            enabled: root.install-state != 1 || root.install-sure;
+                            enabled: (root.install-state != 1 || root.install-sure) && !root.install-off;
                             text: root.install-state == 0 ? (root.install-choice == 0 ? @tr("Keep this media and start") : @tr("Copy to {}…", root.install-devs[root.install-choice]))
                                 : root.install-state == 1 ? @tr("Erase and copy")
+                                : root.install-off ? @tr("Powering off…")
                                 : @tr("Power off");
+                            // The copy ends: Enter powers off.
+                            init => {
+                                if root.install-state == 3 {
+                                    self.grab();
+                                }
+                            }
                             clicked => {
                                 root.install-go();
                             }
