@@ -1030,7 +1030,8 @@ impl App {
                     self.error.clear();
                     self.inst_error.clear();
                     self.inst = Inst::Copying;
-                    self.progress = 0.0;
+                    // No percentage yet: "preparing the copy" until the first one.
+                    self.progress = -1.0;
                     let (tx, rx) = channel();
                     self.inst_rx = Some(rx);
                     std::thread::spawn(move || {
@@ -2011,9 +2012,9 @@ impl App {
                 let dev = self.inst_dev();
                 match self.inst {
                     Inst::Choose => {
-                        b.push(Some(vec![Span::styled(tr("ready"), self.st(p.dim))]));
+                        b.push(Some(vec![Span::styled(tr("install to an internal drive?"), self.st(p.dim))]));
                         b.push(None);
-                        b.extend(self.para(&tr("Copy this system to an internal drive, or keep running from this media."), p.text, max).into_iter().map(Some));
+                        b.extend(self.para(&tr("Choose where this system runs."), p.text, max).into_iter().map(Some));
                         b.push(None);
                         // One width for all rows: the block centers as one column.
                         let whats: Vec<String> = (0..self.inst_rows.len()).map(|i| if i == 0 { tr("keep running from this media") } else { tr("copy to") }).collect();
@@ -2052,7 +2053,13 @@ impl App {
                         }
                     }
                     Inst::Copying | Inst::Copied => {
-                        let title = if self.inst == Inst::Copying { fill(&tr("copying to {}…"), &[&dev]).replace('…', more) } else { tr("copy complete") };
+                        let title = if self.inst == Inst::Copied {
+                            tr("copy complete")
+                        } else if self.progress < 0.0 {
+                            tr("preparing the copy…").replace('…', more)
+                        } else {
+                            fill(&tr("copying to {}…"), &[&dev]).replace('…', more)
+                        };
                         b.push(Some(vec![Span::styled(title, self.st(p.dim))]));
                         b.push(None);
                         let bw = (max / 2).clamp(10, 48);

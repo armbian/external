@@ -319,6 +319,9 @@ fn show_install(ui: &AppWindow) {
     let mut rows = vec![SharedString::from(clone::source_label())];
     rows.extend(clone::targets().iter().map(|t| SharedString::from(t.label.as_str())));
     ui.set_install_rows(ModelRc::new(VecModel::from(rows)));
+    let mut devs = vec![SharedString::new()];
+    devs.extend(clone::targets().iter().map(|t| SharedString::from(t.dev.as_str())));
+    ui.set_install_devs(ModelRc::new(VecModel::from(devs)));
     ui.set_install_choice(0);
     ui.set_install_state(0);
     ui.set_install_sure(false);
@@ -348,7 +351,8 @@ fn install_go(ui: &AppWindow) {
         1 if ui.get_install_sure() => {
             let dev = ui.get_install_dev().to_string();
             ui.set_install_state(2);
-            ui.set_progress(0.0);
+            // No percentage yet: "Preparing the copy" until the first one.
+            ui.set_progress(-1.0);
             let weak = ui.as_weak();
             std::thread::spawn(move || {
                 let w = weak.clone();
