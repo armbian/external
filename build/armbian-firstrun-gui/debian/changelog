@@ -1,3 +1,11 @@
+armbian-firstrun-gui (0.1.21) unstable; urgency=medium
+
+  * The desktop starts when the wizard ends. Before, the display manager
+    took the screen from the install page.
+  * After a copy, the install media skips the NVIDIA driver removal.
+
+ -- Armbian <info@armbian.com>  Thu, 03 Dec 2026 13:00:00 +0100
+
 armbian-firstrun-gui (0.1.20) unstable; urgency=medium
 
   * Cutefish desktop images get the graphical wizard. Before, cutefish-dm

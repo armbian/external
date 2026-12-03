@@ -177,9 +177,14 @@ pub fn keep() {
 /// NVIDIA driver at shutdown. The copy removes it at its own first shutdown.
 const NVIDIA_MARK: &str = "/var/lib/armbian/nvidia-remove";
 
+/// Written by armbian-firstlogin: the desktop units that start when the wizard ends.
+const START_LATER: &str = "/run/armbian-firstrun-gui.start-later";
+
 /// After a copy only. This media skips the NVIDIA removal: the copy does it.
+/// No desktop starts: the system powers off.
 pub fn poweroff() {
     let _ = std::fs::remove_file(NVIDIA_MARK);
+    let _ = std::fs::remove_file(START_LATER);
     let _ = Command::new("systemctl").arg("poweroff").status();
 }
 
