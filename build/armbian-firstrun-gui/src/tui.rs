@@ -429,11 +429,19 @@ pub fn run(preset: &BTreeMap<String, String>, preset_path: &str, firstlogin: &st
     let mut locale = String::new();
     let mut last_ip = Instant::now();
     let mut last_check = Instant::now();
+    // A stop signal came during a copy: the wizard ends after the copy.
+    let mut stop_after_copy = false;
     let code = loop {
-        if QUIT.load(Ordering::SeqCst) {
+        if QUIT.load(Ordering::SeqCst) && app.inst_rx.is_some() {
+            // The copy continues, and the screen shows its progress.
+            stop_after_copy = true;
+        } else if QUIT.load(Ordering::SeqCst) {
+            if stop_after_copy {
+                break 0;
+            }
             // A running setup ends first. Else another console took the setup over: this
             // screen says where it continues.
-            if app.apply_rx.is_some() || app.inst_rx.is_some() {
+            if app.apply_rx.is_some() {
                 break app.wait_for_setup();
             }
             if let Ok(holder) = std::fs::read_to_string(TAKEOVER) {
@@ -900,7 +908,7 @@ impl App {
     /// The terminal failed, or a signal came. A running setup must end first: its result
     /// is the exit code. Before the setup: 1, the text prompts.
     fn wait_for_setup(&mut self) -> i32 {
-        // A running copy ends first: the setup is complete then.
+        // The terminal failed during a copy: the copy ends first. The setup is complete then.
         if let Some(rx) = self.inst_rx.take() {
             while rx.recv().is_ok() {}
             return 0;
