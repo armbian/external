@@ -1,3 +1,15 @@
+armbian-firstrun-gui (0.1.24) unstable; urgency=medium
+
+  * No text ends with three dots.
+  * The IP address shows in the top right corner during the questions. The
+    "Connected" box is gone.
+  * The GitHub card shows the dotfiles page on its own line.
+  * "Push from this device" is in the GitHub card, before the sign-in. Before,
+    a change after the sign-in needed a second sign-in.
+  * Customize uses shorter rows: the page fits the screen.
+
+ -- Armbian <info@armbian.com>  Thu, 03 Dec 2026 19:00:00 +0100
+
 armbian-firstrun-gui (0.1.23) unstable; urgency=medium
 
   * A live ISO offers an install to an internal drive. Before, it offered

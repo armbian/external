@@ -11,475 +11,460 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: ui/app.slint:771
-msgctxt "NetStatus"
-msgid "Connected"
-msgstr "연결됨"
-
-#: ui/app.slint:771
-msgctxt "NetStatus"
-msgid "Not connected"
-msgstr "연결 안 됨"
-
-#: ui/app.slint:949
+#: ui/app.slint:993
 msgctxt "GitCard"
 msgid "Sign in to push and sign commits from this device."
 msgstr "이 기기에서 push하고 커밋에 서명하려면 로그인하세요."
 
-#: ui/app.slint:949
+#: ui/app.slint:993
 msgctxt "GitCard"
 msgid "Sign in to sign commits from this device."
 msgstr "이 기기에서 커밋에 서명하려면 로그인하세요."
 
-#: ui/app.slint:976
+#: ui/app.slint:1002
+msgctxt "GitCard"
+msgid "Push from this device"
+msgstr "이 기기에서 push"
+
+#: ui/app.slint:1030
 msgctxt "GitCard"
 msgid "Sign in"
 msgstr "로그인"
 
-#: ui/app.slint:976
+#: ui/app.slint:1030
 msgctxt "GitCard"
 msgid "Try again"
 msgstr "다시 시도"
 
-#: ui/app.slint:986
+#: ui/app.slint:1040
 msgctxt "GitCard"
 msgid "Cancel"
 msgstr "취소"
 
-#: ui/app.slint:996
+#: ui/app.slint:1050
 msgctxt "GitCard"
 msgid "Sign out"
 msgstr "로그아웃"
 
-#: ui/app.slint:1032
+#: ui/app.slint:1086
 msgctxt "GitCard"
 msgid "Scan the QR code, or open"
 msgstr "QR 코드를 스캔하거나 다음을 여세요"
 
-#: ui/app.slint:1050
+#: ui/app.slint:1104
 msgctxt "GitCard"
 msgid "Code:"
 msgstr "코드:"
 
-#: ui/app.slint:1287
+#: ui/app.slint:1263
 msgctxt "AppWindow"
 msgid "Armbian setup"
 msgstr "Armbian 설정"
 
-#: ui/app.slint:1457
+#: ui/app.slint:1435
 msgctxt "AppWindow"
 msgid "Setup failed"
 msgstr "설정 실패"
 
-#: ui/app.slint:1457
+#: ui/app.slint:1435
 msgctxt "AppWindow"
 msgid "Setup complete"
 msgstr "설정 완료"
 
-#: ui/app.slint:1457
+#: ui/app.slint:1435
 msgctxt "AppWindow"
 msgid "Dry run complete"
 msgstr "시험 실행 완료"
 
-#: ui/app.slint:1457
+#: ui/app.slint:1435
 msgctxt "AppWindow"
-msgid "Applying settings…"
-msgstr "설정 적용 중…"
+msgid "Applying settings"
+msgstr "설정 적용 중"
 
-#: ui/app.slint:1458
+#: ui/app.slint:1436
 msgctxt "AppWindow"
 msgid "The text setup asks the same questions on this screen."
 msgstr "텍스트 설정이 이 화면에서 같은 질문을 합니다."
 
-#: ui/app.slint:1458
+#: ui/app.slint:1436
 msgctxt "AppWindow"
 msgid "The GitHub setup was skipped. Press Enter to close."
 msgstr "GitHub 설정을 건너뛰었습니다. 닫으려면 Enter를 누르세요."
 
-#: ui/app.slint:1458
+#: ui/app.slint:1436
 msgctxt "AppWindow"
 msgid "Press Enter to close."
 msgstr "닫으려면 Enter를 누르세요."
 
-#: ui/app.slint:1650
+#: ui/app.slint:1628
 msgctxt "AppWindow"
 msgid "Connect to Wi-Fi"
 msgstr "Wi-Fi 연결"
 
-#: ui/app.slint:1651
+#: ui/app.slint:1629
 msgctxt "AppWindow"
 msgid "Choose a network and enter the password."
 msgstr "네트워크를 선택하고 비밀번호를 입력하세요."
 
-#: ui/app.slint:1660 ui/app.slint:2143 ui/app.slint:2342
+#: ui/app.slint:1638 ui/app.slint:2119 ui/app.slint:2309
 msgctxt "AppWindow"
 msgid "Keyboard"
 msgstr "키보드"
 
-#: ui/app.slint:1681
+#: ui/app.slint:1659
 msgctxt "AppWindow"
 msgid "Change"
 msgstr "변경"
 
-#: ui/app.slint:1694
+#: ui/app.slint:1672
 msgctxt "AppWindow"
 msgid "Scan"
 msgstr "스캔"
 
-#: ui/app.slint:1752
+#: ui/app.slint:1730
 msgctxt "AppWindow"
 msgid "Open"
 msgstr "개방"
 
-#: ui/app.slint:1813 ui/app.slint:1997
+#: ui/app.slint:1791 ui/app.slint:1969
 msgctxt "AppWindow"
 msgid "Password"
 msgstr "비밀번호"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:1817
+#: ui/app.slint:1795
 msgctxt "AppWindow"
 msgid "Password for {}"
 msgstr "{}의 비밀번호"
 
-#: ui/app.slint:1851
+#: ui/app.slint:1829
 msgctxt "AppWindow"
 msgid "Connect  →"
 msgstr "연결  →"
 
-#: ui/app.slint:1865
+#: ui/app.slint:1843
 msgctxt "AppWindow"
 msgid "Skip for now"
 msgstr "지금은 건너뛰기"
 
-#: ui/app.slint:1925
+#: ui/app.slint:1903
 msgctxt "AppWindow"
 msgid "Quick setup"
 msgstr "빠른 설정"
 
-#: ui/app.slint:1927
+#: ui/app.slint:1905
 msgctxt "AppWindow"
 msgid "Create your account and finish the setup."
 msgstr "계정을 만들고 설정을 완료하세요."
 
-#: ui/app.slint:1942
+#: ui/app.slint:1913
 msgctxt "AppWindow"
 msgid "Username"
 msgstr "사용자 이름"
 
-#: ui/app.slint:1943
+#: ui/app.slint:1914
 msgctxt "AppWindow"
 msgid "username or @github-user"
 msgstr "사용자 이름 또는 @github-user"
 
-#: ui/app.slint:1943
+#: ui/app.slint:1914
 msgctxt "AppWindow"
 msgid "username"
 msgstr "사용자 이름"
 
-#: ui/app.slint:1944
+#: ui/app.slint:1915
 msgctxt "AppWindow"
 msgid "Use username for a local account or @username to import your GitHub profile."
 msgstr "로컬 계정은 사용자 이름을, GitHub 프로필을 가져오려면 @사용자이름을 입력하세요."
 
-#: ui/app.slint:2000
+#: ui/app.slint:1972
 msgctxt "AppWindow"
 msgid "This password is also the root password."
 msgstr "이 비밀번호는 root 비밀번호로도 사용됩니다."
 
-#: ui/app.slint:2017
+#: ui/app.slint:1989
 msgctxt "AppWindow"
 msgid "Confirm password"
 msgstr "비밀번호 확인"
 
-#: ui/app.slint:2022
+#: ui/app.slint:1994
 msgctxt "AppWindow"
 msgid "The passwords are not the same."
 msgstr "비밀번호가 일치하지 않습니다."
 
-#: ui/app.slint:2040
+#: ui/app.slint:2012
 msgctxt "AppWindow"
 msgid "Customize"
 msgstr "사용자 지정"
 
-#: ui/app.slint:2052
+#: ui/app.slint:2025
 msgctxt "AppWindow"
 msgid "Full name"
 msgstr "전체 이름"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2053 ui/app.slint:2071
+#: ui/app.slint:2026 ui/app.slint:2044
 msgctxt "AppWindow"
 msgid "from {}"
 msgstr "{}에서"
 
-#: ui/app.slint:2070
+#: ui/app.slint:2043
 msgctxt "AppWindow"
 msgid "Local username"
 msgstr "로컬 사용자 이름"
 
-#: ui/app.slint:2093 ui/app.slint:2308
+#: ui/app.slint:2067 ui/app.slint:2275
 msgctxt "AppWindow"
 msgid "Time zone"
 msgstr "시간대"
 
-#: ui/app.slint:2106 ui/app.slint:2325
+#: ui/app.slint:2081 ui/app.slint:2292
 msgctxt "AppWindow"
 msgid "Language"
 msgstr "언어"
 
-#: ui/app.slint:2123
+#: ui/app.slint:2098
 msgctxt "AppWindow"
 msgid "Shell"
 msgstr "셸"
 
-#: ui/app.slint:2157
+#: ui/app.slint:2134
 msgctxt "AppWindow"
 msgid "Disable root password login over SSH"
 msgstr "SSH를 통한 root 암호 로그인 비활성화"
 
-#: ui/app.slint:2159
+#: ui/app.slint:2136
 msgctxt "AppWindow"
 msgid "Root logs in over SSH with a key only: the imported SSH keys work for root too."
 msgstr "root는 SSH에서 키로만 로그인합니다: 가져온 SSH 키는 root에도 사용됩니다."
 
-#: ui/app.slint:2169
-msgctxt "AppWindow"
-msgid "Push from this device"
-msgstr "이 기기에서 push"
-
-#: ui/app.slint:2171
-msgctxt "AppWindow"
-msgid "Adds the key of this device to the GitHub account for login: it can push to all your repositories. Off: the device only signs commits."
-msgstr "이 기기의 키를 로그인용으로 GitHub 계정에 추가합니다: 모든 저장소에 push할 수 있습니다. 끄면: 기기는 커밋에 서명만 합니다."
-
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2182
+#: ui/app.slint:2148
 msgctxt "AppWindow"
 msgid "Import {n} SSH key"
 msgid_plural "Import {n} SSH keys"
 msgstr[0] "SSH 키 {n}개 가져오기"
 
-#: ui/app.slint:2191
+#: ui/app.slint:2158
 msgctxt "AppWindow"
 msgid "Apply armbian-dotfiles"
 msgstr "armbian-dotfiles 적용"
 
-#: ui/app.slint:2202
+#: ui/app.slint:2169
 msgctxt "AppWindow"
 msgid "Dry run: the settings go to a file only."
 msgstr "시험 실행: 설정은 파일에만 기록됩니다."
 
-#: ui/app.slint:2212
+#: ui/app.slint:2179
 msgctxt "AppWindow"
 msgid "Set up  →"
 msgstr "설정 시작  →"
 
-#: ui/app.slint:2227
+#: ui/app.slint:2194
 msgctxt "AppWindow"
 msgid "Choose your keyboard"
 msgstr "키보드 선택"
 
-#: ui/app.slint:2227
+#: ui/app.slint:2194
 msgctxt "AppWindow"
 msgid "Region and keyboard"
 msgstr "지역 및 키보드"
 
-#: ui/app.slint:2228
+#: ui/app.slint:2195
 msgctxt "AppWindow"
 msgid "You type the Wi-Fi password with this keyboard."
 msgstr "이 키보드로 Wi-Fi 비밀번호를 입력합니다."
 
-#: ui/app.slint:2360
+#: ui/app.slint:2327
 msgctxt "AppWindow"
 msgid "Search a time zone"
 msgstr "시간대 검색"
 
-#: ui/app.slint:2377
+#: ui/app.slint:2344
 msgctxt "AppWindow"
 msgid "Search a language"
 msgstr "언어 검색"
 
-#: ui/app.slint:2394
+#: ui/app.slint:2361
 msgctxt "AppWindow"
 msgid "Search a keyboard"
 msgstr "키보드 검색"
 
-#: ui/app.slint:2423
+#: ui/app.slint:2390
 msgctxt "AppWindow"
 msgid "Cancel"
 msgstr "취소"
 
-#: ui/app.slint:2435
+#: ui/app.slint:2402
 msgctxt "AppWindow"
 msgid "Done"
 msgstr "완료"
 
-#: ui/app.slint:2506
+#: ui/app.slint:2473
 msgctxt "AppWindow"
 msgid "Close"
 msgstr "닫기"
 
-#: ui/app.slint:2519
+#: ui/app.slint:2486
 msgctxt "AppWindow"
 msgid "Continue in text mode"
 msgstr "텍스트 모드로 계속"
 
-#: ui/app.slint:2583
+#: ui/app.slint:2550
 msgctxt "AppWindow"
 msgid "Install to an internal drive?"
 msgstr "내장 드라이브에 설치할까요?"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2584
+#: ui/app.slint:2551
 msgctxt "AppWindow"
 msgid "Erase {}?"
 msgstr "{}을(를) 지우시겠습니까?"
 
-#: ui/app.slint:2585
+#: ui/app.slint:2552
 msgctxt "AppWindow"
-msgid "Preparing the install…"
-msgstr "설치 준비 중…"
+msgid "Preparing the install"
+msgstr "설치 준비 중"
 
-#: ui/app.slint:2585
+#: ui/app.slint:2552
 msgctxt "AppWindow"
-msgid "Preparing the copy…"
-msgstr "복사 준비 중…"
-
-#. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2586
-msgctxt "AppWindow"
-msgid "Installing to {}…"
-msgstr "{}에 설치 중…"
+msgid "Preparing the copy"
+msgstr "복사 준비 중"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2586
+#: ui/app.slint:2553
 msgctxt "AppWindow"
-msgid "Copying to {}…"
-msgstr "{}에 복사하는 중…"
+msgid "Installing to {}"
+msgstr "{}에 설치 중"
 
-#: ui/app.slint:2587
+#. Keep the {} and {n} places: the program fills them.
+#: ui/app.slint:2553
+msgctxt "AppWindow"
+msgid "Copying to {}"
+msgstr "{}에 복사하는 중"
+
+#: ui/app.slint:2554
 msgctxt "AppWindow"
 msgid "Install complete"
 msgstr "설치 완료"
 
-#: ui/app.slint:2587
+#: ui/app.slint:2554
 msgctxt "AppWindow"
 msgid "Copy complete"
 msgstr "복사 완료"
 
-#: ui/app.slint:2588
+#: ui/app.slint:2555
 msgctxt "AppWindow"
 msgid "Choose where this system runs."
 msgstr "이 시스템을 실행할 위치를 선택하세요."
 
-#: ui/app.slint:2589
+#: ui/app.slint:2556
 msgctxt "AppWindow"
 msgid "The install makes new partitions with an ext4 file system. For encryption or another file system, use armbian-install."
 msgstr "설치하면 ext4 파일 시스템으로 새 파티션을 만듭니다. 암호화나 다른 파일 시스템은 armbian-install을 사용하세요."
 
-#: ui/app.slint:2590
+#: ui/app.slint:2557
 msgctxt "AppWindow"
 msgid "The copy is this system as it is. For your own partitions, encryption or file system, keep running from this media and use armbian-install later."
 msgstr "복사본은 현재 상태 그대로의 이 시스템입니다. 파티션, 암호화 또는 파일 시스템을 직접 정하려면 이 미디어에서 계속 실행하고 나중에 armbian-install을 사용하세요."
 
-#: ui/app.slint:2591
+#: ui/app.slint:2558
 msgctxt "AppWindow"
 msgid "Checking the drives and saving open files. Do not power off."
 msgstr "드라이브를 확인하고 열린 파일을 저장하는 중입니다. 전원을 끄지 마세요."
 
-#: ui/app.slint:2592
+#: ui/app.slint:2559
 msgctxt "AppWindow"
 msgid "Do not power off."
 msgstr "전원을 끄지 마세요."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2593
+#: ui/app.slint:2560
 msgctxt "AppWindow"
 msgid "The install took {} s. Power off, remove the install media, then start the computer again."
 msgstr "설치에 {}초 걸렸습니다. 전원을 끄고 설치 미디어를 제거한 다음 컴퓨터를 다시 시작하세요."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2594
+#: ui/app.slint:2561
 msgctxt "AppWindow"
 msgid "The copy took {} s. Power off, remove the install media, then start the computer again."
 msgstr "복사에 {}초 걸렸습니다. 전원을 끄고 설치 미디어를 제거한 다음 컴퓨터를 다시 시작하세요."
 
-#: ui/app.slint:2606
+#: ui/app.slint:2573
 msgctxt "AppWindow"
 msgid "Try without installing"
 msgstr "설치하지 않고 체험"
 
-#: ui/app.slint:2606
+#: ui/app.slint:2573
 msgctxt "AppWindow"
 msgid "Keep running from this media"
 msgstr "이 미디어에서 계속 실행"
 
-#: ui/app.slint:2607
+#: ui/app.slint:2574
 msgctxt "AppWindow"
 msgid "Install this system to"
 msgstr "이 시스템을 설치할 위치"
 
-#: ui/app.slint:2607
+#: ui/app.slint:2574
 msgctxt "AppWindow"
 msgid "Copy this system to"
 msgstr "이 시스템을 복사할 위치"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2627
+#: ui/app.slint:2594
 msgctxt "AppWindow"
 msgid "All partitions and all data on {} are lost."
 msgstr "{}의 모든 파티션과 데이터가 삭제됩니다."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2632
+#: ui/app.slint:2599
 msgctxt "AppWindow"
 msgid "Erase all data on {}"
 msgstr "{}의 모든 데이터 지우기"
 
-#: ui/app.slint:2656
+#: ui/app.slint:2623
 msgctxt "AppWindow"
 msgid "Start without installing"
 msgstr "설치하지 않고 시작"
 
-#: ui/app.slint:2656
+#: ui/app.slint:2623
 msgctxt "AppWindow"
 msgid "Keep this media and start"
 msgstr "이 미디어를 유지하고 시작"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2657
+#: ui/app.slint:2624
 msgctxt "AppWindow"
-msgid "Install to {}…"
-msgstr "{}에 설치…"
+msgid "Install to {}"
+msgstr "{}에 설치"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2657
+#: ui/app.slint:2624
 msgctxt "AppWindow"
-msgid "Copy to {}…"
-msgstr "{}(으)로 복사…"
+msgid "Copy to {}"
+msgstr "{}(으)로 복사"
 
-#: ui/app.slint:2658
+#: ui/app.slint:2625
 msgctxt "AppWindow"
 msgid "Erase and install"
 msgstr "지우고 설치"
 
-#: ui/app.slint:2658
+#: ui/app.slint:2625
 msgctxt "AppWindow"
 msgid "Erase and copy"
 msgstr "지우고 복사"
 
-#: ui/app.slint:2659
+#: ui/app.slint:2626
 msgctxt "AppWindow"
-msgid "Powering off…"
-msgstr "전원을 끄는 중…"
+msgid "Powering off"
+msgstr "전원을 끄는 중"
 
-#: ui/app.slint:2660
+#: ui/app.slint:2627
 msgctxt "AppWindow"
 msgid "Power off"
 msgstr "전원 끄기"
 
-#: ui/app.slint:2674
+#: ui/app.slint:2641
 msgctxt "AppWindow"
 msgid "Back"
 msgstr "뒤로"
@@ -515,7 +500,7 @@ msgid "Hide"
 msgstr "숨기기"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/git.rs:347
+#: src/git.rs:348
 msgid "{n} SSH key"
 msgid_plural "{n} SSH keys"
 msgstr[0] "SSH 키 {n}개"
@@ -543,20 +528,20 @@ msgstr "{} 계정이 {}에 없습니다"
 msgid "Could not reach {}"
 msgstr "{}에 연결할 수 없습니다"
 
-#: src/git.rs:347
+#: src/git.rs:348
 msgid "no SSH keys"
 msgstr "SSH 키 없음"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/git.rs:348
+#: src/git.rs:349
 msgid "no {}"
 msgstr "{} 없음"
 
-#: src/git.rs:351
+#: src/git.rs:352
 msgid "Check the username, or remove the @ for a local account."
 msgstr "사용자 이름을 확인하거나, 로컬 계정을 만들려면 @를 삭제하세요."
 
-#: src/git.rs:352
+#: src/git.rs:353
 msgid "Check the network, or remove the @ for a local account."
 msgstr "네트워크를 확인하거나, 로컬 계정을 만들려면 @를 삭제하세요."
 
@@ -594,64 +579,64 @@ msgid "GitHub added the key \"{}\" for login, but not for signing (HTTP {}): {}.
 msgstr "GitHub가 키 \"{}\"를 로그인용으로 추가했지만 서명용으로는 추가하지 않았습니다 (HTTP {}): {}. GitHub 설정에서 키를 삭제하세요."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:212
+#: src/main.rs:215
 msgid "Signed in as {}. Commits use {}."
 msgstr "{}(으)로 로그인했습니다. 커밋에는 {}을(를) 사용합니다."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:247 src/tui.rs:1534 src/tui.rs:1666
+#: src/main.rs:250 src/tui.rs:1534 src/tui.rs:1666
 msgid "GitHub setup skipped: {}"
 msgstr "GitHub 설정 건너뜀: {}"
 
-#: src/main.rs:320 src/tui.rs:975
+#: src/main.rs:323 src/tui.rs:975
 msgid "Changes are lost at power-off."
 msgstr "변경 사항은 전원을 끄면 사라집니다."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:377 src/tui.rs:1002
+#: src/main.rs:380 src/tui.rs:1002
 msgid "The copy failed: {}"
 msgstr "복사 실패: {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:397
+#: src/main.rs:406
 msgid "Cannot save the answers: {}"
 msgstr "응답을 저장할 수 없습니다: {}"
 
-#: src/main.rs:442 src/tui.rs:831
-msgid "Searching for networks…"
-msgstr "네트워크 검색 중…"
+#: src/main.rs:451 src/tui.rs:831
+msgid "Searching for networks"
+msgstr "네트워크 검색 중"
 
-#: src/main.rs:469 src/tui.rs:860
+#: src/main.rs:478 src/tui.rs:860
 msgid "No networks found."
 msgstr "네트워크를 찾을 수 없습니다."
 
-#: src/main.rs:1012 src/tui.rs:1428
+#: src/main.rs:1021 src/tui.rs:1428
 msgid "Enter the password of the network."
 msgstr "네트워크 비밀번호를 입력하세요."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1017 src/tui.rs:1433 src/tui.rs:1653
-msgid "Connecting to {}…"
-msgstr "{}에 연결 중…"
+#: src/main.rs:1026 src/tui.rs:1433 src/tui.rs:1653
+msgid "Connecting to {}"
+msgstr "{}에 연결 중"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1109 src/tui.rs:1496
+#: src/main.rs:1118 src/tui.rs:1496
 msgid "Not done in a dry run: add an SSH key of this device to the GitHub account {}."
 msgstr "시험 실행에서는 하지 않음: 이 기기의 SSH 키를 GitHub 계정 {}에 추가."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1112 src/tui.rs:1493
+#: src/main.rs:1121 src/tui.rs:1493
 msgid "Dry run. Written to {}:"
 msgstr "시험 실행. {}에 기록됨:"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1113 src/main.rs:1117 src/tui.rs:1500 src/tui.rs:1511 src/wifi.rs:320 src/wifi.rs:338
+#: src/main.rs:1122 src/main.rs:1126 src/tui.rs:1500 src/tui.rs:1511 src/wifi.rs:320 src/wifi.rs:338
 msgid "Cannot write {}: {}"
 msgstr "{}에 쓸 수 없습니다: {}"
 
-#: src/main.rs:1228 src/tui.rs:1809
-msgid "Checking the network…"
-msgstr "네트워크 확인 중…"
+#: src/main.rs:1237 src/tui.rs:1809
+msgid "Checking the network"
+msgstr "네트워크 확인 중"
 
 #. Keep the {} and {n} places: the program fills them.
 #: src/tui.rs:2212
@@ -831,8 +816,8 @@ msgid "Setup failed"
 msgstr "설정 실패"
 
 #: src/tui.rs:1977
-msgid "setting up…"
-msgstr "설정 중…"
+msgid "setting up"
+msgstr "설정 중"
 
 #: src/tui.rs:1993
 msgid "ready"
@@ -893,22 +878,22 @@ msgid "copy complete"
 msgstr "복사 완료"
 
 #: src/tui.rs:2079
-msgid "preparing the install…"
-msgstr "설치 준비 중…"
+msgid "preparing the install"
+msgstr "설치 준비 중"
 
 #: src/tui.rs:2080
-msgid "preparing the copy…"
-msgstr "복사 준비 중…"
+msgid "preparing the copy"
+msgstr "복사 준비 중"
 
 #. Keep the {} and {n} places: the program fills them.
 #: src/tui.rs:2081
-msgid "installing to {}…"
-msgstr "{}에 설치 중…"
+msgid "installing to {}"
+msgstr "{}에 설치 중"
 
 #. Keep the {} and {n} places: the program fills them.
 #: src/tui.rs:2082
-msgid "copying to {}…"
-msgstr "{}에 복사하는 중…"
+msgid "copying to {}"
+msgstr "{}에 복사하는 중"
 
 #: src/tui.rs:2099
 msgid "Checking the drives and saving open files. Do not power off."
@@ -934,8 +919,8 @@ msgid "sign in to GitHub as {}"
 msgstr "{}(으)로 GitHub에 로그인"
 
 #: src/tui.rs:2127
-msgid "Asking GitHub for a code…"
-msgstr "GitHub에 코드를 요청하는 중…"
+msgid "Asking GitHub for a code"
+msgstr "GitHub에 코드를 요청하는 중"
 
 #: src/tui.rs:2134
 msgid "On a phone or a computer, open"
@@ -946,8 +931,8 @@ msgid "and enter the code"
 msgstr "을(를) 열고 코드를 입력하세요"
 
 #: src/tui.rs:2140
-msgid "Waiting for GitHub…"
-msgstr "GitHub을 기다리는 중…"
+msgid "Waiting for GitHub"
+msgstr "GitHub을 기다리는 중"
 
 #. Keep the {} and {n} places: the program fills them.
 #: src/tui.rs:2206
@@ -1088,8 +1073,8 @@ msgstr "다른 서버: @user@server"
 
 #. Keep the {} and {n} places: the program fills them.
 #: src/wizard.rs:838
-msgid "Looking up {} on {}…"
-msgstr "{}을(를) {}에서 찾는 중…"
+msgid "Looking up {} on {}"
+msgstr "{}을(를) {}에서 찾는 중"
 
 #. Keep the {} and {n} places: the program fills them.
 #: src/wizard.rs:1006

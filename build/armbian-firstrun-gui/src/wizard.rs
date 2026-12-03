@@ -835,7 +835,7 @@ impl Wizard {
             self.update_ready();
             return None;
         }
-        self.status(&fill(&tr("Looking up {} on {}…"), &[&acc.user, &git::source_name(&acc.host)]), "", false, false, true);
+        self.status(&fill(&tr("Looking up {} on {}"), &[&acc.user, &git::source_name(&acc.host)]), "", false, false, true);
         self.update_ready();
         Some(acc)
     }

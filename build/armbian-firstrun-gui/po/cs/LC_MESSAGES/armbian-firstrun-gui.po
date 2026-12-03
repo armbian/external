@@ -11,250 +11,235 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 
-#: ui/app.slint:771
-msgctxt "NetStatus"
-msgid "Connected"
-msgstr "Připojeno"
-
-#: ui/app.slint:771
-msgctxt "NetStatus"
-msgid "Not connected"
-msgstr "Nepřipojeno"
-
-#: ui/app.slint:949
+#: ui/app.slint:993
 msgctxt "GitCard"
 msgid "Sign in to push and sign commits from this device."
 msgstr "Přihlas se, abys z tohoto zařízení mohl pushovat a podepisovat commity."
 
-#: ui/app.slint:949
+#: ui/app.slint:993
 msgctxt "GitCard"
 msgid "Sign in to sign commits from this device."
 msgstr "Přihlas se, abys z tohoto zařízení mohl podepisovat commity."
 
-#: ui/app.slint:976
+#: ui/app.slint:1002
+msgctxt "GitCard"
+msgid "Push from this device"
+msgstr "Pushovat z tohoto zařízení"
+
+#: ui/app.slint:1030
 msgctxt "GitCard"
 msgid "Sign in"
 msgstr "Přihlásit"
 
-#: ui/app.slint:976
+#: ui/app.slint:1030
 msgctxt "GitCard"
 msgid "Try again"
 msgstr "Zkusit znovu"
 
-#: ui/app.slint:986
+#: ui/app.slint:1040
 msgctxt "GitCard"
 msgid "Cancel"
 msgstr "Zrušit"
 
-#: ui/app.slint:996
+#: ui/app.slint:1050
 msgctxt "GitCard"
 msgid "Sign out"
 msgstr "Odhlásit"
 
-#: ui/app.slint:1032
+#: ui/app.slint:1086
 msgctxt "GitCard"
 msgid "Scan the QR code, or open"
 msgstr "Naskenuj QR kód nebo otevři"
 
-#: ui/app.slint:1050
+#: ui/app.slint:1104
 msgctxt "GitCard"
 msgid "Code:"
 msgstr "Kód:"
 
-#: ui/app.slint:1287
+#: ui/app.slint:1263
 msgctxt "AppWindow"
 msgid "Armbian setup"
 msgstr "Nastavení Armbian"
 
-#: ui/app.slint:1457
+#: ui/app.slint:1435
 msgctxt "AppWindow"
 msgid "Setup failed"
 msgstr "Nastavení selhalo"
 
-#: ui/app.slint:1457
+#: ui/app.slint:1435
 msgctxt "AppWindow"
 msgid "Setup complete"
 msgstr "Nastavení dokončeno"
 
-#: ui/app.slint:1457
+#: ui/app.slint:1435
 msgctxt "AppWindow"
 msgid "Dry run complete"
 msgstr "Zkušební běh dokončen"
 
-#: ui/app.slint:1457
+#: ui/app.slint:1435
 msgctxt "AppWindow"
-msgid "Applying settings…"
-msgstr "Použití nastavení…"
+msgid "Applying settings"
+msgstr "Použití nastavení"
 
-#: ui/app.slint:1458
+#: ui/app.slint:1436
 msgctxt "AppWindow"
 msgid "The text setup asks the same questions on this screen."
 msgstr "Textové nastavení klade stejné otázky na této obrazovce."
 
-#: ui/app.slint:1458
+#: ui/app.slint:1436
 msgctxt "AppWindow"
 msgid "The GitHub setup was skipped. Press Enter to close."
 msgstr "Nastavení GitHubu bylo přeskočeno. Stiskni Enter pro zavření."
 
-#: ui/app.slint:1458
+#: ui/app.slint:1436
 msgctxt "AppWindow"
 msgid "Press Enter to close."
 msgstr "Stiskněte Enter pro zavření."
 
-#: ui/app.slint:1650
+#: ui/app.slint:1628
 msgctxt "AppWindow"
 msgid "Connect to Wi-Fi"
 msgstr "Připojit k Wi-Fi"
 
-#: ui/app.slint:1651
+#: ui/app.slint:1629
 msgctxt "AppWindow"
 msgid "Choose a network and enter the password."
 msgstr "Vyberte síť a zadejte heslo."
 
-#: ui/app.slint:1660 ui/app.slint:2143 ui/app.slint:2342
+#: ui/app.slint:1638 ui/app.slint:2119 ui/app.slint:2309
 msgctxt "AppWindow"
 msgid "Keyboard"
 msgstr "Klávesnice"
 
-#: ui/app.slint:1681
+#: ui/app.slint:1659
 msgctxt "AppWindow"
 msgid "Change"
 msgstr "Změnit"
 
-#: ui/app.slint:1694
+#: ui/app.slint:1672
 msgctxt "AppWindow"
 msgid "Scan"
 msgstr "Skenovat"
 
-#: ui/app.slint:1752
+#: ui/app.slint:1730
 msgctxt "AppWindow"
 msgid "Open"
 msgstr "Otevřená"
 
-#: ui/app.slint:1813 ui/app.slint:1997
+#: ui/app.slint:1791 ui/app.slint:1969
 msgctxt "AppWindow"
 msgid "Password"
 msgstr "Heslo"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:1817
+#: ui/app.slint:1795
 msgctxt "AppWindow"
 msgid "Password for {}"
 msgstr "Heslo pro {}"
 
-#: ui/app.slint:1851
+#: ui/app.slint:1829
 msgctxt "AppWindow"
 msgid "Connect  →"
 msgstr "Připojit  →"
 
-#: ui/app.slint:1865
+#: ui/app.slint:1843
 msgctxt "AppWindow"
 msgid "Skip for now"
 msgstr "Zatím přeskočit"
 
-#: ui/app.slint:1925
+#: ui/app.slint:1903
 msgctxt "AppWindow"
 msgid "Quick setup"
 msgstr "Rychlé nastavení"
 
-#: ui/app.slint:1927
+#: ui/app.slint:1905
 msgctxt "AppWindow"
 msgid "Create your account and finish the setup."
 msgstr "Vytvořte účet a dokončete nastavení."
 
-#: ui/app.slint:1942
+#: ui/app.slint:1913
 msgctxt "AppWindow"
 msgid "Username"
 msgstr "Uživatelské jméno"
 
-#: ui/app.slint:1943
+#: ui/app.slint:1914
 msgctxt "AppWindow"
 msgid "username or @github-user"
 msgstr "uživatelské jméno nebo @github-user"
 
-#: ui/app.slint:1943
+#: ui/app.slint:1914
 msgctxt "AppWindow"
 msgid "username"
 msgstr "uživatelské jméno"
 
-#: ui/app.slint:1944
+#: ui/app.slint:1915
 msgctxt "AppWindow"
 msgid "Use username for a local account or @username to import your GitHub profile."
 msgstr "Napiš uživatelské jméno pro místní účet nebo @uživatel pro import profilu GitHub."
 
-#: ui/app.slint:2000
+#: ui/app.slint:1972
 msgctxt "AppWindow"
 msgid "This password is also the root password."
 msgstr "Toto heslo je také heslo účtu root."
 
-#: ui/app.slint:2017
+#: ui/app.slint:1989
 msgctxt "AppWindow"
 msgid "Confirm password"
 msgstr "Potvrdit heslo"
 
-#: ui/app.slint:2022
+#: ui/app.slint:1994
 msgctxt "AppWindow"
 msgid "The passwords are not the same."
 msgstr "Hesla se neshodují."
 
-#: ui/app.slint:2040
+#: ui/app.slint:2012
 msgctxt "AppWindow"
 msgid "Customize"
 msgstr "Přizpůsobit"
 
-#: ui/app.slint:2052
+#: ui/app.slint:2025
 msgctxt "AppWindow"
 msgid "Full name"
 msgstr "Celé jméno"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2053 ui/app.slint:2071
+#: ui/app.slint:2026 ui/app.slint:2044
 msgctxt "AppWindow"
 msgid "from {}"
 msgstr "z {}"
 
-#: ui/app.slint:2070
+#: ui/app.slint:2043
 msgctxt "AppWindow"
 msgid "Local username"
 msgstr "Místní jméno"
 
-#: ui/app.slint:2093 ui/app.slint:2308
+#: ui/app.slint:2067 ui/app.slint:2275
 msgctxt "AppWindow"
 msgid "Time zone"
 msgstr "Časové pásmo"
 
-#: ui/app.slint:2106 ui/app.slint:2325
+#: ui/app.slint:2081 ui/app.slint:2292
 msgctxt "AppWindow"
 msgid "Language"
 msgstr "Jazyk"
 
-#: ui/app.slint:2123
+#: ui/app.slint:2098
 msgctxt "AppWindow"
 msgid "Shell"
 msgstr "Shell"
 
-#: ui/app.slint:2157
+#: ui/app.slint:2134
 msgctxt "AppWindow"
 msgid "Disable root password login over SSH"
 msgstr "Zakázat přihlášení roota heslem přes SSH"
 
-#: ui/app.slint:2159
+#: ui/app.slint:2136
 msgctxt "AppWindow"
 msgid "Root logs in over SSH with a key only: the imported SSH keys work for root too."
 msgstr "Root se přes SSH přihlašuje jen klíčem: importované klíče SSH platí i pro roota."
 
-#: ui/app.slint:2169
-msgctxt "AppWindow"
-msgid "Push from this device"
-msgstr "Pushovat z tohoto zařízení"
-
-#: ui/app.slint:2171
-msgctxt "AppWindow"
-msgid "Adds the key of this device to the GitHub account for login: it can push to all your repositories. Off: the device only signs commits."
-msgstr "Přidá klíč tohoto zařízení k účtu GitHub pro přihlášení: může pushovat do všech tvých repozitářů. Vypnuto: zařízení jen podepisuje commity."
-
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2182
+#: ui/app.slint:2148
 msgctxt "AppWindow"
 msgid "Import {n} SSH key"
 msgid_plural "Import {n} SSH keys"
@@ -262,226 +247,226 @@ msgstr[0] "Importovat {n} klíč SSH"
 msgstr[1] "Importovat {n} klíče SSH"
 msgstr[2] "Importovat {n} klíčů SSH"
 
-#: ui/app.slint:2191
+#: ui/app.slint:2158
 msgctxt "AppWindow"
 msgid "Apply armbian-dotfiles"
 msgstr "Použít armbian-dotfiles"
 
-#: ui/app.slint:2202
+#: ui/app.slint:2169
 msgctxt "AppWindow"
 msgid "Dry run: the settings go to a file only."
 msgstr "Zkušební běh: nastavení se uloží jen do souboru."
 
-#: ui/app.slint:2212
+#: ui/app.slint:2179
 msgctxt "AppWindow"
 msgid "Set up  →"
 msgstr "Nastavit  →"
 
-#: ui/app.slint:2227
+#: ui/app.slint:2194
 msgctxt "AppWindow"
 msgid "Choose your keyboard"
 msgstr "Vyberte klávesnici"
 
-#: ui/app.slint:2227
+#: ui/app.slint:2194
 msgctxt "AppWindow"
 msgid "Region and keyboard"
 msgstr "Oblast a klávesnice"
 
-#: ui/app.slint:2228
+#: ui/app.slint:2195
 msgctxt "AppWindow"
 msgid "You type the Wi-Fi password with this keyboard."
 msgstr "Touto klávesnicí zadáte heslo k Wi-Fi."
 
-#: ui/app.slint:2360
+#: ui/app.slint:2327
 msgctxt "AppWindow"
 msgid "Search a time zone"
 msgstr "Hledat časové pásmo"
 
-#: ui/app.slint:2377
+#: ui/app.slint:2344
 msgctxt "AppWindow"
 msgid "Search a language"
 msgstr "Hledat jazyk"
 
-#: ui/app.slint:2394
+#: ui/app.slint:2361
 msgctxt "AppWindow"
 msgid "Search a keyboard"
 msgstr "Hledat klávesnici"
 
-#: ui/app.slint:2423
+#: ui/app.slint:2390
 msgctxt "AppWindow"
 msgid "Cancel"
 msgstr "Zrušit"
 
-#: ui/app.slint:2435
+#: ui/app.slint:2402
 msgctxt "AppWindow"
 msgid "Done"
 msgstr "Hotovo"
 
-#: ui/app.slint:2506
+#: ui/app.slint:2473
 msgctxt "AppWindow"
 msgid "Close"
 msgstr "Zavřít"
 
-#: ui/app.slint:2519
+#: ui/app.slint:2486
 msgctxt "AppWindow"
 msgid "Continue in text mode"
 msgstr "Pokračovat v textovém režimu"
 
-#: ui/app.slint:2583
+#: ui/app.slint:2550
 msgctxt "AppWindow"
 msgid "Install to an internal drive?"
 msgstr "Nainstalovat na interní disk?"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2584
+#: ui/app.slint:2551
 msgctxt "AppWindow"
 msgid "Erase {}?"
 msgstr "Smazat {}?"
 
-#: ui/app.slint:2585
+#: ui/app.slint:2552
 msgctxt "AppWindow"
-msgid "Preparing the install…"
-msgstr "Příprava instalace…"
+msgid "Preparing the install"
+msgstr "Příprava instalace"
 
-#: ui/app.slint:2585
+#: ui/app.slint:2552
 msgctxt "AppWindow"
-msgid "Preparing the copy…"
-msgstr "Příprava kopie…"
-
-#. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2586
-msgctxt "AppWindow"
-msgid "Installing to {}…"
-msgstr "Instalace na {}…"
+msgid "Preparing the copy"
+msgstr "Příprava kopie"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2586
+#: ui/app.slint:2553
 msgctxt "AppWindow"
-msgid "Copying to {}…"
-msgstr "Kopírování na {}…"
+msgid "Installing to {}"
+msgstr "Instalace na {}"
 
-#: ui/app.slint:2587
+#. Keep the {} and {n} places: the program fills them.
+#: ui/app.slint:2553
+msgctxt "AppWindow"
+msgid "Copying to {}"
+msgstr "Kopírování na {}"
+
+#: ui/app.slint:2554
 msgctxt "AppWindow"
 msgid "Install complete"
 msgstr "Instalace dokončena"
 
-#: ui/app.slint:2587
+#: ui/app.slint:2554
 msgctxt "AppWindow"
 msgid "Copy complete"
 msgstr "Kopírování dokončeno"
 
-#: ui/app.slint:2588
+#: ui/app.slint:2555
 msgctxt "AppWindow"
 msgid "Choose where this system runs."
 msgstr "Vyberte, odkud bude systém běžet."
 
-#: ui/app.slint:2589
+#: ui/app.slint:2556
 msgctxt "AppWindow"
 msgid "The install makes new partitions with an ext4 file system. For encryption or another file system, use armbian-install."
 msgstr "Instalace vytvoří nové oddíly se souborovým systémem ext4. Pro šifrování nebo jiný souborový systém použijte armbian-install."
 
-#: ui/app.slint:2590
+#: ui/app.slint:2557
 msgctxt "AppWindow"
 msgid "The copy is this system as it is. For your own partitions, encryption or file system, keep running from this media and use armbian-install later."
 msgstr "Kopie je tento systém tak, jak je. Pro vlastní oddíly, šifrování nebo souborový systém jej dál používejte z tohoto média a později použijte armbian-install."
 
-#: ui/app.slint:2591
+#: ui/app.slint:2558
 msgctxt "AppWindow"
 msgid "Checking the drives and saving open files. Do not power off."
 msgstr "Kontrola disků a ukládání otevřených souborů. Nevypínejte počítač."
 
-#: ui/app.slint:2592
+#: ui/app.slint:2559
 msgctxt "AppWindow"
 msgid "Do not power off."
 msgstr "Nevypínejte počítač."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2593
+#: ui/app.slint:2560
 msgctxt "AppWindow"
 msgid "The install took {} s. Power off, remove the install media, then start the computer again."
 msgstr "Instalace trvala {} s. Vypněte počítač, vyjměte instalační médium a poté počítač znovu spusťte."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2594
+#: ui/app.slint:2561
 msgctxt "AppWindow"
 msgid "The copy took {} s. Power off, remove the install media, then start the computer again."
 msgstr "Kopírování trvalo {} s. Vypněte počítač, vyjměte instalační médium a poté počítač znovu spusťte."
 
-#: ui/app.slint:2606
+#: ui/app.slint:2573
 msgctxt "AppWindow"
 msgid "Try without installing"
 msgstr "Vyzkoušet bez instalace"
 
-#: ui/app.slint:2606
+#: ui/app.slint:2573
 msgctxt "AppWindow"
 msgid "Keep running from this media"
 msgstr "Dál používat z tohoto média"
 
-#: ui/app.slint:2607
+#: ui/app.slint:2574
 msgctxt "AppWindow"
 msgid "Install this system to"
 msgstr "Nainstalovat tento systém na"
 
-#: ui/app.slint:2607
+#: ui/app.slint:2574
 msgctxt "AppWindow"
 msgid "Copy this system to"
 msgstr "Zkopírovat tento systém na"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2627
+#: ui/app.slint:2594
 msgctxt "AppWindow"
 msgid "All partitions and all data on {} are lost."
 msgstr "Všechny oddíly a všechna data na {} budou ztracena."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2632
+#: ui/app.slint:2599
 msgctxt "AppWindow"
 msgid "Erase all data on {}"
 msgstr "Smazat všechna data na {}"
 
-#: ui/app.slint:2656
+#: ui/app.slint:2623
 msgctxt "AppWindow"
 msgid "Start without installing"
 msgstr "Spustit bez instalace"
 
-#: ui/app.slint:2656
+#: ui/app.slint:2623
 msgctxt "AppWindow"
 msgid "Keep this media and start"
 msgstr "Ponechat toto médium a spustit"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2657
+#: ui/app.slint:2624
 msgctxt "AppWindow"
-msgid "Install to {}…"
-msgstr "Nainstalovat na {}…"
+msgid "Install to {}"
+msgstr "Nainstalovat na {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2657
+#: ui/app.slint:2624
 msgctxt "AppWindow"
-msgid "Copy to {}…"
-msgstr "Kopírovat na {}…"
+msgid "Copy to {}"
+msgstr "Kopírovat na {}"
 
-#: ui/app.slint:2658
+#: ui/app.slint:2625
 msgctxt "AppWindow"
 msgid "Erase and install"
 msgstr "Smazat a nainstalovat"
 
-#: ui/app.slint:2658
+#: ui/app.slint:2625
 msgctxt "AppWindow"
 msgid "Erase and copy"
 msgstr "Smazat a zkopírovat"
 
-#: ui/app.slint:2659
+#: ui/app.slint:2626
 msgctxt "AppWindow"
-msgid "Powering off…"
-msgstr "Vypínání…"
+msgid "Powering off"
+msgstr "Vypínání"
 
-#: ui/app.slint:2660
+#: ui/app.slint:2627
 msgctxt "AppWindow"
 msgid "Power off"
 msgstr "Vypnout"
 
-#: ui/app.slint:2674
+#: ui/app.slint:2641
 msgctxt "AppWindow"
 msgid "Back"
 msgstr "Zpět"
@@ -517,7 +502,7 @@ msgid "Hide"
 msgstr "Skrýt"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/git.rs:347
+#: src/git.rs:348
 msgid "{n} SSH key"
 msgid_plural "{n} SSH keys"
 msgstr[0] "{n} klíč SSH"
@@ -547,20 +532,20 @@ msgstr "Účet {} na {} neexistuje"
 msgid "Could not reach {}"
 msgstr "{} není dostupný"
 
-#: src/git.rs:347
+#: src/git.rs:348
 msgid "no SSH keys"
 msgstr "žádné klíče SSH"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/git.rs:348
+#: src/git.rs:349
 msgid "no {}"
 msgstr "žádné {}"
 
-#: src/git.rs:351
+#: src/git.rs:352
 msgid "Check the username, or remove the @ for a local account."
 msgstr "Zkontrolujte uživatelské jméno, nebo odstraňte @ pro místní účet."
 
-#: src/git.rs:352
+#: src/git.rs:353
 msgid "Check the network, or remove the @ for a local account."
 msgstr "Zkontrolujte síť, nebo odstraňte @ pro místní účet."
 
@@ -598,64 +583,64 @@ msgid "GitHub added the key \"{}\" for login, but not for signing (HTTP {}): {}.
 msgstr "GitHub přidal klíč \"{}\" pro přihlášení, ale ne pro podepisování (HTTP {}): {}. Odstraň klíč v nastavení GitHubu."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:212
+#: src/main.rs:215
 msgid "Signed in as {}. Commits use {}."
 msgstr "Přihlášen jako {}. Commity používají {}."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:247 src/tui.rs:1534 src/tui.rs:1666
+#: src/main.rs:250 src/tui.rs:1534 src/tui.rs:1666
 msgid "GitHub setup skipped: {}"
 msgstr "Nastavení GitHubu přeskočeno: {}"
 
-#: src/main.rs:320 src/tui.rs:975
+#: src/main.rs:323 src/tui.rs:975
 msgid "Changes are lost at power-off."
 msgstr "Změny se při vypnutí ztratí."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:377 src/tui.rs:1002
+#: src/main.rs:380 src/tui.rs:1002
 msgid "The copy failed: {}"
 msgstr "Kopírování selhalo: {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:397
+#: src/main.rs:406
 msgid "Cannot save the answers: {}"
 msgstr "Nelze uložit odpovědi: {}"
 
-#: src/main.rs:442 src/tui.rs:831
-msgid "Searching for networks…"
-msgstr "Hledání sítí…"
+#: src/main.rs:451 src/tui.rs:831
+msgid "Searching for networks"
+msgstr "Hledání sítí"
 
-#: src/main.rs:469 src/tui.rs:860
+#: src/main.rs:478 src/tui.rs:860
 msgid "No networks found."
 msgstr "Nenalezeny žádné sítě."
 
-#: src/main.rs:1012 src/tui.rs:1428
+#: src/main.rs:1021 src/tui.rs:1428
 msgid "Enter the password of the network."
 msgstr "Zadejte heslo sítě."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1017 src/tui.rs:1433 src/tui.rs:1653
-msgid "Connecting to {}…"
-msgstr "Připojování k {}…"
+#: src/main.rs:1026 src/tui.rs:1433 src/tui.rs:1653
+msgid "Connecting to {}"
+msgstr "Připojování k {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1109 src/tui.rs:1496
+#: src/main.rs:1118 src/tui.rs:1496
 msgid "Not done in a dry run: add an SSH key of this device to the GitHub account {}."
 msgstr "Neprovedeno ve zkušebním běhu: přidání klíče SSH tohoto zařízení k účtu GitHub {}."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1112 src/tui.rs:1493
+#: src/main.rs:1121 src/tui.rs:1493
 msgid "Dry run. Written to {}:"
 msgstr "Zkušební běh. Zapsáno do {}:"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1113 src/main.rs:1117 src/tui.rs:1500 src/tui.rs:1511 src/wifi.rs:320 src/wifi.rs:338
+#: src/main.rs:1122 src/main.rs:1126 src/tui.rs:1500 src/tui.rs:1511 src/wifi.rs:320 src/wifi.rs:338
 msgid "Cannot write {}: {}"
 msgstr "Nelze zapsat {}: {}"
 
-#: src/main.rs:1228 src/tui.rs:1809
-msgid "Checking the network…"
-msgstr "Kontrola sítě…"
+#: src/main.rs:1237 src/tui.rs:1809
+msgid "Checking the network"
+msgstr "Kontrola sítě"
 
 #. Keep the {} and {n} places: the program fills them.
 #: src/tui.rs:2212
@@ -837,8 +822,8 @@ msgid "Setup failed"
 msgstr "Nastavení selhalo"
 
 #: src/tui.rs:1977
-msgid "setting up…"
-msgstr "nastavuji…"
+msgid "setting up"
+msgstr "nastavuji"
 
 #: src/tui.rs:1993
 msgid "ready"
@@ -899,22 +884,22 @@ msgid "copy complete"
 msgstr "kopírování dokončeno"
 
 #: src/tui.rs:2079
-msgid "preparing the install…"
-msgstr "příprava instalace…"
+msgid "preparing the install"
+msgstr "příprava instalace"
 
 #: src/tui.rs:2080
-msgid "preparing the copy…"
-msgstr "příprava kopie…"
+msgid "preparing the copy"
+msgstr "příprava kopie"
 
 #. Keep the {} and {n} places: the program fills them.
 #: src/tui.rs:2081
-msgid "installing to {}…"
-msgstr "instalace na {}…"
+msgid "installing to {}"
+msgstr "instalace na {}"
 
 #. Keep the {} and {n} places: the program fills them.
 #: src/tui.rs:2082
-msgid "copying to {}…"
-msgstr "kopírování na {}…"
+msgid "copying to {}"
+msgstr "kopírování na {}"
 
 #: src/tui.rs:2099
 msgid "Checking the drives and saving open files. Do not power off."
@@ -940,8 +925,8 @@ msgid "sign in to GitHub as {}"
 msgstr "přihlášení ke GitHubu jako {}"
 
 #: src/tui.rs:2127
-msgid "Asking GitHub for a code…"
-msgstr "Žádám GitHub o kód…"
+msgid "Asking GitHub for a code"
+msgstr "Žádám GitHub o kód"
 
 #: src/tui.rs:2134
 msgid "On a phone or a computer, open"
@@ -952,8 +937,8 @@ msgid "and enter the code"
 msgstr "a zadej kód"
 
 #: src/tui.rs:2140
-msgid "Waiting for GitHub…"
-msgstr "Čekám na GitHub…"
+msgid "Waiting for GitHub"
+msgstr "Čekám na GitHub"
 
 #. Keep the {} and {n} places: the program fills them.
 #: src/tui.rs:2206
@@ -1094,8 +1079,8 @@ msgstr "Jiný server: @user@server"
 
 #. Keep the {} and {n} places: the program fills them.
 #: src/wizard.rs:838
-msgid "Looking up {} on {}…"
-msgstr "Hledání {} na {}…"
+msgid "Looking up {} on {}"
+msgstr "Hledání {} na {}"
 
 #. Keep the {} and {n} places: the program fills them.
 #: src/wizard.rs:1006

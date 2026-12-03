@@ -339,14 +339,15 @@ pub fn title(acc: &Account, r: &Lookup) -> String {
     }
 }
 
-/// The second line of the result card: what the account brings, or what to do.
+/// The detail of the result card: what the account brings, or what to do. Found: the
+/// dotfiles page on its own line, so it shows in full.
 pub fn detail(acc: &Account, r: &Lookup) -> String {
     match r {
         Lookup::Found(f) => {
             let name = f.name.clone().unwrap_or_else(|| acc.user.clone());
             let keys = if f.keys == 0 { tr("no SSH keys") } else { trn("{n} SSH key", "{n} SSH keys", f.keys as u64) };
             let repo = if f.dotfiles { acc.dotfiles_page() } else { fill(&tr("no {}"), &[&acc.dotfiles_page()]) };
-            format!("{name} · {keys} · {repo}")
+            format!("{name} · {keys}\n{repo}")
         }
         Lookup::NotFound => tr("Check the username, or remove the @ for a local account."),
         Lookup::Unreachable => tr("Check the network, or remove the @ for a local account."),
@@ -508,9 +509,9 @@ mod tests {
         let a = Account { kind: Kind::GitHub, host: "github.com".into(), user: "u".into() };
         let f = Lookup::Found(Found { name: Some("Ana".into()), keys: 3, dotfiles: true, avatar: None, ..Default::default() });
         assert_eq!(title(&a, &f), "GitHub profile found");
-        assert_eq!(detail(&a, &f), "Ana · 3 SSH keys · https://github.com/u/armbian-dotfiles");
+        assert_eq!(detail(&a, &f), "Ana · 3 SSH keys\nhttps://github.com/u/armbian-dotfiles");
         let f = Lookup::Found(Found { name: None, keys: 0, dotfiles: false, avatar: None, ..Default::default() });
-        assert_eq!(detail(&a, &f), "u · no SSH keys · no https://github.com/u/armbian-dotfiles");
+        assert_eq!(detail(&a, &f), "u · no SSH keys\nno https://github.com/u/armbian-dotfiles");
         assert_eq!(title(&a, &Lookup::NotFound), "No account u on GitHub");
         assert_eq!(title(&a, &Lookup::Unreachable), "Could not reach github.com");
     }

@@ -828,7 +828,7 @@ impl App {
     fn scan(&mut self) {
         let Some(iface) = self.w.wifi_iface.clone() else { return };
         self.wifi_busy = true;
-        self.wifi_status = tr("Searching for networks…").replace('…', self.g.more);
+        self.wifi_status = tr("Searching for networks").replace('…', self.g.more);
         wizard::spawn_scan(&self.w.tx, iface);
     }
 
@@ -1430,7 +1430,7 @@ impl App {
         }
         self.error.clear();
         self.wifi_busy = true;
-        self.wifi_status = fill(&tr("Connecting to {}…"), &[&net.ssid]).replace('…', self.g.more);
+        self.wifi_status = fill(&tr("Connecting to {}"), &[&net.ssid]).replace('…', self.g.more);
         wizard::spawn_connect(&self.w.tx, iface, net, self.wifi_password.clone(), self.w.dry_run);
     }
 
@@ -1650,7 +1650,7 @@ impl App {
             13 => {
                 self.wifi_password = "armbian1".into();
                 self.wifi_busy = true;
-                self.wifi_status = fill(&tr("Connecting to {}…"), &["Armbian-Test"]).replace('…', self.g.more);
+                self.wifi_status = fill(&tr("Connecting to {}"), &["Armbian-Test"]).replace('…', self.g.more);
                 self.screen = Screen::WifiPass;
             }
             14 => {
@@ -1806,7 +1806,7 @@ impl App {
             Screen::Check => {
                 // A short check shows nothing: the screen would only flash.
                 if self.start.elapsed() >= Duration::from_millis(1500) {
-                    b.extend(self.para(&tr("Checking the network…").replace('…', more), p.dim, max).into_iter().map(Some));
+                    b.extend(self.para(&tr("Checking the network").replace('…', more), p.dim, max).into_iter().map(Some));
                 }
             }
             Screen::User => {
@@ -1974,7 +1974,7 @@ impl App {
                     }
                 }
                 _ => {
-                    b.push(Some(vec![Span::styled(tr("setting up…").replace('…', more), self.st(p.dim))]));
+                    b.push(Some(vec![Span::styled(tr("setting up").replace('…', more), self.st(p.dim))]));
                     b.push(None);
                     let bw = (max / 2).clamp(10, 48);
                     let done = ((self.progress.clamp(0.0, 1.0)) * bw as f32) as usize;
@@ -2076,10 +2076,10 @@ impl App {
                         let title = match (self.inst == Inst::Copied, self.progress < 0.0, live) {
                             (true, _, true) => tr("install complete"),
                             (true, _, false) => tr("copy complete"),
-                            (false, true, true) => tr("preparing the install…").replace('…', more),
-                            (false, true, false) => tr("preparing the copy…").replace('…', more),
-                            (false, false, true) => fill(&tr("installing to {}…"), &[&dev]).replace('…', more),
-                            (false, false, false) => fill(&tr("copying to {}…"), &[&dev]).replace('…', more),
+                            (false, true, true) => tr("preparing the install").replace('…', more),
+                            (false, true, false) => tr("preparing the copy").replace('…', more),
+                            (false, false, true) => fill(&tr("installing to {}"), &[&dev]).replace('…', more),
+                            (false, false, false) => fill(&tr("copying to {}"), &[&dev]).replace('…', more),
                         };
                         b.push(Some(vec![Span::styled(title, self.st(p.dim))]));
                         b.push(None);
@@ -2124,7 +2124,7 @@ impl App {
                 return;
             }
             _ => {
-                b.extend(self.para(&tr("Asking GitHub for a code…").replace('…', self.g.more), p.dim, max).into_iter().map(Some));
+                b.extend(self.para(&tr("Asking GitHub for a code").replace('…', self.g.more), p.dim, max).into_iter().map(Some));
                 return;
             }
         };
@@ -2137,7 +2137,7 @@ impl App {
             vec![],
             vec![Span::styled(dev.user_code.clone(), self.st(p.accent).add_modifier(Modifier::BOLD))],
             vec![],
-            vec![Span::styled(tr("Waiting for GitHub…").replace('…', self.g.more), self.st(p.faint))],
+            vec![Span::styled(tr("Waiting for GitHub").replace('…', self.g.more), self.st(p.faint))],
         ];
         let qr = if self.g.half_blocks { self.qr(&dev.uri) } else { vec![] };
         let qw = qr.first().map(|l| width(l)).unwrap_or(0);

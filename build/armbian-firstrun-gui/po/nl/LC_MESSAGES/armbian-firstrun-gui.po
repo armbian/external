@@ -11,476 +11,461 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: ui/app.slint:771
-msgctxt "NetStatus"
-msgid "Connected"
-msgstr "Verbonden"
-
-#: ui/app.slint:771
-msgctxt "NetStatus"
-msgid "Not connected"
-msgstr "Niet verbonden"
-
-#: ui/app.slint:949
+#: ui/app.slint:993
 msgctxt "GitCard"
 msgid "Sign in to push and sign commits from this device."
 msgstr "Meld je aan om vanaf dit apparaat te pushen en commits te ondertekenen."
 
-#: ui/app.slint:949
+#: ui/app.slint:993
 msgctxt "GitCard"
 msgid "Sign in to sign commits from this device."
 msgstr "Meld je aan om vanaf dit apparaat commits te ondertekenen."
 
-#: ui/app.slint:976
+#: ui/app.slint:1002
+msgctxt "GitCard"
+msgid "Push from this device"
+msgstr "Pushen vanaf dit apparaat"
+
+#: ui/app.slint:1030
 msgctxt "GitCard"
 msgid "Sign in"
 msgstr "Aanmelden"
 
-#: ui/app.slint:976
+#: ui/app.slint:1030
 msgctxt "GitCard"
 msgid "Try again"
 msgstr "Opnieuw proberen"
 
-#: ui/app.slint:986
+#: ui/app.slint:1040
 msgctxt "GitCard"
 msgid "Cancel"
 msgstr "Annuleren"
 
-#: ui/app.slint:996
+#: ui/app.slint:1050
 msgctxt "GitCard"
 msgid "Sign out"
 msgstr "Afmelden"
 
-#: ui/app.slint:1032
+#: ui/app.slint:1086
 msgctxt "GitCard"
 msgid "Scan the QR code, or open"
 msgstr "Scan de QR-code, of open"
 
-#: ui/app.slint:1050
+#: ui/app.slint:1104
 msgctxt "GitCard"
 msgid "Code:"
 msgstr "Code:"
 
-#: ui/app.slint:1287
+#: ui/app.slint:1263
 msgctxt "AppWindow"
 msgid "Armbian setup"
 msgstr "Armbian instellen"
 
-#: ui/app.slint:1457
+#: ui/app.slint:1435
 msgctxt "AppWindow"
 msgid "Setup failed"
 msgstr "Instellen mislukt"
 
-#: ui/app.slint:1457
+#: ui/app.slint:1435
 msgctxt "AppWindow"
 msgid "Setup complete"
 msgstr "Installatie voltooid"
 
-#: ui/app.slint:1457
+#: ui/app.slint:1435
 msgctxt "AppWindow"
 msgid "Dry run complete"
 msgstr "Proefrun voltooid"
 
-#: ui/app.slint:1457
+#: ui/app.slint:1435
 msgctxt "AppWindow"
-msgid "Applying settings…"
-msgstr "Instellingen toepassen…"
+msgid "Applying settings"
+msgstr "Instellingen toepassen"
 
-#: ui/app.slint:1458
+#: ui/app.slint:1436
 msgctxt "AppWindow"
 msgid "The text setup asks the same questions on this screen."
 msgstr "De tekstmodus stelt dezelfde vragen op dit scherm."
 
-#: ui/app.slint:1458
+#: ui/app.slint:1436
 msgctxt "AppWindow"
 msgid "The GitHub setup was skipped. Press Enter to close."
 msgstr "De GitHub-installatie is overgeslagen. Druk op Enter om te sluiten."
 
-#: ui/app.slint:1458
+#: ui/app.slint:1436
 msgctxt "AppWindow"
 msgid "Press Enter to close."
 msgstr "Druk op Enter om te sluiten."
 
-#: ui/app.slint:1650
+#: ui/app.slint:1628
 msgctxt "AppWindow"
 msgid "Connect to Wi-Fi"
 msgstr "Verbinden met Wi-Fi"
 
-#: ui/app.slint:1651
+#: ui/app.slint:1629
 msgctxt "AppWindow"
 msgid "Choose a network and enter the password."
 msgstr "Kies een netwerk en voer het wachtwoord in."
 
-#: ui/app.slint:1660 ui/app.slint:2143 ui/app.slint:2342
+#: ui/app.slint:1638 ui/app.slint:2119 ui/app.slint:2309
 msgctxt "AppWindow"
 msgid "Keyboard"
 msgstr "Toetsenbord"
 
-#: ui/app.slint:1681
+#: ui/app.slint:1659
 msgctxt "AppWindow"
 msgid "Change"
 msgstr "Wijzigen"
 
-#: ui/app.slint:1694
+#: ui/app.slint:1672
 msgctxt "AppWindow"
 msgid "Scan"
 msgstr "Scannen"
 
-#: ui/app.slint:1752
+#: ui/app.slint:1730
 msgctxt "AppWindow"
 msgid "Open"
 msgstr "Open"
 
-#: ui/app.slint:1813 ui/app.slint:1997
+#: ui/app.slint:1791 ui/app.slint:1969
 msgctxt "AppWindow"
 msgid "Password"
 msgstr "Wachtwoord"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:1817
+#: ui/app.slint:1795
 msgctxt "AppWindow"
 msgid "Password for {}"
 msgstr "Wachtwoord voor {}"
 
-#: ui/app.slint:1851
+#: ui/app.slint:1829
 msgctxt "AppWindow"
 msgid "Connect  →"
 msgstr "Verbinden  →"
 
-#: ui/app.slint:1865
+#: ui/app.slint:1843
 msgctxt "AppWindow"
 msgid "Skip for now"
 msgstr "Nu overslaan"
 
-#: ui/app.slint:1925
+#: ui/app.slint:1903
 msgctxt "AppWindow"
 msgid "Quick setup"
 msgstr "Snel instellen"
 
-#: ui/app.slint:1927
+#: ui/app.slint:1905
 msgctxt "AppWindow"
 msgid "Create your account and finish the setup."
 msgstr "Maak je account aan en rond het instellen af."
 
-#: ui/app.slint:1942
+#: ui/app.slint:1913
 msgctxt "AppWindow"
 msgid "Username"
 msgstr "Gebruikersnaam"
 
-#: ui/app.slint:1943
+#: ui/app.slint:1914
 msgctxt "AppWindow"
 msgid "username or @github-user"
 msgstr "gebruikersnaam of @github-user"
 
-#: ui/app.slint:1943
+#: ui/app.slint:1914
 msgctxt "AppWindow"
 msgid "username"
 msgstr "gebruikersnaam"
 
-#: ui/app.slint:1944
+#: ui/app.slint:1915
 msgctxt "AppWindow"
 msgid "Use username for a local account or @username to import your GitHub profile."
 msgstr "Typ een gebruikersnaam voor een lokaal account of @gebruikersnaam om je GitHub-profiel te importeren."
 
-#: ui/app.slint:2000
+#: ui/app.slint:1972
 msgctxt "AppWindow"
 msgid "This password is also the root password."
 msgstr "Dit wachtwoord is ook het root-wachtwoord."
 
-#: ui/app.slint:2017
+#: ui/app.slint:1989
 msgctxt "AppWindow"
 msgid "Confirm password"
 msgstr "Herhaal wachtwoord"
 
-#: ui/app.slint:2022
+#: ui/app.slint:1994
 msgctxt "AppWindow"
 msgid "The passwords are not the same."
 msgstr "De wachtwoorden komen niet overeen."
 
-#: ui/app.slint:2040
+#: ui/app.slint:2012
 msgctxt "AppWindow"
 msgid "Customize"
 msgstr "Aanpassen"
 
-#: ui/app.slint:2052
+#: ui/app.slint:2025
 msgctxt "AppWindow"
 msgid "Full name"
 msgstr "Volledige naam"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2053 ui/app.slint:2071
+#: ui/app.slint:2026 ui/app.slint:2044
 msgctxt "AppWindow"
 msgid "from {}"
 msgstr "van {}"
 
-#: ui/app.slint:2070
+#: ui/app.slint:2043
 msgctxt "AppWindow"
 msgid "Local username"
 msgstr "Lokale gebruiker"
 
-#: ui/app.slint:2093 ui/app.slint:2308
+#: ui/app.slint:2067 ui/app.slint:2275
 msgctxt "AppWindow"
 msgid "Time zone"
 msgstr "Tijdzone"
 
-#: ui/app.slint:2106 ui/app.slint:2325
+#: ui/app.slint:2081 ui/app.slint:2292
 msgctxt "AppWindow"
 msgid "Language"
 msgstr "Taal"
 
-#: ui/app.slint:2123
+#: ui/app.slint:2098
 msgctxt "AppWindow"
 msgid "Shell"
 msgstr "Shell"
 
-#: ui/app.slint:2157
+#: ui/app.slint:2134
 msgctxt "AppWindow"
 msgid "Disable root password login over SSH"
 msgstr "Root-aanmelding met wachtwoord via SSH uitschakelen"
 
-#: ui/app.slint:2159
+#: ui/app.slint:2136
 msgctxt "AppWindow"
 msgid "Root logs in over SSH with a key only: the imported SSH keys work for root too."
 msgstr "Root meldt zich via SSH alleen met een sleutel aan: de geïmporteerde SSH-sleutels werken ook voor root."
 
-#: ui/app.slint:2169
-msgctxt "AppWindow"
-msgid "Push from this device"
-msgstr "Pushen vanaf dit apparaat"
-
-#: ui/app.slint:2171
-msgctxt "AppWindow"
-msgid "Adds the key of this device to the GitHub account for login: it can push to all your repositories. Off: the device only signs commits."
-msgstr "Voegt de sleutel van dit apparaat toe aan het GitHub-account om aan te melden: daarmee kan het naar al je repository's pushen. Uit: het apparaat ondertekent alleen commits."
-
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2182
+#: ui/app.slint:2148
 msgctxt "AppWindow"
 msgid "Import {n} SSH key"
 msgid_plural "Import {n} SSH keys"
 msgstr[0] "{n} SSH-sleutel importeren"
 msgstr[1] "{n} SSH-sleutels importeren"
 
-#: ui/app.slint:2191
+#: ui/app.slint:2158
 msgctxt "AppWindow"
 msgid "Apply armbian-dotfiles"
 msgstr "armbian-dotfiles toepassen"
 
-#: ui/app.slint:2202
+#: ui/app.slint:2169
 msgctxt "AppWindow"
 msgid "Dry run: the settings go to a file only."
 msgstr "Proefrun: de instellingen gaan alleen naar een bestand."
 
-#: ui/app.slint:2212
+#: ui/app.slint:2179
 msgctxt "AppWindow"
 msgid "Set up  →"
 msgstr "Instellen  →"
 
-#: ui/app.slint:2227
+#: ui/app.slint:2194
 msgctxt "AppWindow"
 msgid "Choose your keyboard"
 msgstr "Kies je toetsenbord"
 
-#: ui/app.slint:2227
+#: ui/app.slint:2194
 msgctxt "AppWindow"
 msgid "Region and keyboard"
 msgstr "Regio en toetsenbord"
 
-#: ui/app.slint:2228
+#: ui/app.slint:2195
 msgctxt "AppWindow"
 msgid "You type the Wi-Fi password with this keyboard."
 msgstr "Je typt het Wi-Fi-wachtwoord met dit toetsenbord."
 
-#: ui/app.slint:2360
+#: ui/app.slint:2327
 msgctxt "AppWindow"
 msgid "Search a time zone"
 msgstr "Zoek een tijdzone"
 
-#: ui/app.slint:2377
+#: ui/app.slint:2344
 msgctxt "AppWindow"
 msgid "Search a language"
 msgstr "Zoek een taal"
 
-#: ui/app.slint:2394
+#: ui/app.slint:2361
 msgctxt "AppWindow"
 msgid "Search a keyboard"
 msgstr "Zoek een toetsenbord"
 
-#: ui/app.slint:2423
+#: ui/app.slint:2390
 msgctxt "AppWindow"
 msgid "Cancel"
 msgstr "Annuleren"
 
-#: ui/app.slint:2435
+#: ui/app.slint:2402
 msgctxt "AppWindow"
 msgid "Done"
 msgstr "Klaar"
 
-#: ui/app.slint:2506
+#: ui/app.slint:2473
 msgctxt "AppWindow"
 msgid "Close"
 msgstr "Sluiten"
 
-#: ui/app.slint:2519
+#: ui/app.slint:2486
 msgctxt "AppWindow"
 msgid "Continue in text mode"
 msgstr "Doorgaan in tekstmodus"
 
-#: ui/app.slint:2583
+#: ui/app.slint:2550
 msgctxt "AppWindow"
 msgid "Install to an internal drive?"
 msgstr "Installeren op een interne schijf?"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2584
+#: ui/app.slint:2551
 msgctxt "AppWindow"
 msgid "Erase {}?"
 msgstr "{} wissen?"
 
-#: ui/app.slint:2585
+#: ui/app.slint:2552
 msgctxt "AppWindow"
-msgid "Preparing the install…"
-msgstr "Installatie voorbereiden…"
+msgid "Preparing the install"
+msgstr "Installatie voorbereiden"
 
-#: ui/app.slint:2585
+#: ui/app.slint:2552
 msgctxt "AppWindow"
-msgid "Preparing the copy…"
-msgstr "Kopie voorbereiden…"
-
-#. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2586
-msgctxt "AppWindow"
-msgid "Installing to {}…"
-msgstr "Installeren op {}…"
+msgid "Preparing the copy"
+msgstr "Kopie voorbereiden"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2586
+#: ui/app.slint:2553
 msgctxt "AppWindow"
-msgid "Copying to {}…"
-msgstr "Kopiëren naar {}…"
+msgid "Installing to {}"
+msgstr "Installeren op {}"
 
-#: ui/app.slint:2587
+#. Keep the {} and {n} places: the program fills them.
+#: ui/app.slint:2553
+msgctxt "AppWindow"
+msgid "Copying to {}"
+msgstr "Kopiëren naar {}"
+
+#: ui/app.slint:2554
 msgctxt "AppWindow"
 msgid "Install complete"
 msgstr "Installatie voltooid"
 
-#: ui/app.slint:2587
+#: ui/app.slint:2554
 msgctxt "AppWindow"
 msgid "Copy complete"
 msgstr "Kopiëren voltooid"
 
-#: ui/app.slint:2588
+#: ui/app.slint:2555
 msgctxt "AppWindow"
 msgid "Choose where this system runs."
 msgstr "Kies waar dit systeem draait."
 
-#: ui/app.slint:2589
+#: ui/app.slint:2556
 msgctxt "AppWindow"
 msgid "The install makes new partitions with an ext4 file system. For encryption or another file system, use armbian-install."
 msgstr "De installatie maakt nieuwe partities met een ext4-bestandssysteem. Gebruik armbian-install voor versleuteling of een ander bestandssysteem."
 
-#: ui/app.slint:2590
+#: ui/app.slint:2557
 msgctxt "AppWindow"
 msgid "The copy is this system as it is. For your own partitions, encryption or file system, keep running from this media and use armbian-install later."
 msgstr "De kopie is dit systeem zoals het is. Voor eigen partities, versleuteling of een ander bestandssysteem blijf je dit medium gebruiken en gebruik je later armbian-install."
 
-#: ui/app.slint:2591
+#: ui/app.slint:2558
 msgctxt "AppWindow"
 msgid "Checking the drives and saving open files. Do not power off."
 msgstr "Schijven controleren en open bestanden opslaan. Niet uitschakelen."
 
-#: ui/app.slint:2592
+#: ui/app.slint:2559
 msgctxt "AppWindow"
 msgid "Do not power off."
 msgstr "Zet de computer niet uit."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2593
+#: ui/app.slint:2560
 msgctxt "AppWindow"
 msgid "The install took {} s. Power off, remove the install media, then start the computer again."
 msgstr "De installatie duurde {} s. Zet de computer uit, verwijder het installatiemedium en start de computer opnieuw."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2594
+#: ui/app.slint:2561
 msgctxt "AppWindow"
 msgid "The copy took {} s. Power off, remove the install media, then start the computer again."
 msgstr "Het kopiëren duurde {} s. Zet de computer uit, verwijder het installatiemedium en start de computer opnieuw."
 
-#: ui/app.slint:2606
+#: ui/app.slint:2573
 msgctxt "AppWindow"
 msgid "Try without installing"
 msgstr "Proberen zonder installatie"
 
-#: ui/app.slint:2606
+#: ui/app.slint:2573
 msgctxt "AppWindow"
 msgid "Keep running from this media"
 msgstr "Dit medium blijven gebruiken"
 
-#: ui/app.slint:2607
+#: ui/app.slint:2574
 msgctxt "AppWindow"
 msgid "Install this system to"
 msgstr "Dit systeem installeren op"
 
-#: ui/app.slint:2607
+#: ui/app.slint:2574
 msgctxt "AppWindow"
 msgid "Copy this system to"
 msgstr "Dit systeem kopiëren naar"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2627
+#: ui/app.slint:2594
 msgctxt "AppWindow"
 msgid "All partitions and all data on {} are lost."
 msgstr "Alle partities en alle gegevens op {} gaan verloren."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2632
+#: ui/app.slint:2599
 msgctxt "AppWindow"
 msgid "Erase all data on {}"
 msgstr "Alle gegevens op {} wissen"
 
-#: ui/app.slint:2656
+#: ui/app.slint:2623
 msgctxt "AppWindow"
 msgid "Start without installing"
 msgstr "Starten zonder installatie"
 
-#: ui/app.slint:2656
+#: ui/app.slint:2623
 msgctxt "AppWindow"
 msgid "Keep this media and start"
 msgstr "Dit medium houden en starten"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2657
+#: ui/app.slint:2624
 msgctxt "AppWindow"
-msgid "Install to {}…"
-msgstr "Installeren op {}…"
+msgid "Install to {}"
+msgstr "Installeren op {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2657
+#: ui/app.slint:2624
 msgctxt "AppWindow"
-msgid "Copy to {}…"
-msgstr "Kopiëren naar {}…"
+msgid "Copy to {}"
+msgstr "Kopiëren naar {}"
 
-#: ui/app.slint:2658
+#: ui/app.slint:2625
 msgctxt "AppWindow"
 msgid "Erase and install"
 msgstr "Wissen en installeren"
 
-#: ui/app.slint:2658
+#: ui/app.slint:2625
 msgctxt "AppWindow"
 msgid "Erase and copy"
 msgstr "Wissen en kopiëren"
 
-#: ui/app.slint:2659
+#: ui/app.slint:2626
 msgctxt "AppWindow"
-msgid "Powering off…"
-msgstr "Uitschakelen…"
+msgid "Powering off"
+msgstr "Uitschakelen"
 
-#: ui/app.slint:2660
+#: ui/app.slint:2627
 msgctxt "AppWindow"
 msgid "Power off"
 msgstr "Uitschakelen"
 
-#: ui/app.slint:2674
+#: ui/app.slint:2641
 msgctxt "AppWindow"
 msgid "Back"
 msgstr "Terug"
@@ -516,7 +501,7 @@ msgid "Hide"
 msgstr "Verbergen"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/git.rs:347
+#: src/git.rs:348
 msgid "{n} SSH key"
 msgid_plural "{n} SSH keys"
 msgstr[0] "{n} SSH-sleutel"
@@ -545,20 +530,20 @@ msgstr "Geen account {} op {}"
 msgid "Could not reach {}"
 msgstr "Kan {} niet bereiken"
 
-#: src/git.rs:347
+#: src/git.rs:348
 msgid "no SSH keys"
 msgstr "geen SSH-sleutels"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/git.rs:348
+#: src/git.rs:349
 msgid "no {}"
 msgstr "geen {}"
 
-#: src/git.rs:351
+#: src/git.rs:352
 msgid "Check the username, or remove the @ for a local account."
 msgstr "Controleer de gebruikersnaam, of verwijder de @ voor een lokaal account."
 
-#: src/git.rs:352
+#: src/git.rs:353
 msgid "Check the network, or remove the @ for a local account."
 msgstr "Controleer het netwerk, of verwijder de @ voor een lokaal account."
 
@@ -596,64 +581,64 @@ msgid "GitHub added the key \"{}\" for login, but not for signing (HTTP {}): {}.
 msgstr "GitHub heeft de sleutel \"{}\" toegevoegd voor aanmelden, maar niet voor ondertekenen (HTTP {}): {}. Verwijder de sleutel in de GitHub-instellingen."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:212
+#: src/main.rs:215
 msgid "Signed in as {}. Commits use {}."
 msgstr "Aangemeld als {}. Commits gebruiken {}."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:247 src/tui.rs:1534 src/tui.rs:1666
+#: src/main.rs:250 src/tui.rs:1534 src/tui.rs:1666
 msgid "GitHub setup skipped: {}"
 msgstr "GitHub-installatie overgeslagen: {}"
 
-#: src/main.rs:320 src/tui.rs:975
+#: src/main.rs:323 src/tui.rs:975
 msgid "Changes are lost at power-off."
 msgstr "Wijzigingen gaan verloren bij uitschakelen."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:377 src/tui.rs:1002
+#: src/main.rs:380 src/tui.rs:1002
 msgid "The copy failed: {}"
 msgstr "Kopiëren mislukt: {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:397
+#: src/main.rs:406
 msgid "Cannot save the answers: {}"
 msgstr "Kan de antwoorden niet opslaan: {}"
 
-#: src/main.rs:442 src/tui.rs:831
-msgid "Searching for networks…"
-msgstr "Netwerken zoeken…"
+#: src/main.rs:451 src/tui.rs:831
+msgid "Searching for networks"
+msgstr "Netwerken zoeken"
 
-#: src/main.rs:469 src/tui.rs:860
+#: src/main.rs:478 src/tui.rs:860
 msgid "No networks found."
 msgstr "Geen netwerken gevonden."
 
-#: src/main.rs:1012 src/tui.rs:1428
+#: src/main.rs:1021 src/tui.rs:1428
 msgid "Enter the password of the network."
 msgstr "Voer het wachtwoord van het netwerk in."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1017 src/tui.rs:1433 src/tui.rs:1653
-msgid "Connecting to {}…"
-msgstr "Verbinden met {}…"
+#: src/main.rs:1026 src/tui.rs:1433 src/tui.rs:1653
+msgid "Connecting to {}"
+msgstr "Verbinden met {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1109 src/tui.rs:1496
+#: src/main.rs:1118 src/tui.rs:1496
 msgid "Not done in a dry run: add an SSH key of this device to the GitHub account {}."
 msgstr "Niet uitgevoerd bij een proefrun: een SSH-sleutel van dit apparaat toevoegen aan GitHub-account {}."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1112 src/tui.rs:1493
+#: src/main.rs:1121 src/tui.rs:1493
 msgid "Dry run. Written to {}:"
 msgstr "Proefrun. Geschreven naar {}:"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1113 src/main.rs:1117 src/tui.rs:1500 src/tui.rs:1511 src/wifi.rs:320 src/wifi.rs:338
+#: src/main.rs:1122 src/main.rs:1126 src/tui.rs:1500 src/tui.rs:1511 src/wifi.rs:320 src/wifi.rs:338
 msgid "Cannot write {}: {}"
 msgstr "Kan {} niet schrijven: {}"
 
-#: src/main.rs:1228 src/tui.rs:1809
-msgid "Checking the network…"
-msgstr "Netwerk controleren…"
+#: src/main.rs:1237 src/tui.rs:1809
+msgid "Checking the network"
+msgstr "Netwerk controleren"
 
 #. Keep the {} and {n} places: the program fills them.
 #: src/tui.rs:2212
@@ -834,8 +819,8 @@ msgid "Setup failed"
 msgstr "Instellen mislukt"
 
 #: src/tui.rs:1977
-msgid "setting up…"
-msgstr "instellen…"
+msgid "setting up"
+msgstr "instellen"
 
 #: src/tui.rs:1993
 msgid "ready"
@@ -896,22 +881,22 @@ msgid "copy complete"
 msgstr "kopiëren voltooid"
 
 #: src/tui.rs:2079
-msgid "preparing the install…"
-msgstr "installatie voorbereiden…"
+msgid "preparing the install"
+msgstr "installatie voorbereiden"
 
 #: src/tui.rs:2080
-msgid "preparing the copy…"
-msgstr "kopie voorbereiden…"
+msgid "preparing the copy"
+msgstr "kopie voorbereiden"
 
 #. Keep the {} and {n} places: the program fills them.
 #: src/tui.rs:2081
-msgid "installing to {}…"
-msgstr "installeren op {}…"
+msgid "installing to {}"
+msgstr "installeren op {}"
 
 #. Keep the {} and {n} places: the program fills them.
 #: src/tui.rs:2082
-msgid "copying to {}…"
-msgstr "kopiëren naar {}…"
+msgid "copying to {}"
+msgstr "kopiëren naar {}"
 
 #: src/tui.rs:2099
 msgid "Checking the drives and saving open files. Do not power off."
@@ -937,8 +922,8 @@ msgid "sign in to GitHub as {}"
 msgstr "aanmelden bij GitHub als {}"
 
 #: src/tui.rs:2127
-msgid "Asking GitHub for a code…"
-msgstr "Code opvragen bij GitHub…"
+msgid "Asking GitHub for a code"
+msgstr "Code opvragen bij GitHub"
 
 #: src/tui.rs:2134
 msgid "On a phone or a computer, open"
@@ -949,8 +934,8 @@ msgid "and enter the code"
 msgstr "en voer de code in"
 
 #: src/tui.rs:2140
-msgid "Waiting for GitHub…"
-msgstr "Wachten op GitHub…"
+msgid "Waiting for GitHub"
+msgstr "Wachten op GitHub"
 
 #. Keep the {} and {n} places: the program fills them.
 #: src/tui.rs:2206
@@ -1091,8 +1076,8 @@ msgstr "Voor een andere server: @user@server"
 
 #. Keep the {} and {n} places: the program fills them.
 #: src/wizard.rs:838
-msgid "Looking up {} on {}…"
-msgstr "{} zoeken op {}…"
+msgid "Looking up {} on {}"
+msgstr "{} zoeken op {}"
 
 #. Keep the {} and {n} places: the program fills them.
 #: src/wizard.rs:1006

@@ -744,48 +744,6 @@ component Logo inherits HorizontalLayout {
     }
 }
 
-// The network state in one quiet line: a dot, the state, the address.
-component NetStatus inherits Rectangle {
-    in property <string> ip;
-    in property <length> px: 1px;
-    height: 36 * root.px;
-    border-radius: self.height / 2;
-    background: Theme.surface;
-    border-width: 1px;
-    border-color: Theme.border;
-    row := HorizontalLayout {
-        padding-left: 14 * root.px;
-        padding-right: 16 * root.px;
-        spacing: 10 * root.px;
-        VerticalLayout {
-            alignment: center;
-            Rectangle {
-                width: 8 * root.px;
-                height: 8 * root.px;
-                border-radius: 4 * root.px;
-                background: root.ip != "" ? Theme.success : Theme.faint;
-            }
-        }
-
-        Text {
-            text: root.ip != "" ? @tr("Connected") : @tr("Not connected");
-            color: Theme.text;
-            font-size: 14 * root.px;
-            font-weight: 600;
-            vertical-alignment: center;
-        }
-
-        // The full address, for SSH: never shortened.
-        if root.ip != "": Text {
-            text: root.ip;
-            color: Theme.dim;
-            font-size: 14 * root.px;
-            vertical-alignment: center;
-            min-width: self.preferred-width;
-        }
-    }
-}
-
 // The result of the git account lookup.
 // A quiet text button.
 component LinkButton inherits Rectangle {
@@ -833,12 +791,91 @@ component LinkButton inherits Rectangle {
     }
 }
 
+// A check box with a label and a quiet second line. Space or a press changes it.
+component CheckRow inherits Rectangle {
+    callback reveal(length, length);
+    out property <bool> has-keyboard-focus: fs.has-focus;
+    changed has-keyboard-focus => {
+        if self.has-keyboard-focus {
+            root.reveal(self.absolute-position.y, self.height);
+        }
+    }
+    in property <string> text;
+    in property <string> detail;
+    // Long explanations wrap: an elided one could hide what the option does.
+    in property <bool> wrap-detail;
+    in-out property <bool> checked;
+    in property <length> px: 1px;
+    min-height: 48 * root.px;
+    border-radius: 8 * root.px;
+    background: ta.has-hover ? Theme.field : transparent;
+    HorizontalLayout {
+        padding-left: 8 * root.px;
+        padding-right: 8 * root.px;
+        spacing: 12 * root.px;
+        VerticalLayout {
+            alignment: center;
+            horizontal-stretch: 0;
+            Rectangle {
+                width: 24 * root.px;
+                height: 24 * root.px;
+                border-radius: 6 * root.px;
+                background: root.checked ? Theme.accent-solid : Theme.field;
+                border-width: fs.has-focus ? 2px : 1px;
+                border-color: fs.has-focus ? Theme.accent : root.checked ? Theme.accent-solid : Theme.edge;
+                if root.checked: Icon {
+                    source: @image-url("icons/check.svg");
+                    colorize: white;
+                    size: 16 * root.px;
+                }
+            }
+        }
+
+        VerticalLayout {
+            alignment: center;
+            spacing: 2 * root.px;
+            Text {
+                text: root.text;
+                color: Theme.text;
+                font-size: 15 * root.px;
+                overflow: elide;
+            }
+
+            if root.detail != "": Text {
+                text: root.detail;
+                color: Theme.dim;
+                font-size: 13 * root.px;
+                wrap: root.wrap-detail ? TextWrap.word-wrap : TextWrap.no-wrap;
+                overflow: root.wrap-detail ? TextOverflow.clip : TextOverflow.elide;
+            }
+        }
+    }
+
+    fs := FocusScope {
+        key-pressed(event) => {
+            if event.text == " " {
+                root.checked = !root.checked;
+                return accept;
+            }
+            return reject;
+        }
+    }
+
+    ta := TouchArea {
+        clicked => {
+            fs.focus();
+            root.checked = !root.checked;
+        }
+    }
+}
+
 component GitCard inherits Rectangle {
     // The profile picture, round, made by Rust. Without one: a mark.
     in property <image> avatar;
     in property <bool> has-avatar;
     in property <string> title;
     in property <string> detail;
+    in property <string> link;
     in property <bool> found;
     in property <bool> warn;
     in property <bool> checking;
@@ -847,7 +884,8 @@ component GitCard inherits Rectangle {
     // enter, 3 signed in, 4 failed. The code shows as text and as a QR code of the page.
     in property <bool> signin;
     // Push from this device too. Else the sign-in only lets the device sign commits.
-    in property <bool> push;
+    // The card asks before the sign-in: the sign-in asks GitHub for the scopes of one mode.
+    in-out property <bool> push;
     in property <int> state;
     in property <string> code;
     in property <string> uri;
@@ -944,12 +982,28 @@ component GitCard inherits Rectangle {
                     font-size: 14 * root.px;
                     overflow: elide;
                 }
+                if root.link != "": Text {
+                    text: root.link;
+                    color: Theme.dim;
+                    font-size: 14 * root.px;
+                    overflow: elide;
+                }
                 // The sign-in line: what it does, or how it ended.
                 if root.signin && (root.state == 0 || root.state == 1): Text {
                     text: root.push ? @tr("Sign in to push and sign commits from this device.") : @tr("Sign in to sign commits from this device.");
                     color: Theme.dim;
                     font-size: 14 * root.px;
                     overflow: elide;
+                }
+                // The choice comes before the sign-in. After it, a change would need a new sign-in.
+                if root.signin && (root.state == 0 || root.state == 4): CheckRow {
+                    min-height: 36 * root.px;
+                    px: root.px;
+                    text: @tr("Push from this device");
+                    checked <=> root.push;
+                    reveal(y, h) => {
+                        root.reveal(y, h);
+                    }
                 }
                 if root.signin && (root.state == 3 || root.state == 4): Text {
                     text: root.message;
@@ -1066,84 +1120,6 @@ component GitCard inherits Rectangle {
                     indeterminate: true;
                 }
             }
-        }
-    }
-}
-
-// A check box with a label and a quiet second line. Space or a press changes it.
-component CheckRow inherits Rectangle {
-    callback reveal(length, length);
-    out property <bool> has-keyboard-focus: fs.has-focus;
-    changed has-keyboard-focus => {
-        if self.has-keyboard-focus {
-            root.reveal(self.absolute-position.y, self.height);
-        }
-    }
-    in property <string> text;
-    in property <string> detail;
-    // Long explanations wrap: an elided one could hide what the option does.
-    in property <bool> wrap-detail;
-    in-out property <bool> checked;
-    in property <length> px: 1px;
-    min-height: 48 * root.px;
-    border-radius: 8 * root.px;
-    background: ta.has-hover ? Theme.field : transparent;
-    HorizontalLayout {
-        padding-left: 8 * root.px;
-        padding-right: 8 * root.px;
-        spacing: 12 * root.px;
-        VerticalLayout {
-            alignment: center;
-            horizontal-stretch: 0;
-            Rectangle {
-                width: 24 * root.px;
-                height: 24 * root.px;
-                border-radius: 6 * root.px;
-                background: root.checked ? Theme.accent-solid : Theme.field;
-                border-width: fs.has-focus ? 2px : 1px;
-                border-color: fs.has-focus ? Theme.accent : root.checked ? Theme.accent-solid : Theme.edge;
-                if root.checked: Icon {
-                    source: @image-url("icons/check.svg");
-                    colorize: white;
-                    size: 16 * root.px;
-                }
-            }
-        }
-
-        VerticalLayout {
-            alignment: center;
-            spacing: 2 * root.px;
-            Text {
-                text: root.text;
-                color: Theme.text;
-                font-size: 15 * root.px;
-                overflow: elide;
-            }
-
-            if root.detail != "": Text {
-                text: root.detail;
-                color: Theme.dim;
-                font-size: 13 * root.px;
-                wrap: root.wrap-detail ? TextWrap.word-wrap : TextWrap.no-wrap;
-                overflow: root.wrap-detail ? TextOverflow.clip : TextOverflow.elide;
-            }
-        }
-    }
-
-    fs := FocusScope {
-        key-pressed(event) => {
-            if event.text == " " {
-                root.checked = !root.checked;
-                return accept;
-            }
-            return reject;
-        }
-    }
-
-    ta := TouchArea {
-        clicked => {
-            fs.focus();
-            root.checked = !root.checked;
         }
     }
 }
@@ -1337,6 +1313,8 @@ export component AppWindow inherits Window {
     // Git account lookup: a title and a detail line.
     in property <string> git-title;
     in property <string> git-detail;
+    // The dotfiles page of the found account: its own line in the card.
+    in property <string> git-link;
     in property <image> git-avatar;
     in property <bool> git-has-avatar;
     in property <bool> git-found;
@@ -1454,7 +1432,7 @@ export component AppWindow inherits Window {
     property <length> inline-w: self.col-w >= 520 * self.px ? 170 * self.px : 0px;
     property <length> logo-size: (self.dense ? 30 : 40) * self.px;
     property <bool> with-log: self.page == 4 && (self.failed || self.dry-run || self.warned);
-    property <string> apply-title: self.failed ? @tr("Setup failed") : self.warned ? @tr("Setup complete") : self.dry-run ? @tr("Dry run complete") : @tr("Applying settings…");
+    property <string> apply-title: self.failed ? @tr("Setup failed") : self.warned ? @tr("Setup complete") : self.dry-run ? @tr("Dry run complete") : @tr("Applying settings");
     property <string> apply-status: self.failed ? @tr("The text setup asks the same questions on this screen.") : self.warned ? @tr("The GitHub setup was skipped. Press Enter to close.") : self.dry-run ? @tr("Press Enter to close.") : "";
     // Which region list shows: 0 time zone, 1 language, 2 keyboard. Set before change-region().
     in-out property <int> region-tab: 0;
@@ -1875,7 +1853,7 @@ export component AppWindow inherits Window {
                 // 2: quick setup. One screen: username or @user, password, optional settings.
                 // With Customize open the header and the help texts hide: the page fits without scrolling.
                 if root.page == 2: VerticalLayout {
-                    spacing: root.customize-open && !root.typing ? 12 * root.px : root.gap;
+                    spacing: root.customize-open && !root.typing ? 8 * root.px : root.gap;
                     // Focus after the first layout: the username, or the password after a restart.
                     Timer {
                         interval: 1ms;
@@ -1927,13 +1905,6 @@ export component AppWindow inherits Window {
                             subtitle: root.dense || root.git-found ? "" : @tr("Create your account and finish the setup.");
                         }
 
-                        HorizontalLayout {
-                            alignment: center;
-                            NetStatus {
-                                px: root.px;
-                                ip: root.ip-address;
-                            }
-                        }
                     }
 
                     account-field := Field {
@@ -1962,11 +1933,12 @@ export component AppWindow inherits Window {
                         has-avatar: root.git-has-avatar;
                         title: root.git-title;
                         detail: root.git-detail;
+                        link: root.git-link;
                         found: root.git-found;
                         warn: root.git-warn;
                         checking: root.git-checking;
                         signin: root.git-found && root.gh-offered && !root.typing;
-                        push: root.gh-push;
+                        push <=> root.gh-push;
                         state: root.gh-state;
                         code: root.gh-code;
                         uri: root.gh-uri;
@@ -2042,8 +2014,9 @@ export component AppWindow inherits Window {
                         open <=> root.customize-open;
                     }
 
+                    // Customize open: shorter rows and gaps, the page fits the screen.
                     if root.customize-open: VerticalLayout {
-                        spacing: 12 * root.px;
+                        spacing: 8 * root.px;
                         HorizontalLayout {
                             spacing: 16 * root.px;
                             Field {
@@ -2086,6 +2059,7 @@ export component AppWindow inherits Window {
                         HorizontalLayout {
                             spacing: 16 * root.px;
                             SettingRow {
+                                height: 40 * root.px;
                                 reveal(y, h) => {
                                     root.reveal(y, h);
                                 }
@@ -2099,6 +2073,7 @@ export component AppWindow inherits Window {
                             }
 
                             SettingRow {
+                                height: 40 * root.px;
                                 reveal(y, h) => {
                                     root.reveal(y, h);
                                 }
@@ -2136,6 +2111,7 @@ export component AppWindow inherits Window {
                                 }
                             }
                             SettingRow {
+                                height: 40 * root.px;
                                 reveal(y, h) => {
                                     root.reveal(y, h);
                                 }
@@ -2150,6 +2126,7 @@ export component AppWindow inherits Window {
                         }
 
                         CheckRow {
+                            min-height: 40 * root.px;
                             reveal(y, h) => {
                                 root.reveal(y, h);
                             }
@@ -2160,21 +2137,10 @@ export component AppWindow inherits Window {
                             checked <=> root.root-ssh-key-only;
                         }
 
-                        // A change signs out: the sign-in asks GitHub for the scopes of one mode.
-                        if root.gh-offered: CheckRow {
-                            reveal(y, h) => {
-                                root.reveal(y, h);
-                            }
-                            px: root.px;
-                            text: @tr("Push from this device");
-                            wrap-detail: true;
-                            detail: @tr("Adds the key of this device to the GitHub account for login: it can push to all your repositories. Off: the device only signs commits.");
-                            checked <=> root.gh-push;
-                        }
-
                         if root.git-found && (root.git-keys > 0 || root.git-dotfiles-url != ""): HorizontalLayout {
                             spacing: 16 * root.px;
                             if root.git-keys > 0: CheckRow {
+                                min-height: 40 * root.px;
                                 reveal(y, h) => {
                                     root.reveal(y, h);
                                 }
@@ -2184,6 +2150,7 @@ export component AppWindow inherits Window {
                                 checked <=> root.import-keys;
                             }
                             if root.git-dotfiles-url != "": CheckRow {
+                                min-height: 40 * root.px;
                                 reveal(y, h) => {
                                     root.reveal(y, h);
                                 }
@@ -2582,8 +2549,8 @@ export component AppWindow inherits Window {
                             small: true;
                             title: root.install-state == 0 ? @tr("Install to an internal drive?")
                                 : root.install-state == 1 ? @tr("Erase {}?", root.install-dev)
-                                : root.install-state == 2 && root.progress < 0 ? (root.install-live ? @tr("Preparing the install…") : @tr("Preparing the copy…"))
-                                : root.install-state == 2 ? (root.install-live ? @tr("Installing to {}…", root.install-dev) : @tr("Copying to {}…", root.install-dev))
+                                : root.install-state == 2 && root.progress < 0 ? (root.install-live ? @tr("Preparing the install") : @tr("Preparing the copy"))
+                                : root.install-state == 2 ? (root.install-live ? @tr("Installing to {}", root.install-dev) : @tr("Copying to {}", root.install-dev))
                                 : root.install-live ? @tr("Install complete") : @tr("Copy complete");
                             subtitle: root.install-state == 0 ? @tr("Choose where this system runs.")
                                 : root.install-state == 1 && root.install-live ? @tr("The install makes new partitions with an ext4 file system. For encryption or another file system, use armbian-install.")
@@ -2654,9 +2621,9 @@ export component AppWindow inherits Window {
                             wide: true;
                             enabled: (root.install-state != 1 || root.install-sure) && !root.install-off;
                             text: root.install-state == 0 ? (root.install-choice == 0 ? (root.install-live ? @tr("Start without installing") : @tr("Keep this media and start"))
-                                    : root.install-live ? @tr("Install to {}…", root.install-devs[root.install-choice]) : @tr("Copy to {}…", root.install-devs[root.install-choice]))
+                                    : root.install-live ? @tr("Install to {}", root.install-devs[root.install-choice]) : @tr("Copy to {}", root.install-devs[root.install-choice]))
                                 : root.install-state == 1 ? (root.install-live ? @tr("Erase and install") : @tr("Erase and copy"))
-                                : root.install-off ? @tr("Powering off…")
+                                : root.install-off ? @tr("Powering off")
                                 : @tr("Power off");
                             // The copy ends: Enter powers off.
                             take-focus: root.install-state == 3;
@@ -2684,6 +2651,18 @@ export component AppWindow inherits Window {
 
     // Autodetection can choose a language that the user does not read: a switch to English
     // and back, also with F2. The label is in the language it selects.
+    // The address of this device, top right, during the questions: the user can connect to
+    // it over SSH. From the setup on, the pages show only their progress.
+    if root.ip-address != "" && root.page < 4: Text {
+        x: root.width - self.width - 24 * root.px;
+        y: 12 * root.px;
+        height: 44 * root.px;
+        text: root.ip-address;
+        color: Theme.dim;
+        font-size: 16 * root.px;
+        vertical-alignment: center;
+    }
+
     if root.language-switch != "": LinkButton {
         x: root.width - self.width - 12 * root.px;
         y: 12 * root.px;

@@ -178,7 +178,10 @@ fn push(ui: &AppWindow, st: &State) {
     ui.set_gh_push(f.gh_push);
     text!(get_ip_address, set_ip_address, w.ip);
     ui.set_git_title(g.title.as_str().into());
-    ui.set_git_detail(g.detail.as_str().into());
+    // The dotfiles page has its own line in the card.
+    let (detail, link) = g.detail.split_once('\n').unwrap_or((g.detail.as_str(), ""));
+    ui.set_git_detail(detail.into());
+    ui.set_git_link(link.into());
     ui.set_git_found(g.found);
     ui.set_git_warn(g.warn);
     ui.set_git_checking(g.checking);
@@ -445,7 +448,7 @@ fn goto(ui: &AppWindow, st: &mut State, page: i32) {
 fn start_scan(ui: &AppWindow, st: &State) {
     let Some(iface) = st.w.wifi_iface.clone() else { return };
     ui.set_wifi_busy(true);
-    ui.set_wifi_status(tr("Searching for networks…").into());
+    ui.set_wifi_status(tr("Searching for networks").into());
     wizard::spawn_scan(&st.w.tx, iface);
 }
 
@@ -1020,7 +1023,7 @@ fn main() {
             }
             ui.set_error("".into());
             ui.set_wifi_busy(true);
-            ui.set_wifi_status(fill(&tr("Connecting to {}…"), &[&net.ssid]).into());
+            ui.set_wifi_status(fill(&tr("Connecting to {}"), &[&net.ssid]).into());
             wizard::spawn_connect(&s.tx, iface, net, password, s.dry_run);
         });
     }
@@ -1231,7 +1234,7 @@ fn main() {
         }
     } else {
         ui.set_page(PAGE_CHECK);
-        ui.set_status(tr("Checking the network…").into());
+        ui.set_status(tr("Checking the network").into());
         st.borrow_mut().w.start_check(false);
     }
 
