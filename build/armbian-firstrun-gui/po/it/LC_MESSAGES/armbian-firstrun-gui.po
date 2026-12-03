@@ -365,58 +365,63 @@ msgstr "La copia è questo sistema così com'è. Per partizioni, cifratura o fil
 
 #: ui/app.slint:2565
 msgctxt "AppWindow"
+msgid "Checking the drives and saving open files. Do not power off."
+msgstr "Controllo dei dischi e salvataggio dei file aperti. Non spegnere."
+
+#: ui/app.slint:2566
+msgctxt "AppWindow"
 msgid "Do not power off."
 msgstr "Non spegnere il computer."
 
-#: ui/app.slint:2566
+#: ui/app.slint:2567
 msgctxt "AppWindow"
 msgid "Power off, remove the install media, then start the computer again."
 msgstr "Spegni il computer, rimuovi il supporto di installazione, poi riavvia il computer."
 
-#: ui/app.slint:2578
+#: ui/app.slint:2579
 msgctxt "AppWindow"
 msgid "Keep running from this media"
 msgstr "Continua da questo supporto"
 
-#: ui/app.slint:2578
+#: ui/app.slint:2579
 msgctxt "AppWindow"
 msgid "Copy this system to"
 msgstr "Copia questo sistema su"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2598
+#: ui/app.slint:2599
 msgctxt "AppWindow"
 msgid "All partitions and all data on {} are lost."
 msgstr "Tutte le partizioni e tutti i dati su {} andranno persi."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2603
+#: ui/app.slint:2604
 msgctxt "AppWindow"
 msgid "Erase all data on {}"
 msgstr "Cancella tutti i dati su {}"
 
-#: ui/app.slint:2626
+#: ui/app.slint:2628
 msgctxt "AppWindow"
 msgid "Keep this media and start"
 msgstr "Mantieni questo supporto e avvia"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2626
+#: ui/app.slint:2628
 msgctxt "AppWindow"
 msgid "Copy to {}…"
 msgstr "Copia su {}…"
 
-#: ui/app.slint:2627
+#: ui/app.slint:2629
 msgctxt "AppWindow"
 msgid "Erase and copy"
 msgstr "Cancella e copia"
 
-#: ui/app.slint:2628
+#: ui/app.slint:2630
 msgctxt "AppWindow"
 msgid "Power off"
 msgstr "Spegni"
 
-#: ui/app.slint:2640
+#: ui/app.slint:2642
 msgctxt "AppWindow"
 msgid "Back"
 msgstr "Indietro"
@@ -588,7 +593,7 @@ msgid "Checking the network…"
 msgstr "Verifica della rete…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2179
+#: src/tui.rs:2188
 msgid "{n} key from {} · user {}"
 msgid_plural "{n} keys from {} · user {}"
 msgstr[0] "{n} chiave da {} · utente {}"
@@ -676,7 +681,7 @@ msgstr "connetti"
 msgid "scan"
 msgstr "cerca"
 
-#: src/tui.rs:1734 src/tui.rs:1891 src/tui.rs:2208
+#: src/tui.rs:1734 src/tui.rs:1891 src/tui.rs:2217
 msgid "keyboard"
 msgstr "tastiera"
 
@@ -729,19 +734,19 @@ msgstr "anche per root"
 msgid "repeat the password"
 msgstr "ripeti la password"
 
-#: src/tui.rs:1880 src/tui.rs:2209
+#: src/tui.rs:1880 src/tui.rs:2218
 msgid "name"
 msgstr "nome completo"
 
-#: src/tui.rs:1881 src/tui.rs:2210
+#: src/tui.rs:1881 src/tui.rs:2219
 msgid "local username"
 msgstr "nome utente locale"
 
-#: src/tui.rs:1891 src/tui.rs:2207
+#: src/tui.rs:1891 src/tui.rs:2216
 msgid "time zone"
 msgstr "fuso orario"
 
-#: src/tui.rs:1891 src/tui.rs:2206
+#: src/tui.rs:1891 src/tui.rs:2215
 msgid "language"
 msgstr "lingua"
 
@@ -816,87 +821,91 @@ msgstr "preparazione della copia…"
 msgid "copying to {}…"
 msgstr "copia su {}…"
 
-#: src/tui.rs:2072
+#: src/tui.rs:2078
+msgid "Checking the drives and saving open files. Do not power off."
+msgstr "Controllo dei dischi e salvataggio dei file aperti. Non spegnere."
+
+#: src/tui.rs:2080
 msgid "Do not power off."
 msgstr "Non spegnere il computer."
 
-#: src/tui.rs:2072
+#: src/tui.rs:2081
 msgid "Power off, remove the install media, then start the computer again."
 msgstr "Spegni il computer, rimuovi il supporto di installazione, poi riavvia il computer."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2085
+#: src/tui.rs:2094
 msgid "sign in to GitHub as {}"
 msgstr "accedi a GitHub come {}"
 
-#: src/tui.rs:2094
+#: src/tui.rs:2103
 msgid "Asking GitHub for a code…"
 msgstr "Richiesta di un codice a GitHub…"
 
-#: src/tui.rs:2101
+#: src/tui.rs:2110
 msgid "On a phone or a computer, open"
 msgstr "Su un telefono o un computer, apri"
 
-#: src/tui.rs:2103
+#: src/tui.rs:2112
 msgid "and enter the code"
 msgstr "e inserisci il codice"
 
-#: src/tui.rs:2107
+#: src/tui.rs:2116
 msgid "Waiting for GitHub…"
 msgstr "In attesa di GitHub…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2173
+#: src/tui.rs:2182
 msgid "signed in to GitHub as {} · user {}"
 msgstr "accesso a GitHub come {} · utente {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2181
+#: src/tui.rs:2190
 msgid "found on {} · user {}"
 msgstr "trovato su {} · utente {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2192
+#: src/tui.rs:2201
 msgid "enter looks up the account on {}"
 msgstr "enter cerca l'account su {}"
 
-#: src/tui.rs:2197
+#: src/tui.rs:2206
 msgid "only lowercase letters, digits, - and _"
 msgstr "solo lettere minuscole, cifre, - e _"
 
-#: src/tui.rs:2200
+#: src/tui.rs:2209
 msgid "e.g. linus · @torvalds"
 msgstr "es. linus · @torvalds"
 
-#: src/tui.rs:2205
+#: src/tui.rs:2214
 msgid "shell"
 msgstr "shell"
 
-#: src/tui.rs:2211
+#: src/tui.rs:2220
 msgid "SSH keys"
 msgstr "chiavi SSH"
 
-#: src/tui.rs:2212
+#: src/tui.rs:2221
 msgid "dotfiles"
 msgstr "dotfiles"
 
-#: src/tui.rs:2213
+#: src/tui.rs:2222
 msgid "disable root SSH password"
 msgstr "disattiva password SSH di root"
 
-#: src/tui.rs:2214
+#: src/tui.rs:2223
 msgid "push from this device"
 msgstr "push da questo dispositivo"
 
-#: src/tui.rs:2220
+#: src/tui.rs:2229
 msgid "yes"
 msgstr "sì"
 
-#: src/tui.rs:2220
+#: src/tui.rs:2229
 msgid "no"
 msgstr "no"
 
-#: src/tui.rs:2240
+#: src/tui.rs:2249
 msgid "The terminal is too small: 60x16 or more."
 msgstr "Il terminale è troppo piccolo: serve 60x16 o più."
 

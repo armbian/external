@@ -364,58 +364,63 @@ msgstr "副本就是此系统的当前状态。如需自定义分区、加密或
 
 #: ui/app.slint:2565
 msgctxt "AppWindow"
+msgid "Checking the drives and saving open files. Do not power off."
+msgstr "正在检查驱动器并保存打开的文件。请勿关机。"
+
+#: ui/app.slint:2566
+msgctxt "AppWindow"
 msgid "Do not power off."
 msgstr "请勿关机。"
 
-#: ui/app.slint:2566
+#: ui/app.slint:2567
 msgctxt "AppWindow"
 msgid "Power off, remove the install media, then start the computer again."
 msgstr "请关机，取出安装介质，然后重新启动计算机。"
 
-#: ui/app.slint:2578
+#: ui/app.slint:2579
 msgctxt "AppWindow"
 msgid "Keep running from this media"
 msgstr "继续从此介质运行"
 
-#: ui/app.slint:2578
+#: ui/app.slint:2579
 msgctxt "AppWindow"
 msgid "Copy this system to"
 msgstr "将此系统复制到"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2598
+#: ui/app.slint:2599
 msgctxt "AppWindow"
 msgid "All partitions and all data on {} are lost."
 msgstr "{} 上的所有分区和数据都将丢失。"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2603
+#: ui/app.slint:2604
 msgctxt "AppWindow"
 msgid "Erase all data on {}"
 msgstr "擦除 {} 上的所有数据"
 
-#: ui/app.slint:2626
+#: ui/app.slint:2628
 msgctxt "AppWindow"
 msgid "Keep this media and start"
 msgstr "保留此介质并启动"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2626
+#: ui/app.slint:2628
 msgctxt "AppWindow"
 msgid "Copy to {}…"
 msgstr "复制到 {}…"
 
-#: ui/app.slint:2627
+#: ui/app.slint:2629
 msgctxt "AppWindow"
 msgid "Erase and copy"
 msgstr "擦除并复制"
 
-#: ui/app.slint:2628
+#: ui/app.slint:2630
 msgctxt "AppWindow"
 msgid "Power off"
 msgstr "关机"
 
-#: ui/app.slint:2640
+#: ui/app.slint:2642
 msgctxt "AppWindow"
 msgid "Back"
 msgstr "返回"
@@ -586,7 +591,7 @@ msgid "Checking the network…"
 msgstr "正在检查网络……"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2179
+#: src/tui.rs:2188
 msgid "{n} key from {} · user {}"
 msgid_plural "{n} keys from {} · user {}"
 msgstr[0] "来自 {} 的 {n} 个密钥 · 用户 {}"
@@ -673,7 +678,7 @@ msgstr "连接"
 msgid "scan"
 msgstr "扫描"
 
-#: src/tui.rs:1734 src/tui.rs:1891 src/tui.rs:2208
+#: src/tui.rs:1734 src/tui.rs:1891 src/tui.rs:2217
 msgid "keyboard"
 msgstr "键盘"
 
@@ -726,19 +731,19 @@ msgstr "同时用于 root"
 msgid "repeat the password"
 msgstr "再次输入密码"
 
-#: src/tui.rs:1880 src/tui.rs:2209
+#: src/tui.rs:1880 src/tui.rs:2218
 msgid "name"
 msgstr "全名"
 
-#: src/tui.rs:1881 src/tui.rs:2210
+#: src/tui.rs:1881 src/tui.rs:2219
 msgid "local username"
 msgstr "本地用户名"
 
-#: src/tui.rs:1891 src/tui.rs:2207
+#: src/tui.rs:1891 src/tui.rs:2216
 msgid "time zone"
 msgstr "时区"
 
-#: src/tui.rs:1891 src/tui.rs:2206
+#: src/tui.rs:1891 src/tui.rs:2215
 msgid "language"
 msgstr "语言"
 
@@ -813,87 +818,91 @@ msgstr "正在准备复制…"
 msgid "copying to {}…"
 msgstr "正在复制到 {}…"
 
-#: src/tui.rs:2072
+#: src/tui.rs:2078
+msgid "Checking the drives and saving open files. Do not power off."
+msgstr "正在检查驱动器并保存打开的文件。请勿关机。"
+
+#: src/tui.rs:2080
 msgid "Do not power off."
 msgstr "请勿关机。"
 
-#: src/tui.rs:2072
+#: src/tui.rs:2081
 msgid "Power off, remove the install media, then start the computer again."
 msgstr "请关机，取出安装介质，然后重新启动计算机。"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2085
+#: src/tui.rs:2094
 msgid "sign in to GitHub as {}"
 msgstr "以 {} 身份登录 GitHub"
 
-#: src/tui.rs:2094
+#: src/tui.rs:2103
 msgid "Asking GitHub for a code…"
 msgstr "正在向 GitHub 请求代码…"
 
-#: src/tui.rs:2101
+#: src/tui.rs:2110
 msgid "On a phone or a computer, open"
 msgstr "在手机或电脑上打开"
 
-#: src/tui.rs:2103
+#: src/tui.rs:2112
 msgid "and enter the code"
 msgstr "并输入代码"
 
-#: src/tui.rs:2107
+#: src/tui.rs:2116
 msgid "Waiting for GitHub…"
 msgstr "正在等待 GitHub…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2173
+#: src/tui.rs:2182
 msgid "signed in to GitHub as {} · user {}"
 msgstr "已以 {} 身份登录 GitHub · 用户 {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2181
+#: src/tui.rs:2190
 msgid "found on {} · user {}"
 msgstr "在 {} 上找到 · 用户 {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2192
+#: src/tui.rs:2201
 msgid "enter looks up the account on {}"
 msgstr "enter 在 {} 上查找账户"
 
-#: src/tui.rs:2197
+#: src/tui.rs:2206
 msgid "only lowercase letters, digits, - and _"
 msgstr "仅限小写字母、数字、- 和 _"
 
-#: src/tui.rs:2200
+#: src/tui.rs:2209
 msgid "e.g. linus · @torvalds"
 msgstr "例如 linus · @torvalds"
 
-#: src/tui.rs:2205
+#: src/tui.rs:2214
 msgid "shell"
 msgstr "shell"
 
-#: src/tui.rs:2211
+#: src/tui.rs:2220
 msgid "SSH keys"
 msgstr "SSH 密钥"
 
-#: src/tui.rs:2212
+#: src/tui.rs:2221
 msgid "dotfiles"
 msgstr "dotfiles"
 
-#: src/tui.rs:2213
+#: src/tui.rs:2222
 msgid "disable root SSH password"
 msgstr "禁止 root SSH 密码"
 
-#: src/tui.rs:2214
+#: src/tui.rs:2223
 msgid "push from this device"
 msgstr "从此设备推送"
 
-#: src/tui.rs:2220
+#: src/tui.rs:2229
 msgid "yes"
 msgstr "是"
 
-#: src/tui.rs:2220
+#: src/tui.rs:2229
 msgid "no"
 msgstr "否"
 
-#: src/tui.rs:2240
+#: src/tui.rs:2249
 msgid "The terminal is too small: 60x16 or more."
 msgstr "终端太小：至少需要 60x16。"
 

@@ -365,58 +365,63 @@ msgstr "De kopie is dit systeem zoals het is. Voor eigen partities, versleutelin
 
 #: ui/app.slint:2565
 msgctxt "AppWindow"
+msgid "Checking the drives and saving open files. Do not power off."
+msgstr "Schijven controleren en open bestanden opslaan. Niet uitschakelen."
+
+#: ui/app.slint:2566
+msgctxt "AppWindow"
 msgid "Do not power off."
 msgstr "Zet de computer niet uit."
 
-#: ui/app.slint:2566
+#: ui/app.slint:2567
 msgctxt "AppWindow"
 msgid "Power off, remove the install media, then start the computer again."
 msgstr "Zet de computer uit, verwijder het installatiemedium en start de computer opnieuw."
 
-#: ui/app.slint:2578
+#: ui/app.slint:2579
 msgctxt "AppWindow"
 msgid "Keep running from this media"
 msgstr "Dit medium blijven gebruiken"
 
-#: ui/app.slint:2578
+#: ui/app.slint:2579
 msgctxt "AppWindow"
 msgid "Copy this system to"
 msgstr "Dit systeem kopiëren naar"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2598
+#: ui/app.slint:2599
 msgctxt "AppWindow"
 msgid "All partitions and all data on {} are lost."
 msgstr "Alle partities en alle gegevens op {} gaan verloren."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2603
+#: ui/app.slint:2604
 msgctxt "AppWindow"
 msgid "Erase all data on {}"
 msgstr "Alle gegevens op {} wissen"
 
-#: ui/app.slint:2626
+#: ui/app.slint:2628
 msgctxt "AppWindow"
 msgid "Keep this media and start"
 msgstr "Dit medium houden en starten"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2626
+#: ui/app.slint:2628
 msgctxt "AppWindow"
 msgid "Copy to {}…"
 msgstr "Kopiëren naar {}…"
 
-#: ui/app.slint:2627
+#: ui/app.slint:2629
 msgctxt "AppWindow"
 msgid "Erase and copy"
 msgstr "Wissen en kopiëren"
 
-#: ui/app.slint:2628
+#: ui/app.slint:2630
 msgctxt "AppWindow"
 msgid "Power off"
 msgstr "Uitschakelen"
 
-#: ui/app.slint:2640
+#: ui/app.slint:2642
 msgctxt "AppWindow"
 msgid "Back"
 msgstr "Terug"
@@ -588,7 +593,7 @@ msgid "Checking the network…"
 msgstr "Netwerk controleren…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2179
+#: src/tui.rs:2188
 msgid "{n} key from {} · user {}"
 msgid_plural "{n} keys from {} · user {}"
 msgstr[0] "{n} sleutel van {} · gebruiker {}"
@@ -676,7 +681,7 @@ msgstr "verbinden"
 msgid "scan"
 msgstr "zoeken"
 
-#: src/tui.rs:1734 src/tui.rs:1891 src/tui.rs:2208
+#: src/tui.rs:1734 src/tui.rs:1891 src/tui.rs:2217
 msgid "keyboard"
 msgstr "toetsenbord"
 
@@ -729,19 +734,19 @@ msgstr "ook voor root"
 msgid "repeat the password"
 msgstr "herhaal het wachtwoord"
 
-#: src/tui.rs:1880 src/tui.rs:2209
+#: src/tui.rs:1880 src/tui.rs:2218
 msgid "name"
 msgstr "volledige naam"
 
-#: src/tui.rs:1881 src/tui.rs:2210
+#: src/tui.rs:1881 src/tui.rs:2219
 msgid "local username"
 msgstr "lokale gebruikersnaam"
 
-#: src/tui.rs:1891 src/tui.rs:2207
+#: src/tui.rs:1891 src/tui.rs:2216
 msgid "time zone"
 msgstr "tijdzone"
 
-#: src/tui.rs:1891 src/tui.rs:2206
+#: src/tui.rs:1891 src/tui.rs:2215
 msgid "language"
 msgstr "taal"
 
@@ -816,87 +821,91 @@ msgstr "kopie voorbereiden…"
 msgid "copying to {}…"
 msgstr "kopiëren naar {}…"
 
-#: src/tui.rs:2072
+#: src/tui.rs:2078
+msgid "Checking the drives and saving open files. Do not power off."
+msgstr "Schijven controleren en open bestanden opslaan. Niet uitschakelen."
+
+#: src/tui.rs:2080
 msgid "Do not power off."
 msgstr "Zet de computer niet uit."
 
-#: src/tui.rs:2072
+#: src/tui.rs:2081
 msgid "Power off, remove the install media, then start the computer again."
 msgstr "Zet de computer uit, verwijder het installatiemedium en start de computer opnieuw."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2085
+#: src/tui.rs:2094
 msgid "sign in to GitHub as {}"
 msgstr "aanmelden bij GitHub als {}"
 
-#: src/tui.rs:2094
+#: src/tui.rs:2103
 msgid "Asking GitHub for a code…"
 msgstr "Code opvragen bij GitHub…"
 
-#: src/tui.rs:2101
+#: src/tui.rs:2110
 msgid "On a phone or a computer, open"
 msgstr "Open op een telefoon of computer"
 
-#: src/tui.rs:2103
+#: src/tui.rs:2112
 msgid "and enter the code"
 msgstr "en voer de code in"
 
-#: src/tui.rs:2107
+#: src/tui.rs:2116
 msgid "Waiting for GitHub…"
 msgstr "Wachten op GitHub…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2173
+#: src/tui.rs:2182
 msgid "signed in to GitHub as {} · user {}"
 msgstr "aangemeld bij GitHub als {} · gebruiker {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2181
+#: src/tui.rs:2190
 msgid "found on {} · user {}"
 msgstr "gevonden op {} · gebruiker {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2192
+#: src/tui.rs:2201
 msgid "enter looks up the account on {}"
 msgstr "enter zoekt het account op {}"
 
-#: src/tui.rs:2197
+#: src/tui.rs:2206
 msgid "only lowercase letters, digits, - and _"
 msgstr "alleen kleine letters, cijfers, - en _"
 
-#: src/tui.rs:2200
+#: src/tui.rs:2209
 msgid "e.g. linus · @torvalds"
 msgstr "bijv. linus · @torvalds"
 
-#: src/tui.rs:2205
+#: src/tui.rs:2214
 msgid "shell"
 msgstr "shell"
 
-#: src/tui.rs:2211
+#: src/tui.rs:2220
 msgid "SSH keys"
 msgstr "SSH-sleutels"
 
-#: src/tui.rs:2212
+#: src/tui.rs:2221
 msgid "dotfiles"
 msgstr "dotfiles"
 
-#: src/tui.rs:2213
+#: src/tui.rs:2222
 msgid "disable root SSH password"
 msgstr "root-SSH-wachtwoord uitschakelen"
 
-#: src/tui.rs:2214
+#: src/tui.rs:2223
 msgid "push from this device"
 msgstr "pushen vanaf dit apparaat"
 
-#: src/tui.rs:2220
+#: src/tui.rs:2229
 msgid "yes"
 msgstr "ja"
 
-#: src/tui.rs:2220
+#: src/tui.rs:2229
 msgid "no"
 msgstr "nee"
 
-#: src/tui.rs:2240
+#: src/tui.rs:2249
 msgid "The terminal is too small: 60x16 or more."
 msgstr "De terminal is te klein: 60x16 of groter."
 

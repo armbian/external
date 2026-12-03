@@ -364,58 +364,63 @@ msgstr "コピーはこのシステムそのままです。独自のパーティ
 
 #: ui/app.slint:2565
 msgctxt "AppWindow"
+msgid "Checking the drives and saving open files. Do not power off."
+msgstr "ドライブを確認し、開いているファイルを保存しています。電源を切らないでください。"
+
+#: ui/app.slint:2566
+msgctxt "AppWindow"
 msgid "Do not power off."
 msgstr "電源を切らないでください。"
 
-#: ui/app.slint:2566
+#: ui/app.slint:2567
 msgctxt "AppWindow"
 msgid "Power off, remove the install media, then start the computer again."
 msgstr "電源を切り、インストールメディアを取り外してから、コンピューターを再起動してください。"
 
-#: ui/app.slint:2578
+#: ui/app.slint:2579
 msgctxt "AppWindow"
 msgid "Keep running from this media"
 msgstr "このメディアから引き続き実行"
 
-#: ui/app.slint:2578
+#: ui/app.slint:2579
 msgctxt "AppWindow"
 msgid "Copy this system to"
 msgstr "このシステムのコピー先"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2598
+#: ui/app.slint:2599
 msgctxt "AppWindow"
 msgid "All partitions and all data on {} are lost."
 msgstr "{} のすべてのパーティションとデータが失われます。"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2603
+#: ui/app.slint:2604
 msgctxt "AppWindow"
 msgid "Erase all data on {}"
 msgstr "{} のすべてのデータを消去"
 
-#: ui/app.slint:2626
+#: ui/app.slint:2628
 msgctxt "AppWindow"
 msgid "Keep this media and start"
 msgstr "このメディアのまま起動"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2626
+#: ui/app.slint:2628
 msgctxt "AppWindow"
 msgid "Copy to {}…"
 msgstr "{} にコピー…"
 
-#: ui/app.slint:2627
+#: ui/app.slint:2629
 msgctxt "AppWindow"
 msgid "Erase and copy"
 msgstr "消去してコピー"
 
-#: ui/app.slint:2628
+#: ui/app.slint:2630
 msgctxt "AppWindow"
 msgid "Power off"
 msgstr "電源を切る"
 
-#: ui/app.slint:2640
+#: ui/app.slint:2642
 msgctxt "AppWindow"
 msgid "Back"
 msgstr "戻る"
@@ -586,7 +591,7 @@ msgid "Checking the network…"
 msgstr "ネットワークを確認しています…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2179
+#: src/tui.rs:2188
 msgid "{n} key from {} · user {}"
 msgid_plural "{n} keys from {} · user {}"
 msgstr[0] "{} の鍵 {n} 個 · ユーザー {}"
@@ -673,7 +678,7 @@ msgstr "接続"
 msgid "scan"
 msgstr "スキャン"
 
-#: src/tui.rs:1734 src/tui.rs:1891 src/tui.rs:2208
+#: src/tui.rs:1734 src/tui.rs:1891 src/tui.rs:2217
 msgid "keyboard"
 msgstr "キーボード"
 
@@ -726,19 +731,19 @@ msgstr "root にも適用"
 msgid "repeat the password"
 msgstr "パスワードをもう一度"
 
-#: src/tui.rs:1880 src/tui.rs:2209
+#: src/tui.rs:1880 src/tui.rs:2218
 msgid "name"
 msgstr "氏名"
 
-#: src/tui.rs:1881 src/tui.rs:2210
+#: src/tui.rs:1881 src/tui.rs:2219
 msgid "local username"
 msgstr "ローカルユーザー名"
 
-#: src/tui.rs:1891 src/tui.rs:2207
+#: src/tui.rs:1891 src/tui.rs:2216
 msgid "time zone"
 msgstr "タイムゾーン"
 
-#: src/tui.rs:1891 src/tui.rs:2206
+#: src/tui.rs:1891 src/tui.rs:2215
 msgid "language"
 msgstr "言語"
 
@@ -813,87 +818,91 @@ msgstr "コピーを準備しています…"
 msgid "copying to {}…"
 msgstr "{} にコピー中…"
 
-#: src/tui.rs:2072
+#: src/tui.rs:2078
+msgid "Checking the drives and saving open files. Do not power off."
+msgstr "ドライブを確認し、開いているファイルを保存しています。電源を切らないでください。"
+
+#: src/tui.rs:2080
 msgid "Do not power off."
 msgstr "電源を切らないでください。"
 
-#: src/tui.rs:2072
+#: src/tui.rs:2081
 msgid "Power off, remove the install media, then start the computer again."
 msgstr "電源を切り、インストールメディアを取り外してから、コンピューターを再起動してください。"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2085
+#: src/tui.rs:2094
 msgid "sign in to GitHub as {}"
 msgstr "{} として GitHub にサインイン"
 
-#: src/tui.rs:2094
+#: src/tui.rs:2103
 msgid "Asking GitHub for a code…"
 msgstr "GitHub にコードを要求しています…"
 
-#: src/tui.rs:2101
+#: src/tui.rs:2110
 msgid "On a phone or a computer, open"
 msgstr "スマートフォンまたはパソコンで"
 
-#: src/tui.rs:2103
+#: src/tui.rs:2112
 msgid "and enter the code"
 msgstr "を開き、コードを入力します"
 
-#: src/tui.rs:2107
+#: src/tui.rs:2116
 msgid "Waiting for GitHub…"
 msgstr "GitHub を待っています…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2173
+#: src/tui.rs:2182
 msgid "signed in to GitHub as {} · user {}"
 msgstr "{} として GitHub にサインイン済み · ユーザー {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2181
+#: src/tui.rs:2190
 msgid "found on {} · user {}"
 msgstr "{} で見つかりました · ユーザー {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2192
+#: src/tui.rs:2201
 msgid "enter looks up the account on {}"
 msgstr "enter で {} のアカウントを検索"
 
-#: src/tui.rs:2197
+#: src/tui.rs:2206
 msgid "only lowercase letters, digits, - and _"
 msgstr "小文字、数字、- と _ のみ"
 
-#: src/tui.rs:2200
+#: src/tui.rs:2209
 msgid "e.g. linus · @torvalds"
 msgstr "例: linus · @torvalds"
 
-#: src/tui.rs:2205
+#: src/tui.rs:2214
 msgid "shell"
 msgstr "シェル"
 
-#: src/tui.rs:2211
+#: src/tui.rs:2220
 msgid "SSH keys"
 msgstr "SSH 鍵"
 
-#: src/tui.rs:2212
+#: src/tui.rs:2221
 msgid "dotfiles"
 msgstr "dotfiles"
 
-#: src/tui.rs:2213
+#: src/tui.rs:2222
 msgid "disable root SSH password"
 msgstr "root の SSH パスワードを無効化"
 
-#: src/tui.rs:2214
+#: src/tui.rs:2223
 msgid "push from this device"
 msgstr "このデバイスから push"
 
-#: src/tui.rs:2220
+#: src/tui.rs:2229
 msgid "yes"
 msgstr "はい"
 
-#: src/tui.rs:2220
+#: src/tui.rs:2229
 msgid "no"
 msgstr "いいえ"
 
-#: src/tui.rs:2240
+#: src/tui.rs:2249
 msgid "The terminal is too small: 60x16 or more."
 msgstr "端末が小さすぎます: 60x16 以上が必要です。"
 

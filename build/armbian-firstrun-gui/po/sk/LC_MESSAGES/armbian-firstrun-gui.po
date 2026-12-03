@@ -366,58 +366,63 @@ msgstr "Kópia je tento systém taký, aký je. Pre vlastné oddiely, šifrovani
 
 #: ui/app.slint:2565
 msgctxt "AppWindow"
+msgid "Checking the drives and saving open files. Do not power off."
+msgstr "Kontrola diskov a ukladanie otvorených súborov. Nevypínajte počítač."
+
+#: ui/app.slint:2566
+msgctxt "AppWindow"
 msgid "Do not power off."
 msgstr "Nevypínajte počítač."
 
-#: ui/app.slint:2566
+#: ui/app.slint:2567
 msgctxt "AppWindow"
 msgid "Power off, remove the install media, then start the computer again."
 msgstr "Vypnite počítač, vyberte inštalačné médium a potom počítač znova spustite."
 
-#: ui/app.slint:2578
+#: ui/app.slint:2579
 msgctxt "AppWindow"
 msgid "Keep running from this media"
 msgstr "Naďalej používať z tohto média"
 
-#: ui/app.slint:2578
+#: ui/app.slint:2579
 msgctxt "AppWindow"
 msgid "Copy this system to"
 msgstr "Skopírovať tento systém na"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2598
+#: ui/app.slint:2599
 msgctxt "AppWindow"
 msgid "All partitions and all data on {} are lost."
 msgstr "Všetky oddiely a všetky údaje na {} sa stratia."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2603
+#: ui/app.slint:2604
 msgctxt "AppWindow"
 msgid "Erase all data on {}"
 msgstr "Vymazať všetky údaje na {}"
 
-#: ui/app.slint:2626
+#: ui/app.slint:2628
 msgctxt "AppWindow"
 msgid "Keep this media and start"
 msgstr "Ponechať toto médium a spustiť"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2626
+#: ui/app.slint:2628
 msgctxt "AppWindow"
 msgid "Copy to {}…"
 msgstr "Kopírovať na {}…"
 
-#: ui/app.slint:2627
+#: ui/app.slint:2629
 msgctxt "AppWindow"
 msgid "Erase and copy"
 msgstr "Vymazať a skopírovať"
 
-#: ui/app.slint:2628
+#: ui/app.slint:2630
 msgctxt "AppWindow"
 msgid "Power off"
 msgstr "Vypnúť"
 
-#: ui/app.slint:2640
+#: ui/app.slint:2642
 msgctxt "AppWindow"
 msgid "Back"
 msgstr "Späť"
@@ -590,7 +595,7 @@ msgid "Checking the network…"
 msgstr "Kontrola siete…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2179
+#: src/tui.rs:2188
 msgid "{n} key from {} · user {}"
 msgid_plural "{n} keys from {} · user {}"
 msgstr[0] "{n} kľúč z {} · používateľ {}"
@@ -679,7 +684,7 @@ msgstr "pripojiť"
 msgid "scan"
 msgstr "hľadať"
 
-#: src/tui.rs:1734 src/tui.rs:1891 src/tui.rs:2208
+#: src/tui.rs:1734 src/tui.rs:1891 src/tui.rs:2217
 msgid "keyboard"
 msgstr "klávesnica"
 
@@ -732,19 +737,19 @@ msgstr "platí aj pre root"
 msgid "repeat the password"
 msgstr "zopakuj heslo"
 
-#: src/tui.rs:1880 src/tui.rs:2209
+#: src/tui.rs:1880 src/tui.rs:2218
 msgid "name"
 msgstr "celé meno"
 
-#: src/tui.rs:1881 src/tui.rs:2210
+#: src/tui.rs:1881 src/tui.rs:2219
 msgid "local username"
 msgstr "miestne používateľské meno"
 
-#: src/tui.rs:1891 src/tui.rs:2207
+#: src/tui.rs:1891 src/tui.rs:2216
 msgid "time zone"
 msgstr "časové pásmo"
 
-#: src/tui.rs:1891 src/tui.rs:2206
+#: src/tui.rs:1891 src/tui.rs:2215
 msgid "language"
 msgstr "jazyk"
 
@@ -819,87 +824,91 @@ msgstr "príprava kópie…"
 msgid "copying to {}…"
 msgstr "kopírovanie na {}…"
 
-#: src/tui.rs:2072
+#: src/tui.rs:2078
+msgid "Checking the drives and saving open files. Do not power off."
+msgstr "Kontrola diskov a ukladanie otvorených súborov. Nevypínajte počítač."
+
+#: src/tui.rs:2080
 msgid "Do not power off."
 msgstr "Nevypínajte počítač."
 
-#: src/tui.rs:2072
+#: src/tui.rs:2081
 msgid "Power off, remove the install media, then start the computer again."
 msgstr "Vypnite počítač, vyberte inštalačné médium a potom počítač znova spustite."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2085
+#: src/tui.rs:2094
 msgid "sign in to GitHub as {}"
 msgstr "prihlásenie do GitHubu ako {}"
 
-#: src/tui.rs:2094
+#: src/tui.rs:2103
 msgid "Asking GitHub for a code…"
 msgstr "Žiadam GitHub o kód…"
 
-#: src/tui.rs:2101
+#: src/tui.rs:2110
 msgid "On a phone or a computer, open"
 msgstr "Na telefóne alebo počítači otvor"
 
-#: src/tui.rs:2103
+#: src/tui.rs:2112
 msgid "and enter the code"
 msgstr "a zadaj kód"
 
-#: src/tui.rs:2107
+#: src/tui.rs:2116
 msgid "Waiting for GitHub…"
 msgstr "Čakám na GitHub…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2173
+#: src/tui.rs:2182
 msgid "signed in to GitHub as {} · user {}"
 msgstr "prihlásený do GitHubu ako {} · používateľ {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2181
+#: src/tui.rs:2190
 msgid "found on {} · user {}"
 msgstr "nájdený na {} · používateľ {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/tui.rs:2192
+#: src/tui.rs:2201
 msgid "enter looks up the account on {}"
 msgstr "enter vyhľadá účet na {}"
 
-#: src/tui.rs:2197
+#: src/tui.rs:2206
 msgid "only lowercase letters, digits, - and _"
 msgstr "len malé písmená, číslice, - a _"
 
-#: src/tui.rs:2200
+#: src/tui.rs:2209
 msgid "e.g. linus · @torvalds"
 msgstr "napr. linus · @torvalds"
 
-#: src/tui.rs:2205
+#: src/tui.rs:2214
 msgid "shell"
 msgstr "shell"
 
-#: src/tui.rs:2211
+#: src/tui.rs:2220
 msgid "SSH keys"
 msgstr "kľúče SSH"
 
-#: src/tui.rs:2212
+#: src/tui.rs:2221
 msgid "dotfiles"
 msgstr "dotfiles"
 
-#: src/tui.rs:2213
+#: src/tui.rs:2222
 msgid "disable root SSH password"
 msgstr "zakázať heslo roota pre SSH"
 
-#: src/tui.rs:2214
+#: src/tui.rs:2223
 msgid "push from this device"
 msgstr "pushovať z tohto zariadenia"
 
-#: src/tui.rs:2220
+#: src/tui.rs:2229
 msgid "yes"
 msgstr "áno"
 
-#: src/tui.rs:2220
+#: src/tui.rs:2229
 msgid "no"
 msgstr "nie"
 
-#: src/tui.rs:2240
+#: src/tui.rs:2249
 msgid "The terminal is too small: 60x16 or more."
 msgstr "Terminál je príliš malý: treba 60x16 alebo viac."
 

@@ -2,7 +2,8 @@ armbian-firstrun-gui (0.1.22) unstable; urgency=medium
 
   * The install page asks a clear question. The button names the action.
   * The install page names the source disk also on an encrypted root.
-  * The copy shows "Preparing the copy" until the first percentage.
+  * The copy shows "Preparing the copy" with no bar until the first
+    percentage. The bar shows when the copy starts.
 
  -- Armbian <info@armbian.com>  Thu, 03 Dec 2026 18:00:00 +0100
 
