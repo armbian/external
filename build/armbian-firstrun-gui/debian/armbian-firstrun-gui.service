@@ -25,6 +25,9 @@ TimeoutStopSec=1h
 # display manager and links display-manager.service: getty@tty1 must not start
 # then, because it would stop the display manager (Conflicts= of gdm3 and sddm).
 ExecStopPost=/bin/rm -f /run/armbian-firstrun-gui.active
+# The install page kept the display manager and the autologin timer from the start:
+# armbian-firstlogin wrote them to this file. A copy removes the file before the power-off.
+ExecStopPost=-/bin/sh -c 'f=/run/armbian-firstrun-gui.start-later; [ -f "$f" ] || exit 0; xargs -r systemctl --no-block start < "$f"; rm -f "$f"'
 ExecStopPost=-/bin/sh -c 'if [ "$SERVICE_RESULT" != success ] || [ ! -e /etc/systemd/system/display-manager.service ]; then systemctl --no-block start getty@tty1.service; fi'
 
 [Install]
