@@ -173,7 +173,13 @@ pub fn keep() {
     let _ = Command::new("systemctl").args(["--no-block", "restart", "armbian-resize-filesystem"]).status();
 }
 
+/// Written by armbian-nvidia-autodetect (build/extensions/nvidia.sh): remove the
+/// NVIDIA driver at shutdown. The copy removes it at its own first shutdown.
+const NVIDIA_MARK: &str = "/var/lib/armbian/nvidia-remove";
+
+/// After a copy only. This media skips the NVIDIA removal: the copy does it.
 pub fn poweroff() {
+    let _ = std::fs::remove_file(NVIDIA_MARK);
     let _ = Command::new("systemctl").arg("poweroff").status();
 }
 
