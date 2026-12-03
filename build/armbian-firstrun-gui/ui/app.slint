@@ -2652,8 +2652,9 @@ export component AppWindow inherits Window {
     // Autodetection can choose a language that the user does not read: a switch to English
     // and back, also with F2. The label is in the language it selects.
     // The address of this device, top right, during the questions: the user can connect to
-    // it over SSH. From the setup on, the pages show only their progress.
-    if root.ip-address != "" && root.page < 4: Text {
+    // it over SSH. From the setup on, the pages show only their progress. A narrow screen
+    // has no room next to the language switch: no address there.
+    if root.ip-address != "" && root.page < 4 && root.width >= 640 * root.px: Text {
         x: root.width - self.width - 24 * root.px;
         y: 12 * root.px;
         height: 44 * root.px;
@@ -2663,8 +2664,10 @@ export component AppWindow inherits Window {
         vertical-alignment: center;
     }
 
+    // Centered at the top. Its own width only: the address at the right is not part of it.
     if root.language-switch != "": LinkButton {
-        x: root.width - self.width - 12 * root.px;
+        width: self.min-width;
+        x: (root.width - self.width) / 2;
         y: 12 * root.px;
         px: root.px;
         text: root.language-switch + "  (F2)";
