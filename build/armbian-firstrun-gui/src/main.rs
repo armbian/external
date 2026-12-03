@@ -327,6 +327,7 @@ fn show_install(ui: &AppWindow) {
     ui.set_install_live(clone::live());
     ui.set_install_choice(0);
     ui.set_install_state(0);
+    ui.set_install_off(false);
     ui.set_install_sure(false);
     ui.set_install_error("".into());
     ui.set_progress(0.0);
@@ -378,7 +379,10 @@ fn install_go(ui: &AppWindow) {
                 });
             });
         }
-        3 => clone::poweroff(),
+        3 if !ui.get_install_off() => {
+            ui.set_install_off(true);
+            clone::poweroff();
+        }
         _ => {}
     }
 }

@@ -233,11 +233,11 @@ const NVIDIA_MARK: &str = "/var/lib/armbian/nvidia-remove";
 const START_LATER: &str = "/run/armbian-firstrun-gui.start-later";
 
 /// After a copy only. This media skips the NVIDIA removal: the copy does it.
-/// No desktop starts: the system powers off.
+/// No desktop starts: the system powers off. No wait: the page shows that it powers off.
 pub fn poweroff() {
     let _ = std::fs::remove_file(NVIDIA_MARK);
     let _ = std::fs::remove_file(START_LATER);
-    let _ = Command::new("systemctl").arg("poweroff").status();
+    let _ = Command::new("systemctl").arg("poweroff").stdin(Stdio::null()).spawn();
 }
 
 #[cfg(test)]

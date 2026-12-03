@@ -66,408 +66,413 @@ msgctxt "AppWindow"
 msgid "Armbian setup"
 msgstr "Armbian セットアップ"
 
-#: ui/app.slint:1442
+#: ui/app.slint:1444
 msgctxt "AppWindow"
 msgid "Setup failed"
 msgstr "セットアップに失敗しました"
 
-#: ui/app.slint:1442
+#: ui/app.slint:1444
 msgctxt "AppWindow"
 msgid "Setup complete"
 msgstr "セットアップ完了"
 
-#: ui/app.slint:1442
+#: ui/app.slint:1444
 msgctxt "AppWindow"
 msgid "Dry run complete"
 msgstr "ドライランが完了しました"
 
-#: ui/app.slint:1442
+#: ui/app.slint:1444
 msgctxt "AppWindow"
 msgid "Applying settings…"
 msgstr "設定を適用しています…"
 
-#: ui/app.slint:1443
+#: ui/app.slint:1445
 msgctxt "AppWindow"
 msgid "The text setup asks the same questions on this screen."
 msgstr "テキストモードのセットアップが、この画面で同じ質問をします。"
 
-#: ui/app.slint:1443
+#: ui/app.slint:1445
 msgctxt "AppWindow"
 msgid "The GitHub setup was skipped. Press Enter to close."
 msgstr "GitHub のセットアップはスキップされました。Enter で閉じます。"
 
-#: ui/app.slint:1443
+#: ui/app.slint:1445
 msgctxt "AppWindow"
 msgid "Press Enter to close."
 msgstr "Enter を押すと閉じます。"
 
-#: ui/app.slint:1635
+#: ui/app.slint:1637
 msgctxt "AppWindow"
 msgid "Connect to Wi-Fi"
 msgstr "Wi-Fi に接続"
 
-#: ui/app.slint:1636
+#: ui/app.slint:1638
 msgctxt "AppWindow"
 msgid "Choose a network and enter the password."
 msgstr "ネットワークを選択して、パスワードを入力してください。"
 
-#: ui/app.slint:1645 ui/app.slint:2128 ui/app.slint:2327
+#: ui/app.slint:1647 ui/app.slint:2130 ui/app.slint:2329
 msgctxt "AppWindow"
 msgid "Keyboard"
 msgstr "キーボード"
 
-#: ui/app.slint:1666
+#: ui/app.slint:1668
 msgctxt "AppWindow"
 msgid "Change"
 msgstr "変更"
 
-#: ui/app.slint:1679
+#: ui/app.slint:1681
 msgctxt "AppWindow"
 msgid "Scan"
 msgstr "スキャン"
 
-#: ui/app.slint:1737
+#: ui/app.slint:1739
 msgctxt "AppWindow"
 msgid "Open"
 msgstr "オープン"
 
-#: ui/app.slint:1798 ui/app.slint:1982
+#: ui/app.slint:1800 ui/app.slint:1984
 msgctxt "AppWindow"
 msgid "Password"
 msgstr "パスワード"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:1802
+#: ui/app.slint:1804
 msgctxt "AppWindow"
 msgid "Password for {}"
 msgstr "{} のパスワード"
 
-#: ui/app.slint:1836
+#: ui/app.slint:1838
 msgctxt "AppWindow"
 msgid "Connect  →"
 msgstr "接続  →"
 
-#: ui/app.slint:1850
+#: ui/app.slint:1852
 msgctxt "AppWindow"
 msgid "Skip for now"
 msgstr "今はスキップ"
 
-#: ui/app.slint:1910
+#: ui/app.slint:1912
 msgctxt "AppWindow"
 msgid "Quick setup"
 msgstr "クイックセットアップ"
 
-#: ui/app.slint:1912
+#: ui/app.slint:1914
 msgctxt "AppWindow"
 msgid "Create your account and finish the setup."
 msgstr "アカウントを作成して、セットアップを完了します。"
 
-#: ui/app.slint:1927
+#: ui/app.slint:1929
 msgctxt "AppWindow"
 msgid "Username"
 msgstr "ユーザー名"
 
-#: ui/app.slint:1928
+#: ui/app.slint:1930
 msgctxt "AppWindow"
 msgid "username or @github-user"
 msgstr "ユーザー名または @github-user"
 
-#: ui/app.slint:1928
+#: ui/app.slint:1930
 msgctxt "AppWindow"
 msgid "username"
 msgstr "ユーザー名"
 
-#: ui/app.slint:1929
+#: ui/app.slint:1931
 msgctxt "AppWindow"
 msgid "Use username for a local account or @username to import your GitHub profile."
 msgstr "ローカルアカウントにはユーザー名を、GitHub プロフィールを取り込むには @ユーザー名 を入力します。"
 
-#: ui/app.slint:1985
+#: ui/app.slint:1987
 msgctxt "AppWindow"
 msgid "This password is also the root password."
 msgstr "このパスワードは root のパスワードにもなります。"
 
-#: ui/app.slint:2002
+#: ui/app.slint:2004
 msgctxt "AppWindow"
 msgid "Confirm password"
 msgstr "パスワードの確認"
 
-#: ui/app.slint:2007
+#: ui/app.slint:2009
 msgctxt "AppWindow"
 msgid "The passwords are not the same."
 msgstr "パスワードが一致しません。"
 
-#: ui/app.slint:2025
+#: ui/app.slint:2027
 msgctxt "AppWindow"
 msgid "Customize"
 msgstr "カスタマイズ"
 
-#: ui/app.slint:2037
+#: ui/app.slint:2039
 msgctxt "AppWindow"
 msgid "Full name"
 msgstr "氏名"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2038 ui/app.slint:2056
+#: ui/app.slint:2040 ui/app.slint:2058
 msgctxt "AppWindow"
 msgid "from {}"
 msgstr "{} から"
 
-#: ui/app.slint:2055
+#: ui/app.slint:2057
 msgctxt "AppWindow"
 msgid "Local username"
 msgstr "ローカルユーザー名"
 
-#: ui/app.slint:2078 ui/app.slint:2293
+#: ui/app.slint:2080 ui/app.slint:2295
 msgctxt "AppWindow"
 msgid "Time zone"
 msgstr "タイムゾーン"
 
-#: ui/app.slint:2091 ui/app.slint:2310
+#: ui/app.slint:2093 ui/app.slint:2312
 msgctxt "AppWindow"
 msgid "Language"
 msgstr "言語"
 
-#: ui/app.slint:2108
+#: ui/app.slint:2110
 msgctxt "AppWindow"
 msgid "Shell"
 msgstr "シェル"
 
-#: ui/app.slint:2142
+#: ui/app.slint:2144
 msgctxt "AppWindow"
 msgid "Disable root password login over SSH"
 msgstr "SSH での root のパスワードログインを無効にする"
 
-#: ui/app.slint:2144
+#: ui/app.slint:2146
 msgctxt "AppWindow"
 msgid "Root logs in over SSH with a key only: the imported SSH keys work for root too."
 msgstr "root は SSH で鍵のみでログインします: インポートした SSH 鍵は root でも使えます。"
 
-#: ui/app.slint:2154
+#: ui/app.slint:2156
 msgctxt "AppWindow"
 msgid "Push from this device"
 msgstr "このデバイスから push"
 
-#: ui/app.slint:2156
+#: ui/app.slint:2158
 msgctxt "AppWindow"
 msgid "Adds the key of this device to the GitHub account for login: it can push to all your repositories. Off: the device only signs commits."
 msgstr "このデバイスの鍵をログイン用に GitHub アカウントへ追加します: すべてのリポジトリに push できます。オフ: デバイスはコミットの署名のみ行います。"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2167
+#: ui/app.slint:2169
 msgctxt "AppWindow"
 msgid "Import {n} SSH key"
 msgid_plural "Import {n} SSH keys"
 msgstr[0] "SSH 鍵を {n} 個インポート"
 
-#: ui/app.slint:2176
+#: ui/app.slint:2178
 msgctxt "AppWindow"
 msgid "Apply armbian-dotfiles"
 msgstr "armbian-dotfiles を適用"
 
-#: ui/app.slint:2187
+#: ui/app.slint:2189
 msgctxt "AppWindow"
 msgid "Dry run: the settings go to a file only."
 msgstr "ドライラン: 設定はファイルにのみ書き込まれます。"
 
-#: ui/app.slint:2197
+#: ui/app.slint:2199
 msgctxt "AppWindow"
 msgid "Set up  →"
 msgstr "セットアップ  →"
 
-#: ui/app.slint:2212
+#: ui/app.slint:2214
 msgctxt "AppWindow"
 msgid "Choose your keyboard"
 msgstr "キーボードを選択"
 
-#: ui/app.slint:2212
+#: ui/app.slint:2214
 msgctxt "AppWindow"
 msgid "Region and keyboard"
 msgstr "地域とキーボード"
 
-#: ui/app.slint:2213
+#: ui/app.slint:2215
 msgctxt "AppWindow"
 msgid "You type the Wi-Fi password with this keyboard."
 msgstr "このキーボードで Wi-Fi のパスワードを入力します。"
 
-#: ui/app.slint:2345
+#: ui/app.slint:2347
 msgctxt "AppWindow"
 msgid "Search a time zone"
 msgstr "タイムゾーンを検索"
 
-#: ui/app.slint:2362
+#: ui/app.slint:2364
 msgctxt "AppWindow"
 msgid "Search a language"
 msgstr "言語を検索"
 
-#: ui/app.slint:2379
+#: ui/app.slint:2381
 msgctxt "AppWindow"
 msgid "Search a keyboard"
 msgstr "キーボードを検索"
 
-#: ui/app.slint:2408
+#: ui/app.slint:2410
 msgctxt "AppWindow"
 msgid "Cancel"
 msgstr "キャンセル"
 
-#: ui/app.slint:2420
+#: ui/app.slint:2422
 msgctxt "AppWindow"
 msgid "Done"
 msgstr "完了"
 
-#: ui/app.slint:2491
+#: ui/app.slint:2493
 msgctxt "AppWindow"
 msgid "Close"
 msgstr "閉じる"
 
-#: ui/app.slint:2504
+#: ui/app.slint:2506
 msgctxt "AppWindow"
 msgid "Continue in text mode"
 msgstr "テキストモードで続行"
 
-#: ui/app.slint:2560
+#: ui/app.slint:2570
 msgctxt "AppWindow"
 msgid "Install to an internal drive?"
 msgstr "内蔵ドライブにインストールしますか?"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2561
+#: ui/app.slint:2571
 msgctxt "AppWindow"
 msgid "Erase {}?"
 msgstr "{} を消去しますか？"
 
-#: ui/app.slint:2562
+#: ui/app.slint:2572
 msgctxt "AppWindow"
 msgid "Preparing the install…"
 msgstr "インストールを準備しています…"
 
-#: ui/app.slint:2562
+#: ui/app.slint:2572
 msgctxt "AppWindow"
 msgid "Preparing the copy…"
 msgstr "コピーを準備しています…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2563
+#: ui/app.slint:2573
 msgctxt "AppWindow"
 msgid "Installing to {}…"
 msgstr "{} にインストールしています…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2563
+#: ui/app.slint:2573
 msgctxt "AppWindow"
 msgid "Copying to {}…"
 msgstr "{} にコピー中…"
 
-#: ui/app.slint:2564
+#: ui/app.slint:2574
 msgctxt "AppWindow"
 msgid "Install complete"
 msgstr "インストール完了"
 
-#: ui/app.slint:2564
+#: ui/app.slint:2574
 msgctxt "AppWindow"
 msgid "Copy complete"
 msgstr "コピー完了"
 
-#: ui/app.slint:2565
+#: ui/app.slint:2575
 msgctxt "AppWindow"
 msgid "Choose where this system runs."
 msgstr "このシステムを実行する場所を選んでください。"
 
-#: ui/app.slint:2566
+#: ui/app.slint:2576
 msgctxt "AppWindow"
 msgid "The install makes new partitions with an ext4 file system. For encryption or another file system, use armbian-install."
 msgstr "インストールでは ext4 ファイルシステムの新しいパーティションを作成します。暗号化や別のファイルシステムには armbian-install を使ってください。"
 
-#: ui/app.slint:2567
+#: ui/app.slint:2577
 msgctxt "AppWindow"
 msgid "The copy is this system as it is. For your own partitions, encryption or file system, keep running from this media and use armbian-install later."
 msgstr "コピーはこのシステムそのままです。独自のパーティション、暗号化、ファイルシステムを使う場合は、このメディアから引き続き実行し、後で armbian-install を使ってください。"
 
-#: ui/app.slint:2568
+#: ui/app.slint:2578
 msgctxt "AppWindow"
 msgid "Checking the drives and saving open files. Do not power off."
 msgstr "ドライブを確認し、開いているファイルを保存しています。電源を切らないでください。"
 
-#: ui/app.slint:2569
+#: ui/app.slint:2579
 msgctxt "AppWindow"
 msgid "Do not power off."
 msgstr "電源を切らないでください。"
 
-#: ui/app.slint:2570
+#: ui/app.slint:2580
 msgctxt "AppWindow"
 msgid "Power off, remove the install media, then start the computer again."
 msgstr "電源を切り、インストールメディアを取り外してから、コンピューターを再起動してください。"
 
-#: ui/app.slint:2582
+#: ui/app.slint:2592
 msgctxt "AppWindow"
 msgid "Try without installing"
 msgstr "インストールせずに試す"
 
-#: ui/app.slint:2582
+#: ui/app.slint:2592
 msgctxt "AppWindow"
 msgid "Keep running from this media"
 msgstr "このメディアから引き続き実行"
 
-#: ui/app.slint:2583
+#: ui/app.slint:2593
 msgctxt "AppWindow"
 msgid "Install this system to"
 msgstr "このシステムのインストール先"
 
-#: ui/app.slint:2583
+#: ui/app.slint:2593
 msgctxt "AppWindow"
 msgid "Copy this system to"
 msgstr "このシステムのコピー先"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2603
+#: ui/app.slint:2613
 msgctxt "AppWindow"
 msgid "All partitions and all data on {} are lost."
 msgstr "{} のすべてのパーティションとデータが失われます。"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2608
+#: ui/app.slint:2618
 msgctxt "AppWindow"
 msgid "Erase all data on {}"
 msgstr "{} のすべてのデータを消去"
 
-#: ui/app.slint:2632
+#: ui/app.slint:2642
 msgctxt "AppWindow"
 msgid "Start without installing"
 msgstr "インストールせずに起動"
 
-#: ui/app.slint:2632
+#: ui/app.slint:2642
 msgctxt "AppWindow"
 msgid "Keep this media and start"
 msgstr "このメディアのまま起動"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2633
+#: ui/app.slint:2643
 msgctxt "AppWindow"
 msgid "Install to {}…"
 msgstr "{} にインストール…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2633
+#: ui/app.slint:2643
 msgctxt "AppWindow"
 msgid "Copy to {}…"
 msgstr "{} にコピー…"
 
-#: ui/app.slint:2634
+#: ui/app.slint:2644
 msgctxt "AppWindow"
 msgid "Erase and install"
 msgstr "消去してインストール"
 
-#: ui/app.slint:2634
+#: ui/app.slint:2644
 msgctxt "AppWindow"
 msgid "Erase and copy"
 msgstr "消去してコピー"
 
-#: ui/app.slint:2635
+#: ui/app.slint:2645
+msgctxt "AppWindow"
+msgid "Powering off…"
+msgstr "電源を切っています…"
+
+#: ui/app.slint:2646
 msgctxt "AppWindow"
 msgid "Power off"
 msgstr "電源を切る"
 
-#: ui/app.slint:2647
+#: ui/app.slint:2664
 msgctxt "AppWindow"
 msgid "Back"
 msgstr "戻る"
@@ -596,48 +601,48 @@ msgid "Changes are lost at power-off."
 msgstr "変更は電源を切ると失われます。"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:375 src/tui.rs:998
+#: src/main.rs:376 src/tui.rs:998
 msgid "The copy failed: {}"
 msgstr "コピーに失敗しました: {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:392
+#: src/main.rs:396
 msgid "Cannot save the answers: {}"
 msgstr "回答を保存できません: {}"
 
-#: src/main.rs:437 src/tui.rs:828
+#: src/main.rs:441 src/tui.rs:828
 msgid "Searching for networks…"
 msgstr "ネットワークを検索しています…"
 
-#: src/main.rs:464 src/tui.rs:857
+#: src/main.rs:468 src/tui.rs:857
 msgid "No networks found."
 msgstr "ネットワークが見つかりません。"
 
-#: src/main.rs:1007 src/tui.rs:1424
+#: src/main.rs:1011 src/tui.rs:1424
 msgid "Enter the password of the network."
 msgstr "ネットワークのパスワードを入力してください。"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1012 src/tui.rs:1429 src/tui.rs:1649
+#: src/main.rs:1016 src/tui.rs:1429 src/tui.rs:1649
 msgid "Connecting to {}…"
 msgstr "{} に接続しています…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1104 src/tui.rs:1492
+#: src/main.rs:1108 src/tui.rs:1492
 msgid "Not done in a dry run: add an SSH key of this device to the GitHub account {}."
 msgstr "ドライランでは行いません: このデバイスの SSH 鍵を GitHub アカウント {} に追加。"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1107 src/tui.rs:1489
+#: src/main.rs:1111 src/tui.rs:1489
 msgid "Dry run. Written to {}:"
 msgstr "ドライラン。{} に書き込みました:"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1108 src/main.rs:1112 src/tui.rs:1496 src/tui.rs:1507 src/wifi.rs:320 src/wifi.rs:338
+#: src/main.rs:1112 src/main.rs:1116 src/tui.rs:1496 src/tui.rs:1507 src/wifi.rs:320 src/wifi.rs:338
 msgid "Cannot write {}: {}"
 msgstr "{} に書き込めません: {}"
 
-#: src/main.rs:1223 src/tui.rs:1805
+#: src/main.rs:1227 src/tui.rs:1805
 msgid "Checking the network…"
 msgstr "ネットワークを確認しています…"
 

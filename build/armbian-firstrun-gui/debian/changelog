@@ -11,6 +11,8 @@ armbian-firstrun-gui (0.1.22) unstable; urgency=medium
   * The install page names the source disk also on an encrypted root.
   * The copy shows "Preparing the copy" with no bar until the first
     percentage. The bar shows when the copy starts.
+  * After the copy, Enter powers off: the Power off button has the focus.
+    The button shows "Powering off" after the press.
 
  -- Armbian <info@armbian.com>  Thu, 03 Dec 2026 18:00:00 +0100
 

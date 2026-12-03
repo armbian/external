@@ -66,195 +66,195 @@ msgctxt "AppWindow"
 msgid "Armbian setup"
 msgstr "Настройка Armbian"
 
-#: ui/app.slint:1442
+#: ui/app.slint:1444
 msgctxt "AppWindow"
 msgid "Setup failed"
 msgstr "Ошибка настройки"
 
-#: ui/app.slint:1442
+#: ui/app.slint:1444
 msgctxt "AppWindow"
 msgid "Setup complete"
 msgstr "Настройка завершена"
 
-#: ui/app.slint:1442
+#: ui/app.slint:1444
 msgctxt "AppWindow"
 msgid "Dry run complete"
 msgstr "Пробный запуск завершён"
 
-#: ui/app.slint:1442
+#: ui/app.slint:1444
 msgctxt "AppWindow"
 msgid "Applying settings…"
 msgstr "Применение настроек…"
 
-#: ui/app.slint:1443
+#: ui/app.slint:1445
 msgctxt "AppWindow"
 msgid "The text setup asks the same questions on this screen."
 msgstr "Текстовая настройка задаст те же вопросы на этом экране."
 
-#: ui/app.slint:1443
+#: ui/app.slint:1445
 msgctxt "AppWindow"
 msgid "The GitHub setup was skipped. Press Enter to close."
 msgstr "Настройка GitHub пропущена. Нажми Enter, чтобы закрыть."
 
-#: ui/app.slint:1443
+#: ui/app.slint:1445
 msgctxt "AppWindow"
 msgid "Press Enter to close."
 msgstr "Нажмите Enter, чтобы закрыть."
 
-#: ui/app.slint:1635
+#: ui/app.slint:1637
 msgctxt "AppWindow"
 msgid "Connect to Wi-Fi"
 msgstr "Подключение к Wi-Fi"
 
-#: ui/app.slint:1636
+#: ui/app.slint:1638
 msgctxt "AppWindow"
 msgid "Choose a network and enter the password."
 msgstr "Выберите сеть и введите пароль."
 
-#: ui/app.slint:1645 ui/app.slint:2128 ui/app.slint:2327
+#: ui/app.slint:1647 ui/app.slint:2130 ui/app.slint:2329
 msgctxt "AppWindow"
 msgid "Keyboard"
 msgstr "Клавиатура"
 
-#: ui/app.slint:1666
+#: ui/app.slint:1668
 msgctxt "AppWindow"
 msgid "Change"
 msgstr "Изменить"
 
-#: ui/app.slint:1679
+#: ui/app.slint:1681
 msgctxt "AppWindow"
 msgid "Scan"
 msgstr "Поиск"
 
-#: ui/app.slint:1737
+#: ui/app.slint:1739
 msgctxt "AppWindow"
 msgid "Open"
 msgstr "Открытая"
 
-#: ui/app.slint:1798 ui/app.slint:1982
+#: ui/app.slint:1800 ui/app.slint:1984
 msgctxt "AppWindow"
 msgid "Password"
 msgstr "Пароль"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:1802
+#: ui/app.slint:1804
 msgctxt "AppWindow"
 msgid "Password for {}"
 msgstr "Пароль для {}"
 
-#: ui/app.slint:1836
+#: ui/app.slint:1838
 msgctxt "AppWindow"
 msgid "Connect  →"
 msgstr "Подключить  →"
 
-#: ui/app.slint:1850
+#: ui/app.slint:1852
 msgctxt "AppWindow"
 msgid "Skip for now"
 msgstr "Пропустить"
 
-#: ui/app.slint:1910
+#: ui/app.slint:1912
 msgctxt "AppWindow"
 msgid "Quick setup"
 msgstr "Быстрая настройка"
 
-#: ui/app.slint:1912
+#: ui/app.slint:1914
 msgctxt "AppWindow"
 msgid "Create your account and finish the setup."
 msgstr "Создайте учётную запись и завершите настройку."
 
-#: ui/app.slint:1927
+#: ui/app.slint:1929
 msgctxt "AppWindow"
 msgid "Username"
 msgstr "Имя пользователя"
 
-#: ui/app.slint:1928
+#: ui/app.slint:1930
 msgctxt "AppWindow"
 msgid "username or @github-user"
 msgstr "имя или @github-user"
 
-#: ui/app.slint:1928
+#: ui/app.slint:1930
 msgctxt "AppWindow"
 msgid "username"
 msgstr "имя пользователя"
 
-#: ui/app.slint:1929
+#: ui/app.slint:1931
 msgctxt "AppWindow"
 msgid "Use username for a local account or @username to import your GitHub profile."
 msgstr "Введи имя пользователя для локальной учётной записи или @имя, чтобы импортировать профиль GitHub."
 
-#: ui/app.slint:1985
+#: ui/app.slint:1987
 msgctxt "AppWindow"
 msgid "This password is also the root password."
 msgstr "Этот пароль также станет паролем root."
 
-#: ui/app.slint:2002
+#: ui/app.slint:2004
 msgctxt "AppWindow"
 msgid "Confirm password"
 msgstr "Повторите пароль"
 
-#: ui/app.slint:2007
+#: ui/app.slint:2009
 msgctxt "AppWindow"
 msgid "The passwords are not the same."
 msgstr "Пароли не совпадают."
 
-#: ui/app.slint:2025
+#: ui/app.slint:2027
 msgctxt "AppWindow"
 msgid "Customize"
 msgstr "Настроить"
 
-#: ui/app.slint:2037
+#: ui/app.slint:2039
 msgctxt "AppWindow"
 msgid "Full name"
 msgstr "Полное имя"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2038 ui/app.slint:2056
+#: ui/app.slint:2040 ui/app.slint:2058
 msgctxt "AppWindow"
 msgid "from {}"
 msgstr "из {}"
 
-#: ui/app.slint:2055
+#: ui/app.slint:2057
 msgctxt "AppWindow"
 msgid "Local username"
 msgstr "Локальное имя"
 
-#: ui/app.slint:2078 ui/app.slint:2293
+#: ui/app.slint:2080 ui/app.slint:2295
 msgctxt "AppWindow"
 msgid "Time zone"
 msgstr "Часовой пояс"
 
-#: ui/app.slint:2091 ui/app.slint:2310
+#: ui/app.slint:2093 ui/app.slint:2312
 msgctxt "AppWindow"
 msgid "Language"
 msgstr "Язык"
 
-#: ui/app.slint:2108
+#: ui/app.slint:2110
 msgctxt "AppWindow"
 msgid "Shell"
 msgstr "Оболочка"
 
-#: ui/app.slint:2142
+#: ui/app.slint:2144
 msgctxt "AppWindow"
 msgid "Disable root password login over SSH"
 msgstr "Запретить вход root по паролю через SSH"
 
-#: ui/app.slint:2144
+#: ui/app.slint:2146
 msgctxt "AppWindow"
 msgid "Root logs in over SSH with a key only: the imported SSH keys work for root too."
 msgstr "Root входит по SSH только с ключом: импортированные SSH-ключи подходят и для root."
 
-#: ui/app.slint:2154
+#: ui/app.slint:2156
 msgctxt "AppWindow"
 msgid "Push from this device"
 msgstr "Push с этого устройства"
 
-#: ui/app.slint:2156
+#: ui/app.slint:2158
 msgctxt "AppWindow"
 msgid "Adds the key of this device to the GitHub account for login: it can push to all your repositories. Off: the device only signs commits."
 msgstr "Добавляет ключ этого устройства в учётную запись GitHub для входа: с ним можно делать push во все твои репозитории. Выключено: устройство только подписывает коммиты."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2167
+#: ui/app.slint:2169
 msgctxt "AppWindow"
 msgid "Import {n} SSH key"
 msgid_plural "Import {n} SSH keys"
@@ -262,214 +262,219 @@ msgstr[0] "Импортировать {n} SSH-ключ"
 msgstr[1] "Импортировать {n} SSH-ключа"
 msgstr[2] "Импортировать {n} SSH-ключей"
 
-#: ui/app.slint:2176
+#: ui/app.slint:2178
 msgctxt "AppWindow"
 msgid "Apply armbian-dotfiles"
 msgstr "Применить armbian-dotfiles"
 
-#: ui/app.slint:2187
+#: ui/app.slint:2189
 msgctxt "AppWindow"
 msgid "Dry run: the settings go to a file only."
 msgstr "Пробный запуск: настройки только записываются в файл."
 
-#: ui/app.slint:2197
+#: ui/app.slint:2199
 msgctxt "AppWindow"
 msgid "Set up  →"
 msgstr "Настроить  →"
 
-#: ui/app.slint:2212
+#: ui/app.slint:2214
 msgctxt "AppWindow"
 msgid "Choose your keyboard"
 msgstr "Выберите клавиатуру"
 
-#: ui/app.slint:2212
+#: ui/app.slint:2214
 msgctxt "AppWindow"
 msgid "Region and keyboard"
 msgstr "Регион и клавиатура"
 
-#: ui/app.slint:2213
+#: ui/app.slint:2215
 msgctxt "AppWindow"
 msgid "You type the Wi-Fi password with this keyboard."
 msgstr "Этой клавиатурой вы вводите пароль Wi-Fi."
 
-#: ui/app.slint:2345
+#: ui/app.slint:2347
 msgctxt "AppWindow"
 msgid "Search a time zone"
 msgstr "Поиск часового пояса"
 
-#: ui/app.slint:2362
+#: ui/app.slint:2364
 msgctxt "AppWindow"
 msgid "Search a language"
 msgstr "Поиск языка"
 
-#: ui/app.slint:2379
+#: ui/app.slint:2381
 msgctxt "AppWindow"
 msgid "Search a keyboard"
 msgstr "Поиск клавиатуры"
 
-#: ui/app.slint:2408
+#: ui/app.slint:2410
 msgctxt "AppWindow"
 msgid "Cancel"
 msgstr "Отмена"
 
-#: ui/app.slint:2420
+#: ui/app.slint:2422
 msgctxt "AppWindow"
 msgid "Done"
 msgstr "Готово"
 
-#: ui/app.slint:2491
+#: ui/app.slint:2493
 msgctxt "AppWindow"
 msgid "Close"
 msgstr "Закрыть"
 
-#: ui/app.slint:2504
+#: ui/app.slint:2506
 msgctxt "AppWindow"
 msgid "Continue in text mode"
 msgstr "Продолжить в текстовом режиме"
 
-#: ui/app.slint:2560
+#: ui/app.slint:2570
 msgctxt "AppWindow"
 msgid "Install to an internal drive?"
 msgstr "Установить на внутренний диск?"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2561
+#: ui/app.slint:2571
 msgctxt "AppWindow"
 msgid "Erase {}?"
 msgstr "Стереть {}?"
 
-#: ui/app.slint:2562
+#: ui/app.slint:2572
 msgctxt "AppWindow"
 msgid "Preparing the install…"
 msgstr "Подготовка установки…"
 
-#: ui/app.slint:2562
+#: ui/app.slint:2572
 msgctxt "AppWindow"
 msgid "Preparing the copy…"
 msgstr "Подготовка копии…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2563
+#: ui/app.slint:2573
 msgctxt "AppWindow"
 msgid "Installing to {}…"
 msgstr "Установка на {}…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2563
+#: ui/app.slint:2573
 msgctxt "AppWindow"
 msgid "Copying to {}…"
 msgstr "Копирование на {}…"
 
-#: ui/app.slint:2564
+#: ui/app.slint:2574
 msgctxt "AppWindow"
 msgid "Install complete"
 msgstr "Установка завершена"
 
-#: ui/app.slint:2564
+#: ui/app.slint:2574
 msgctxt "AppWindow"
 msgid "Copy complete"
 msgstr "Копирование завершено"
 
-#: ui/app.slint:2565
+#: ui/app.slint:2575
 msgctxt "AppWindow"
 msgid "Choose where this system runs."
 msgstr "Выберите, откуда будет работать система."
 
-#: ui/app.slint:2566
+#: ui/app.slint:2576
 msgctxt "AppWindow"
 msgid "The install makes new partitions with an ext4 file system. For encryption or another file system, use armbian-install."
 msgstr "Установка создаёт новые разделы с файловой системой ext4. Для шифрования или другой файловой системы используйте armbian-install."
 
-#: ui/app.slint:2567
+#: ui/app.slint:2577
 msgctxt "AppWindow"
 msgid "The copy is this system as it is. For your own partitions, encryption or file system, keep running from this media and use armbian-install later."
 msgstr "Копия — это система в текущем виде. Для своих разделов, шифрования или файловой системы продолжайте работать с этого носителя и позже запустите armbian-install."
 
-#: ui/app.slint:2568
+#: ui/app.slint:2578
 msgctxt "AppWindow"
 msgid "Checking the drives and saving open files. Do not power off."
 msgstr "Проверка дисков и сохранение открытых файлов. Не выключайте компьютер."
 
-#: ui/app.slint:2569
+#: ui/app.slint:2579
 msgctxt "AppWindow"
 msgid "Do not power off."
 msgstr "Не выключайте компьютер."
 
-#: ui/app.slint:2570
+#: ui/app.slint:2580
 msgctxt "AppWindow"
 msgid "Power off, remove the install media, then start the computer again."
 msgstr "Выключите компьютер, извлеките установочный носитель, затем снова включите компьютер."
 
-#: ui/app.slint:2582
+#: ui/app.slint:2592
 msgctxt "AppWindow"
 msgid "Try without installing"
 msgstr "Попробовать без установки"
 
-#: ui/app.slint:2582
+#: ui/app.slint:2592
 msgctxt "AppWindow"
 msgid "Keep running from this media"
 msgstr "Остаться на этом носителе"
 
-#: ui/app.slint:2583
+#: ui/app.slint:2593
 msgctxt "AppWindow"
 msgid "Install this system to"
 msgstr "Установить систему на"
 
-#: ui/app.slint:2583
+#: ui/app.slint:2593
 msgctxt "AppWindow"
 msgid "Copy this system to"
 msgstr "Скопировать систему на"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2603
+#: ui/app.slint:2613
 msgctxt "AppWindow"
 msgid "All partitions and all data on {} are lost."
 msgstr "Все разделы и все данные на {} будут потеряны."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2608
+#: ui/app.slint:2618
 msgctxt "AppWindow"
 msgid "Erase all data on {}"
 msgstr "Стереть все данные на {}"
 
-#: ui/app.slint:2632
+#: ui/app.slint:2642
 msgctxt "AppWindow"
 msgid "Start without installing"
 msgstr "Запустить без установки"
 
-#: ui/app.slint:2632
+#: ui/app.slint:2642
 msgctxt "AppWindow"
 msgid "Keep this media and start"
 msgstr "Оставить этот носитель и запустить"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2633
+#: ui/app.slint:2643
 msgctxt "AppWindow"
 msgid "Install to {}…"
 msgstr "Установить на {}…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2633
+#: ui/app.slint:2643
 msgctxt "AppWindow"
 msgid "Copy to {}…"
 msgstr "Копировать на {}…"
 
-#: ui/app.slint:2634
+#: ui/app.slint:2644
 msgctxt "AppWindow"
 msgid "Erase and install"
 msgstr "Стереть и установить"
 
-#: ui/app.slint:2634
+#: ui/app.slint:2644
 msgctxt "AppWindow"
 msgid "Erase and copy"
 msgstr "Стереть и скопировать"
 
-#: ui/app.slint:2635
+#: ui/app.slint:2645
+msgctxt "AppWindow"
+msgid "Powering off…"
+msgstr "Выключение…"
+
+#: ui/app.slint:2646
 msgctxt "AppWindow"
 msgid "Power off"
 msgstr "Выключить"
 
-#: ui/app.slint:2647
+#: ui/app.slint:2664
 msgctxt "AppWindow"
 msgid "Back"
 msgstr "Назад"
@@ -600,48 +605,48 @@ msgid "Changes are lost at power-off."
 msgstr "Изменения теряются при выключении."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:375 src/tui.rs:998
+#: src/main.rs:376 src/tui.rs:998
 msgid "The copy failed: {}"
 msgstr "Ошибка копирования: {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:392
+#: src/main.rs:396
 msgid "Cannot save the answers: {}"
 msgstr "Не удалось сохранить ответы: {}"
 
-#: src/main.rs:437 src/tui.rs:828
+#: src/main.rs:441 src/tui.rs:828
 msgid "Searching for networks…"
 msgstr "Поиск сетей…"
 
-#: src/main.rs:464 src/tui.rs:857
+#: src/main.rs:468 src/tui.rs:857
 msgid "No networks found."
 msgstr "Сети не найдены."
 
-#: src/main.rs:1007 src/tui.rs:1424
+#: src/main.rs:1011 src/tui.rs:1424
 msgid "Enter the password of the network."
 msgstr "Введите пароль сети."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1012 src/tui.rs:1429 src/tui.rs:1649
+#: src/main.rs:1016 src/tui.rs:1429 src/tui.rs:1649
 msgid "Connecting to {}…"
 msgstr "Подключение к {}…"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1104 src/tui.rs:1492
+#: src/main.rs:1108 src/tui.rs:1492
 msgid "Not done in a dry run: add an SSH key of this device to the GitHub account {}."
 msgstr "Не выполняется при пробном запуске: добавление SSH-ключа этого устройства в учётную запись GitHub {}."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1107 src/tui.rs:1489
+#: src/main.rs:1111 src/tui.rs:1489
 msgid "Dry run. Written to {}:"
 msgstr "Пробный запуск. Записано в {}:"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1108 src/main.rs:1112 src/tui.rs:1496 src/tui.rs:1507 src/wifi.rs:320 src/wifi.rs:338
+#: src/main.rs:1112 src/main.rs:1116 src/tui.rs:1496 src/tui.rs:1507 src/wifi.rs:320 src/wifi.rs:338
 msgid "Cannot write {}: {}"
 msgstr "Не удалось записать {}: {}"
 
-#: src/main.rs:1223 src/tui.rs:1805
+#: src/main.rs:1227 src/tui.rs:1805
 msgid "Checking the network…"
 msgstr "Проверка сети…"
 
