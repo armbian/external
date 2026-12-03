@@ -1984,7 +1984,7 @@ impl App {
                     ]));
                     if !self.step_text.is_empty() {
                         b.push(None);
-                        b.push(Some(vec![Span::styled(format!("{}{more}", tr(self.step_text)), self.st(p.dim))]));
+                        b.push(Some(vec![Span::styled(tr(self.step_text), self.st(p.dim))]));
                     }
                 }
             },
