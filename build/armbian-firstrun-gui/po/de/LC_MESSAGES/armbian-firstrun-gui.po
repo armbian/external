@@ -809,7 +809,7 @@ msgstr "Kopie abgeschlossen"
 
 #: src/tui.rs:2059
 msgid "preparing the copy…"
-msgstr "kopie wird vorbereitet…"
+msgstr "Kopie wird vorbereitet…"
 
 #. Keep the {} and {n} places: the program fills them.
 #: src/tui.rs:2061
