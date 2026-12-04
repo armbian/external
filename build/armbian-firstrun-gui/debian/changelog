@@ -1,3 +1,10 @@
+armbian-firstrun-gui (0.1.26) unstable; urgency=medium
+
+  * The copy to another drive follows INSTALL_CLONE_SUPPORTED in
+    /etc/armbian-release. Without it, UEFI systems only.
+
+ -- Armbian <info@armbian.com>  Fri, 04 Dec 2026 12:00:00 +0100
+
 armbian-firstrun-gui (0.1.25) unstable; urgency=medium
 
   * The text wizard shows the setup steps without three dots.
