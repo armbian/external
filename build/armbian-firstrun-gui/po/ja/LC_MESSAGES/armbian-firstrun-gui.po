@@ -312,8 +312,8 @@ msgstr "テキストモードで続行"
 
 #: ui/app.slint:2550
 msgctxt "AppWindow"
-msgid "Install to an internal drive?"
-msgstr "内蔵ドライブにインストールしますか?"
+msgid "Install to another drive?"
+msgstr "別のドライブにインストールしますか?"
 
 #. Keep the {} and {n} places: the program fills them.
 #: ui/app.slint:2551
@@ -828,8 +828,8 @@ msgid "Dry run: nothing changed."
 msgstr "ドライラン: 何も変更していません。"
 
 #: src/tui.rs:2021
-msgid "install to an internal drive?"
-msgstr "内蔵ドライブにインストールしますか?"
+msgid "install to another drive?"
+msgstr "別のドライブにインストールしますか?"
 
 #: src/tui.rs:2023
 msgid "Choose where this system runs."

@@ -313,7 +313,7 @@ msgstr ""
 
 #: ui/app.slint:2550
 msgctxt "AppWindow"
-msgid "Install to an internal drive?"
+msgid "Install to another drive?"
 msgstr ""
 
 #. Keep the {} and {n} places: the program fills them.
@@ -831,7 +831,7 @@ msgid "Dry run: nothing changed."
 msgstr ""
 
 #: src/tui.rs:2021
-msgid "install to an internal drive?"
+msgid "install to another drive?"
 msgstr ""
 
 #: src/tui.rs:2023

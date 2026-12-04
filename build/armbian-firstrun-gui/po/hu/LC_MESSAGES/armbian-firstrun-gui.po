@@ -313,8 +313,8 @@ msgstr "Folytatás szöveges módban"
 
 #: ui/app.slint:2550
 msgctxt "AppWindow"
-msgid "Install to an internal drive?"
-msgstr "Telepítés belső meghajtóra?"
+msgid "Install to another drive?"
+msgstr "Telepítés másik meghajtóra?"
 
 #. Keep the {} and {n} places: the program fills them.
 #: ui/app.slint:2551
@@ -831,8 +831,8 @@ msgid "Dry run: nothing changed."
 msgstr "Próbafuttatás: semmi sem változott."
 
 #: src/tui.rs:2021
-msgid "install to an internal drive?"
-msgstr "telepítés belső meghajtóra?"
+msgid "install to another drive?"
+msgstr "telepítés másik meghajtóra?"
 
 #: src/tui.rs:2023
 msgid "Choose where this system runs."

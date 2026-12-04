@@ -314,8 +314,8 @@ msgstr "Nastavi u tekstualnom načinu"
 
 #: ui/app.slint:2550
 msgctxt "AppWindow"
-msgid "Install to an internal drive?"
-msgstr "Instalirati na unutarnji disk?"
+msgid "Install to another drive?"
+msgstr "Instalirati na drugi disk?"
 
 #. Keep the {} and {n} places: the program fills them.
 #: ui/app.slint:2551
@@ -834,8 +834,8 @@ msgid "Dry run: nothing changed."
 msgstr "Probno pokretanje: ništa nije promijenjeno."
 
 #: src/tui.rs:2021
-msgid "install to an internal drive?"
-msgstr "instalirati na unutarnji disk?"
+msgid "install to another drive?"
+msgstr "instalirati na drugi disk?"
 
 #: src/tui.rs:2023
 msgid "Choose where this system runs."

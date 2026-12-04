@@ -312,8 +312,8 @@ msgstr "텍스트 모드로 계속"
 
 #: ui/app.slint:2550
 msgctxt "AppWindow"
-msgid "Install to an internal drive?"
-msgstr "내장 드라이브에 설치할까요?"
+msgid "Install to another drive?"
+msgstr "다른 드라이브에 설치할까요?"
 
 #. Keep the {} and {n} places: the program fills them.
 #: ui/app.slint:2551
@@ -828,8 +828,8 @@ msgid "Dry run: nothing changed."
 msgstr "시험 실행: 변경된 내용이 없습니다."
 
 #: src/tui.rs:2021
-msgid "install to an internal drive?"
-msgstr "내장 드라이브에 설치할까요?"
+msgid "install to another drive?"
+msgstr "다른 드라이브에 설치할까요?"
 
 #: src/tui.rs:2023
 msgid "Choose where this system runs."

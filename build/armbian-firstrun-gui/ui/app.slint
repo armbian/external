@@ -1355,7 +1355,7 @@ export component AppWindow inherits Window {
     in property <bool> finished;
     // The setup is complete, but the GitHub setup was skipped: the log says why.
     in property <bool> warned;
-    // Page 5: copy this system to an internal drive. Row 0: keep running from this media.
+    // Page 5: copy this system to another drive. Row 0: keep running from this media.
     in property <[string]> install-rows;
     // The device of each row, "/dev/nvme0n1". Row 0: empty.
     in property <[string]> install-devs;
@@ -2491,7 +2491,7 @@ export component AppWindow inherits Window {
                     }
                 }
 
-                // 5: copy this system to an internal drive, or keep running from this media.
+                // 5: copy this system to another drive, or keep running from this media.
                 if root.page == 5: install := FocusScope {
                     vertical-stretch: 1;
                     // A state change removes controls. The focus must not stay on a removed one:
@@ -2547,7 +2547,7 @@ export component AppWindow inherits Window {
                         Heading {
                             px: root.px;
                             small: true;
-                            title: root.install-state == 0 ? @tr("Install to an internal drive?")
+                            title: root.install-state == 0 ? @tr("Install to another drive?")
                                 : root.install-state == 1 ? @tr("Erase {}?", root.install-dev)
                                 : root.install-state == 2 && root.progress < 0 ? (root.install-live ? @tr("Preparing the install") : @tr("Preparing the copy"))
                                 : root.install-state == 2 ? (root.install-live ? @tr("Installing to {}", root.install-dev) : @tr("Copying to {}", root.install-dev))

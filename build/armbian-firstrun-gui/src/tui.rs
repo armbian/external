@@ -132,7 +132,7 @@ enum Screen {
     Pick,
     Apply,
     Done,
-    /// Copy this system to an internal drive, or keep running from this media.
+    /// Copy this system to another drive, or keep running from this media.
     Install,
 }
 
@@ -950,7 +950,7 @@ impl App {
             }
             Some(Ok(true)) => {
                 // The setup is complete: the wizard ends, and tty1 shows the login prompt.
-                // With an internal drive for a copy, the user chooses first.
+                // With another drive for a copy, the user chooses first.
                 self.progress = 1.0;
                 self.apply = Apply::Done;
                 if clone::targets().is_empty() {
@@ -969,7 +969,7 @@ impl App {
         self.apply_rx = None;
     }
 
-    /// Install: copy this system to an internal drive, or keep running from this media.
+    /// Install: copy this system to another drive, or keep running from this media.
     fn install_start(&mut self) {
         // A live ISO keeps nothing: row 0 says so.
         let keep = if clone::live() { tr("Changes are lost at power-off.") } else { clone::source_label() };
@@ -1477,7 +1477,7 @@ impl App {
             self.w.write_keys();
         }
         let mut vars = self.w.preset_vars();
-        // A copy to an internal drive needs the small system: the wizard resizes later.
+        // A copy to another drive needs the small system: the wizard resizes later.
         if !self.w.dry_run && !clone::targets().is_empty() {
             vars.push((clone::DEFER_VAR, "1".into()));
         }
@@ -2018,7 +2018,7 @@ impl App {
                 let dev = self.inst_dev();
                 match self.inst {
                     Inst::Choose => {
-                        b.push(Some(vec![Span::styled(tr("install to an internal drive?"), self.st(p.dim))]));
+                        b.push(Some(vec![Span::styled(tr("install to another drive?"), self.st(p.dim))]));
                         b.push(None);
                         b.extend(self.para(&tr("Choose where this system runs."), p.text, max).into_iter().map(Some));
                         b.push(None);

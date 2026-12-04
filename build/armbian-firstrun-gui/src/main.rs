@@ -279,7 +279,7 @@ fn run_firstlogin(ui: &AppWindow, firstlogin: &str, github: Option<(github::Sign
                 let _ = weak.upgrade_in_event_loop(|ui| ui.set_progress(1.0));
                 let end = std::time::Duration::from_millis(600);
                 std::thread::sleep(end.max(APPLY_MIN.saturating_sub(start.elapsed())));
-                // An internal drive for a copy: the user chooses first.
+                // Another drive for a copy: the user chooses first.
                 if !clone::targets().is_empty() {
                     let _ = weak.upgrade_in_event_loop(|ui| show_install(&ui));
                     return;
@@ -317,7 +317,7 @@ extern "C" fn on_stop(sig: nix::libc::c_int) {
     }
 }
 
-/// Page 5: copy this system to an internal drive, or keep running from this media.
+/// Page 5: copy this system to another drive, or keep running from this media.
 fn show_install(ui: &AppWindow) {
     // A live ISO keeps nothing: row 0 says so.
     let keep = if clone::live() { tr("Changes are lost at power-off.") } else { clone::source_label() };
@@ -1105,7 +1105,7 @@ fn main() {
                 s.w.write_keys();
             }
             let mut vars = s.w.preset_vars();
-            // A copy to an internal drive needs the small system: the wizard resizes later.
+            // A copy to another drive needs the small system: the wizard resizes later.
             if !dry_run && !clone::targets().is_empty() {
                 vars.push((clone::DEFER_VAR, "1".into()));
             }

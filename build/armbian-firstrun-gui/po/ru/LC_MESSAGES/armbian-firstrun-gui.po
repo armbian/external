@@ -314,8 +314,8 @@ msgstr "Продолжить в текстовом режиме"
 
 #: ui/app.slint:2550
 msgctxt "AppWindow"
-msgid "Install to an internal drive?"
-msgstr "Установить на внутренний диск?"
+msgid "Install to another drive?"
+msgstr "Установить на другой диск?"
 
 #. Keep the {} and {n} places: the program fills them.
 #: ui/app.slint:2551
@@ -834,8 +834,8 @@ msgid "Dry run: nothing changed."
 msgstr "Пробный запуск: ничего не изменено."
 
 #: src/tui.rs:2021
-msgid "install to an internal drive?"
-msgstr "установить на внутренний диск?"
+msgid "install to another drive?"
+msgstr "установить на другой диск?"
 
 #: src/tui.rs:2023
 msgid "Choose where this system runs."

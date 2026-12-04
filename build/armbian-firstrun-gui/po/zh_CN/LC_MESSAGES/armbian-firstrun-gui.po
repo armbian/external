@@ -312,8 +312,8 @@ msgstr "以文本模式继续"
 
 #: ui/app.slint:2550
 msgctxt "AppWindow"
-msgid "Install to an internal drive?"
-msgstr "安装到内置驱动器?"
+msgid "Install to another drive?"
+msgstr "安装到另一个驱动器?"
 
 #. Keep the {} and {n} places: the program fills them.
 #: ui/app.slint:2551
@@ -828,8 +828,8 @@ msgid "Dry run: nothing changed."
 msgstr "试运行：未做任何更改。"
 
 #: src/tui.rs:2021
-msgid "install to an internal drive?"
-msgstr "安装到内置驱动器?"
+msgid "install to another drive?"
+msgstr "安装到另一个驱动器?"
 
 #: src/tui.rs:2023
 msgid "Choose where this system runs."

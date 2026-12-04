@@ -315,8 +315,8 @@ msgstr "Nadaljuj v besedilnem načinu"
 
 #: ui/app.slint:2550
 msgctxt "AppWindow"
-msgid "Install to an internal drive?"
-msgstr "Namestim na notranji pogon?"
+msgid "Install to another drive?"
+msgstr "Namestim na drug pogon?"
 
 #. Keep the {} and {n} places: the program fills them.
 #: ui/app.slint:2551
@@ -837,8 +837,8 @@ msgid "Dry run: nothing changed."
 msgstr "Poskusni zagon: nič se ni spremenilo."
 
 #: src/tui.rs:2021
-msgid "install to an internal drive?"
-msgstr "namestim na notranji pogon?"
+msgid "install to another drive?"
+msgstr "namestim na drug pogon?"
 
 #: src/tui.rs:2023
 msgid "Choose where this system runs."

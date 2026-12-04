@@ -314,8 +314,8 @@ msgstr "Continuă în mod text"
 
 #: ui/app.slint:2550
 msgctxt "AppWindow"
-msgid "Install to an internal drive?"
-msgstr "Instalați pe o unitate internă?"
+msgid "Install to another drive?"
+msgstr "Instalați pe altă unitate?"
 
 #. Keep the {} and {n} places: the program fills them.
 #: ui/app.slint:2551
@@ -834,8 +834,8 @@ msgid "Dry run: nothing changed."
 msgstr "Simulare: nu s-a schimbat nimic."
 
 #: src/tui.rs:2021
-msgid "install to an internal drive?"
-msgstr "instalați pe o unitate internă?"
+msgid "install to another drive?"
+msgstr "instalați pe altă unitate?"
 
 #: src/tui.rs:2023
 msgid "Choose where this system runs."

@@ -314,8 +314,8 @@ msgstr "Pokračovať v textovom režime"
 
 #: ui/app.slint:2550
 msgctxt "AppWindow"
-msgid "Install to an internal drive?"
-msgstr "Nainštalovať na interný disk?"
+msgid "Install to another drive?"
+msgstr "Nainštalovať na iný disk?"
 
 #. Keep the {} and {n} places: the program fills them.
 #: ui/app.slint:2551
@@ -834,8 +834,8 @@ msgid "Dry run: nothing changed."
 msgstr "Skúšobný beh: nič sa nezmenilo."
 
 #: src/tui.rs:2021
-msgid "install to an internal drive?"
-msgstr "nainštalovať na interný disk?"
+msgid "install to another drive?"
+msgstr "nainštalovať na iný disk?"
 
 #: src/tui.rs:2023
 msgid "Choose where this system runs."

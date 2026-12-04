@@ -1,4 +1,4 @@
-//! Copy this system to an internal drive, after the setup: `armbian-install clone`
+//! Copy this system to another drive, after the setup: `armbian-install clone`
 //! (armbian-config). The copy is the boot media as it is, up to the end of its last
 //! partition, so it must still be small: the build defers the root filesystem resize
 //! (/root/.defer_rootfs_resize) until the wizard decides.
@@ -46,13 +46,14 @@ pub fn size_text(bytes: u64) -> String {
 }
 
 /// The drives from `armbian-install --api detect` (TSV: name role size sector bus rota
-/// model) that hold `need` bytes. USB drives are left out: the copy goes to internal storage.
+/// model) that hold `need` bytes. USB drives count too: a board can boot from one USB drive
+/// and install to another. armbian-install leaves out the boot media.
 pub fn parse_targets(detect: &str, need: u64) -> Vec<Target> {
     detect
         .lines()
         .filter_map(|l| {
             let f: Vec<&str> = l.split('\t').collect();
-            if f.len() < 7 || f[1] == "usb" {
+            if f.len() < 7 {
                 return None;
             }
             let size: u64 = f[2].parse().ok()?;
@@ -66,6 +67,7 @@ pub fn parse_targets(detect: &str, need: u64) -> Vec<Target> {
                 "mmc" => "eMMC",
                 "sata" => "SATA",
                 "ufs" => "UFS",
+                "usb" => "USB",
                 _ => "disk",
             };
             let name = if model.is_empty() || model == "-" { kind } else { model };
@@ -276,13 +278,15 @@ mmcblk0\tmmc\t31268536320\t512\t-\tfalse\t-\n\
 sdb\tsata\t1000000000\t512\tsata\ttrue\tSmall\n";
 
     #[test]
-    fn targets_hold_the_copy_and_are_internal() {
+    fn targets_hold_the_copy() {
         let t = parse_targets(DETECT, 2_000_000_000);
         let devs: Vec<&str> = t.iter().map(|t| t.dev.as_str()).collect();
-        assert_eq!(devs, ["/dev/nvme0n1", "/dev/mmcblk0"]);
+        assert_eq!(devs, ["/dev/nvme0n1", "/dev/sda", "/dev/mmcblk0"]);
         assert_eq!(t[0].label, "Samsung SSD 980 · 500 GB · /dev/nvme0n1");
+        assert_eq!(t[1].label, "SanDisk · 64.0 GB · /dev/sda");
         // No model: the kind of drive.
-        assert_eq!(t[1].label, "eMMC · 31.3 GB · /dev/mmcblk0");
+        assert_eq!(t[2].label, "eMMC · 31.3 GB · /dev/mmcblk0");
+        assert_eq!(parse_targets("sdc\tusb\t64000000000\t512\tusb\ttrue\t-\n", 1)[0].label, "USB · 64.0 GB · /dev/sdc");
     }
 
     #[test]
