@@ -1,0 +1,3 @@
+// Armbian: before the snapshot of snapper (80snapper), copy a /boot partition
+// into the root. Snapper 0.10.4 (bookworm) has no plugin event for this.
+DPkg::Pre-Invoke { "if [ -x /usr/lib/armbian-snapshots/boot-copy ] && [ -e /etc/snapper/configs/root ]; then /usr/lib/armbian-snapshots/boot-copy > /dev/null 2>&1 || true; fi"; };

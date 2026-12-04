@@ -100,6 +100,22 @@ if [[ ! -d $src ]]; then
 	exit 1
 fi
 
+# /boot on its own partition is not in the snapshot. The snapshot has a copy
+# of it (boot-copy), complete when boot.ok is there. Put it back after the
+# swap, so that kernel and modules match.
+copy=var/lib/armbian-snapshots/boot
+sync_boot() { rsync -rlt --delete --modify-window=1 "$1" "$2"; }
+boot_restore=no
+if mountpoint -q /boot; then
+	if [[ -e $src/$copy.ok ]]; then
+		boot_restore=yes
+	else
+		echo "Snapshot $n has no complete copy of /boot: /boot keeps the current kernel." >&2
+		echo "Kernel modules in the snapshot: $(ls "$src/usr/lib/modules" 2> /dev/null | tr '\n' ' ')" >&2
+		echo "If the kernel in /boot is not one of them, the restored root can fail to boot." >&2
+	fi
+fi
+
 stamp="$(date +%Y%m%d-%H%M%S)"
 if [[ -t 0 ]]; then
 	if [[ $with_home == yes ]]; then keep="/home also comes from the snapshot"; else keep="/home stays as it is now"; fi
@@ -109,6 +125,16 @@ fi
 
 new="$top/$base.new-$stamp"
 old="$top/$base.old-$stamp"
+# The current /boot stays with the current root, for a restore back.
+if [[ $boot_restore == yes ]]; then
+	rm -f "$top/$base/$copy.ok"
+	mkdir -p "$top/$base/$copy"
+	if ! sync_boot /boot/ "$top/$base/$copy/"; then
+		echo "Copying the current /boot into the root failed. Nothing is restored." >&2
+		exit 1
+	fi
+	touch "$top/$base/$copy.ok"
+fi
 btrfs subvolume snapshot "$src" "$new" > /dev/null
 rmdir "$new/.snapshots" 2> /dev/null || true
 # /home in the root subvolume (no own subvolume): take the current one.
@@ -151,26 +177,14 @@ if [[ $root_id == "$default_id" ]]; then
 fi
 trap - ERR
 
-# /boot on its own partition: the snapshot has a copy of it (snapper plugin
-# 40-armbian-boot). Put it back, so that kernel and modules match.
-copy=var/lib/armbian-snapshots/boot
-sync_boot() { rsync -rlt --delete --modify-window=1 "$1" "$2"; }
-if mountpoint -q /boot; then
-	if [[ -d $top/$base/$copy ]]; then
-		# The current /boot stays with the old root, for a restore back.
-		mkdir -p "$old/$copy"
-		sync_boot /boot/ "$old/$copy/" || true
-		if sync_boot "$top/$base/$copy/" /boot/; then
-			echo "/boot is from snapshot $n too."
-		else
-			echo "Copying /boot from snapshot $n failed. Run again:" >&2
-			echo "  mount -o subvolid=5 $dev /mnt; rsync -rlt --delete --modify-window=1 /mnt/$base/$copy/ /boot/" >&2
-		fi
-	else
-		echo "Snapshot $n has no copy of /boot: /boot keeps the current kernel." >&2
-		echo "Kernel modules in the snapshot: $(ls "$top/$base/usr/lib/modules" 2> /dev/null | tr '\n' ' ')" >&2
-		echo "If the kernel in /boot is not one of them, reinstall the kernel package after the reboot." >&2
+if [[ $boot_restore == yes ]]; then
+	if ! sync_boot "$top/$base/$copy/" /boot/; then
+		echo "Snapshot $n is the root now, but copying its /boot failed. Do not reboot." >&2
+		echo "The /boot from before the restore is in $base.old-$stamp/$copy." >&2
+		echo "Run again: mount -o subvolid=5 $dev /mnt; rsync -rlt --delete --modify-window=1 /mnt/$base/$copy/ /boot/" >&2
+		exit 1
 	fi
+	echo "/boot is from snapshot $n too."
 fi
 
 echo "Snapshot $n is the root now. Reboot to use it."
