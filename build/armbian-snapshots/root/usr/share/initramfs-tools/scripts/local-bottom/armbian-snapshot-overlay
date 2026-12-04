@@ -141,29 +141,36 @@ if [ -z "$n" ]; then
 	n="$(menu)"
 	log "chosen: '$n'"
 	[ -n "$n" ] || exit 0
+	# Mount the snapshot before the root goes. cryptroot (local-bottom) marks
+	# the LUKS device for deferred removal: the device goes with its last
+	# mount, and a mount after that fails.
+	mkdir -p "$d/lower"
+	if ! mount -t btrfs -o "ro,subvol=${subvol%/}/.snapshots/$n/snapshot" "$mdev" "$d/lower"; then
+		log_failure_msg "armbian-snapshot: cannot mount snapshot $n, normal boot"
+		exit 0
+	fi
 	if ! umount "${rootmnt}"; then
+		umount "$d/lower"
 		log_failure_msg "armbian-snapshot: cannot unmount the root, normal boot"
 		exit 0
 	fi
-	if ! mount -t btrfs -o "ro,subvol=${subvol%/}/.snapshots/$n/snapshot" "$mdev" "${rootmnt}"; then
-		log_failure_msg "armbian-snapshot: cannot mount snapshot $n, normal boot"
-		mount -t btrfs -o "$mopts" "$mdev" "${rootmnt}" || panic "armbian-snapshot: cannot mount the root again"
-		exit 0
-	fi
+	lower_ready=yes
+	log "snapshot $n mounted"
 	log_success_msg "armbian-snapshot: booting snapshot $n"
 fi
 
-if ! modprobe overlay; then
-	log_failure_msg "armbian-snapshot: no overlay module, the snapshot stays read-only"
+# Without the overlay, boot the snapshot read-only.
+read_only() {
+	log_failure_msg "armbian-snapshot: $1, the snapshot stays read-only"
+	[ "$lower_ready" = yes ] && mount -n -o move "$d/lower" "${rootmnt}"
 	exit 0
-fi
+}
+
+modprobe overlay || read_only "no overlay module"
 mkdir -p "$d/lower" "$d/rw"
-if ! mount -n -t tmpfs -o mode=0755 tmpfs "$d/rw"; then
-	log_failure_msg "armbian-snapshot: no tmpfs, the snapshot stays read-only"
-	exit 0
-fi
+mount -n -t tmpfs -o mode=0755 tmpfs "$d/rw" || read_only "no tmpfs"
 mkdir -p "$d/rw/upper" "$d/rw/work"
-mount -n -o move "${rootmnt}" "$d/lower"
+[ "$lower_ready" = yes ] || mount -n -o move "${rootmnt}" "$d/lower"
 if ! mount -n -t overlay -o "lowerdir=$d/lower,upperdir=$d/rw/upper,workdir=$d/rw/work" overlay "${rootmnt}"; then
 	log_failure_msg "armbian-snapshot: overlay failed, the snapshot stays read-only"
 	mount -n -o move "$d/lower" "${rootmnt}"
@@ -181,9 +188,10 @@ done
 # The snapshot shares /boot and /boot/* partitions with the system. Mount them
 # read-only: a kernel or initramfs update here breaks the next normal boot. Below
 # the overlay, cryptsetup finds no LUKS device, so a new initrd does not unlock an
-# encrypted root. Only the fstab in the RAM overlay changes.
+# encrypted root. nofail: a boot partition that does not mount must not stop
+# the snapshot boot (emergency mode). Only the fstab in the RAM overlay changes.
 if [ -f "${rootmnt}/etc/fstab" ]; then
-	sed -i -E 's|^([[:space:]]*[^#[:space:]]+[[:space:]]+/boot(/[^[:space:]]*)?[[:space:]]+[^[:space:]]+[[:space:]]+)([^[:space:]]+)|\1\3,ro|' "${rootmnt}/etc/fstab" ||
+	sed -i -E 's|^([[:space:]]*[^#[:space:]]+[[:space:]]+/boot(/[^[:space:]]*)?[[:space:]]+[^[:space:]]+[[:space:]]+)([^[:space:]]+)|\1\3,ro,nofail|' "${rootmnt}/etc/fstab" ||
 		log_warning_msg "armbian-snapshot: /boot stays writable"
 fi
 exit 0
