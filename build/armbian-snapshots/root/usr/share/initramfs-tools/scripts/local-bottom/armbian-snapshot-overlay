@@ -123,7 +123,13 @@ menu() {
 	log "input: '$choice'"
 	printf '\n' > "$tty"
 	case "$choice" in '' | *[!0-9]*) return 0 ;; esac
-	printf '%s\n' "$list" | cut -f 1 | grep -qx "$choice" && echo "$choice"
+	printf '%s\n' "$list" | cut -f 1 | grep -qx "$choice" || return 0
+	# For the notice in the system: the date of the snapshot (UTC).
+	mkdir -p "$d"
+	printf '%s\n' "$list" | while IFS="$tab" read -r num date _; do
+		[ "$num" = "$choice" ] && echo "$date" > "$d/date"
+	done
+	echo "$choice"
 }
 
 if [ -z "$n" ]; then
