@@ -41,7 +41,9 @@ s_key() {
 	if plymouth --ping 2> /dev/null; then
 		log "plymouth runs: waiting $1 s for S"
 		plymouth display-message --text="Press S for the snapshot menu"
-		plymouth watch-keystroke --keys="sS" > /dev/null 2>&1 &
+		# watch-keystroke prints the key. It can also end without one.
+		mkdir -p "$d"
+		plymouth watch-keystroke --keys="sS" > "$d/key" 2> /dev/null &
 		pid=$!
 		i=0
 		while [ "$i" -lt "$1" ] && kill -0 "$pid" 2> /dev/null; do
@@ -54,6 +56,15 @@ s_key() {
 			log "no S key"
 			return 1
 		fi
+		key="$(cat "$d/key" 2> /dev/null)"
+		rm -f "$d/key"
+		case "$key" in
+		s | S) ;;
+		*)
+			log "plymouth ended without S: '$key'"
+			return 1
+			;;
+		esac
 		# hide-splash keeps the keyboard in plymouth. deactivate frees it, but
 		# leaves the screen in graphics mode: black. quit frees both. systemd
 		# starts the splash again (plymouth-start.service).
@@ -172,6 +183,11 @@ read_only() {
 	exit 0
 }
 
+# The tools in the system read the number here: restore, notice, boot-copy.
+# Also for a read-only fallback below.
+mkdir -p "$d"
+echo "$n" > "$d/number"
+
 modprobe overlay || read_only "no overlay module"
 mkdir -p "$d/lower" "$d/rw"
 mount -n -t tmpfs -o mode=0755 tmpfs "$d/rw" || read_only "no tmpfs"
@@ -182,8 +198,6 @@ if ! mount -n -t overlay -o "lowerdir=$d/lower,upperdir=$d/rw/upper,workdir=$d/r
 	mount -n -o move "$d/lower" "${rootmnt}"
 	exit 0
 fi
-# The tools in the system read the number here: restore, notice, boot-copy.
-echo "$n" > "$d/number"
 # The units that the GRUB entries mask (systemd.mask): mask them in the RAM
 # overlay too, for a boot from the menu.
 mkdir -p "${rootmnt}/etc/systemd/system"

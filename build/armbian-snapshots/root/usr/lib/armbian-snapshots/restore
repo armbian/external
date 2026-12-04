@@ -73,10 +73,40 @@ if [[ ! -e $top/$base/.snapshots || $(stat -c %i "$top/$base/.snapshots") != 256
 	fi
 fi
 
+# A boot partition is not in the snapshot: /boot, or else /boot/firmware
+# (Raspberry Pi: the firmware loads the kernel from there). The snapshot has
+# a copy of it (boot-copy), complete when <copy>.ok is there. Put it back
+# after the swap, so that kernel and modules match.
+part=
+if mountpoint -q /boot; then
+	part=/boot
+	copy=var/lib/armbian-snapshots/boot
+elif mountpoint -q /boot/firmware; then
+	part=/boot/firmware
+	copy=var/lib/armbian-snapshots/boot-firmware
+fi
+sync_boot() { rsync -rlt --delete --modify-window=1 "$1" "$2"; }
+# A snapshot boot mounts it read-only (armbian-snapshot-overlay).
+writable_boot() {
+	if findmnt -n -o OPTIONS "$part" | grep -qE '(^|,)ro(,|$)'; then
+		mount -o remount,rw "$part"
+	fi
+}
+
 if [[ $repair_default == yes ]]; then
 	booted_id="$(btrfs subvolume show "$top/$booted" | awk '/Subvolume ID:/ { print $3 }')"
 	default_id="$(btrfs subvolume get-default "$top" | awk '{ print $2 }')"
 	if [[ $booted_id == "$default_id" ]]; then
+		# The boot partition first: the restored root must not start with the
+		# kernel of the old root.
+		if [[ -n $part && -e $top/$base/$copy.ok ]]; then
+			writable_boot
+			if ! sync_boot "$top/$base/$copy/" "$part/"; then
+				echo "Copying the $part of $base failed. The default subvolume stays $booted." >&2
+				exit 1
+			fi
+			echo "$part is from $base." >&2
+		fi
 		btrfs subvolume set-default "$top/$base"
 		echo "The default subvolume was $booted. It is $base now. Reboot to use the restored root." >&2
 	else
@@ -102,19 +132,6 @@ if [[ ! -d $src ]]; then
 	exit 1
 fi
 
-# A boot partition is not in the snapshot: /boot, or else /boot/firmware
-# (Raspberry Pi: the firmware loads the kernel from there). The snapshot has
-# a copy of it (boot-copy), complete when <copy>.ok is there. Put it back
-# after the swap, so that kernel and modules match.
-part=
-if mountpoint -q /boot; then
-	part=/boot
-	copy=var/lib/armbian-snapshots/boot
-elif mountpoint -q /boot/firmware; then
-	part=/boot/firmware
-	copy=var/lib/armbian-snapshots/boot-firmware
-fi
-sync_boot() { rsync -rlt --delete --modify-window=1 "$1" "$2"; }
 boot_restore=no
 if [[ -n $part ]]; then
 	if [[ -e $src/$copy.ok ]]; then
@@ -137,10 +154,7 @@ new="$top/$base.new-$stamp"
 old="$top/$base.old-$stamp"
 # The current boot partition stays with the current root, for a restore back.
 if [[ $boot_restore == yes ]]; then
-	# A snapshot boot mounts it read-only (armbian-snapshot-overlay).
-	if findmnt -n -o OPTIONS "$part" | grep -qE '(^|,)ro(,|$)'; then
-		mount -o remount,rw "$part"
-	fi
+	writable_boot
 	rm -f "$top/$base/$copy.ok"
 	mkdir -p "$top/$base/$copy"
 	if ! sync_boot "$part/" "$top/$base/$copy/"; then
@@ -186,11 +200,10 @@ mv "$new" "$top/$base"
 step=2
 mv "$old/.snapshots" "$top/$base/.snapshots"
 step=3
-if [[ $root_id == "$default_id" ]]; then
-	btrfs subvolume set-default "$top/$base"
-fi
 trap - ERR
 
+# The boot partition before the default subvolume: after a stop between the
+# two, U-Boot boots the old root, and a new restore repairs the default.
 if [[ $boot_restore == yes ]]; then
 	if ! sync_boot "$top/$base/$copy/" "$part/"; then
 		echo "Snapshot $n is the root now, but copying its $part failed. Do not reboot." >&2
@@ -199,6 +212,9 @@ if [[ $boot_restore == yes ]]; then
 		exit 1
 	fi
 	echo "$part is from snapshot $n too."
+fi
+if [[ $root_id == "$default_id" ]]; then
+	btrfs subvolume set-default "$top/$base"
 fi
 
 echo "Snapshot $n is the root now. Reboot to use it."
