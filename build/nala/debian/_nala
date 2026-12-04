@@ -1,5 +1,6 @@
 #compdef nala
-
-if (( $+commands[nala] )); then
-  source <(COMPLETE=zsh nala)
-fi
+# Define the clap completer once, then run it for this request. Drop the
+# generated compdef: it maps nala to a function without an autoload file.
+(( $+functions[_clap_dynamic_completer_nala] )) ||
+	eval "$(COMPLETE=zsh nala 2>/dev/null | grep -v '^compdef ')"
+_clap_dynamic_completer_nala "$@"
