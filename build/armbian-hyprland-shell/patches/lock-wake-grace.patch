@@ -9,33 +9,32 @@ After a wake from a blank, keep the display on for resumeMs (15 s), the
 run-up that the timer already uses after a system resume. Input in that
 time does not shorten it.
 
-Upstream file: shell/plugins/lock/Service.qml (v4.5.0, same on quattro).
+Upstream file: shell/plugins/lock/Service.qml (v4.6.0).
 
---- a/shell/plugins/lock/Service.qml	2026-11-17 10:13:06.583390476 +0100
-+++ b/shell/plugins/lock/Service.qml	2026-11-17 10:13:28.643606183 +0100
-@@ -249,12 +249,20 @@
-   }
- 
+--- a/shell/plugins/lock/Service.qml
++++ b/shell/plugins/lock/Service.qml
+@@ -260,6 +260,9 @@
    function armBlankTimer(delayMs) {
--    idleBlankTimer.interval = delayMs || idleBlankTimer.idleMs
-+    var delay = delayMs || idleBlankTimer.idleMs
+     var now = Date.now()
+     var targetMs = delayMs || idleBlankTimer.idleMs
 +    // Keep the wake grace: a monitor can take seconds to sync after DPMS.
-+    var grace = idleBlankTimer.wakeGraceUntil - Date.now()
-+    if (grace > delay) delay = grace
-+    idleBlankTimer.interval = delay
-     idleBlankTimer.armedAt = Date.now()
-     idleBlankTimer.restart()
++    var graceMs = idleBlankTimer.wakeGraceUntil - now
++    if (graceMs > targetMs) targetMs = graceMs
+     if (idleBlankTimer.running && idleBlankTimer.armedAt > 0) {
+       var elapsedMs = now - idleBlankTimer.armedAt
+       if (elapsedMs > idleBlankTimer.interval + 2000) targetMs = Math.max(targetMs, idleBlankTimer.resumeMs)
+@@ -271,6 +274,10 @@
    }
  
-   function runWake() {
+   function runWake(delayMs) {
 +    if (idleBlankTimer.displayBlanked) {
 +      idleBlankTimer.displayBlanked = false
 +      idleBlankTimer.wakeGraceUntil = Date.now() + idleBlankTimer.resumeMs
 +    }
-     if (!wakeProcess.running) wakeProcess.running = true
-     if (lockRequested) armBlankTimer()
-     resumeFingerprint()
-@@ -349,6 +357,7 @@
+     if (lockRequested && fingerprintPaused && fingerprintResumeTimer.running
+         && FingerprintModel.spannedSleep(Date.now() - fingerprintResumeTimer.lastTickMs, fingerprintResumeTimer.interval)) {
+       fingerprintResumeTimer.stop()
+@@ -371,6 +378,7 @@
    }
  
    function runBlank() {
@@ -43,7 +42,7 @@ Upstream file: shell/plugins/lock/Service.qml (v4.5.0, same on quattro).
      pauseFingerprint()
      if (!blankProcess.running) blankProcess.running = true
    }
-@@ -771,6 +780,10 @@
+@@ -858,6 +866,10 @@
      // panel lights (on NVIDIA it waits out a VT switch and a modeset), so the
      // idle run-up blanked the lock just as it appeared.
      readonly property int resumeMs: 15000

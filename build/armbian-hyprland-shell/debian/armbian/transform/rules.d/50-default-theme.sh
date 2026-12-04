@@ -1,5 +1,7 @@
-# New users start with the Armbian theme (debian/armbian/overlay), not
-# Tokyo Night. Other themes stay available in the theme menu.
+# New users start with the Armbian theme (debian/armbian/overlay), not the
+# region default (Tokyo Night, Jade Horse in cn). Other themes stay available
+# in the theme menu. A theme made for the hardware still comes first.
 . "$TRANSFORM_LIB"
 
-replace install/user/theme.sh 'omarchy-theme-set "Tokyo Night"' 'omarchy-theme-set "armbian"' 2
+replace default/regions/global/theme 'Tokyo Night' 'armbian' 1
+replace default/regions/cn/theme 'Jade Horse' 'armbian' 1

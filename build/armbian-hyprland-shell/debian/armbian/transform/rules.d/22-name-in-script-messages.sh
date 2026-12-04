@@ -28,8 +28,8 @@ for path in sorted(pathlib.Path("bin").iterdir()):
     if count:
         path.write_text("".join(lines), encoding="utf-8")
         changed[path.name] = count
-# The update free-space check names the product: without it, upstream changed.
-if "omarchy-update-requires-free-space" not in changed or sum(changed.values()) < 20:
+# Upstream moves messages to default/i18n (rule 20). A large drop means a change.
+if sum(changed.values()) < 50:
     sys.exit(f"transform: script messages changed upstream ({sum(changed.values())} lines)")
 print(f"transform: {sum(changed.values())} script messages renamed in {len(changed)} commands")
 EOF_PY

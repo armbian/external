@@ -4,7 +4,7 @@
 
 python3 - <<'EOF'
 import os, re, sys
-expected = 20
+expected = 27
 pattern = re.compile(r"\bOmarchy\b")
 total = 0
 for root, _, files in os.walk("config"):

@@ -10,8 +10,8 @@ ICONS = $(PKG)/usr/share/icons/hicolor
 
 # etc/ drop-ins installed as upstream does. The others wait for a Debian
 # adaptation: see debian/armbian/adapt.list.
-ETC_DIRS = fastfetch modprobe.d mise mpv NetworkManager profile.d \
-	sddm.conf.d sudoers.d sysctl.d systemd sysusers.d tmpfiles.d udev xdg xkb
+ETC_DIRS = fastfetch intel_lpmd modprobe.d mise mpv NetworkManager pipewire profile.d \
+	sudoers.d sysctl.d systemd sysusers.d tmpfiles.d udev xdg xkb
 
 %:
 	dh $@
@@ -40,9 +40,8 @@ override_dh_auto_install:
 	install -D -m644 default/fonts/omarchy/omarchy.ttf $(PKG)/usr/share/fonts/omarchy/omarchy.ttf
 	install -D -m644 default/fontconfig/conf.avail/50-omarchy.conf \
 		$(PKG)/usr/share/fontconfig/conf.avail/50-omarchy.conf
-	install -d $(PKG)/usr/share/sddm/themes
-	cp -a default/sddm/omarchy $(PKG)/usr/share/sddm/themes/
-	install -D -m644 default/sddm/hyprland.lua $(PKG)/usr/share/sddm/hyprland.lua
+	# The SDDM greeter and its etc/sddm.conf.d come from the overlay: upstream
+	# moved to greetd in v4.6.0 (adapt.list).
 	# omarchy-sudo-passwordless checks this hook before a temporary grant. On
 	# Debian, the maintainer scripts do what it does.
 	install -D -m644 default/libalpm/hooks/05-omarchy-passwordless-revoke.hook \
@@ -64,6 +63,17 @@ override_dh_auto_install:
 		esac; \
 	done
 	for d in $(ETC_DIRS); do install -d $(PKG)/etc/$$d; cp -a etc/$$d/. $(PKG)/etc/$$d/; done
+	# Upstream boot and shutdown splash and greetd login (v4.6.0): Armbian keeps
+	# its Plymouth theme and SDDM. Also not the full overrides of Debian units
+	# (plymouth-*, systemd-user-sessions, ufw). See adapt.list.
+	rm -r $(PKG)/etc/systemd/system/greetd.service.d $(PKG)/etc/systemd/system/session-.scope.d
+	rm $(PKG)/etc/systemd/system/plymouth-halt.service $(PKG)/etc/systemd/system/plymouth-kexec.service \
+		$(PKG)/etc/systemd/system/plymouth-poweroff.service $(PKG)/etc/systemd/system/plymouth-reboot.service \
+		$(PKG)/etc/systemd/system/systemd-user-sessions.service $(PKG)/etc/systemd/system/ufw.service \
+		$(PKG)/etc/systemd/system/omarchy-shutdown-splash.service $(PKG)/etc/systemd/system/omarchy-shutdown-ramfs.timer \
+		$(PKG)/etc/systemd/system/omarchy-splash-hold.service \
+		$(PKG)/etc/systemd/system/user@.service.d/30-omarchy-shutdown-splash.conf \
+		$(PKG)/etc/sudoers.d/omarchy-theme-splash
 	chmod 0440 $(PKG)/etc/sudoers.d/*
 
 	# Seed for new users (/etc/skel).

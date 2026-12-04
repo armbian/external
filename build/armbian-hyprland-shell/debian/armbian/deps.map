@@ -289,3 +289,4 @@ emacs-wayland emacs-pgtk
 once-bin once
 cursor-bin cursor
 amp-desktop-bin amp-desktop
+libfprint-git libfprint-2-2

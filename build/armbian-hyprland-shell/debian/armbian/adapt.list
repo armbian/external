@@ -6,7 +6,6 @@
 etc/sudoers.d/* | done | Group %wheel becomes %sudo (transform 30-sudoers-group).
 bin/omarchy-provision-owner | done | The owner gets the group sudo and a %sudo rule (transform 35-owner-group). Other wheel mentions in bin are comments.
 Learn > manual and community, update what's new and help | done | docs.armbian.com, the Armbian release notes and the Armbian Discord (transform 95-armbian-links).
-Learn > Arch | done | Removed: Armbian is Debian, and Learn > Armbian covers it (maintainer decision, transform 96-learn-no-arch).
 pacman outside omarchy-pkg-* (fingerprint setup, remove launcher entry, upload log, debug log) | done | apt and dpkg; logs go to paste.armbian.com (transforms 97-pacman-to-apt, 93-debug-dpkg).
 PAM includes (lock screen, fingerprint, FIDO2) | done | Arch system-local-login and system-auth become Debian common-* stacks. The lock screen did not unlock before (transform 98-pam-debian).
 etc/sddm.conf.d (theme) | done | armbian-firstlogin writes armbian.conf with Current=breeze. overlay etc/sddm.conf.d/zz-armbian-hyprland-shell.conf sorts last and keeps the Omarchy greeter.
@@ -16,7 +15,6 @@ Hyprland update notice | done | Upstream sets ecosystem:no_update_news, but a lo
 timezone at first login | done | armbian-firstlogin sets it from the public IP, but Wi-Fi laptops are offline then. First-run sets it with tzupdate while it is still UTC (overlay install/user/first-run/armbian-timezone.sh, transform 91-first-run-timezone).
 shell language at first login | done | Upstream seeds ~/.config/omarchy/language in its installer; Armbian has none, so the shell stayed English. First-run sets it from the system locale that armbian-firstlogin chose, unless the user picked one (overlay install/user/first-run/armbian-language.sh, transform 92-first-run-language).
 install/config/firewall.sh | done | Runs once at boot (overlay usr/lib/armbian-hyprland-shell/system-setup, armbian-hyprland-shell-setup.service), after allowing SSH 22, which Armbian enables. Kept when the admin already enabled ufw. Waits for the docker command (docker-cli): ufw-docker needs it.
-install/user/first-run/wifi.sh (update notice) | done | Waits for the Armbian first-boot LUKS re-key and root resize: omarchy-update needs 10 GiB free (transform 79-first-run-update-waits-for-disk).
 install/config/enable-services.sh (docker) | done | Docker starts on first use: docker.socket enabled, docker.service and containerd.service disabled once (system-setup). docker.service wants containerd, so it starts with Docker.
 localsend command | done | The LocalSend .deb installs localsend_app; Arch installs localsend. Menu, share helper and Nautilus extension call localsend_app (transform 92-localsend-command).
 /etc/vconsole.conf (keyboard layout) | done | Debian keeps the layout in /etc/default/keyboard, with the same XKBLAYOUT and XKBVARIANT keys. Hyprland, the SDDM greeter and the input method setup read it; armbian-firstlogin writes it (transform 53-keyboard-debian).
@@ -25,7 +23,6 @@ default/plymouth | done | Not installed: Armbian ships its own Plymouth theme (a
 install/user/theme.sh | done | New users start with the armbian theme (transform 50-default-theme).
 config/chromium-flags.conf | done | The Arch Chromium launcher reads it; the Debian wrapper does not. overlay etc/chromium.d/zz-omarchy-flags adds its flags and merges its extensions into --load-extension.
 /usr/share/chromium/extensions/*.json (Claude, 1Password) | done | Debian /etc/chromium.d/extensions loads every entry there as an unpacked extension, and Chromium shows an error dialog. overlay etc/chromium.d/extensions-armbian passes only folders; Chromium reads the .json files itself.
-default/applications/mimeapps.list, default/hypr/apps/system.lua | done | Evince becomes Papers, its Debian successor (transform 70-pdf-viewer-papers).
 default/omarchy/launcher.hides | done | Also hides im-config: Debian fcitx5 depends on it, and its entry opens nothing (transform 75-launcher-hides-im-config).
 
 omarchy-pkg-* (pacman, yay) | done | apt versions, same names and arguments (overlay usr/share/omarchy/bin). omarchy-pkg-debname translates Arch names with deps.map, installed at /usr/share/armbian-hyprland-shell/deps.map.

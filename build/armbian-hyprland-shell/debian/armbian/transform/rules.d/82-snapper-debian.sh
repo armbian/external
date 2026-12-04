@@ -1,7 +1,8 @@
 # Snapper: Debian reads SNAPPER_CONFIGS from /etc/default/snapper, a conffile
 # of the snapper package. Add root to the variable there and keep the other
 # configs. Do not replace the file.
-# Debian has no limine-snapper-sync: enable the cleanup timer alone.
+# Debian has no limine-snapper-sync. Upstream enables it only when
+# omarchy-boot-backend prints limine; on Armbian it prints none.
 # Armbian images can have an ext4 root. There snapper has nothing to
 # snapshot: return 127 like a missing snapper, so omarchy-update stays quiet.
 # Only for create: restore runs from a snapshot boot, which has an overlay root.
@@ -23,14 +24,13 @@ printf 'SNAPPER_CONFIGS="%s"\n' "$configs" >>"$SNAPPER_CONF_PATH"
 EOT
 )
 replace install/config/snapper.sh "printf '%s\\n' 'SNAPPER_CONFIGS=\"root\"' >\"\$SNAPPER_CONF_PATH\"" "$snapper_configs" 1
-replace install/config/snapper.sh 'systemctl enable --now snapper-cleanup.timer limine-snapper-sync.service' 'systemctl enable --now snapper-cleanup.timer' 1
 replace bin/omarchy-snapshot 'if omarchy-cmd-missing snapper; then
   exit 127 # omarchy-update can use this to just ignore if snapper is not available
 fi' 'if omarchy-cmd-missing snapper || [[ $COMMAND == create && $(findmnt -n -o FSTYPE /) != btrfs ]]; then
   exit 127 # omarchy-update can use this to just ignore if snapper is not available
 fi' 1
-replace bin/omarchy-snapshot '  echo "Snapshots can be selected during boot."' '  if [[ -x /etc/grub.d/42_armbian-snapshots && -d /boot/grub ]]; then
-    echo "Snapshots can be selected during boot."
+replace bin/omarchy-snapshot '  echo "$(omarchy-i18n snapshot.bootSelectable)"' '  if [[ -x /etc/grub.d/42_armbian-snapshots && -d /boot/grub ]]; then
+    echo "$(omarchy-i18n snapshot.bootSelectable)"
   else
     echo "Snapshots are in /.snapshots. Selecting them during boot needs GRUB."
   fi' 1
