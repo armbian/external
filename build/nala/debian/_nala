@@ -1,0 +1,5 @@
+#compdef nala
+
+if (( $+commands[nala] )); then
+  source <(COMPLETE=zsh nala)
+fi

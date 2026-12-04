@@ -1,0 +1,31 @@
+#!/usr/bin/make -f
+# Upstream build with cargo, as Debian's upstream-cargo profile does.
+# Crates come from crates.io, pinned by Cargo.lock.
+# Rust 1.88 or newer:
+# - forky, sid, resolute: rustc of the release;
+# - trixie, bookworm: rustc-web (installs as rustc and cargo);
+# - noble: rustc-1.91 in /usr/lib/rust-1.91/bin. Build scripts call
+#   "rustc": put the newest such directory first in PATH.
+RUST_BIN := $(lastword $(sort $(wildcard /usr/lib/rust-1.*/bin)))
+export PATH := $(if $(RUST_BIN),$(RUST_BIN):)$(PATH)
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+export CARGO_HOME = $(CURDIR)/debian/cargo_home
+export CARGO_TARGET_DIR = $(CURDIR)/target
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	rustc --version
+	cargo build --locked --profile lto
+	rm -rf debian/cargo_out_dir
+	mkdir -p debian/cargo_out_dir
+	find $(CARGO_TARGET_DIR)/lto/build -path '*/out/*.8' -exec cp {} debian/cargo_out_dir/ \;
+
+override_dh_auto_install:
+	install -D -m755 $(CARGO_TARGET_DIR)/lto/nala debian/nala/usr/bin/nala
+
+override_dh_auto_configure override_dh_auto_test:
+
+override_dh_auto_clean:
+	rm -rf debian/cargo_home debian/cargo_out_dir target

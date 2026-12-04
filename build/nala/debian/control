@@ -1,0 +1,20 @@
+Source: nala
+Section: admin
+Priority: optional
+Maintainer: Armbian <info@armbian.com>
+Build-Depends: debhelper-compat (= 13),
+ cargo (>= 1.88) | cargo-web (>= 1.88) | cargo-1.91,
+ rustc (>= 1.88) | rustc-web (>= 1.88) | rustc-1.91,
+ libapt-pkg-dev, pkgconf | pkg-config, libssl-dev, ca-certificates
+Standards-Version: 4.7.0
+Homepage: https://gitlab.com/volian/nala
+
+Package: nala
+Architecture: amd64 arm64 riscv64
+Depends: ${shlibs:Depends}, ${misc:Depends}, apt, ca-certificates
+Description: Commandline frontend for the APT package manager
+ Nala is a frontend for the APT package manager. It keeps APT's package
+ semantics while presenting package operations in a clearer, more inspectable
+ format before changes are committed.
+ .
+ This build is the Rust version: one binary, no Python.

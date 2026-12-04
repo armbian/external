@@ -1,0 +1,17 @@
+name: nala
+method: build
+# nala (GPL-3): APT frontend with parallel downloads. Rust version: one
+# binary, no Python. It replaces the Python nala of older releases.
+# Local packaging in build/nala/debian/, from upstream debian/ with the
+# upstream-cargo build. Rust 1.88 or newer: see debian/rules.
+upstream:
+  url: https://gitlab.com/volian/nala
+  ref: v0.18.4
+releases: all
+architectures:
+- amd64
+- arm64
+- riscv64
+target: utils
+install:
+- nala
