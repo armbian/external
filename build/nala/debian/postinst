@@ -4,14 +4,16 @@ set -e
 # a locally changed config on upgrade. Migrate it as upstream debian/NEWS
 # describes. Keep the old file as nala.conf.python.
 conf=/etc/nala/nala.conf
-retired='^[[:space:]]*(simple_summary|filesize_binary|scrolling_text|transfer_speed_bits)[[:space:]]*='
+# Keys can be bare or quoted.
+q="[\"']?"
+retired="^[[:space:]]*$q(simple_summary|filesize_binary|scrolling_text|transfer_speed_bits)$q[[:space:]]*="
 if [ "$1" = configure ] && [ -f "$conf" ] && grep -qE "$retired" "$conf"; then
 	cp -a "$conf" "$conf.python"
-	val() { sed -nE "s/^[[:space:]]*$1[[:space:]]*=[[:space:]]*(true|false).*/\1/p" "$conf.python" | tail -n 1; }
+	val() { sed -nE "s/^[[:space:]]*$q$1$q[[:space:]]*=[[:space:]]*(true|false).*/\1/p" "$conf.python" | tail -n 1; }
 	unit=Decimal; [ "$(val filesize_binary)" = true ] && unit=Binary
 	mode=Plain; [ "$(val scrolling_text)" = true ] && mode=Auto
-	sed -i -E -e 's/^([[:space:]]*)simple_summary([[:space:]]*=)/\1simple\2/' \
-		-e '/^[[:space:]]*(filesize_binary|scrolling_text|transfer_speed_bits)[[:space:]]*=/d' "$conf"
+	sed -i -E -e "s/^([[:space:]]*$q)simple_summary($q[[:space:]]*=)/\1simple\2/" \
+		-e "/^[[:space:]]*$q(filesize_binary|scrolling_text|transfer_speed_bits)$q[[:space:]]*=/d" "$conf"
 	grep -q '^\[Ui\]' "$conf" || printf '\n[Ui]\nmode = "%s"\nunit = "%s"\n' "$mode" "$unit" >>"$conf"
 fi
 
