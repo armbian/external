@@ -101,12 +101,18 @@ fn efi() -> bool {
 }
 
 /// The build sets INSTALL_CLONE_SUPPORTED per family in /etc/armbian-release.
-/// Older images do not have it: there the copy is offered on UEFI.
+/// The first-login preset overrides it. Older images do not have it: there the
+/// copy is offered on UEFI.
 fn clone_supported() -> bool {
-    let release = std::fs::read_to_string("/etc/armbian-release").unwrap_or_default();
-    match release_value(&release, "INSTALL_CLONE_SUPPORTED") {
+    let read = |p: &str| std::fs::read_to_string(p).unwrap_or_default();
+    supported(&read(crate::wizard::PRESET), &read("/etc/armbian-release"), efi())
+}
+
+fn supported(preset: &str, release: &str, efi: bool) -> bool {
+    const KEY: &str = "INSTALL_CLONE_SUPPORTED";
+    match release_value(preset, KEY).or_else(|| release_value(release, KEY)) {
         Some(v) => v == "yes",
-        None => efi(),
+        None => efi,
     }
 }
 
@@ -115,7 +121,7 @@ fn release_value<'a>(text: &'a str, key: &str) -> Option<&'a str> {
     text.lines()
         .filter_map(|l| l.trim().strip_prefix(key)?.strip_prefix('='))
         .last()
-        .map(|v| v.trim().trim_matches('"'))
+        .map(|v| v.trim().trim_matches(|c| c == '"' || c == '\''))
 }
 
 /// A live ISO: `/` is an overlay over the squashfs of the boot media.
@@ -287,6 +293,19 @@ sdb\tsata\t1000000000\t512\tsata\ttrue\tSmall\n";
         assert_eq!(release_value(r, "BOARD_NAME"), None);
         // A longer key with the same start is not the key.
         assert_eq!(release_value("INSTALL_CLONE_SUPPORTED_X=yes\n", "INSTALL_CLONE_SUPPORTED"), None);
+    }
+
+    #[test]
+    fn the_preset_overrides_the_release() {
+        let yes = "INSTALL_CLONE_SUPPORTED=yes\n";
+        let no = "INSTALL_CLONE_SUPPORTED=no\n";
+        assert!(supported("", yes, false));
+        assert!(!supported("", no, true));
+        assert!(!supported(no, yes, true));
+        assert!(supported("INSTALL_CLONE_SUPPORTED='yes'\n", no, false));
+        // No key anywhere: an older image, UEFI decides.
+        assert!(supported("PRESET_USER_NAME=x\n", "BOARD=x\n", true));
+        assert!(!supported("", "", false));
     }
 
     #[test]
