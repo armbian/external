@@ -1,0 +1,2 @@
+// Armbian: after the snapshot of snapper (80snapper), mark the pair important.
+DPkg::Post-Invoke { "if [ -x /usr/lib/armbian-snapshots/apt-important ] && [ -e /etc/snapper/configs/root ]; then /usr/lib/armbian-snapshots/apt-important > /dev/null 2>&1 || true; fi"; };

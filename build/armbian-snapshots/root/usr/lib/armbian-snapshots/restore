@@ -151,5 +151,27 @@ if [[ $root_id == "$default_id" ]]; then
 fi
 trap - ERR
 
+# /boot on its own partition: the snapshot has a copy of it (snapper plugin
+# 40-armbian-boot). Put it back, so that kernel and modules match.
+copy=var/lib/armbian-snapshots/boot
+sync_boot() { rsync -rlt --delete --modify-window=1 "$1" "$2"; }
+if mountpoint -q /boot; then
+	if [[ -d $top/$base/$copy ]]; then
+		# The current /boot stays with the old root, for a restore back.
+		mkdir -p "$old/$copy"
+		sync_boot /boot/ "$old/$copy/" || true
+		if sync_boot "$top/$base/$copy/" /boot/; then
+			echo "/boot is from snapshot $n too."
+		else
+			echo "Copying /boot from snapshot $n failed. Run again:" >&2
+			echo "  mount -o subvolid=5 $dev /mnt; rsync -rlt --delete --modify-window=1 /mnt/$base/$copy/ /boot/" >&2
+		fi
+	else
+		echo "Snapshot $n has no copy of /boot: /boot keeps the current kernel." >&2
+		echo "Kernel modules in the snapshot: $(ls "$top/$base/usr/lib/modules" 2> /dev/null | tr '\n' ' ')" >&2
+		echo "If the kernel in /boot is not one of them, reinstall the kernel package after the reboot." >&2
+	fi
+fi
+
 echo "Snapshot $n is the root now. Reboot to use it."
 echo "The old root is the subvolume $base.old-$stamp on the top level of $dev."

@@ -1,0 +1,15 @@
+#!/bin/sh
+# Armbian: mark the snapshots of the last package change important. The
+# snapshot at each boot uses the same number limit: without the mark, a
+# few reboots remove the snapshot from before an update.
+# The apt hook of snapper (80snapper) writes the pre number to this file.
+pre="$(cat /var/tmp/snapper-apt 2> /dev/null)"
+case "$pre" in
+'' | *[!0-9]*) exit 0 ;;
+esac
+post="$(snapper -c root --csvout list --columns number,pre-number |
+	awk -F, -v p="$pre" '$2 == p { n = $1 } END { print n }')"
+for n in $pre $post; do
+	snapper -c root modify --userdata important=yes "$n" || true
+done
+exit 0

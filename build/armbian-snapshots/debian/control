@@ -8,14 +8,18 @@ Homepage: https://www.armbian.com
 
 Package: armbian-snapshots
 Architecture: all
-Depends: snapper, btrfs-progs, ${misc:Depends}
+Depends: snapper, btrfs-progs, rsync, ${misc:Depends}
 Recommends: libnotify-bin
 Breaks: armbian-hyprland-shell (<< 4.5.0-0+armbian8~)
 Replaces: armbian-hyprland-shell (<< 4.5.0-0+armbian8~)
 Description: Snapshots of a btrfs root before and after updates
  On a btrfs root, this package sets up snapper at boot. The apt hook of
- snapper then takes a snapshot before and after each package change. The
- newest snapshots stay, from 2 to 10.
+ snapper then takes a snapshot before and after each package change. These
+ snapshots are marked important: from 2 to 5 stay. Other snapshots, such as
+ the one at each boot, stay from 2 to 10.
+ .
+ A /boot partition is not in the snapshots of the root. Before each
+ snapshot, the package copies /boot into the root. A restore copies it back.
  .
  GRUB shows the snapshots in the submenu "Armbian snapshots". A snapshot
  boots with a RAM overlay: changes are lost at reboot. "armbian-snapshot

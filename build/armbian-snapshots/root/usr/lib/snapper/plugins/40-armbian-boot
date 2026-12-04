@@ -1,0 +1,16 @@
+#!/bin/sh
+# Armbian: a /boot partition is not in the snapshots of the root. Copy it
+# into the root before each snapshot, so that each snapshot has its own
+# kernel. armbian-snapshot restore copies it back.
+# rsync writes only the changed files: btrfs shares the others with the
+# older snapshots.
+[ "$1" = create-snapshot-pre ] && [ "$2" = / ] || exit 0
+# Not on a snapshot boot: its root is a RAM overlay.
+grep -q 'armbian\.snapshot=' /proc/cmdline && exit 0
+mountpoint -q /boot || exit 0
+dst=/var/lib/armbian-snapshots/boot
+mkdir -p "$dst"
+# --modify-window: vfat keeps the time in steps of 2 seconds.
+rsync -rlt --delete --modify-window=1 /boot/ "$dst/" ||
+	logger -t armbian-snapshots "copy of /boot into the root failed"
+exit 0
