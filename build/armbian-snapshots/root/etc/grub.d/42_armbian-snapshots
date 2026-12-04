@@ -25,9 +25,9 @@ rootsubvol="${rootsubvol#/}"
 snappath="${rootsubvol:+$rootsubvol/}.snapshots"
 
 # Services that must not run on a snapshot: they change the real disk
-# (first-boot re-key), take a snapshot of the overlay, or remount it with
+# (first-boot re-key, resize), take a snapshot of the overlay, or remount it with
 # btrfs options.
-masks="systemd.mask=systemd-remount-fs.service systemd.mask=snapper-boot.service systemd.mask=armbian-luks-rekey.service"
+masks="systemd.mask=systemd-remount-fs.service systemd.mask=snapper-boot.service systemd.mask=armbian-luks-rekey.service systemd.mask=armbian-resize-filesystem.service"
 
 # Newest kernel that is in /boot and has its modules in the snapshot.
 snapshot_kernel() {

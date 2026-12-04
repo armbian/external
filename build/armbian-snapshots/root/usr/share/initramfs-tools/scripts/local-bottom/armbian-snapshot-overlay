@@ -20,6 +20,12 @@ esac
 d=/run/armbian-snapshot
 n="$(sed -n 's/.*armbian\.snapshot=\([0-9]*\).*/\1/p' /proc/cmdline)"
 
+# What the menu did, for a look after the boot: /run/armbian-snapshot/menu.log.
+log() {
+	mkdir -p "$d"
+	echo "$(cut -d ' ' -f 1 /proc/uptime) $*" >> "$d/menu.log"
+}
+
 # The root mount: device and options.
 root_mount() {
 	while read -r mdev mpoint _ mopts _; do
@@ -28,9 +34,12 @@ root_mount() {
 	return 1
 }
 
-# Wait up to $1 seconds for the S key. Splash screen: plymouth, else the console.
+# Wait up to $1 seconds for the S key. Splash screen: plymouth, else the
+# consoles. Set tty to the console of the key: the menu shows there. The last
+# console= of the kernel command line is /dev/console, often a serial port.
 s_key() {
 	if plymouth --ping 2> /dev/null; then
+		log "plymouth runs: waiting $1 s for S"
 		plymouth display-message --text="Press S for the snapshot menu"
 		plymouth watch-keystroke --keys="sS" > /dev/null 2>&1 &
 		pid=$!
@@ -42,17 +51,42 @@ s_key() {
 		plymouth display-message --text=""
 		if kill -0 "$pid" 2> /dev/null; then
 			kill "$pid" 2> /dev/null
+			log "no S key"
 			return 1
 		fi
-		plymouth hide-splash 2> /dev/null
+		# hide-splash keeps the keyboard in plymouth. deactivate frees it, but
+		# leaves the screen in graphics mode: black. quit frees both. systemd
+		# starts the splash again (plymouth-start.service).
+		plymouth quit 2> /dev/null
+		# The keyboard types into the screen.
+		tty=/dev/console
+		[ -c /dev/tty0 ] && tty=/dev/tty0
+		log "S key: menu on $tty"
 		return 0
 	fi
-	printf '\nPress S for the snapshot menu ... ' > /dev/console
-	key=
-	read -t "$1" -n 1 key < /dev/console 2> /dev/null
-	printf '\n' > /dev/console
-	case "$key" in s | S) return 0 ;; esac
-	return 1
+	ttys=
+	for t in $(cat /sys/class/tty/console/active 2> /dev/null); do
+		[ -c "/dev/$t" ] && ttys="$ttys /dev/$t"
+	done
+	[ -n "$ttys" ] || ttys=/dev/console
+	log "no plymouth: waiting $1 s for S on$ttys"
+	mkdir -p "$d"
+	rm -f "$d/key"
+	for t in $ttys; do
+		printf '\nPress S for the snapshot menu ... ' > "$t"
+		(
+			key=
+			read -t "$1" -n 1 key < "$t" 2> /dev/null
+			case "$key" in s | S) echo "$t" >> "$d/key" ;; esac
+		) &
+	done
+	wait
+	for t in $ttys; do printf '\n' > "$t"; done
+	tty="$(sed -n 1p "$d/key" 2> /dev/null)"
+	rm -f "$d/key"
+	[ -n "$tty" ] || { log "no S key"; return 1; }
+	log "S key: menu on $tty"
+	return 0
 }
 
 # The snapshots, newest first: number, date (UTC), type, description.
@@ -65,7 +99,7 @@ list_snapshots() {
 		type="$(sed -n 's:.*<type>\(.*\)</type>.*:\1:p' "$info")"
 		desc="$(sed -n 's:.*<description>\(.*\)</description>.*:\1:p' "$info")"
 		printf '%s\t%s\t%s\t%s\n' "$num" "$date" "$type" "$desc"
-	done | sort -rn | head -n 15
+	done | sort -rn | sed -n '1,15p'
 }
 
 # Show the menu on the console. Print the chosen number, or nothing.
@@ -73,6 +107,8 @@ menu() {
 	list="$(list_snapshots)"
 	[ -n "$list" ] || return 0
 	tab="$(printf '\t')"
+	# Line input with echo: plymouth can leave the terminal in raw mode.
+	stty sane < "$tty" 2> /dev/null
 	{
 		printf '\nArmbian snapshots (time in UTC):\n\n'
 		printf '%s\n' "$list" | while IFS="$tab" read -r num date type desc; do
@@ -81,10 +117,11 @@ menu() {
 		printf '\nThe snapshot boots with a RAM overlay: changes are lost at reboot.\n'
 		printf 'To keep it, run "armbian-snapshot restore" there. The kernel is the current one.\n'
 		printf '\nNumber of the snapshot to boot, or Enter for the normal system: '
-	} > /dev/console
+	} > "$tty"
 	choice=
-	read -t 60 -r choice < /dev/console 2> /dev/null
-	printf '\n' > /dev/console
+	read -t 60 -r choice < "$tty" 2> /dev/null
+	log "input: '$choice'"
+	printf '\n' > "$tty"
 	case "$choice" in '' | *[!0-9]*) return 0 ;; esac
 	printf '%s\n' "$list" | cut -f 1 | grep -qx "$choice" && echo "$choice"
 }
@@ -95,13 +132,14 @@ if [ -z "$n" ]; then
 	SNAPSHOT_MENU_TIMEOUT=2
 	[ -f /conf/armbian-snapshots.conf ] && . /conf/armbian-snapshots.conf
 	case "$SNAPSHOT_MENU_TIMEOUT" in '' | *[!0-9]* | 0) exit 0 ;; esac
-	[ -d "${rootmnt}/.snapshots" ] || exit 0
-	command -v sort > /dev/null || exit 0
-	root_mount || exit 0
+	[ -d "${rootmnt}/.snapshots" ] || { log "no ${rootmnt}/.snapshots: no menu"; exit 0; }
+	command -v sort > /dev/null || { log "no sort: no menu"; exit 0; }
+	root_mount || { log "root mount not found: no menu"; exit 0; }
 	subvol="$(echo "$mopts" | sed -n 's/.*subvol=\([^,]*\).*/\1/p')"
-	[ -n "$subvol" ] || exit 0
+	[ -n "$subvol" ] || { log "root is not a subvolume: no menu"; exit 0; }
 	s_key "$SNAPSHOT_MENU_TIMEOUT" || exit 0
 	n="$(menu)"
+	log "chosen: '$n'"
 	[ -n "$n" ] || exit 0
 	if ! umount "${rootmnt}"; then
 		log_failure_msg "armbian-snapshot: cannot unmount the root, normal boot"
@@ -136,7 +174,8 @@ echo "$n" > "$d/number"
 # The units that the GRUB entries mask (systemd.mask): mask them in the RAM
 # overlay too, for a boot from the menu.
 mkdir -p "${rootmnt}/etc/systemd/system"
-for unit in systemd-remount-fs.service snapper-boot.service armbian-luks-rekey.service armbian-snapshots.service; do
+# armbian-resize-filesystem changes the partitions and the LUKS device below.
+for unit in systemd-remount-fs.service snapper-boot.service armbian-luks-rekey.service armbian-snapshots.service armbian-resize-filesystem.service; do
 	ln -sf /dev/null "${rootmnt}/etc/systemd/system/$unit"
 done
 # The snapshot shares /boot and /boot/* partitions with the system. Mount them
