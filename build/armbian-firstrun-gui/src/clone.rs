@@ -197,7 +197,18 @@ pub fn run(dev: &str, mut progress: impl FnMut(f32)) -> Result<u64, String> {
     r.map(|()| start.elapsed().as_secs())
 }
 
+/// The drive at `dev` must still be the listed one: a USB drive can change
+/// after the scan. The same device, model and size.
+fn still_listed(dev: &str, listed: &[Target], fresh: &[Target]) -> bool {
+    let Some(t) = listed.iter().find(|t| t.dev == dev) else { return false };
+    fresh.iter().any(|f| f.dev == dev && f.label == t.label)
+}
+
 fn copy(dev: &str, progress: &mut impl FnMut(f32)) -> Result<(), String> {
+    // Scan again just before the erase.
+    if !still_listed(dev, targets(), &scan()) {
+        return Err(format!("{dev} is not the listed drive any more. Check the drives, then start the copy again."));
+    }
     let mut cmd = Command::new(INSTALL);
     if live() {
         // The installed system must not keep the resize deferred.
@@ -287,6 +298,19 @@ sdb\tsata\t1000000000\t512\tsata\ttrue\tSmall\n";
         // No model: the kind of drive.
         assert_eq!(t[2].label, "eMMC · 31.3 GB · /dev/mmcblk0");
         assert_eq!(parse_targets("sdc\tusb\t64000000000\t512\tusb\ttrue\t-\n", 1)[0].label, "USB · 64.0 GB · /dev/sdc");
+    }
+
+    #[test]
+    fn a_changed_drive_is_not_the_listed_one() {
+        let listed = parse_targets(DETECT, 2_000_000_000);
+        assert!(still_listed("/dev/sda", &listed, &listed));
+        // Another drive on the same device: other model and size.
+        let other = parse_targets("sda\tusb\t32000000000\t512\tusb\ttrue\tKingston\n", 1);
+        assert!(!still_listed("/dev/sda", &listed, &other));
+        // The drive is gone.
+        assert!(!still_listed("/dev/sda", &listed, &[]));
+        // Not in the list.
+        assert!(!still_listed("/dev/sdz", &listed, &listed));
     }
 
     #[test]
