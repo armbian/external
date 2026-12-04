@@ -16,5 +16,13 @@ if [ "$1" = configure ] && [ -f "$conf" ] && grep -qE "$retired" "$conf"; then
 		-e "/^[[:space:]]*$q(filesize_binary|scrolling_text|transfer_speed_bits)$q[[:space:]]*=/d" "$conf"
 	grep -q '^\[Ui\]' "$conf" || printf '\n[Ui]\nmode = "%s"\nunit = "%s"\n' "$mode" "$unit" >>"$conf"
 fi
+# Fallback for a config that the migration cannot fix, for example escaped
+# keys: ask nala. If it still fails to parse, keep the old file and use the
+# packaged config.
+if [ "$1" = configure ] && [ -f "$conf.dpkg-dist" ] &&
+	nala history 2>&1 | grep -q "Failed to parse $conf"; then
+	[ -f "$conf.python" ] || cp -a "$conf" "$conf.python"
+	mv "$conf.dpkg-dist" "$conf"
+fi
 
 #DEBHELPER#
