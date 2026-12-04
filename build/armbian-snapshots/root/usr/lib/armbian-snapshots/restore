@@ -100,19 +100,27 @@ if [[ ! -d $src ]]; then
 	exit 1
 fi
 
-# /boot on its own partition is not in the snapshot. The snapshot has a copy
-# of it (boot-copy), complete when boot.ok is there. Put it back after the
-# swap, so that kernel and modules match.
-copy=var/lib/armbian-snapshots/boot
+# A boot partition is not in the snapshot: /boot, or else /boot/firmware
+# (Raspberry Pi: the firmware loads the kernel from there). The snapshot has
+# a copy of it (boot-copy), complete when <copy>.ok is there. Put it back
+# after the swap, so that kernel and modules match.
+part=
+if mountpoint -q /boot; then
+	part=/boot
+	copy=var/lib/armbian-snapshots/boot
+elif mountpoint -q /boot/firmware; then
+	part=/boot/firmware
+	copy=var/lib/armbian-snapshots/boot-firmware
+fi
 sync_boot() { rsync -rlt --delete --modify-window=1 "$1" "$2"; }
 boot_restore=no
-if mountpoint -q /boot; then
+if [[ -n $part ]]; then
 	if [[ -e $src/$copy.ok ]]; then
 		boot_restore=yes
 	else
-		echo "Snapshot $n has no complete copy of /boot: /boot keeps the current kernel." >&2
+		echo "Snapshot $n has no complete copy of $part: $part keeps the current kernel." >&2
 		echo "Kernel modules in the snapshot: $(ls "$src/usr/lib/modules" 2> /dev/null | tr '\n' ' ')" >&2
-		echo "If the kernel in /boot is not one of them, the restored root can fail to boot." >&2
+		echo "If the kernel in $part is not one of them, the restored root can fail to boot." >&2
 	fi
 fi
 
@@ -125,12 +133,16 @@ fi
 
 new="$top/$base.new-$stamp"
 old="$top/$base.old-$stamp"
-# The current /boot stays with the current root, for a restore back.
+# The current boot partition stays with the current root, for a restore back.
 if [[ $boot_restore == yes ]]; then
+	# A snapshot boot mounts it read-only (armbian-snapshot-overlay).
+	if findmnt -n -o OPTIONS "$part" | grep -qE '(^|,)ro(,|$)'; then
+		mount -o remount,rw "$part"
+	fi
 	rm -f "$top/$base/$copy.ok"
 	mkdir -p "$top/$base/$copy"
-	if ! sync_boot /boot/ "$top/$base/$copy/"; then
-		echo "Copying the current /boot into the root failed. Nothing is restored." >&2
+	if ! sync_boot "$part/" "$top/$base/$copy/"; then
+		echo "Copying the current $part into the root failed. Nothing is restored." >&2
 		exit 1
 	fi
 	touch "$top/$base/$copy.ok"
@@ -178,13 +190,13 @@ fi
 trap - ERR
 
 if [[ $boot_restore == yes ]]; then
-	if ! sync_boot "$top/$base/$copy/" /boot/; then
-		echo "Snapshot $n is the root now, but copying its /boot failed. Do not reboot." >&2
-		echo "The /boot from before the restore is in $base.old-$stamp/$copy." >&2
-		echo "Run again: mount -o subvolid=5 $dev /mnt; rsync -rlt --delete --modify-window=1 /mnt/$base/$copy/ /boot/" >&2
+	if ! sync_boot "$top/$base/$copy/" "$part/"; then
+		echo "Snapshot $n is the root now, but copying its $part failed. Do not reboot." >&2
+		echo "The $part from before the restore is in $base.old-$stamp/$copy." >&2
+		echo "Run again: mount -o subvolid=5 $dev /mnt; rsync -rlt --delete --modify-window=1 /mnt/$base/$copy/ $part/" >&2
 		exit 1
 	fi
-	echo "/boot is from snapshot $n too."
+	echo "$part is from snapshot $n too."
 fi
 
 echo "Snapshot $n is the root now. Reboot to use it."
