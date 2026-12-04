@@ -1,0 +1,5 @@
+# Armbian snapshots.
+# Boards without GRUB (U-Boot, Raspberry Pi): seconds to wait at boot for the
+# S key, which opens a menu of the snapshots. 0: no menu.
+# Run "update-initramfs -u" after a change.
+SNAPSHOT_MENU_TIMEOUT=2

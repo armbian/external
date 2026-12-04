@@ -1,5 +1,6 @@
 #!/bin/sh
-# Armbian: the overlay module for snapshot boots (scripts/local-bottom).
+# Armbian: the overlay module for snapshot boots (scripts/local-bottom), and
+# the setting of the snapshot menu.
 PREREQ=""
 prereqs() { echo "$PREREQ"; }
 case "$1" in
@@ -10,3 +11,7 @@ prereqs)
 esac
 . /usr/share/initramfs-tools/hook-functions
 manual_add_modules overlay
+if [ -f /etc/default/armbian-snapshots ]; then
+	mkdir -p "${DESTDIR}/conf"
+	cp /etc/default/armbian-snapshots "${DESTDIR}/conf/armbian-snapshots.conf"
+fi

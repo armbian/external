@@ -87,9 +87,11 @@ fi
 
 n="${1:-}"
 [[ -n $n ]] || n="$(sed -n 's/.*armbian\.snapshot=\([0-9]*\).*/\1/p' /proc/cmdline)"
+# A boot from the snapshot menu (no GRUB): the initramfs keeps the number here.
+[[ -n $n ]] || n="$(cat /run/armbian-snapshot/number 2> /dev/null || true)"
 if [[ ! $n =~ ^[0-9]+$ ]]; then
 	echo "Usage: armbian-snapshot restore [--with-home] [number]" >&2
-	echo "Boot a snapshot from the GRUB menu, or give its number:" >&2
+	echo "Boot a snapshot (GRUB menu, or the S key at boot without GRUB), or give its number:" >&2
 	snapper -c root list >&2 || true
 	exit 1
 fi

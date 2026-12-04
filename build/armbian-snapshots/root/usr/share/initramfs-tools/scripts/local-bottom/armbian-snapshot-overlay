@@ -1,7 +1,9 @@
 #!/bin/sh
 # Armbian: boot a snapper snapshot of the root with a writable RAM overlay.
-# The GRUB snapshot entries (/etc/grub.d/42_armbian-snapshots) set
-# armbian.snapshot=<number>.
+# GRUB snapshot entries (/etc/grub.d/42_armbian-snapshots) set
+# armbian.snapshot=<number>. Without GRUB (U-Boot, Raspberry Pi), the S key
+# at boot opens a menu of the snapshots: SNAPSHOT_MENU_TIMEOUT in
+# /etc/default/armbian-snapshots. The kernel is the current one.
 # After cryptroot: it finds the LUKS device below the root mount. Below an
 # overlay it finds none and gives a warning.
 PREREQ="cryptroot"
@@ -13,10 +15,106 @@ prereqs)
 	;;
 esac
 
-grep -q 'armbian\.snapshot=' /proc/cmdline || exit 0
 . /scripts/functions
 
 d=/run/armbian-snapshot
+n="$(sed -n 's/.*armbian\.snapshot=\([0-9]*\).*/\1/p' /proc/cmdline)"
+
+# The root mount: device and options.
+root_mount() {
+	while read -r mdev mpoint _ mopts _; do
+		[ "$mpoint" = "${rootmnt}" ] && return 0
+	done < /proc/mounts
+	return 1
+}
+
+# Wait up to $1 seconds for the S key. Splash screen: plymouth, else the console.
+s_key() {
+	if plymouth --ping 2> /dev/null; then
+		plymouth display-message --text="Press S for the snapshot menu"
+		plymouth watch-keystroke --keys="sS" > /dev/null 2>&1 &
+		pid=$!
+		i=0
+		while [ "$i" -lt "$1" ] && kill -0 "$pid" 2> /dev/null; do
+			sleep 1
+			i=$((i + 1))
+		done
+		plymouth display-message --text=""
+		if kill -0 "$pid" 2> /dev/null; then
+			kill "$pid" 2> /dev/null
+			return 1
+		fi
+		plymouth hide-splash 2> /dev/null
+		return 0
+	fi
+	printf '\nPress S for the snapshot menu ... ' > /dev/console
+	key=
+	read -t "$1" -n 1 key < /dev/console 2> /dev/null
+	printf '\n' > /dev/console
+	case "$key" in s | S) return 0 ;; esac
+	return 1
+}
+
+# The snapshots, newest first: number, date (UTC), type, description.
+list_snapshots() {
+	for info in "${rootmnt}"/.snapshots/*/info.xml; do
+		[ -f "$info" ] || continue
+		num="$(sed -n 's:.*<num>\([0-9]*\)</num>.*:\1:p' "$info")"
+		[ -n "$num" ] && [ -d "${rootmnt}/.snapshots/$num/snapshot" ] || continue
+		date="$(sed -n 's|.*<date>\(.*\):[0-9]*</date>.*|\1|p' "$info")"
+		type="$(sed -n 's:.*<type>\(.*\)</type>.*:\1:p' "$info")"
+		desc="$(sed -n 's:.*<description>\(.*\)</description>.*:\1:p' "$info")"
+		printf '%s\t%s\t%s\t%s\n' "$num" "$date" "$type" "$desc"
+	done | sort -rn | head -n 15
+}
+
+# Show the menu on the console. Print the chosen number, or nothing.
+menu() {
+	list="$(list_snapshots)"
+	[ -n "$list" ] || return 0
+	tab="$(printf '\t')"
+	{
+		printf '\nArmbian snapshots (time in UTC):\n\n'
+		printf '%s\n' "$list" | while IFS="$tab" read -r num date type desc; do
+			printf '  %4s  %s  %-6s %s\n' "$num" "$date" "$type" "$desc"
+		done
+		printf '\nThe snapshot boots with a RAM overlay: changes are lost at reboot.\n'
+		printf 'To keep it, run "armbian-snapshot restore" there. The kernel is the current one.\n'
+		printf '\nNumber of the snapshot to boot, or Enter for the normal system: '
+	} > /dev/console
+	choice=
+	read -t 60 -r choice < /dev/console 2> /dev/null
+	printf '\n' > /dev/console
+	case "$choice" in '' | *[!0-9]*) return 0 ;; esac
+	printf '%s\n' "$list" | cut -f 1 | grep -qx "$choice" && echo "$choice"
+}
+
+if [ -z "$n" ]; then
+	# GRUB has its own snapshot entries.
+	grep -q 'BOOT_IMAGE=' /proc/cmdline && exit 0
+	SNAPSHOT_MENU_TIMEOUT=2
+	[ -f /conf/armbian-snapshots.conf ] && . /conf/armbian-snapshots.conf
+	case "$SNAPSHOT_MENU_TIMEOUT" in '' | *[!0-9]* | 0) exit 0 ;; esac
+	[ -d "${rootmnt}/.snapshots" ] || exit 0
+	command -v sort > /dev/null || exit 0
+	root_mount || exit 0
+	subvol="$(echo "$mopts" | sed -n 's/.*subvol=\([^,]*\).*/\1/p')"
+	[ -n "$subvol" ] || exit 0
+	s_key "$SNAPSHOT_MENU_TIMEOUT" || exit 0
+	n="$(menu)"
+	[ -n "$n" ] || exit 0
+	if ! umount "${rootmnt}"; then
+		log_failure_msg "armbian-snapshot: cannot unmount the root, normal boot"
+		exit 0
+	fi
+	if ! mount -t btrfs -o "ro,subvol=${subvol%/}/.snapshots/$n/snapshot" "$mdev" "${rootmnt}"; then
+		log_failure_msg "armbian-snapshot: cannot mount snapshot $n, normal boot"
+		mount -t btrfs -o "$mopts" "$mdev" "${rootmnt}" || panic "armbian-snapshot: cannot mount the root again"
+		exit 0
+	fi
+	log_success_msg "armbian-snapshot: booting snapshot $n"
+fi
+
 if ! modprobe overlay; then
 	log_failure_msg "armbian-snapshot: no overlay module, the snapshot stays read-only"
 	exit 0
@@ -33,6 +131,14 @@ if ! mount -n -t overlay -o "lowerdir=$d/lower,upperdir=$d/rw/upper,workdir=$d/r
 	mount -n -o move "$d/lower" "${rootmnt}"
 	exit 0
 fi
+# The tools in the system read the number here: restore, notice, boot-copy.
+echo "$n" > "$d/number"
+# The units that the GRUB entries mask (systemd.mask): mask them in the RAM
+# overlay too, for a boot from the menu.
+mkdir -p "${rootmnt}/etc/systemd/system"
+for unit in systemd-remount-fs.service snapper-boot.service armbian-luks-rekey.service armbian-snapshots.service; do
+	ln -sf /dev/null "${rootmnt}/etc/systemd/system/$unit"
+done
 # The snapshot shares /boot and /boot/* partitions with the system. Mount them
 # read-only: a kernel or initramfs update here breaks the next normal boot. Below
 # the overlay, cryptsetup finds no LUKS device, so a new initrd does not unlock an

@@ -1,7 +1,8 @@
 #!/bin/sh
 # Armbian: tell the user that the system runs from a snapshot (GRUB snapshot
-# entry, armbian.snapshot=<number>). Changes are lost at reboot.
-n="$(sed -n 's/.*armbian\.snapshot=\([0-9]*\).*/\1/p' /proc/cmdline)"
+# entry or snapshot menu: /run/armbian-snapshot/number). Changes are lost at reboot.
+n="$(cat /run/armbian-snapshot/number 2> /dev/null)"
+[ -n "$n" ] || n="$(sed -n 's/.*armbian\.snapshot=\([0-9]*\).*/\1/p' /proc/cmdline)"
 [ -n "$n" ] || exit 0
 text="This system runs from snapshot $n. Changes are lost at reboot. To make snapshot $n the system again, run: sudo armbian-snapshot restore"
 case "$1" in

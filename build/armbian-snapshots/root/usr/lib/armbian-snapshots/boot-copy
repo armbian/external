@@ -10,6 +10,7 @@
 # rsync writes only the changed files: btrfs shares the others with the
 # older snapshots.
 # Not on a snapshot boot: its root is a RAM overlay.
+[ -e /run/armbian-snapshot/number ] && exit 0
 grep -q 'armbian\.snapshot=' /proc/cmdline && exit 0
 if mountpoint -q /boot; then
 	part=/boot

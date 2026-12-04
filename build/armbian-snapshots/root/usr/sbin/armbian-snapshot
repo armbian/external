@@ -10,8 +10,9 @@ Usage: armbian-snapshot list
        armbian-snapshot restore [--with-home] [number]
 
 restore makes a snapshot the root again. Without a number, it restores the
-snapshot that is booted (GRUB menu "Armbian snapshots"). /home stays as it
-is now. --with-home restores /home from the snapshot too. Reboot after it.
+snapshot that is booted: GRUB menu "Armbian snapshots", or without GRUB the
+S key at boot. /home stays as it is now. --with-home restores /home from the
+snapshot too. Reboot after it.
 EOT
 	exit 1
 }

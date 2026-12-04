@@ -3,6 +3,7 @@ Description=Armbian snapshots: snapper config for a btrfs root
 Documentation=https://github.com/armbian/external/tree/main/build/armbian-snapshots
 # Not on a snapshot boot: its root is a RAM overlay.
 ConditionKernelCommandLine=!armbian.snapshot
+ConditionPathExists=!/run/armbian-snapshot/number
 After=local-fs.target
 # snapper-boot needs the config and the subvolume /.snapshots.
 # snapperd reads the config list only at start.
