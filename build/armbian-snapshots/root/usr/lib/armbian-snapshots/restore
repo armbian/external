@@ -18,6 +18,20 @@
 #                       @.old-<date>: btrfs subvolume set-default /mnt/@
 # When @ exists, run this script again: it moves .snapshots back and
 # points the default subvolume to @.
+#
+# A boot partition (/boot, /boot/firmware) does not change together with the
+# root: there is no atomic switch of both. Order: subvolumes, boot partition,
+# default subvolume. A stop between the boot partition and the default
+# (U-Boot): the old root boots with the kernel of the restored root. Kernel
+# modules can be missing, but the system boots in most cases. Run this script
+# again: it moves the default to @. If the system does not boot, from a
+# rescue system (unlock LUKS first):
+#   mount -o subvolid=5 /dev/<root device> /mnt
+#   mount /dev/<boot partition> /media
+#   Use the restored root:  btrfs subvolume set-default /mnt/@
+#   Or the old root:        rsync -rlt --delete --modify-window=1 \
+#                             /mnt/@.old-<date>/var/lib/armbian-snapshots/<boot copy>/ /media/
+#   <boot copy>: boot for /boot, boot-firmware for /boot/firmware.
 set -euo pipefail
 
 with_home=no
