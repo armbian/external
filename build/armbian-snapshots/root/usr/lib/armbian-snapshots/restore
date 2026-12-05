@@ -113,7 +113,7 @@ if [[ $repair_default == yes ]]; then
 	if [[ $booted_id == "$default_id" ]]; then
 		# The boot partition first: the restored root must not start with the
 		# kernel of the old root.
-		if [[ -n $part && -e $top/$base/$copy.ok ]]; then
+		if [[ -n $part && -f $top/$base/$copy.ok ]]; then
 			writable_boot
 			if ! sync_boot "$top/$base/$copy/" "$part/"; then
 				echo "Copying the $part of $base failed. The default subvolume stays $booted." >&2
@@ -148,7 +148,7 @@ fi
 
 boot_restore=no
 if [[ -n $part ]]; then
-	if [[ -e $src/$copy.ok ]]; then
+	if [[ -f $src/$copy.ok ]]; then
 		boot_restore=yes
 	else
 		echo "Snapshot $n has no complete copy of $part: $part keeps the current kernel." >&2
