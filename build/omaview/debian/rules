@@ -1,0 +1,26 @@
+#!/usr/bin/make -f
+# Upstream omaview built with CMake (bin/build). Install steps follow the
+# upstream Arch PKGBUILD (omacom/omarchy-pkgs, pkgbuilds/omaview).
+PKG = debian/omaview
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+
+# The app target only: the build does not run the tests (nocheck).
+override_dh_auto_build:
+	cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+	cmake --build build --target omaview -j$$(nproc)
+
+override_dh_auto_install:
+	install -D -m755 build/omaview $(PKG)/usr/bin/omaview
+	install -D -m644 share/omaview.svg $(PKG)/usr/share/icons/hicolor/scalable/apps/omaview.svg
+	install -D -m644 share/omaview.desktop $(PKG)/usr/share/applications/omaview.desktop
+	install -D -m644 LICENSE $(PKG)/usr/share/doc/omaview/LICENSE
+	install -D -m644 README.md $(PKG)/usr/share/doc/omaview/README.md
+
+override_dh_auto_test:
+
+override_dh_auto_clean:
+	rm -rf build
