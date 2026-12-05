@@ -1,0 +1,19 @@
+name: fantasi
+method: build
+# Omarchy app (MIT), part of the armbian-hyprland-shell desktop: makes and
+# changes images with local image models (omarchy-local-ai). Local packaging
+# in build/fantasi/debian/, after the upstream Arch PKGBUILD
+# (omacom/omarchy-pkgs, pkgbuilds/fantasi).
+upstream:
+  url: https://github.com/omacom/fantasi
+  ref: v0.3.4
+  bump_group: omarchy
+releases:
+- forky
+- sid
+architectures:
+- amd64
+- arm64
+target: desktop
+install:
+- fantasi

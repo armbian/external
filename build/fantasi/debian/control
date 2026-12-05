@@ -1,0 +1,32 @@
+Source: fantasi
+Section: graphics
+Priority: optional
+Maintainer: Armbian <info@armbian.com>
+Build-Depends: debhelper-compat (= 13),
+ cmake,
+ qt6-base-dev,
+ qt6-declarative-dev,
+ qt6-shadertools-dev
+Standards-Version: 4.7.0
+Homepage: https://github.com/omacom/fantasi
+
+Package: fantasi
+Architecture: any
+Depends: ${shlibs:Depends},
+ ${misc:Depends},
+ qml6-module-qtcore,
+ qml6-module-qtmultimedia,
+ qml6-module-qtquick,
+ qml6-module-qtquick-controls,
+ qml6-module-qtquick-effects,
+ qml6-module-qtquick-layouts,
+ qml6-module-qtquick-shapes,
+ qt6-svg-plugins,
+ qt6-wayland,
+ ffmpeg,
+ xdg-desktop-portal
+Description: Makes and changes images with local image models
+ Omarchy app, part of the armbian-hyprland-shell desktop. The models run
+ through omarchy-local-ai.
+ .
+ Upstream: https://github.com/omacom/fantasi (MIT).
