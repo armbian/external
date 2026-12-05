@@ -1,0 +1,18 @@
+Source: omarchy-themes-loops
+Section: x11
+Priority: optional
+Maintainer: Armbian <info@armbian.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Homepage: https://github.com/omacom/omarchy-themes-loops
+
+Package: omarchy-themes-loops
+Architecture: all
+Multi-Arch: foreign
+Depends: ${misc:Depends}
+Enhances: armbian-hyprland-shell
+Description: Live background loops for the desktop themes
+ Looping background videos for the themes of the armbian-hyprland-shell
+ desktop.
+ .
+ Upstream: https://github.com/omacom/omarchy-themes-loops (MIT).

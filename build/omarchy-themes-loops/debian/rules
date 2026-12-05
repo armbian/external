@@ -1,0 +1,13 @@
+#!/usr/bin/make -f
+# Install steps follow the upstream Arch PKGBUILD (omacom/omarchy-pkgs,
+# pkgbuilds/omarchy-themes-loops): <theme>/<file>.mp4 to the theme folder.
+THEMES = debian/omarchy-themes-loops/usr/share/omarchy/themes
+
+%:
+	dh $@
+
+override_dh_auto_install:
+	for loop in */*.mp4; do \
+		install -D -m644 "$$loop" "$(THEMES)/$${loop%%/*}/backgrounds/loops/$${loop#*/}" || exit 1; \
+	done
+	install -D -m644 LICENSE debian/omarchy-themes-loops/usr/share/doc/omarchy-themes-loops/LICENSE

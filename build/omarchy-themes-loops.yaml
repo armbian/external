@@ -1,0 +1,18 @@
+name: omarchy-themes-loops
+method: build
+# Live background loops for the themes of the armbian-hyprland-shell desktop
+# (MIT). Local packaging in build/omarchy-themes-loops/debian/, after the
+# upstream Arch PKGBUILD (omacom/omarchy-pkgs, pkgbuilds/omarchy-themes-loops).
+upstream:
+  url: https://github.com/omacom/omarchy-themes-loops
+  ref: v2026.11.30
+  bump_group: omarchy
+releases:
+- forky
+- sid
+architectures:
+- amd64
+- arm64
+target: desktop
+install:
+- omarchy-themes-loops
