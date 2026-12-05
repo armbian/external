@@ -59,7 +59,7 @@ etc/nsswitch.conf, etc/security/faillock.conf | todo | Upstream overwrites base 
 etc/sysusers.d | done | Installed. postinst creates the cups-browsed user: the upstream drop-in runs cups-browsed as that user.
 etc/cups | todo | cups-browsed.conf and cups-files.conf replace Debian conffiles: compare first.
 etc/docker, etc/gnupg | todo | Files that Debian packages or users own: install only where no other package owns them.
-etc/plymouth | todo | Upstream plymouthd.conf selects the Omarchy theme: keep the Armbian theme.
+etc/plymouth | done | Not installed (not in ETC_DIRS of debian/rules): the Armbian Plymouth theme stays selected.
 etc/mkinitcpio.conf.d, etc/limine-entry-tool.d | todo | Arch boot: adapt to initramfs-tools and GRUB or U-Boot.
 default/snapper, install/config/snapper.sh | done | The package armbian-snapshots makes the snapper config for a btrfs root (Depends). Debian keeps SNAPPER_CONFIGS in /etc/default/snapper (transform 82-snapper-debian).
 install/config/lockscreen-pam.sh | done | system-setup runs omarchy-apply-lock once. Without /etc/pam.d/omarchy-lock-password the shell refused every lock (missing-pam).
@@ -77,7 +77,7 @@ Setup > Security > FIDO2 | done | pamu2fcfg is a separate Debian package that li
 wine-mono, wine-gecko | done | WineHQ does not package them: Wine downloads them when a prefix needs them. Both map to winehq-staging (deps.map).
 Install, Remove, Setup > Default > Browser: Zen | done | Removed: Zen has no Debian package or apt repository, only tarballs (maintainer decision, transform 83-no-zen-browser).
 Install menu apps from vendors | done | Cursor, Amp, Slack and Bitwarden come from the Armbian repository (mirror configs). deps.map maps cursor-bin and amp-desktop-bin.
-default/splash, etc/initcpio, greetd login (omarchy-system-login, omarchy-theme-set-splash) | done | Not installed or not used: Armbian keeps SDDM and its Plymouth theme. debian/rules removes the splash and greetd units and the full overrides of Debian units (plymouth-*, systemd-user-sessions, ufw). Transform 41-no-upstream-splash.
+default/splash, etc/initcpio, greetd login (omarchy-system-login, omarchy-theme-set-splash) | done | Not installed or not used: Armbian keeps SDDM and its Plymouth theme. debian/rules removes the splash commands, the splash and greetd units and the full overrides of Debian units (plymouth-*, systemd-user-sessions, ufw). default/plymouth stays: the shell takes its shutdown image. Transform 41-no-upstream-splash.
 omarchy-boot-* (Limine and systemd-boot switch, Secure Boot, snapshot boot entries) | done | omarchy-boot-backend prints none on Armbian, so the menu entries and the boot code stay off. Snapshots: transform 82-snapper-debian.
 omarchy-pkg-add-curated (agents, AI apps, CLI tools from the Install menu) | done | Root installs the Debian names of the curated Arch names through apt (transform 97-pacman-to-apt). The upstream polkit policy is installed, as upstream does.
 omarchy-models (local models) | done | podman and crun through pkexec omarchy-pkg-add (transform 97-pacman-to-apt). No nvidia-container-toolkit (transform 96-models-no-nvidia-toolkit): the Armbian NVIDIA extension provides the driver, not GPU access for containers. Models run without the NVIDIA GPU.

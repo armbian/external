@@ -27,6 +27,11 @@ override_dh_auto_install:
 	cp -a agents applications bin config default etc icons install manual \
 		migrations shell themes icon.png icon.txt logo.svg logo.txt version \
 		LICENSE $(SHARE)/
+	# Upstream boot splash (v4.6.0, mkinitcpio): Armbian keeps its Plymouth
+	# theme. default/plymouth stays: the shell takes its shutdown image.
+	rm $(SHARE)/bin/omarchy-theme-set-splash $(SHARE)/bin/omarchy-theme-set-splash-colors \
+		$(SHARE)/bin/omarchy-theme-set-splash-icon $(SHARE)/bin/omarchy-update-boot-splash \
+		$(SHARE)/default/libalpm/hooks/90-omarchy-boot-splash.hook
 
 	# Package omarchy-settings: system files.
 	install -D -m644 default/uwsm/env.d/10-omarchy $(PKG)/usr/share/uwsm/env.d/10-omarchy
