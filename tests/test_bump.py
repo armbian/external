@@ -27,6 +27,7 @@ TAGS = {
     "https://github.com/o/branch": ["v9.0.0"],
     "https://example.org/date.git": ["251123", "260101"],
 }
+HEADS = {"https://github.com/o/branch": ["main", "v8.x"]}
 
 
 class Pattern(unittest.TestCase):
@@ -56,7 +57,7 @@ class Find(unittest.TestCase):
         write_config(self.dir, "date", "  url: https://example.org/date.git\n  ref: '251123'\n")
 
     def find(self):
-        return bump.find(self.dir, tags_of=TAGS.__getitem__)
+        return bump.find(self.dir, tags_of=TAGS.__getitem__, heads_of=lambda u: HEADS.get(u, []))
 
     def test_find(self):
         found = {b["config"]: (b["old"], b["new"], b["group"]) for b in self.find()}
@@ -104,6 +105,20 @@ class Find(unittest.TestCase):
         with open(path, "w") as f:
             f.write(text)
         self.assertEqual({b["config"] for b in self.find()}, {"app", "tool", "date"})
+
+    def test_gone_tag(self):
+        """A deleted pinned tag goes to the newest tag, even an older one. A branch does not."""
+        write_config(self.dir, "pre", "  url: https://github.com/o/same\n  ref: v2.1.0\n")
+        write_config(self.dir, "old", "  url: https://github.com/o/tool\n  ref: v0.9.0\n")
+        write_config(self.dir, "vbranch", "  url: https://github.com/o/branch\n  ref: v8.x\n")
+        found = {b["config"]: (b["old"], b["new"], b["gone"]) for b in self.find()}
+        self.assertEqual(found["pre"], ("v2.1.0", "v2.0.0", True))
+        self.assertEqual(found["old"], ("v0.9.0", "v0.3.0", True))
+        self.assertEqual(found["app"][2], False)
+        self.assertNotIn("vbranch", found)
+        body = next(g for g in bump.groups(self.find()) if g["key"] == "pre")["body"]
+        self.assertIn("Upstream deleted the pinned tag of: pre.", body)
+        self.assertNotIn("/compare/", body)
 
     def test_group_names(self):
         for name in ("foo..bar", "-x", "x.", "x.lock", "Upper"):

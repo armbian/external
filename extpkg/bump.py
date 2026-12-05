@@ -3,6 +3,9 @@
 A config with a tag in upstream.ref is a candidate. upstream.bump: off skips it.
 upstream.bump_group puts several configs into one pull request.
 The tag pattern is upstream.tags, else the prefix of the pinned tag (v1.2.0 gives v*).
+A pinned tag that upstream deleted (some projects delete old pre-releases) is
+bumped to the newest tag, even when that one is older: the build cannot fetch
+the deleted tag.
 """
 
 import json
@@ -35,8 +38,9 @@ def _ref_line(old):
     return re.compile(r"^(\s+ref:\s*)(['\"]?)" + re.escape(old) + r"\2(\s*(?:#.*)?)$", re.M)
 
 
-def find(directory, names=None, tags_of=source.remote_tags):
-    """Configs with a newer upstream release tag: a list of dicts, sorted by config."""
+def find(directory, names=None, tags_of=source.remote_tags, heads_of=source.remote_heads):
+    """Configs with a newer upstream release tag, or with a deleted pinned tag:
+    a list of dicts, sorted by config."""
     tags_cache = {}
     found = []
     for pkg in config.load_all(directory, names):
@@ -51,15 +55,26 @@ def find(directory, names=None, tags_of=source.remote_tags):
             net.warn(f"{pkg['name']}: {e}")
             continue
         tags = tags_cache[up["url"]]
-        if old not in tags:
-            continue  # a branch
         try:
             old_ver = source.tag_version(old)
         except ValueError:
-            net.warn(f"{pkg['name']}: no version in tag {old!r}: skipped")
-            continue
+            if old in tags:
+                net.warn(f"{pkg['name']}: no version in tag {old!r}: skipped")
+            continue  # else a branch
+        gone = old not in tags
+        if gone:
+            try:
+                if old in heads_of(up["url"]):
+                    continue  # a branch with a version in its name
+            except net.FetchError as e:
+                net.warn(f"{pkg['name']}: {e}")
+                continue
         new = source.newest_tag(tags, up.get("tags") or default_pattern(old))
-        if not new or debver.compare(source.tag_version(new), old_ver) <= 0:
+        if not new:
+            if gone:
+                net.warn(f"{pkg['name']}: pinned tag {old!r} is gone upstream and no tag matches")
+            continue
+        if not gone and debver.compare(source.tag_version(new), old_ver) <= 0:
             continue
         path = os.path.join(directory, f"{pkg['name']}.yaml")
         with open(path) as f:
@@ -68,7 +83,7 @@ def find(directory, names=None, tags_of=source.remote_tags):
                 continue
         found.append({"config": pkg["name"], "url": up["url"], "old": old, "new": new,
                       "group": up.get("bump_group") or pkg["name"],
-                      "path": path})
+                      "gone": gone, "path": path})
     return sorted(found, key=lambda b: b["config"])
 
 
@@ -87,7 +102,7 @@ def apply(path, old, new):
 
 def _changes(b):
     url = b["url"].removesuffix(".git")
-    if "github.com/" in url:
+    if "github.com/" in url and not b.get("gone"):
         return f"[{b['old']}...{b['new']}]({url}/compare/{b['old']}...{b['new']})"
     return ""
 
@@ -105,8 +120,11 @@ def groups(bumps):
             title = f"{key}: update upstream of {len(items)} packages"
         rows = "\n".join(f"| {b['config']} | {b['old']} | {b['new']} | {_changes(b)} |" for b in items)
         marker = MARKER.format(" ".join(f"{b['config']}={b['new']}" for b in items))
+        gone = [b["config"] for b in items if b.get("gone")]
+        note = (f"Upstream deleted the pinned tag of: {', '.join(gone)}. The build cannot fetch it.\n\n"
+                if gone else "")
         body = ("Newer upstream release tags. The build check of this pull request builds them.\n\n"
-                "| Config | Old | New | Changes |\n| --- | --- | --- | --- |\n"
+                f"{note}| Config | Old | New | Changes |\n| --- | --- | --- | --- |\n"
                 f"{rows}\n\n{marker}\n")
         out.append({"key": key, "branch": f"bump/{key}", "title": title, "body": body, "marker": marker,
                     "configs": [b["config"] for b in items], "bumps": items})

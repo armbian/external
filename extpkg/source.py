@@ -94,6 +94,12 @@ def remote_tags(url):
     return [line.split("\t", 1)[1][len("refs/tags/"):] for line in out.splitlines() if "\t" in line]
 
 
+def remote_heads(url):
+    """Branch names of a git repository."""
+    out = _git("ls-remote", "--heads", url)
+    return [line.split("\t", 1)[1][len("refs/heads/"):] for line in out.splitlines() if "\t" in line]
+
+
 def newest_tag(tags, pattern="*"):
     """Newest release tag that matches pattern, or None. Pre-releases (rc, alpha, beta) are left out."""
     best = None
