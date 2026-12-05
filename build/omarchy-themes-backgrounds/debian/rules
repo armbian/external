@@ -1,0 +1,14 @@
+#!/usr/bin/make -f
+# Install steps follow the upstream Arch PKGBUILD (omacom/omarchy-pkgs,
+# pkgbuilds/omarchy-themes-backgrounds): <theme>/<file> to the theme folder.
+THEMES = debian/omarchy-themes-backgrounds/usr/share/omarchy/themes
+
+%:
+	dh $@
+
+override_dh_auto_install:
+	for still in */*; do \
+		case "$$still" in debian/*) continue ;; esac; \
+		install -D -m644 "$$still" "$(THEMES)/$${still%%/*}/backgrounds/$${still#*/}" || exit 1; \
+	done
+	install -D -m644 LICENSE debian/omarchy-themes-backgrounds/usr/share/doc/omarchy-themes-backgrounds/LICENSE

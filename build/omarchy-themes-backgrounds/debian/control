@@ -1,0 +1,18 @@
+Source: omarchy-themes-backgrounds
+Section: x11
+Priority: optional
+Maintainer: Armbian <info@armbian.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Homepage: https://github.com/omacom/omarchy-themes-backgrounds
+
+Package: omarchy-themes-backgrounds
+Architecture: all
+Multi-Arch: foreign
+Depends: ${misc:Depends}
+Enhances: armbian-hyprland-shell
+Description: Background stills for the desktop themes
+ Wallpapers of the themes of the armbian-hyprland-shell desktop. The
+ Armbian theme has its own.
+ .
+ Upstream: https://github.com/omacom/omarchy-themes-backgrounds (MIT).

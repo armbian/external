@@ -1,0 +1,19 @@
+name: omarchy-themes-backgrounds
+method: build
+# Background stills for the themes of the armbian-hyprland-shell desktop
+# (MIT). Upstream moved them out of the shell in v4.6.0. Local packaging in
+# build/omarchy-themes-backgrounds/debian/, after the upstream Arch PKGBUILD
+# (omacom/omarchy-pkgs, pkgbuilds/omarchy-themes-backgrounds).
+upstream:
+  url: https://github.com/omacom/omarchy-themes-backgrounds
+  ref: v2026.12.01
+  bump_group: omarchy
+releases:
+- forky
+- sid
+architectures:
+- amd64
+- arm64
+target: desktop
+install:
+- omarchy-themes-backgrounds
