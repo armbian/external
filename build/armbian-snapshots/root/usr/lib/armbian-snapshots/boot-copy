@@ -17,17 +17,21 @@ grep -q 'armbian\.snapshot=' /proc/cmdline && exit 0
 # partition not mounted, is not current. Restore uses only a marked copy.
 # Restore trusts only a regular file, so a directory there is no mark. A mark
 # that stays (immutable file) must not mark an old copy: remove the copy, or
-# if that fails too, veto it with <copy>.stale. Then make no new copy.
+# if that fails too, veto it with <copy>.stale. Handle every mark, then make
+# no new copy.
+stuck=
 for mark in /var/lib/armbian-snapshots/boot.ok /var/lib/armbian-snapshots/boot-firmware.ok; do
 	copy="${mark%.ok}"
 	rm -f "$mark" 2> /dev/null || true
 	if [ -f "$mark" ]; then
 		rm -rf "$copy" 2> /dev/null || touch "$copy.stale"
 		logger -t armbian-snapshots "cannot remove $mark: no new copy of the boot partition"
-		exit 0
+		stuck=yes
+		continue
 	fi
 	rm -f "$copy.stale"
 done
+[ -z "$stuck" ] || exit 0
 if mountpoint -q /boot; then
 	part=/boot
 	dst=/var/lib/armbian-snapshots/boot
