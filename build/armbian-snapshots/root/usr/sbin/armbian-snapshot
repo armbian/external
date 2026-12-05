@@ -39,6 +39,9 @@ fi
 shift
 case "$cmd" in
 list) snapper -c root list ;;
-create) snapper -c root create -c number -p -d "${*:-armbian-snapshot}" | sed 's/^/Snapshot /' ;;
+create)
+	# Snapper 0.10.4 (bookworm) has no plugin event for the boot copy.
+	/usr/lib/armbian-snapshots/boot-copy
+	snapper -c root create -c number -p -d "${*:-armbian-snapshot}" | sed 's/^/Snapshot /' ;;
 restore) exec /usr/lib/armbian-snapshots/restore "$@" ;;
 esac

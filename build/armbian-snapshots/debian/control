@@ -20,8 +20,6 @@ Description: Snapshots of a btrfs root before and after updates
  .
  A /boot partition is not in the snapshots of the root. Before each
  snapshot, the package copies /boot into the root. A restore copies it back.
- With snapper 0.10.4 (bookworm), this works for the package change
- snapshots only.
  .
  GRUB shows the snapshots in the submenu "Armbian snapshots". A snapshot
  boots with a RAM overlay: changes are lost at reboot. "armbian-snapshot

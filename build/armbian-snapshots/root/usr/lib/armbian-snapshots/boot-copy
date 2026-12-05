@@ -4,8 +4,9 @@
 # The boot partition is /boot, or else /boot/firmware: a Raspberry Pi keeps
 # /boot in the root, but its firmware loads the kernel from /boot/firmware.
 # armbian-snapshot restore copies it back. Callers: the snapper plugin
-# 40-armbian-boot (snapper 0.10.5 and newer) and the apt hook
-# 79armbian-snapshots (all versions).
+# 40-armbian-boot (snapper 0.10.5 and newer). For snapper 0.10.4: the apt
+# hook 79armbian-snapshots, armbian-snapshot create and a drop-in for
+# snapper-boot.service.
 # rsync writes only the changed files: btrfs shares the others with the
 # older snapshots.
 # Not on a snapshot boot: its root is a RAM overlay.
