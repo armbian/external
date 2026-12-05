@@ -7,7 +7,7 @@
 . "$TRANSFORM_LIB"
 
 replace bin/omarchy-update '  omarchy-snapshot create || (($? == 127)) ||' '  { [[ -e /etc/apt/apt.conf.d/80snapper && $(ls /etc/snapper/configs 2>/dev/null) == root ]] &&
-    ! grep -Eqs "^DISABLE_APT_SNAPSHOT=\"?yes" /etc/default/snapper; } ||
+    [[ $(. /etc/default/snapper 2>/dev/null; echo "${DISABLE_APT_SNAPSHOT:-no}") != yes ]]; } ||
     omarchy-snapshot create || (($? == 127)) ||' 1
 
 replace bin/omarchy-snapshot '    echo "$(omarchy-i18n snapshot.configure "sudo bash -euo pipefail \"$OMARCHY_PATH/install/config/snapper.sh\"")" >&2' '    if [[ -x /usr/lib/armbian-snapshots/setup ]]; then
