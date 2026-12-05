@@ -1,6 +1,6 @@
 name: plain
 method: build
-# Omarchy app (MIT), part of the armbian-hyprland-shell desktop: the text
+# App (MIT), part of the armbian-hyprland-shell desktop: the text
 # editor for config files. Local packaging in build/plain/debian/, after the
 # upstream Arch PKGBUILD (omacom/omarchy-pkgs, pkgbuilds/plain).
 upstream:

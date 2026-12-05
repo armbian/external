@@ -21,6 +21,6 @@ Depends: ${shlibs:Depends},
  qt6-wayland,
  xdg-desktop-portal
 Description: Text editor for config files
- Omarchy app, part of the armbian-hyprland-shell desktop.
+ Part of the armbian-hyprland-shell desktop.
  .
  Upstream: https://github.com/omacom/plain (MIT).
