@@ -1,0 +1,19 @@
+name: omarchy-screensaver
+method: build
+# Omarchy app (MIT), part of the armbian-hyprland-shell desktop: the native
+# Wayland screensaver. Local packaging in build/omarchy-screensaver/debian/,
+# after the upstream Arch PKGBUILD (omacom/omarchy-pkgs,
+# pkgbuilds/omarchy-screensaver).
+upstream:
+  url: https://github.com/omacom/omarchy-screensaver
+  ref: v1.3.1
+  bump_group: omarchy
+releases:
+- forky
+- sid
+architectures:
+- amd64
+- arm64
+target: desktop
+install:
+- omarchy-screensaver

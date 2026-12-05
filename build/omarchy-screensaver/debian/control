@@ -1,0 +1,24 @@
+Source: omarchy-screensaver
+Section: x11
+Priority: optional
+Maintainer: Armbian <info@armbian.com>
+Build-Depends: debhelper-compat (= 13),
+ cargo,
+ rustc,
+ git,
+ ca-certificates,
+ pkgconf,
+ libxkbcommon-dev
+Standards-Version: 4.7.0
+Homepage: https://github.com/omacom/omarchy-screensaver
+
+Package: omarchy-screensaver
+Architecture: any
+Depends: ${shlibs:Depends},
+ ${misc:Depends},
+ fontconfig
+Description: Native Wayland screensaver
+ Omarchy app, part of the armbian-hyprland-shell desktop. The shell starts
+ it with omarchy-launch-screensaver.
+ .
+ Upstream: https://github.com/omacom/omarchy-screensaver (MIT).
