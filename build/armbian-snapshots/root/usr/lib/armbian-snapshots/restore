@@ -89,8 +89,8 @@ fi
 
 # A boot partition is not in the snapshot: /boot, or else /boot/firmware
 # (Raspberry Pi: the firmware loads the kernel from there). The snapshot has
-# a copy of it (boot-copy), complete when <copy>.ok and <copy> are there. Put it back
-# after the swap, so that kernel and modules match.
+# a copy of it (boot-copy). The copy is complete with <copy>.ok and without
+# <copy>.stale. Put it back after the swap, so that kernel and modules match.
 part=
 if mountpoint -q /boot; then
 	part=/boot
@@ -113,7 +113,7 @@ if [[ $repair_default == yes ]]; then
 	if [[ $booted_id == "$default_id" ]]; then
 		# The boot partition first: the restored root must not start with the
 		# kernel of the old root.
-		if [[ -n $part && -f $top/$base/$copy.ok && -d $top/$base/$copy ]]; then
+		if [[ -n $part && -f $top/$base/$copy.ok && -d $top/$base/$copy && ! -e $top/$base/$copy.stale ]]; then
 			writable_boot
 			if ! sync_boot "$top/$base/$copy/" "$part/"; then
 				echo "Copying the $part of $base failed. The default subvolume stays $booted." >&2
@@ -148,7 +148,7 @@ fi
 
 boot_restore=no
 if [[ -n $part ]]; then
-	if [[ -f $src/$copy.ok && -d $src/$copy ]]; then
+	if [[ -f $src/$copy.ok && -d $src/$copy && ! -e $src/$copy.stale ]]; then
 		boot_restore=yes
 	else
 		echo "Snapshot $n has no complete copy of $part: $part keeps the current kernel." >&2
