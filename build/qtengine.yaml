@@ -1,0 +1,19 @@
+name: qtengine
+method: build
+# Qt platform theme that reads KDE color schemes (BSD-2-Clause), part of the
+# armbian-hyprland-shell desktop: the session sets QT_QPA_PLATFORMTHEME to
+# qtengine. Qt 6 only, as the upstream base package set. Local packaging in
+# build/qtengine/debian/, after the upstream Arch PKGBUILD
+# (omacom/omarchy-pkgs, pkgbuilds/qtengine).
+upstream:
+  url: https://github.com/kossLAN/qtengine
+  ref: 0.2.4
+releases:
+- forky
+- sid
+architectures:
+- amd64
+- arm64
+target: desktop
+install:
+- qtengine

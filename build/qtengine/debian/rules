@@ -1,0 +1,23 @@
+#!/usr/bin/make -f
+# Qt 6 build only, with the options of the upstream Arch PKGBUILD
+# (omacom/omarchy-pkgs, pkgbuilds/qtengine). Plugins go to the Debian Qt 6
+# plugin folder.
+include /usr/share/dpkg/architecture.mk
+
+%:
+	dh $@ --buildsystem=cmake
+
+override_dh_auto_configure:
+	dh_auto_configure -- \
+		-DCMAKE_SKIP_INSTALL_RPATH=ON \
+		-DCMAKE_REQUIRE_FIND_PACKAGE_Qt6QuickControls2=ON \
+		-DBUILD_QT5=OFF \
+		-DQT6_PLUGINDIR=lib/$(DEB_HOST_MULTIARCH)/qt6/plugins
+
+override_dh_auto_install:
+	dh_auto_install
+	install -D -m644 LICENSE debian/qtengine/usr/share/doc/qtengine/LICENSE
+
+# A private library of the plugins, not for other packages.
+override_dh_makeshlibs:
+	dh_makeshlibs -n

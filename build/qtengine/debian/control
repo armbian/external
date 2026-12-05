@@ -1,0 +1,25 @@
+Source: qtengine
+Section: x11
+Priority: optional
+Maintainer: Armbian <info@armbian.com>
+Build-Depends: debhelper-compat (= 13),
+ cmake,
+ extra-cmake-modules,
+ qt6-base-dev,
+ qt6-base-private-dev,
+ qt6-declarative-dev,
+ libkf6config-dev,
+ libkf6colorscheme-dev,
+ libkf6iconthemes-dev
+Standards-Version: 4.7.0
+Homepage: https://github.com/kossLAN/qtengine
+
+Package: qtengine
+Architecture: any
+Depends: ${shlibs:Depends},
+ ${misc:Depends}
+Description: Qt 6 platform theme that reads KDE color schemes
+ Gives Qt 6 apps the palette, icons and fonts of a JSON config. Part of the
+ armbian-hyprland-shell desktop.
+ .
+ Upstream: https://github.com/kossLAN/qtengine (BSD-2-Clause).
