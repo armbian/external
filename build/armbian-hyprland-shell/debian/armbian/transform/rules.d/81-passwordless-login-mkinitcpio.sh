@@ -12,6 +12,8 @@ hits = [i for i, l in enumerate(lines) if l.lstrip().startswith(key) and '"when"
 if len(hits) != 1:
     sys.exit(f"transform: {path}: expected 1 line {key} without when, found {len(hits)}")
 i = hits[0]
+if '"action":' not in lines[i]:
+    sys.exit(f"transform: {path}: no \"action\": on the line {key}")
 lines[i] = lines[i].replace('"action":', '"when":"[[ -d /etc/mkinitcpio.conf.d ]]","action":', 1)
 open(path, "w", encoding="utf-8").write("\n".join(lines))
 PY

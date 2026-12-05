@@ -15,7 +15,9 @@ fi
 pkgs=("$@")
 flushed_queue=0
 if [[ -n ${OMARCHY_PKG_QUEUE_FILE:-} && -s $OMARCHY_PKG_QUEUE_FILE ]]; then
-  mapfile -t queued < <(grep -v '^$' "$OMARCHY_PKG_QUEUE_FILE")
+  # grep: 1 is a queue of blank lines, 2 a queue that cannot be read.
+  queue=$(grep -v '^$' "$OMARCHY_PKG_QUEUE_FILE") || (( $? == 1 )) || exit 1
+  [[ -z $queue ]] || mapfile -t queued <<<"$queue"
   pkgs+=("${queued[@]}")
   flushed_queue=1
 fi

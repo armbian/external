@@ -17,7 +17,7 @@ trap 'rm -f "$marker"' EXIT
 
 if omarchy-cmd-present nala; then
   sudo DEBIAN_FRONTEND=noninteractive nala upgrade -y --no-full "${confold[@]}"
-  full="sudo nala upgrade"
+  full="sudo nala full-upgrade"
 else
   sudo apt-get update
   sudo DEBIAN_FRONTEND=noninteractive apt-get -y "${confold[@]}" upgrade --with-new-pkgs
@@ -31,7 +31,8 @@ if (( ${#held[@]} )); then
   echo -e "Check what it removes, then run: $full\e[0m"
 fi
 
-mapfile -t kept < <(find /etc -name '*.dpkg-dist' -cnewer "$marker" 2>/dev/null)
+# As root: find cannot read some directories in /etc as a user.
+mapfile -t kept < <(sudo find /etc -name '*.dpkg-dist' -cnewer "$marker" 2>/dev/null)
 if (( ${#kept[@]} )); then
   echo -e "\e[33m\nYour changed config files stay in use. The new defaults are next to them:"
   printf '  %s\n' "${kept[@]}"

@@ -80,7 +80,7 @@ Install menu apps from vendors | done | Cursor, Amp, Slack and Bitwarden come fr
 default/splash, etc/initcpio, greetd login (omarchy-system-login, omarchy-theme-set-splash) | done | Not installed or not used: Armbian keeps SDDM and its Plymouth theme. debian/rules removes the splash and greetd units and the full overrides of Debian units (plymouth-*, systemd-user-sessions, ufw). Transform 41-no-upstream-splash.
 omarchy-boot-* (Limine and systemd-boot switch, Secure Boot, snapshot boot entries) | done | omarchy-boot-backend prints none on Armbian, so the menu entries and the boot code stay off. Snapshots: transform 82-snapper-debian.
 omarchy-pkg-add-curated (agents, AI apps, CLI tools from the Install menu) | done | Root installs the Debian names of the curated Arch names through apt (transform 97-pacman-to-apt). The upstream polkit policy is installed, as upstream does.
-omarchy-models (local models) | done | podman and crun through pkexec omarchy-pkg-add (transform 97-pacman-to-apt).
+omarchy-models (local models) | done | podman and crun through pkexec omarchy-pkg-add (transform 97-pacman-to-apt). No nvidia-container-toolkit: the Armbian NVIDIA extension provides NVIDIA support (transform 96-models-no-nvidia-toolkit).
 omarchy-launch-versions (app versions in the app grid) | done | Owner and version from dpkg-query (transform 97-pacman-to-apt).
 omarchy-region-set (global, cn) | done | Armbian keeps its apt mirrors, set by armbian-config (transform 43-region-armbian-mirrors).
 omarchy-setup-security-passwordless-login | todo | Puts a key file into an mkinitcpio initramfs. Debian uses initramfs-tools: the menu entry shows only where mkinitcpio is set up (transform 81-passwordless-login-mkinitcpio).

@@ -9,10 +9,12 @@ After a wake from a blank, keep the display on for resumeMs (15 s), the
 run-up that the timer already uses after a system resume. Input in that
 time does not shorten it.
 
-Upstream file: shell/plugins/lock/Service.qml (v4.6.0).
+A bound key, such as volume, lights the panel without reaching the lock
+surface. Treat that activity as a wake too.
 
---- a/shell/plugins/lock/Service.qml
-+++ b/shell/plugins/lock/Service.qml
+Upstream file: shell/plugins/lock/Service.qml (v4.6.0).
+--- a/shell/plugins/lock/Service.qml	2026-12-05 08:31:37.765541638 +0100
++++ b/shell/plugins/lock/Service.qml	2026-12-05 08:31:37.778014092 +0100
 @@ -260,6 +260,9 @@
    function armBlankTimer(delayMs) {
      var now = Date.now()
@@ -53,3 +55,20 @@ Upstream file: shell/plugins/lock/Service.qml (v4.6.0).
      interval: idleMs
      repeat: false
      property double armedAt: 0
+@@ -886,7 +898,15 @@
+     timeout: idleBlankTimer.idleMs / 1000
+     respectInhibitors: false
+     onIsIdleChanged: {
+-      if (isIdle && root.lockRequested && !root.authenticatingPassword && !idleBlankTimer.running) root.runBlank()
++      // A key after a blank lights the panel: give the monitor the wake grace.
++      if (!isIdle && idleBlankTimer.displayBlanked && root.lockRequested) {
++        root.runWake()
++        return
++      }
++      if (isIdle && root.lockRequested && !root.authenticatingPassword && !idleBlankTimer.running) {
++        if (Date.now() < idleBlankTimer.wakeGraceUntil) root.armBlankTimer()
++        else root.runBlank()
++      }
+     }
+   }
+ 

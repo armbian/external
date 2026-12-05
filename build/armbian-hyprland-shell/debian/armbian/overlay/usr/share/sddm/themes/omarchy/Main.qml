@@ -7,11 +7,15 @@ Rectangle {
   height: 480
   color: "#1a1b26"
 
+  // No last user (no login yet, no state.conf): the first user in the list.
+  // UserModel NameRole is Qt.UserRole + 1.
   property string currentUser: userModel.lastUser
+    || (userModel.count > 0 ? userModel.data(userModel.index(0, 0), Qt.UserRole + 1) : "")
   property bool loginFailed: false
   property int sessionIndex: {
     for (var i = 0; i < sessionModel.rowCount(); i++) {
-      var name = (sessionModel.data(sessionModel.index(i, 0), Qt.DisplayRole) || "").toString()
+      // SessionModel NameRole is Qt.UserRole + 4. DisplayRole is empty.
+      var name = (sessionModel.data(sessionModel.index(i, 0), Qt.UserRole + 4) || "").toString()
       if (name.indexOf("uwsm") !== -1)
         return i
     }
@@ -21,8 +25,9 @@ Rectangle {
   Connections {
     target: sddm
     function onLoginFailed() {
-      root.loginFailed = true
+      // Clearing the text resets loginFailed (onTextChanged): set it after.
       password.text = ""
+      root.loginFailed = true
       password.focus = true
     }
     function onLoginSucceeded() {
