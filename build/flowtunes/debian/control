@@ -20,9 +20,11 @@ Depends: ${shlibs:Depends},
  qml6-module-qtquick-layouts,
  qt6-svg-plugins,
  qt6-wayland,
- ffmpeg
+ ffmpeg,
+ armbian-hyprland-shell (>= 4.6.0-0~),
+ omarchy-local-ai
 Description: Endless music in the genre you pick, from local music models
- Omarchy app, part of the armbian-hyprland-shell desktop. The model runs
- through omarchy-local-ai.
+ Part of the armbian-hyprland-shell desktop. The model runs through
+ omarchy-local-ai and omarchy-models of the desktop.
  .
  Upstream: https://github.com/omacom/flowtunes (MIT).

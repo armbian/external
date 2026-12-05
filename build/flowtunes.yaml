@@ -1,6 +1,6 @@
 name: flowtunes
 method: build
-# Omarchy app (MIT), part of the armbian-hyprland-shell desktop: endless
+# App (MIT), part of the armbian-hyprland-shell desktop: endless
 # music made with local music models (omarchy-local-ai). Local packaging in
 # build/flowtunes/debian/, after the upstream Arch PKGBUILD
 # (omacom/omarchy-pkgs, pkgbuilds/flowtunes).
