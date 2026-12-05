@@ -215,7 +215,8 @@ def cmd_build_matrix(args):
             net.warn(f"{e['config']} {e['release']}/{e['arch']}: {e['skip']}")
         elif e["config"] in by_name:
             entries[(e["config"], e["release"], e["arch"])] = e
-    needed = {k for k, e in entries.items() if not pipeline.previous_of(prev, e, e["candidates"][0])}
+    needed = {k for k, e in entries.items() if not pipeline.previous_of(prev, e, e["candidates"][0])
+              and not pipeline.arch_all_only(prev, by_name[e["config"]], e, e["candidates"][0])}
     # Same version, other inputs (a new Debian packaging, a moved tag): same
     # file names. The upload never replaces a file. Give the build the next
     # build number: <base>.<n>~<release>. The identity keeps the planned
@@ -241,11 +242,17 @@ def cmd_build_matrix(args):
     while todo:
         name, rel, arch = todo.pop()
         for dep in by_name[name].get("build_depends", []):
-            if (dep, rel, arch) not in entries:
+            key = (dep, rel, arch)
+            if key not in entries:
                 net.warn(f"{name} {rel}/{arch}: build_depends {dep} has no build for {rel}/{arch}")
-            elif (dep, rel, arch) not in needed:
-                needed.add((dep, rel, arch))
-                todo.append((dep, rel, arch))
+                continue
+            # Only _all.deb files: the build of the first architecture makes them.
+            if pipeline.arch_all_only(prev, by_name[dep], entries[key], entries[key]["candidates"][0]):
+                first = (dep, rel, config.first_arch(by_name[dep], rel))
+                key = first if first in entries else key
+            if key not in needed:
+                needed.add(key)
+                todo.append(key)
 
     def job(key):
         e = entries[key]

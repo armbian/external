@@ -216,6 +216,9 @@ class Fetcher:
                     self.unchanged += 1
             self.progress.step(f"{where}: unchanged {', '.join(p['filename'] for p in prevs)}")
             return created
+        if arch_all_only(self.previous, pkg, entry, cand):
+            self.progress.step(f"{where}: unchanged, only _all.deb files of {config.first_arch(pkg, entry['release'])}")
+            return []
         if cand.get("build"):
             return self._built(pkg, entry, cand, base, where)
         try:
@@ -364,6 +367,19 @@ def previous_of(previous, entry, cand):
     if not ident:
         return []
     return previous.get((entry["config"], entry["release"], entry["arch"], cand["url"], ident), [])
+
+
+def arch_all_only(previous, pkg, entry, cand):
+    """True for an entry of another architecture than the first, when the first
+    architecture made only _all.deb files from the same identity. The build of
+    this entry makes no files: it needs no build job."""
+    if not cand.get("build"):
+        return False
+    first = config.first_arch(pkg, entry["release"])
+    if not first or entry["arch"] == first:
+        return False
+    prevs = previous_of(previous, {**entry, "arch": first}, cand)
+    return bool(prevs) and all(p.get("deb_arch") == "all" for p in prevs)
 
 
 def index_previous(previous):

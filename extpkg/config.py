@@ -256,6 +256,12 @@ def expand(pkg, releases_all):
                 yield rel, arch
 
 
+def first_arch(pkg, release):
+    """The architecture that builds the _all.deb files of a release."""
+    return next((a for a in pkg.get("architectures") or []
+                 if f"{release}/{a}" not in pkg.get("skip", []) and (release, a) not in NO_RUNNER), None)
+
+
 def component_dir(pkg, release):
     """Output directory inside debs/ or debs-beta/. Matches incoming/external."""
     if pkg["target"] == "main":
