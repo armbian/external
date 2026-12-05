@@ -1,0 +1,18 @@
+#!/usr/bin/make -f
+# Install steps follow the upstream Arch PKGBUILD (omacom/omarchy-pkgs,
+# pkgbuilds/omarchy-local-ai).
+PKG = debian/omarchy-local-ai
+SHARE = $(PKG)/usr/share/omarchy-local-ai
+
+%:
+	dh $@
+
+override_dh_auto_install:
+	install -d $(SHARE) $(PKG)/usr/bin
+	cp -a catalog.toml best.toml recipes runtimes reviews measurements $(SHARE)/
+	install -m644 agent_local.py $(SHARE)/agent_local.py
+	install -m755 omarchy-local-ai $(SHARE)/omarchy-local-ai
+	ln -s ../share/omarchy-local-ai/omarchy-local-ai $(PKG)/usr/bin/omarchy-local-ai
+	install -D -m644 -t $(PKG)/usr/share/doc/omarchy-local-ai README.md docs/engine.md LICENSE
+
+override_dh_auto_test:

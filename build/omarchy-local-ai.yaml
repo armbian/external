@@ -1,0 +1,19 @@
+name: omarchy-local-ai
+method: build
+# Omarchy tool (MIT), part of the armbian-hyprland-shell desktop: runs open
+# models locally for the coding agents, with recipes per machine. Local
+# packaging in build/omarchy-local-ai/debian/, after the upstream Arch PKGBUILD
+# (omacom/omarchy-pkgs, pkgbuilds/omarchy-local-ai).
+upstream:
+  url: https://github.com/omacom/omarchy-local-ai
+  ref: v0.22.0
+  bump_group: omarchy
+releases:
+- forky
+- sid
+architectures:
+- amd64
+- arm64
+target: desktop
+install:
+- omarchy-local-ai

@@ -1,0 +1,20 @@
+Source: omarchy-local-ai
+Section: utils
+Priority: optional
+Maintainer: Armbian <info@armbian.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Homepage: https://github.com/omacom/omarchy-local-ai
+
+Package: omarchy-local-ai
+Architecture: all
+Depends: ${misc:Depends},
+ python3,
+ systemd
+Recommends: podman,
+ crun
+Description: Runs open models locally for the coding agents
+ Curated model recipes per machine. The models run as rootless Podman
+ containers. Part of the armbian-hyprland-shell desktop.
+ .
+ Upstream: https://github.com/omacom/omarchy-local-ai (MIT).
