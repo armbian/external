@@ -1,0 +1,32 @@
+#!/usr/bin/make -f
+# Install the npm release of the tag. npm checks its integrity against the
+# registry. Install steps follow the upstream Arch PKGBUILD
+# (omacom/omarchy-pkgs, pkgbuilds/playwright-cli).
+include /usr/share/dpkg/pkg-info.mk
+
+PKG = debian/playwright-cli
+MOD = $(PKG)/usr/lib/node_modules/@playwright/cli
+CORE = $(MOD)/node_modules/playwright-core
+# Without Google Chrome, start Chromium instead of the "chrome" channel.
+DEFAULT = browser.launchOptions.channel = "chrome";
+CHROMIUM = if (browser.launchOptions.executablePath === void 0 \&\& !require("fs").existsSync("/opt/google/chrome/chrome") \&\& require("fs").existsSync("/usr/bin/chromium")) browser.launchOptions.executablePath = "/usr/bin/chromium"; else
+
+%:
+	dh $@
+
+override_dh_auto_configure override_dh_auto_build override_dh_auto_test:
+
+override_dh_auto_install:
+	npm install --global --ignore-scripts --omit=dev --no-audit --no-fund \
+		--cache $(CURDIR)/debian/npm-cache --prefix $(CURDIR)/$(PKG)/usr \
+		@playwright/cli@$(DEB_VERSION_UPSTREAM)
+	test "$$(grep -cF '$(DEFAULT)' $(CORE)/lib/coreBundle.js)" = 1
+	sed -i 's|$(DEFAULT)|$(CHROMIUM)$(DEFAULT)|' $(CORE)/lib/coreBundle.js
+	rm $(PKG)/usr/bin/playwright-cli
+	# node starts the script: dh_fixperms clears its exec bit.
+	printf '#!/bin/sh\nexport NO_UPDATE_NOTIFIER=1\nexec node /usr/lib/node_modules/@playwright/cli/playwright-cli.js "$$@"\n' > $(PKG)/usr/bin/playwright-cli
+	chmod 755 $(PKG)/usr/bin/playwright-cli
+	install -D -m644 -t $(PKG)/usr/share/doc/playwright-cli $(MOD)/LICENSE $(CORE)/NOTICE $(CORE)/ThirdPartyNotices.txt
+
+override_dh_auto_clean:
+	rm -rf debian/npm-cache

@@ -1,0 +1,18 @@
+name: playwright-cli
+method: build
+# Browser automation CLI for coding agents (Apache-2.0), from Microsoft's
+# Playwright, part of the armbian-hyprland-shell desktop. Installs the npm
+# release of the tag, as the upstream Arch PKGBUILD does (omacom/omarchy-pkgs,
+# pkgbuilds/playwright-cli). Local packaging in build/playwright-cli/debian/.
+upstream:
+  url: https://github.com/microsoft/playwright-cli
+  ref: v0.1.25
+releases:
+- forky
+- sid
+architectures:
+- amd64
+- arm64
+target: desktop
+install:
+- playwright-cli

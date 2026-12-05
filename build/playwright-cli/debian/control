@@ -1,0 +1,21 @@
+Source: playwright-cli
+Section: devel
+Priority: optional
+Maintainer: Armbian <info@armbian.com>
+Build-Depends: debhelper-compat (= 13),
+ nodejs,
+ npm,
+ ca-certificates
+Standards-Version: 4.7.0
+Homepage: https://github.com/microsoft/playwright-cli
+
+Package: playwright-cli
+Architecture: all
+Depends: ${misc:Depends},
+ nodejs
+Recommends: chromium
+Description: Browser automation CLI for coding agents
+ From Microsoft's Playwright. Uses Google Chrome when it is installed, and
+ Chromium otherwise. Part of the armbian-hyprland-shell desktop.
+ .
+ Upstream: https://github.com/microsoft/playwright-cli (Apache-2.0).
