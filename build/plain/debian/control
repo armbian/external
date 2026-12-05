@@ -1,0 +1,26 @@
+Source: plain
+Section: editors
+Priority: optional
+Maintainer: Armbian <info@armbian.com>
+Build-Depends: debhelper-compat (= 13),
+ cmake,
+ qt6-base-dev,
+ qt6-declarative-dev
+Standards-Version: 4.7.0
+Homepage: https://github.com/omacom/plain
+
+Package: plain
+Architecture: any
+Depends: ${shlibs:Depends},
+ ${misc:Depends},
+ qml6-module-qtcore,
+ qml6-module-qtquick,
+ qml6-module-qtquick-controls,
+ qml6-module-qtquick-layouts,
+ qml6-module-qtquick-window,
+ qt6-wayland,
+ xdg-desktop-portal
+Description: Text editor for config files
+ Omarchy app, part of the armbian-hyprland-shell desktop.
+ .
+ Upstream: https://github.com/omacom/plain (MIT).
