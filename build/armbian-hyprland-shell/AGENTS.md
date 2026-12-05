@@ -104,6 +104,9 @@ Areas that need adaptation:
 When there is no Debian equivalent yet, ask the maintainer. Do not remove
 the feature on your own.
 
+Exception: the startup and shutdown covers are removed (maintainer decision,
+Rule 2). Plymouth shows the Armbian logo instead.
+
 ### Debian differences to check
 
 Each item broke a feature once. Check them after every upstream update.
