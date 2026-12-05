@@ -24,9 +24,11 @@ Depends: ${shlibs:Depends},
  qt6-svg-plugins,
  qt6-wayland,
  ffmpeg,
+ armbian-hyprland-shell (>= 4.6.0-0~),
+ omarchy-local-ai,
  xdg-desktop-portal
 Description: Makes and changes images with local image models
- Omarchy app, part of the armbian-hyprland-shell desktop. The models run
- through omarchy-local-ai.
+ Part of the armbian-hyprland-shell desktop. The models run through
+ omarchy-local-ai and omarchy-models of the desktop.
  .
  Upstream: https://github.com/omacom/fantasi (MIT).
