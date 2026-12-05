@@ -204,7 +204,9 @@ def cmd_build_matrix(args):
     pkgs, _ = _load(args)
     with open(args.plan) as f:
         doc = json.load(f)
-    prev = pipeline.index_previous(_previous(args))
+    previous = _previous(args)
+    prev = pipeline.index_previous(previous)
+    empty = pipeline.index_empty(previous)
     by_name = {p["name"]: p for p in pkgs}
     dep_names = {d for p in pkgs for d in p.get("build_depends", [])}
     base_names = {d2 for d in dep_names if d in by_name for d2 in by_name[d].get("build_depends", [])}
@@ -215,8 +217,10 @@ def cmd_build_matrix(args):
             net.warn(f"{e['config']} {e['release']}/{e['arch']}: {e['skip']}")
         elif e["config"] in by_name:
             entries[(e["config"], e["release"], e["arch"])] = e
+    # A build that made no files before (only _all.deb files, not the first
+    # architecture) makes none again: no job.
     needed = {k for k, e in entries.items() if not pipeline.previous_of(prev, e, e["candidates"][0])
-              and not pipeline.arch_all_only(prev, by_name[e["config"]], e, e["candidates"][0])}
+              and pipeline.empty_key(e, e["candidates"][0]) not in empty}
     # Same version, other inputs (a new Debian packaging, a moved tag): same
     # file names. The upload never replaces a file. Give the build the next
     # build number: <base>.<n>~<release>. The identity keeps the planned
@@ -246,8 +250,8 @@ def cmd_build_matrix(args):
             if key not in entries:
                 net.warn(f"{name} {rel}/{arch}: build_depends {dep} has no build for {rel}/{arch}")
                 continue
-            # Only _all.deb files: the build of the first architecture makes them.
-            if pipeline.arch_all_only(prev, by_name[dep], entries[key], entries[key]["candidates"][0]):
+            # No files here before: the build of the first architecture makes its _all.deb files.
+            if pipeline.empty_key(entries[key], entries[key]["candidates"][0]) in empty:
                 first = (dep, rel, config.first_arch(by_name[dep], rel))
                 key = first if first in entries else key
             if key not in needed:

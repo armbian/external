@@ -483,7 +483,8 @@ class MatrixTwoLevels(unittest.TestCase):
 
 
 class MatrixArchAll(unittest.TestCase):
-    """build-matrix: a config with only _all.deb files builds on its first architecture only."""
+    """build-matrix: a build that made no files (only _all.deb files, not the
+    first architecture) gets no job for the same identity."""
 
     def setUp(self):
         self.tmp = tempfile.mkdtemp()
@@ -500,34 +501,36 @@ class MatrixArchAll(unittest.TestCase):
         with open(self.plan, "w") as f:
             json.dump({"entries": entries}, f)
 
-    def matrix(self, files):
-        """files: (config, arch, deb_arch) of the previous manifest, all with identity <config>-1."""
+    def matrix(self, files, empty=(), identity="tool-1"):
+        """files: (config, arch) of the previous manifest. empty: arch of tool builds without files."""
         prev = os.path.join(self.tmp, "prev.json")
         with open(prev, "w") as f:
-            json.dump({"files": [{"config": n, "release": "trixie", "arch": a, "source": n, "deb_arch": d,
-                                  "upstream_id": f"{n}-1", "filename": f"{n}_{d}.deb", "version": "0"}
-                                 for n, a, d in files]}, f)
+            json.dump({"files": [{"config": n, "release": "trixie", "arch": a, "source": n,
+                                  "upstream_id": f"{n}-1", "filename": f"{n}_{a}.deb", "version": "0"}
+                                 for n, a in files],
+                       "empty": [{"config": "tool", "release": "trixie", "arch": a, "target": "main",
+                                  "source": "tool", "upstream_id": identity} for a in empty]}, f)
         r = subprocess.run(["python3", "-m", "extpkg", "build-matrix", "--configs", self.tmp, "--plan", self.plan,
                             "--previous", prev, "--live"], capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stderr)
         doc = json.loads(r.stdout)
         return tuple([(j["config"], j["arch"]) for j in doc[k]] for k in ("deps", "builds"))
 
-    APP = [("app", "amd64", "amd64"), ("app", "arm64", "arm64")]
+    APP = [("app", "amd64"), ("app", "arm64")]
 
-    def test_unchanged_all_builds_nothing(self):
-        self.assertEqual(self.matrix([("tool", "amd64", "all")] + self.APP), ([], []))
+    def test_empty_build_is_not_repeated(self):
+        self.assertEqual(self.matrix([("tool", "amd64")] + self.APP, ["arm64"]), ([], []))
 
-    def test_arch_any_builds_every_arch(self):
-        self.assertEqual(self.matrix([("tool", "amd64", "amd64")] + self.APP), ([("tool", "arm64")], []))
+    def test_empty_build_of_other_identity_builds(self):
+        self.assertEqual(self.matrix([("tool", "amd64")] + self.APP, ["arm64"], "tool-0"), ([("tool", "arm64")], []))
 
-    def test_new_builds_every_arch(self):
-        """No previous build: the build shows which files it makes."""
-        self.assertEqual(self.matrix(self.APP), ([("tool", "amd64"), ("tool", "arm64")], []))
+    def test_without_empty_record_builds(self):
+        """The arm64 build can make an arm64-only package: only its own empty result skips it."""
+        self.assertEqual(self.matrix([("tool", "amd64")] + self.APP), ([("tool", "arm64")], []))
 
     def test_dependency_comes_from_first_arch(self):
         """app changed on arm64: tool builds on amd64, where its _all.deb files come from."""
-        self.assertEqual(self.matrix([("tool", "amd64", "all"), self.APP[0]]), ([("tool", "amd64")], [("app", "arm64")]))
+        self.assertEqual(self.matrix([("tool", "amd64"), self.APP[0]], ["arm64"]), ([("tool", "amd64")], [("app", "arm64")]))
 
     def test_first_arch(self):
         pkg = {"architectures": ["arm64", "amd64", "riscv64"], "skip": ["noble/arm64"]}
@@ -571,6 +574,7 @@ class Publish(unittest.TestCase):
         f.progress = net.Progress("test", 1)
         f.built = os.path.join(self.tmp, "built")
         f.previous = pipeline.index_previous(previous)
+        f.previous_empty = pipeline.index_empty(previous)
         return f
 
     def test_places_every_file(self):
@@ -593,14 +597,17 @@ class Publish(unittest.TestCase):
                 self.assertEqual(bool(f.files[0]["beta"]), beta)
                 self.assertEqual(bool(f.files[0]["stable"]), stable)
 
-    def test_arch_all_on_other_arch_is_unchanged(self):
-        """arm64 of a config whose amd64 build made only _all.deb files: nothing to place, nothing skipped."""
-        self.pkg["architectures"] = ["amd64", "arm64"]
-        prev = {"files": [{"config": "fastfetch", "release": "noble", "arch": "amd64", "source": DSC,
-                           "upstream_id": self.cand["identity"], "deb_arch": "all", "filename": "f_all.deb"}]}
-        f = self.fetcher(prev)
-        f.group([({**self.entry, "arch": "arm64"}, self.cand)])
+    def test_build_without_files_is_recorded(self):
+        """A build that made no files goes to "empty". The next run carries it."""
+        self.built(self.cand["identity"], ())
+        f = self.fetcher()
+        f.group([(self.entry, self.cand)])
         self.assertEqual((f.files, f.skipped), ([], []))
+        self.assertEqual([(x["arch"], x["upstream_id"]) for x in f.empty], [("amd64", self.cand["identity"])])
+        shutil.rmtree(os.path.join(self.tmp, "built"))
+        g = self.fetcher({"files": [], "empty": f.empty})
+        g.group([(self.entry, self.cand)])
+        self.assertEqual((g.files, g.skipped, g.empty), ([], [], f.empty))
 
     def test_other_identity_is_not_built(self):
         self.built("build1|old")

@@ -113,6 +113,8 @@ class Fetcher:
         self.used = set()   # cache paths this run used
         self._fresh = set() # cache paths this run downloaded
         self.previous = {}  # (config, release, arch, source, identity) -> [manifest entries]
+        self.previous_empty = set()  # empty_key of builds that made no files
+        self.empty = []     # builds of this run that made no files
         self.built = None   # directory of build outputs (method build)
         self.unchanged = 0
         self.sink = None    # called with [(path, size)] after each upstream file
@@ -216,8 +218,9 @@ class Fetcher:
                     self.unchanged += 1
             self.progress.step(f"{where}: unchanged {', '.join(p['filename'] for p in prevs)}")
             return created
-        if arch_all_only(self.previous, pkg, entry, cand):
-            self.progress.step(f"{where}: unchanged, only _all.deb files of {config.first_arch(pkg, entry['release'])}")
+        if cand.get("build") and empty_key(entry, cand) in self.previous_empty:
+            self._empty(base, cand)
+            self.progress.step(f"{where}: unchanged, no files")
             return []
         if cand.get("build"):
             return self._built(pkg, entry, cand, base, where)
@@ -281,6 +284,10 @@ class Fetcher:
             self.skipped.append({**base, "file": cand["filename"], "reason": reason})
             self.progress.step(f"{where}: {reason.upper()}")
             return []
+        if not info["files"]:
+            self._empty(base, cand)
+            self.progress.step(f"{where}: built, no files")
+            return []
         created = []
         for name in info["files"]:
             try:
@@ -292,6 +299,10 @@ class Fetcher:
                 return []
         self.progress.step(f"{where}: built {len(info['files'])} files, {info['version']}")
         return created
+
+    def _empty(self, base, cand):
+        with self._guard:
+            self.empty.append({**base, "source": cand["url"], "upstream_id": cand.get("identity")})
 
     def _one_file(self, pkg, entry, cand, base, path=None):
         path = path or self._download(cand)
@@ -369,17 +380,16 @@ def previous_of(previous, entry, cand):
     return previous.get((entry["config"], entry["release"], entry["arch"], cand["url"], ident), [])
 
 
-def arch_all_only(previous, pkg, entry, cand):
-    """True for an entry of another architecture than the first, when the first
-    architecture made only _all.deb files from the same identity. The build of
-    this entry makes no files: it needs no build job."""
-    if not cand.get("build"):
-        return False
-    first = config.first_arch(pkg, entry["release"])
-    if not first or entry["arch"] == first:
-        return False
-    prevs = previous_of(previous, {**entry, "arch": first}, cand)
-    return bool(prevs) and all(p.get("deb_arch") == "all" for p in prevs)
+def empty_key(entry, cand):
+    """Key of a build that made no files (manifest "empty")."""
+    return (entry["config"], entry["release"], entry["arch"], cand["url"], cand.get("identity"))
+
+
+def index_empty(previous):
+    """Builds of an earlier run that made no files: only _all.deb files, and
+    this is not the first architecture. The same identity makes no files again."""
+    return {(x["config"], x["release"], x["arch"], x["source"], x["upstream_id"])
+            for x in (previous or {}).get("empty", [])}
 
 
 def index_previous(previous):
@@ -457,6 +467,7 @@ def fetch(plan_doc, pkgs, out, cache, pub_url=published.DEFAULT_URL, jobs=8, pru
     f.beta = published.Published(beta_url) if beta_url else None
     f.progress = net.Progress("fetch", sum(len(e["candidates"]) for e in plan_doc["entries"]))
     f.previous = index_previous(previous)
+    f.previous_empty = index_empty(previous)
     groups = {}
     for e in plan_doc["entries"]:
         if e.get("skip"):
@@ -487,6 +498,7 @@ def fetch(plan_doc, pkgs, out, cache, pub_url=published.DEFAULT_URL, jobs=8, pru
         "release_arches": plan_doc.get("release_arches", {}),
         "files": sorted(f.files + carried, key=lambda x: (x["config"], x["release"], x["arch"], x["filename"])),
         "skipped": sorted(f.skipped, key=lambda x: (x["config"], x["release"], x["arch"])),
+        "empty": sorted(f.empty, key=lambda x: (x["config"], x["release"], x["arch"])),
         "removed": removed,
         "configs": sorted(planned),
     }
