@@ -34,6 +34,6 @@ Recommends: kimageformat6-plugins,
  cups-client,
  wireplumber
 Description: Picture viewer and media player
- Omarchy app, part of the armbian-hyprland-shell desktop.
+ Part of the armbian-hyprland-shell desktop.
  .
  Upstream: https://github.com/omacom/omaview (MIT).

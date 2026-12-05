@@ -1,6 +1,6 @@
 name: omaview
 method: build
-# Omarchy app (MIT), part of the armbian-hyprland-shell desktop: the picture
+# App (MIT), part of the armbian-hyprland-shell desktop: the picture
 # viewer and media player. Local packaging in build/omaview/debian/, after the
 # upstream Arch PKGBUILD (omacom/omarchy-pkgs, pkgbuilds/omaview).
 upstream:
