@@ -15,11 +15,9 @@ grep -q 'armbian\.snapshot=' /proc/cmdline && exit 0
 # The mark <copy>.ok says that the copy is complete and current. Remove the
 # marks first: a copy that this run does not make, for example with the boot
 # partition not mounted, is not current. Restore uses only a marked copy.
+# If a removal fails, continue: rsync below still refreshes the copy.
 for mark in /var/lib/armbian-snapshots/boot.ok /var/lib/armbian-snapshots/boot-firmware.ok; do
-	if ! rm -f "$mark"; then
-		logger -t armbian-snapshots "cannot remove $mark: no copy of the boot partition"
-		exit 0
-	fi
+	rm -f "$mark" || logger -t armbian-snapshots "cannot remove $mark"
 done
 if mountpoint -q /boot; then
 	part=/boot
