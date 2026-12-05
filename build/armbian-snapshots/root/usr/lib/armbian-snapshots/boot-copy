@@ -12,6 +12,15 @@
 # Not on a snapshot boot: its root is a RAM overlay.
 [ -e /run/armbian-snapshot/number ] && exit 0
 grep -q 'armbian\.snapshot=' /proc/cmdline && exit 0
+# The mark <copy>.ok says that the copy is complete and current. Remove the
+# marks first: a copy that this run does not make, for example with the boot
+# partition not mounted, is not current. Restore uses only a marked copy.
+for mark in /var/lib/armbian-snapshots/boot.ok /var/lib/armbian-snapshots/boot-firmware.ok; do
+	if ! rm -f "$mark"; then
+		logger -t armbian-snapshots "cannot remove $mark: no copy of the boot partition"
+		exit 0
+	fi
+done
 if mountpoint -q /boot; then
 	part=/boot
 	dst=/var/lib/armbian-snapshots/boot
@@ -21,9 +30,6 @@ elif mountpoint -q /boot/firmware; then
 else
 	exit 0
 fi
-# The mark <copy>.ok says that the copy is complete. Restore uses only a
-# complete copy.
-rm -f "$dst.ok"
 mkdir -p "$dst"
 # --modify-window: vfat keeps the time in steps of 2 seconds.
 if rsync -rlt --delete --modify-window=1 "$part/" "$dst/"; then
