@@ -2,12 +2,18 @@
 
 # Armbian: apt version. Update the system packages. Keep changed config
 # files, as an unattended update cannot answer conffile questions.
+# With nala installed, use nala: it downloads in parallel. nala upgrade
+# also updates the package lists. --no-full removes no packages.
 
 set -e
 
 echo -e "\e[32m\nUpdate system packages\e[0m"
 
-sudo apt-get update
-sudo DEBIAN_FRONTEND=noninteractive apt-get -y \
-  -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold \
-  upgrade --with-new-pkgs
+confold=(-o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold)
+
+if omarchy-cmd-present nala; then
+  sudo DEBIAN_FRONTEND=noninteractive nala upgrade -y --no-full "${confold[@]}"
+else
+  sudo apt-get update
+  sudo DEBIAN_FRONTEND=noninteractive apt-get -y "${confold[@]}" upgrade --with-new-pkgs
+fi

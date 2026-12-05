@@ -1,7 +1,7 @@
 #!/bin/bash
 
-# Armbian: apt version. Install the given packages (Arch names are
-# translated) when any is missing.
+# Armbian: apt version, or nala if installed. Install the given packages
+# (Arch names are translated) when any is missing.
 # As upstream: with OMARCHY_PKG_DEFER=1 and OMARCHY_PKG_QUEUE_FILE, only add
 # the names to the queue file. A call with a queue file also installs the
 # queued names, then empties the file.
@@ -24,11 +24,14 @@ fi
 
 names=$(omarchy-pkg-debname "${pkgs[@]}") || exit 1
 
+# nala, if installed: parallel downloads.
+apt=apt-get
+omarchy-cmd-present nala && apt=nala
 if omarchy-pkg-missing "${pkgs[@]}"; then
   if (( EUID == 0 )); then
-    DEBIAN_FRONTEND=noninteractive apt-get install -y -- $names || exit 1
+    DEBIAN_FRONTEND=noninteractive $apt install -y -- $names || exit 1
   else
-    sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -- $names || exit 1
+    sudo DEBIAN_FRONTEND=noninteractive $apt install -y -- $names || exit 1
   fi
 fi
 

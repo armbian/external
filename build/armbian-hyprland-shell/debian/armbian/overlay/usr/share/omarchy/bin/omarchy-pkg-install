@@ -18,6 +18,8 @@ pkg_names=$(apt-cache pkgnames | sort | fzf "${fzf_args[@]}")
 
 if [[ -n $pkg_names ]]; then
   source omarchy-sudo-keepalive
-  echo "$pkg_names" | tr '\n' ' ' | xargs sudo apt-get install -y
+  apt=apt-get
+  omarchy-cmd-present nala && apt=nala   # parallel downloads
+  echo "$pkg_names" | tr '\n' ' ' | xargs sudo "$apt" install -y
   omarchy-show-done $?
 fi
