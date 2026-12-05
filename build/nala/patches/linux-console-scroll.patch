@@ -1,0 +1,14 @@
+The Linux console has no scroll-up sequence (CSI S). With scrolling-regions,
+nala update leaves old characters in the spaces of its lines.
+
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -19,7 +19,7 @@ include = [
+ rust-apt = { version = "0.11.3", features = ["serde"] }
+ tokio = { version = "1.53.1", features = ["fs", "io-util", "macros", "rt-multi-thread", "sync", "time"] }
+ serde = { version = "1.0.229", features = ["derive"] }
+-ratatui = { version = "0.30.2", default-features = false, features = ["crossterm_0_29", "scrolling-regions"] }
++ratatui = { version = "0.30.2", default-features = false, features = ["crossterm_0_29"] }
+ toml = "1.1.4"
+ regex = "1.13.1"
+ globset = "0.4.20"
