@@ -49,7 +49,6 @@ docker-compose docker-compose
 dosfstools dosfstools
 dotnet-runtime source:arch-only
 egl-wayland libnvidia-egl-wayland1
-evince papers
 exfatprogs exfatprogs
 expac source:arch-only
 eza eza
@@ -90,7 +89,6 @@ hyprland-preview-share-picker hyprland-preview-share-picker
 hyprpicker hyprpicker
 hyprsunset hyprsunset
 imagemagick imagemagick
-imv imv
 inetutils inetutils-tools
 inotify-tools inotify-tools
 intel-ipu7-camera source:armbian-platform
@@ -133,10 +131,6 @@ mariadb-libs libmariadb3
 mise-bin mise
 monologue monologue
 moonlight-qt moonlight-qt
-mpv mpv
-mpv-mpris mpv-mpris
-nautilus nautilus
-nautilus-python python3-nautilus
 networkmanager network-manager
 noto-fonts fonts-noto-core
 noto-fonts-cjk fonts-noto-cjk
@@ -204,7 +198,6 @@ superwhisper-bin minisign
 superwhisper-bin librsvg2-common
 superwhisper-bin gir1.2-gtk4layershell-1.0
 superwhisper-bin zstd
-sushi gnome-sushi
 system-config-printer system-config-printer
 t2fanrd source:armbian-platform
 tesseract tesseract-ocr
@@ -219,7 +212,6 @@ ttf-jetbrains-mono-nerd-basic fonts-jetbrains-mono-nerd
 ttfx ttfx
 tuxedo-drivers-nocompatcheck-dkms source:armbian-platform
 tzupdate tzupdate
-udiskie udiskie
 ufw ufw
 ufw-docker ufw-docker
 unzip unzip
@@ -246,7 +238,6 @@ xdg-desktop-portal-gtk xdg-desktop-portal-gtk
 xdg-desktop-portal-hyprland xdg-desktop-portal-hyprland
 xdg-terminal-exec xdg-terminal-exec
 xorg-xsetroot x11-xserver-utils
-yaru-icon-theme yaru-theme-icon
 yay source:arch-only
 yay-debug source:arch-only
 yt-dlp yt-dlp
@@ -290,3 +281,93 @@ once-bin once
 cursor-bin cursor
 amp-desktop-bin amp-desktop
 libfprint-git libfprint-2-2
+# v4.6.0 additions.
+# Omarchy apps and tools, built in armbian/external.
+fantasi fantasi
+flowtunes flowtunes
+folio folio
+omarchy-local-ai omarchy-local-ai
+omarchy-screensaver omarchy-screensaver
+omarchy-themes-intros omarchy-themes-intros
+# Not in the upstream lists: a dependency of the upstream omarchy package.
+omarchy-themes-backgrounds omarchy-themes-backgrounds
+omarchy-themes-loops omarchy-themes-loops
+omaview omaview
+pi-coding-agent pi-coding-agent
+plain plain
+playwright-cli playwright-cli
+qtengine qtengine
+maplemono-nf-cn-basic fonts-maple-mono-nf-cn
+# Debian packages.
+adwaita-cursors adwaita-icon-theme
+cmake cmake
+crun crun
+ghostscript ghostscript
+nodejs nodejs
+noto-fonts-cjk-vf fonts-noto-cjk
+papers papers
+podman podman
+udisks2 udisks2
+xdg-user-dirs xdg-user-dirs
+xorg-xrandr x11-xserver-utils
+uv source:vendor Debian has no uv: the official installer (astral.sh).
+# Upstream login screen, boot splash and boot images: Armbian keeps SDDM,
+# Plymouth and its boot loader (adapt.list).
+greetd source:arch-only
+kmscon source:arch-only
+seatd source:arch-only
+sway source:arch-only
+wlroots0.20 source:arch-only
+terminus-font source:arch-only
+systemd-stub-omarchy source:arch-only
+systemd-ukify source:arch-only
+omarchy-boot-secure source:arch-only
+# Laptop and board support of the upstream Arch kernel and images.
+acer-aspire-16-ai-audio source:armbian-platform
+amdsmi source:armbian-platform
+anduril-bluechip-support source:armbian-platform
+asus-proart-p14-audio source:armbian-platform
+asus-proart-pz13-audio source:armbian-platform
+asus-zenbook-14-ux3480qa-audio source:armbian-platform
+asus-zenbook-a16-audio source:armbian-platform
+asus-zenbook-a16-firmware source:armbian-platform
+asus-zenbook-a16-support source:armbian-platform
+ath12k-board-fallback source:armbian-platform
+aurora-bless source:armbian-platform
+avd-fw source:armbian-platform
+facetimehd-dkms source:armbian-platform
+facetimehd-firmware-fetcher source:armbian-platform
+hp-omnibook-3-audio source:armbian-platform
+hp-omnibook-ultra-14-audio source:armbian-platform
+intel-ipu7-drivers-dkms source:armbian-platform
+iptsd source:armbian-platform
+libva-v4l2_request-avd source:armbian-platform
+linux-firmware-qcom source:armbian-platform
+linux-omarchy-ipu7 source:armbian-platform
+linux-omarchy-nvidia-580xx source:armbian-platform
+linux-omarchy-nvidia-open source:armbian-platform
+linux-omarchy-openrazer source:armbian-platform
+linux-omarchy-v4l2loopback source:armbian-platform
+linux-omarchy-xpadneo source:armbian-platform
+microsoft-surface-laptop-7-support source:armbian-platform
+microsoft-surface-laptop-8-support source:armbian-platform
+microsoft-surface-pro-11-sensors source:armbian-platform
+microsoft-surface-pro-11-support source:armbian-platform
+microsoft-surface-snapdragon-addresses source:armbian-platform
+nsight-compute source:armbian-platform
+nsight-systems source:armbian-platform
+nvidia-container-toolkit source:armbian-platform
+omarchy-mac source:armbian-platform
+omarchy-mac-boot source:armbian-platform
+openrazer-driver source:armbian-platform
+pciutils source:armbian-platform
+qcom-firmware-extract source:armbian-platform
+raspberry-pi-4-bluetooth-firmware source:armbian-platform
+rdma-core source:armbian-platform
+rocminfo source:armbian-platform
+rocm-smi-lib source:armbian-platform
+samsung-galaxy-book4-edge-14-support source:armbian-platform
+vulkan-freedreno source:armbian-platform
+wf-recorder source:armbian-platform
+widevine source:armbian-platform
+xpadneo source:armbian-platform

@@ -1,0 +1,69 @@
+# Upstream migrations that run on Armbian (omarchy-migrate, transform
+# 42-migrations-allowlist). omarchy-migrate marks every other migration done
+# without running it: most install Arch packages or change Arch boot and
+# hardware setup, which Armbian does elsewhere.
+# Review the new migrations at every upstream update (AGENTS.md).
+#
+# v4.6.0: user settings only (no sudo, no packages, no /etc).
+1787481314.sh  # Install Osaka Jade from its own repo for anyone still on it
+1793179949.sh  # Keep your own touchpad gestures instead of Omarchy's new defaults
+1793461630.sh  # Move each monitor's workspace blocks and scaling log into ~/.local/state/omarchy/monitors
+1793467369.sh  # Move monitors.lua's defaults and saved monitor scales over to the monitor panel's settings
+1794068501.sh  # Give the Herdr desktop app the same keybindings as the terminal herdr
+1794341736.sh  # Keep Neovim as the editor on existing installs now that new ones start with Plain
+1794344676.sh  # Share the global AGENTS.md with added Grok accounts
+1794387387.sh  # Keep the legacy Super + Ctrl + X dictation toggle ahead of the new agents panel hotkey
+1794390043.sh  # Open text files in the default editor from every app
+1794484010.sh  # Draw Omarchy's own app icons in the current theme's colors
+1794495065.sh  # Add Terminal and Browser to the app launcher
+1794642577.sh  # Open Slack with its own launcher again, now that Slack theme sync is gone
+1794644424.sh  # Draw the default apps' icons as an icon set in the current theme's colors
+1794763180.sh  # Add launchers for the coding agents already signed in
+1794775358.sh  # Use Files for other apps' Open and Save dialogs
+1794839007.sh  # Add launchers for the local models already set up
+1794931275.sh  # Add launchers for the agent harnesses already installed
+1794988405.sh  # Link every agent skill from the Omarchy tree in use
+1795080474.sh  # Add Game Vibes, Omarchy's games, to the app launcher
+1795093910.sh  # Relink agent skills for the omarchy-make-* and omarchy-contribute skills
+1795113315.sh  # Restage the current theme so it picks up its packaged background loops
+1795181196.sh  # Relink agent skills for the omarchy-diagnose-crash rename
+1795200237.sh  # Put the local models icon beside the agents icon
+1795263097.sh  # Count this install as updated, so the bar keeps watching only Omarchy
+1795277141.sh  # Remove the launchers of local image, video and music models
+1795294173.sh  # Link Omarchy's Pi extensions (web_fetch, todo_write, subagents) and condense Pi's changelo
+1795372675.sh  # Leave the loaded-resource listing out of Pi's startup, under the Omarchy header
+1795376239.sh  # Start Pi straight at the editor, without its header
+1795380483.sh  # Remove the local models icon from the bar
+1795618765.sh  # Point git's GitHub credentials at the packaged gh
+1795692660.sh  # Update the bar clock as soon as the time or timezone changes
+1795743653.sh  # Point git's retired gh shim credentials at the packaged gh
+1795777042.sh  # Remove the Image Viewer launcher, now that Omaview has replaced imv
+1795778751.sh  # Enable hardware video decoding and encoding in Chromium-based browsers
+1795788560.sh  # Enable browser Memory Saver on 8 GiB machines
+1795870000.sh  # Match Tokyo Night's boot splash and login screen colors to Plymouth's
+1795870526.sh  # Switch Chromium browsers that never chose a frame to the system title bar
+1795961905.sh  # Name the HEY and Zoom windows in their launchers, so titlebars show their icons
+1795963011.sh  # Show an agent's logo on its own in the titlebar of its terminal
+1795964473.sh  # Start Chromium browsers that have no profile yet on the system title bar
+1795967957.sh  # Hide the close button GTK apps and Firefox draw in their own header bar
+1796055708.sh  # Restore the last session in Chromium-family browsers by default
+1796064502.sh  # Remove agent launchers left for agents that are not installed
+1796068910.sh  # Move the dock to the right when the bar is at the bottom
+1796068911.sh  # Hide the dock until the pointer reaches its edge, unless workspaces float by default
+1796121281.sh  # Show the terminal prompt and cursor in Foot's titlebar
+1796123140.sh  # Show an unframed pulse icon in Activity Monitor's titlebar
+1796124612.sh  # Draw icon-set icons for local models and desktop AI apps
+1796126326.sh  # Redrawing app icons for newly added default and optional app icons
+1796128215.sh  # Enable alternate-screen rendering by default for Antigravity CLI
+1796163594.sh  # Play the Omarchy welcome tune the first time cliamp opens
+1796213685.sh  # Redraw the Cursor editor's icon as Grok Build's mark
+# v4.6.0: install the new default apps (apt through omarchy-pkg-add).
+1792902457.sh  # Theme Qt apps through qtengine instead of the GTK platform theme
+1793108054.sh  # Install the native Omarchy screensaver
+1794351944.sh  # Install xdg-user-dirs, which left with Nautilus
+1794393156.sh  # Bring back Papers and xdg-user-dirs, removed along with Nautilus
+1794774234.sh  # Replace imv and mpv with Omaview
+1795004054.sh  # Use theme intros from the external package
+1795023056.sh  # Install Fantasi, the image maker
+1795093470.sh  # Use theme loops from the external package
+1795191169.sh  # Install Flowtunes, endless music in the genre you pick

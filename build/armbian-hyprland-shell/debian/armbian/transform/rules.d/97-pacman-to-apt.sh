@@ -22,3 +22,32 @@ replace bin/omarchy-upload-log 'INSTALLED PACKAGES (pacman -Q)' 'INSTALLED PACKA
 replace bin/omarchy-upload-log 'pacman -Q 2>/dev/null' 'dpkg-query -W 2>/dev/null' 1
 replace bin/omarchy-upload-log 'curl -sf -F "file=@$TEMP_LOG" -Fexpires=24 https://logs.omarchy.org/' 'curl -sf --data-binary "@$TEMP_LOG" https://paste.armbian.com/log' 1
 replace bin/omarchy-upload-log 'logs.omarchy.org' 'paste.armbian.com' 5
+
+# Curated apps (agents, AI apps, CLI tools) install without a password at the
+# machine through pkexec and the upstream polkit policy, which names their
+# Arch names. Root installs the Debian names. Other packages go through
+# omarchy-pkg-add as root.
+replace bin/omarchy-pkg-add-curated '  exec /usr/bin/pacman -S --noconfirm --needed -- "$1"' '  names=$(/usr/bin/omarchy-pkg-debname "$1") || exit 1
+  DEBIAN_FRONTEND=noninteractive exec /usr/bin/apt-get install -y -- $names' 1
+replace bin/omarchy-pkg-add-curated '    pkexec /usr/bin/pacman -S --noconfirm --needed -- "${others[@]}" && omarchy-pkg-present "${others[@]}"' '    pkexec /usr/bin/omarchy-pkg-add "${others[@]}"' 1
+
+# Local models: the agents panel installs podman and crun through polkit.
+replace bin/omarchy-models '      pkexec /usr/bin/pacman -S --noconfirm --needed -- "${packages[@]}"' '      pkexec /usr/bin/omarchy-pkg-add "${packages[@]}"' 1
+
+# App versions in the app grid: the owning package and its version from dpkg.
+old=$(cat <<'EOF_OLD'
+LC_ALL=C pacman -Qo "${files[@]}" 2>/dev/null | while IFS= read -r line; do
+  [[ $line =~ ^(.*)\ is\ owned\ by\ [^\ ]+\ ([^\ ]+)$ ]] || continue
+  file="${BASH_REMATCH[1]}"
+  version="${BASH_REMATCH[2]#*:}"
+EOF_OLD
+)
+new=$(cat <<'EOF_NEW'
+LC_ALL=C dpkg-query -S "${files[@]}" 2>/dev/null | while IFS= read -r line; do
+  [[ $line =~ ^(.+):\ (/.*)$ ]] || continue
+  file="${BASH_REMATCH[2]}"
+  version=$(dpkg-query -W -f='${Version}' "${BASH_REMATCH[1]%%,*}" 2>/dev/null) || continue
+  version="${version#*:}"
+EOF_NEW
+)
+replace bin/omarchy-launch-versions "$old" "$new" 1

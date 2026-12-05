@@ -8,7 +8,7 @@ bin/omarchy-provision-owner | done | The owner gets the group sudo and a %sudo r
 Learn > manual and community, update what's new and help | done | docs.armbian.com, the Armbian release notes and the Armbian Discord (transform 95-armbian-links).
 pacman outside omarchy-pkg-* (fingerprint setup, remove launcher entry, upload log, debug log) | done | apt and dpkg; logs go to paste.armbian.com (transforms 97-pacman-to-apt, 93-debug-dpkg).
 PAM includes (lock screen, fingerprint, FIDO2) | done | Arch system-local-login and system-auth become Debian common-* stacks. The lock screen did not unlock before (transform 98-pam-debian).
-etc/sddm.conf.d (theme) | done | armbian-firstlogin writes armbian.conf with Current=breeze. overlay etc/sddm.conf.d/zz-armbian-hyprland-shell.conf sorts last and keeps the Omarchy greeter.
+etc/sddm.conf.d, default/sddm (login screen) | done | Upstream moved to greetd in v4.6.0. Armbian keeps SDDM (maintainer decision): the v4.5.0 greeter theme, its hyprland.lua and etc/sddm.conf.d/10-wayland.conf are in the overlay. armbian-firstlogin writes armbian.conf with Current=breeze. overlay etc/sddm.conf.d/zz-armbian-hyprland-shell.conf sorts last and keeps the greeter.
 shell/plugins/menu/MenuModel.js (menu package guards) | done | The menu built its package set with pacman, so omarchy-pkg-present was always false. The set comes from dpkg and deps.map (overlay usr/lib/armbian-hyprland-shell/pkg-names, transform 99-menu-guards-dpkg).
 etc/NetworkManager/conf.d/omarchy-connectivity.conf, network panel captive portal | done | Debian endpoint network-test.debian.org instead of ping.omacom.io (transform 94-connectivity-debian).
 Hyprland update notice | done | Upstream sets ecosystem:no_update_news, but a login where the Lua config stopped early still showed the notice: the first start writes lastVersion 0.0.0, the next one compares. New users get lastVersion 999.999.999, which no version is newer than (overlay etc/skel/.local/share/hyprland/lastVersion).
@@ -37,7 +37,6 @@ omarchy-update-restart | done | dpkg -S finds the package of a kernel (transform
 omarchy-menu-keybindings (lua) | done | Debian keeps lua at 5.1, which has no -E. The key sheet calls lua5.5 (transform 85-keybindings-lua55, deps.map lua).
 sbin commands (rfkill, iw, modprobe) | done | Arch merges /usr/sbin into /usr/bin. uwsm adds the sbin folders to the session PATH (overlay usr/share/uwsm/env.d/50-armbian-sbin).
 pkexec | done | Arch polkit has pkexec. Debian splits it into the pkexec package (deps.map polkit).
-imv command | done | Debian ships imv-wayland and imv-x11 and a wrapper in /usr/libexec/imv. Omarchy calls imv (debian/links compat/imv).
 Shell in a VM (virtio GPU) | done | Qt Quick OpenGL loses alpha on virgl: bar and notification layers turn opaque black. uwsm sets QT_QUICK_BACKEND=software on a virtio GPU (overlay usr/share/uwsm/env.d/52-armbian-vm-qt).
 pactl, rfkill, cryptsetup | done | Arch base packages provide them. deps.map maps libpulse, util-linux and cryptsetup to the Debian packages.
 superwhisper-bin (dictation) | done | Proprietary: only the vendor channel may distribute it. Install, first run and removal use the official vendor installer in ~/.local (transform 90-superwhisper-vendor-installer). deps.map recommends its dependencies.
@@ -65,7 +64,7 @@ etc/mkinitcpio.conf.d, etc/limine-entry-tool.d | todo | Arch boot: adapt to init
 default/snapper, install/config/snapper.sh | done | The package armbian-snapshots makes the snapper config for a btrfs root (Depends). Debian keeps SNAPPER_CONFIGS in /etc/default/snapper (transform 82-snapper-debian).
 install/config/lockscreen-pam.sh | done | system-setup runs omarchy-apply-lock once. Without /etc/pam.d/omarchy-lock-password the shell refused every lock (missing-pam).
 default/limine, limine-snapper-sync, limine-snapper-restore | done | The package armbian-snapshots: GRUB entries (etc/grub.d/42_armbian-snapshots, snapper plugin 50-armbian-grub), a RAM overlay for a snapshot boot (initramfs armbian-snapshot-overlay), and usr/lib/armbian-snapshots/restore, which swaps the root subvolume (transform 82-snapper-debian). Boards without GRUB: no boot menu, restore by number.
-migrations | todo | Migrations that call pacman: check each one. New users start with all migrations done.
+migrations | done | Only the migrations in migrations.allow run (transform 42-migrations-allowlist). omarchy-migrate marks the others done. New users start with all migrations done.
 pinta, moonlight-qt | done | Built in armbian/external from source (build/pinta.yaml, build/moonlight-qt.yaml).
 dotnet-runtime | done | Not needed: Pinta is built self-contained, and the dotnet dev environment installs with mise.
 voxtype-bin | done | Upstream .deb, mirrored for amd64 (mirror/voxtype.yaml). arm64: todo, upstream has no .deb.
@@ -73,9 +72,15 @@ deps.map source:vendor | todo | qmk-hid, v4l2-relayd: no Debian or Armbian packa
 omarchy-version-channel, omarchy-version-pkgs (About) | done | About read the pacman mirror list and log. It shows the Armbian repository (stable or rolling) and the last apt upgrade (overlay). The OS line shows the Armbian release (transform 88-about-armbian).
 etc/fastfetch/config.jsonc (theme line) | done | echo -e needs bash; Debian /bin/sh is dash. The command runs with bash (transform 88-about-armbian).
 Update > Channel (omarchy-channel-current, omarchy-channel-set) | done | Stable is apt.armbian.com, Rolling (the edge entry) is beta.armbian.com. armbian-config switches the repository and its kernel. Armbian has no RC or dev repository: those entries are removed (overlay, transform 87-channel-armbian-repository).
-omarchy-refresh-plymouth (Update > Config > Plymouth, Plymouth reset) | done | Upstream publishes its omarchy theme, which Armbian does not ship, and runs mkinitcpio. It sets the armbian theme with plymouth-set-default-theme -R, which runs update-initramfs (overlay).
 Install > Gaming > Steam, Lutris (lib32 drivers) | done | Arch multilib becomes Debian i386 multiarch: steam-installer (contrib) and mesa-vulkan-drivers:i386 or nvidia-driver-libs:i386 (deps.map). omarchy-install-gaming-gpu-lib32 enables i386 first. Debian has no arm64 Steam: the entry shows on x86 only (transform 86-steam-debian).
 Setup > Security > FIDO2 | done | pamu2fcfg is a separate Debian package that libpam-u2f only recommends; the setup installs it (transform 84-fido2-pamu2fcfg).
 wine-mono, wine-gecko | done | WineHQ does not package them: Wine downloads them when a prefix needs them. Both map to winehq-staging (deps.map).
 Install, Remove, Setup > Default > Browser: Zen | done | Removed: Zen has no Debian package or apt repository, only tarballs (maintainer decision, transform 83-no-zen-browser).
 Install menu apps from vendors | done | Cursor, Amp, Slack and Bitwarden come from the Armbian repository (mirror configs). deps.map maps cursor-bin and amp-desktop-bin.
+default/splash, etc/initcpio, greetd login (omarchy-system-login, omarchy-theme-set-splash) | done | Not installed or not used: Armbian keeps SDDM and its Plymouth theme. debian/rules removes the splash and greetd units and the full overrides of Debian units (plymouth-*, systemd-user-sessions, ufw). Transform 41-no-upstream-splash.
+omarchy-boot-* (Limine and systemd-boot switch, Secure Boot, snapshot boot entries) | done | omarchy-boot-backend prints none on Armbian, so the menu entries and the boot code stay off. Snapshots: transform 82-snapper-debian.
+omarchy-pkg-add-curated (agents, AI apps, CLI tools from the Install menu) | done | Root installs the Debian names of the curated Arch names through apt (transform 97-pacman-to-apt). The upstream polkit policy is installed, as upstream does.
+omarchy-models (local models) | done | podman and crun through pkexec omarchy-pkg-add (transform 97-pacman-to-apt).
+omarchy-launch-versions (app versions in the app grid) | done | Owner and version from dpkg-query (transform 97-pacman-to-apt).
+omarchy-region-set (global, cn) | done | Armbian keeps its apt mirrors, set by armbian-config (transform 43-region-armbian-mirrors).
+omarchy-setup-security-passwordless-login | todo | Puts a key file into an mkinitcpio initramfs. Debian uses initramfs-tools: the menu entry shows only where mkinitcpio is set up (transform 81-passwordless-login-mkinitcpio).

@@ -10,7 +10,7 @@ ICONS = $(PKG)/usr/share/icons/hicolor
 
 # etc/ drop-ins installed as upstream does. The others wait for a Debian
 # adaptation: see debian/armbian/adapt.list.
-ETC_DIRS = fastfetch intel_lpmd modprobe.d mise mpv NetworkManager pipewire profile.d \
+ETC_DIRS = fastfetch intel_lpmd modprobe.d mise NetworkManager pipewire profile.d \
 	sudoers.d sysctl.d systemd sysusers.d tmpfiles.d udev xdg xkb
 
 %:
@@ -24,7 +24,7 @@ override_dh_auto_build:
 override_dh_auto_install:
 	# Package omarchy: commands, shell, themes, install scripts, migrations.
 	install -d $(SHARE) $(PKG)/usr/bin
-	cp -a agents applications bin config default etc install manual \
+	cp -a agents applications bin config default etc icons install manual \
 		migrations shell themes icon.png icon.txt logo.svg logo.txt version \
 		LICENSE $(SHARE)/
 
@@ -35,7 +35,9 @@ override_dh_auto_install:
 	install -D -m644 default/applications/mimeapps.list $(PKG)/usr/share/applications/mimeapps.list
 	install -d $(PKG)/usr/lib/systemd/user
 	cp -a default/systemd/user/. $(PKG)/usr/lib/systemd/user/
-	install -D -m755 default/systemd/system-sleep/unmount-fuse $(PKG)/usr/lib/systemd/system-sleep/unmount-fuse
+	install -D -m755 -t $(PKG)/usr/lib/systemd/system-sleep default/systemd/system-sleep/unmount-fuse \
+		default/systemd/system-sleep/omarchy-sleep-stats
+	install -D -m644 -t $(PKG)/usr/share/polkit-1/actions default/polkit/*.policy
 	install -D -m644 -t $(PKG)/usr/lib/systemd/timesyncd.conf.d default/systemd/timesyncd.conf.d/*.conf
 	install -D -m644 default/fonts/omarchy/omarchy.ttf $(PKG)/usr/share/fonts/omarchy/omarchy.ttf
 	install -D -m644 default/fontconfig/conf.avail/50-omarchy.conf \
@@ -95,6 +97,7 @@ override_dh_auto_install:
 	for f in $(SHARE)/bin/*; do ln -s ../share/omarchy/bin/$${f##*/} $(PKG)/usr/bin/$${f##*/}; done
 	# Arch to Debian package names, for the omarchy-pkg-* commands.
 	install -D -m644 debian/armbian/deps.map $(PKG)/usr/share/armbian-hyprland-shell/deps.map
+	install -D -m644 debian/armbian/migrations.allow $(PKG)/usr/share/armbian-hyprland-shell/migrations.allow
 	install -D -m644 $(SHARE)/icon.png $(PKG)/usr/share/pixmaps/omarchy.png
 	install -D -m644 $(SHARE)/icon.png $(PKG)/usr/share/icons/hicolor/256x256/apps/omarchy.png
 	install -m644 $(SHARE)/logo.txt $(SKEL)/.config/omarchy/branding/about.txt

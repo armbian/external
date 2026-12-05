@@ -122,7 +122,7 @@ Each item broke a feature once. Check them after every upstream update.
   user `PATH`. uwsm sets the session `PATH` from the login shell, so
   `environment.d` has no effect. Add it in `/usr/share/uwsm/env.d/`.
 - Command names: `localsend_app` (Arch `localsend`), `lua5.5` (Debian
-  `lua` is 5.1), `/usr/libexec/imv/imv` (no `imv` in `PATH`).
+  `lua` is 5.1).
 - Chromium: the Debian wrapper reads `/etc/chromium.d/`, not
   `~/.config/chromium-flags.conf`, and loads every entry of
   `/usr/share/chromium/extensions/` as an unpacked extension.
@@ -220,6 +220,8 @@ version. Rebuild it after each Hyprland update in forky or sid.
 3. For each item, add a rule, an adaptation, a map entry or an overlay
    change.
    - new features that use Arch, for `adapt.list`.
+   - new migrations: add the ones that are safe on Armbian to
+     `debian/armbian/migrations.allow`. omarchy-migrate marks the others done.
 4. Run `debian/armbian/transform/apply` on a clean upstream tree. Every
    rule must pass.
 5. Refresh the patches. Drop the ones that upstream merged.
