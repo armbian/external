@@ -1,0 +1,22 @@
+#!/usr/bin/make -f
+# Upstream flowtunes built with CMake (bin/build). Install steps follow the
+# upstream Arch PKGBUILD (omacom/omarchy-pkgs, pkgbuilds/flowtunes).
+PKG = debian/flowtunes
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+
+# The app target only: the build does not run the tests (nocheck).
+override_dh_auto_build:
+	cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
+	cmake --build build --target flowtunes -j$$(nproc)
+
+override_dh_auto_install:
+	DESTDIR=$(CURDIR)/$(PKG) cmake --install build
+
+override_dh_auto_test:
+
+override_dh_auto_clean:
+	rm -rf build

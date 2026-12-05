@@ -1,0 +1,28 @@
+Source: flowtunes
+Section: sound
+Priority: optional
+Maintainer: Armbian <info@armbian.com>
+Build-Depends: debhelper-compat (= 13),
+ cmake,
+ qt6-base-dev,
+ qt6-declarative-dev,
+ qt6-shadertools-dev
+Standards-Version: 4.7.0
+Homepage: https://github.com/omacom/flowtunes
+
+Package: flowtunes
+Architecture: any
+Depends: ${shlibs:Depends},
+ ${misc:Depends},
+ qml6-module-qtmultimedia,
+ qml6-module-qtquick,
+ qml6-module-qtquick-controls,
+ qml6-module-qtquick-layouts,
+ qt6-svg-plugins,
+ qt6-wayland,
+ ffmpeg
+Description: Endless music in the genre you pick, from local music models
+ Omarchy app, part of the armbian-hyprland-shell desktop. The model runs
+ through omarchy-local-ai.
+ .
+ Upstream: https://github.com/omacom/flowtunes (MIT).
