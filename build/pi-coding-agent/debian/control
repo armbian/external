@@ -1,0 +1,18 @@
+Source: pi-coding-agent
+Section: devel
+Priority: optional
+Maintainer: Armbian <info@armbian.com>
+Build-Depends: debhelper-compat (= 13),
+ curl,
+ ca-certificates
+Standards-Version: 4.7.0
+Homepage: https://pi.dev
+
+Package: pi-coding-agent
+Architecture: amd64 arm64
+Depends: ${shlibs:Depends},
+ ${misc:Depends}
+Description: Terminal coding agent that works with any model provider
+ Pi, used by the agents panel of the armbian-hyprland-shell desktop.
+ .
+ Upstream: https://github.com/earendil-works/pi (MIT).

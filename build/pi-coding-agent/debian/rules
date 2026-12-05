@@ -1,0 +1,45 @@
+#!/usr/bin/make -f
+# Repack the upstream release that matches the tag. Its SHA256 must match
+# SHA256SUMS of the same release. Install steps follow the upstream Arch
+# PKGBUILD (omacom/omarchy-pkgs, pkgbuilds/pi-coding-agent).
+include /usr/share/dpkg/pkg-info.mk
+include /usr/share/dpkg/architecture.mk
+
+PKG = debian/pi-coding-agent
+ASSET_amd64 = pi-linux-x64.tar.gz
+ASSET_arm64 = pi-linux-arm64.tar.gz
+ASSET = $(ASSET_$(DEB_HOST_ARCH))
+RELEASE = https://github.com/earendil-works/pi/releases/download/v$(DEB_VERSION_UPSTREAM)
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	curl -fsSL --retry 3 -o debian/$(ASSET) $(RELEASE)/$(ASSET)
+	curl -fsSL --retry 3 -o debian/SHA256SUMS $(RELEASE)/SHA256SUMS
+	cd debian && grep "  $(ASSET)$$" SHA256SUMS | sha256sum -c -
+	mkdir -p debian/package
+	tar -xzf debian/$(ASSET) -C debian/package --no-same-owner
+
+# /usr/bin/pi turns off the update check: apt updates Pi.
+override_dh_auto_install:
+	mkdir -p $(PKG)/usr/lib $(PKG)/usr/bin
+	cp -a debian/package/pi $(PKG)/usr/lib/pi-coding-agent
+	printf '#!/bin/sh\nexport PI_SKIP_VERSION_CHECK=1\nexec /usr/lib/pi-coding-agent/pi "$$@"\n' > $(PKG)/usr/bin/pi
+	chmod 755 $(PKG)/usr/bin/pi
+	install -D -m644 LICENSE $(PKG)/usr/share/doc/pi-coding-agent/LICENSE
+
+override_dh_auto_configure override_dh_auto_test:
+
+# Upstream binaries: keep them as released.
+override_dh_strip override_dh_dwz:
+
+# The X11 helper module is optional (prebuilds/linux-*-x11.node).
+override_dh_shlibdeps:
+	dh_shlibdeps -Xnative/linux/prebuilds
+
+override_dh_makeshlibs:
+	dh_makeshlibs -Xusr/lib/pi-coding-agent
+
+override_dh_auto_clean:
+	rm -rf debian/package debian/$(ASSET) debian/SHA256SUMS

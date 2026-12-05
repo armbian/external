@@ -1,0 +1,18 @@
+name: pi-coding-agent
+method: build
+# Pi, a terminal coding agent (MIT), used by the armbian-hyprland-shell
+# agents panel. Repacks the upstream release asset, as the upstream Arch
+# PKGBUILD does (omacom/omarchy-pkgs, pkgbuilds/pi-coding-agent). Local
+# packaging in build/pi-coding-agent/debian/.
+upstream:
+  url: https://github.com/earendil-works/pi
+  ref: v1.8.0
+releases:
+- forky
+- sid
+architectures:
+- amd64
+- arm64
+target: desktop
+install:
+- pi-coding-agent
