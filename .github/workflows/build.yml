@@ -356,3 +356,35 @@ jobs:
           path: output/manifest.json
           if-no-files-found: ignore
           retention-days: 30
+
+  # A bump pull request of the Upstream bump workflow merges when all its builds
+  # pass. A draft (bump-check lists manual work) or a branch with commits of a
+  # person waits for a person. A failed build leaves the pull request open.
+  automerge:
+    needs: [plan, base, deps, build, publish]
+    if: >-
+      ${{ !cancelled() && github.event_name == 'pull_request'
+      && startsWith(github.head_ref, 'bump/')
+      && github.event.pull_request.user.login == 'armbianworker'
+      && !github.event.pull_request.draft
+      && needs.plan.result == 'success' && needs.plan.outputs.builds != '[]'
+      && needs.build.result == 'success' && needs.publish.result == 'success'
+      && contains(fromJSON('["success","skipped"]'), needs.base.result)
+      && contains(fromJSON('["success","skipped"]'), needs.deps.result) }}
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.ACCESS_TOKEN_ARMBIANWORKER }}
+      PR: ${{ github.event.pull_request.number }}
+      SHA: ${{ github.event.pull_request.head.sha }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Merge
+        run: |
+          set -euo pipefail
+          bot="41898282+github-actions[bot]@users.noreply.github.com"
+          if gh api --paginate "repos/$REPO/pulls/$PR/commits" --jq '.[].commit.author.email' | grep -qvxF "$bot"; then
+            echo "::notice::commits of a person: a person merges"
+            exit 0
+          fi
+          # --match-head-commit: only the commit that these builds checked.
+          gh pr merge "$PR" --repo "$REPO" --squash --delete-branch --match-head-commit "$SHA"

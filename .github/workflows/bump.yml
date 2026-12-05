@@ -2,7 +2,8 @@ name: "Upstream bump"
 
 # Daily: find build configs whose pinned upstream tag has a newer release.
 # Open or update one pull request per group (upstream.bump_group, else the config).
-# The Build workflow checks each pull request. A person merges.
+# The Build workflow checks each pull request and merges it when all builds
+# pass. A draft or a branch with commits of a person waits for a person.
 #
 # A closed pull request refuses its tags: the same tags do not open it again.
 # A branch with manual commits is not updated.
