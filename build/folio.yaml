@@ -1,6 +1,6 @@
 name: folio
 method: build
-# Omarchy app (MIT), part of the armbian-hyprland-shell desktop: Files, the
+# App (MIT), part of the armbian-hyprland-shell desktop: Files, the
 # file manager. Local packaging in build/folio/debian/, after the upstream
 # Arch PKGBUILD (omacom/omarchy-pkgs, pkgbuilds/folio).
 upstream:

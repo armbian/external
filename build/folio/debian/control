@@ -39,6 +39,6 @@ Recommends: qml6-module-qtquick-pdf,
  jq,
  xdg-terminal-exec
 Description: Keyboard-first file manager that follows the desktop theme
- Omarchy app (Files), part of the armbian-hyprland-shell desktop.
+ Files app, part of the armbian-hyprland-shell desktop.
  .
  Upstream: https://github.com/omacom/folio (MIT).
