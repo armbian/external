@@ -1,0 +1,557 @@
+// Armbian desktop installer. Logic: src/main.rs. armbian-install does the work.
+import { LineEdit, Slider, ScrollView, CheckBox, ProgressIndicator, Spinner, TextEdit } from "std-widgets.slint";
+
+// Colors of the armbian.com dark theme, as armbian-firstrun-gui.
+export global Theme {
+    out property <color> accent: #f26522;
+    out property <color> accent-soft: accent.mix(bg, 0.16);
+    out property <color> bg: #0c0c0c;
+    out property <color> surface: #1b1b1b;
+    out property <color> border: #2a2a2a;
+    out property <color> edge: #5c5c5c;
+    out property <color> text: #f0f0f0;
+    out property <color> dim: #a1a1a1;
+    out property <color> error: #e36d6e;
+    out property <color> warning: #f59e0b;
+    out property <color> success: #22a65a;
+}
+
+export enum Page { welcome, disk, method, options, confirm, progress, done }
+
+// One row of a list to pick from: a disk, a boot method, a place for dual-boot.
+export struct Choice {
+    title: string,
+    detail: string,
+}
+
+// A button in the Armbian colors. Tab reaches it. Enter or Space presses it.
+component Btn inherits Rectangle {
+    in property <string> text;
+    in property <bool> enabled: true;
+    in property <bool> primary;
+    callback clicked;
+    accessible-role: button;
+    accessible-label: text;
+    accessible-enabled: enabled;
+    accessible-action-default => { if enabled { root.clicked(); } }
+    horizontal-stretch: 0;
+    height: 40px;
+    min-width: max(primary ? 120px : 88px, label.preferred-width + 40px);
+    border-radius: 8px;
+    border-width: primary ? 0px : 1px;
+    border-color: enabled ? Theme.edge : Theme.border;
+    background: !enabled ? (primary ? Theme.surface : transparent)
+        : primary ? (ta.pressed ? Theme.accent.darker(0.35) : ta.has-hover ? Theme.accent.darker(0.1) : Theme.accent.darker(0.2))
+        : (ta.pressed ? Theme.border : ta.has-hover ? Theme.surface : transparent);
+    label := Text {
+        text: root.text;
+        color: root.enabled ? (root.primary ? #ffffff : Theme.text) : Theme.dim;
+        font-weight: root.primary ? 600 : 400;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+    fs := FocusScope {
+        enabled: root.enabled;
+        key-pressed(e) => {
+            if e.text == Key.Return || e.text == " " {
+                root.clicked();
+                return accept;
+            }
+            reject
+        }
+    }
+    ta := TouchArea {
+        enabled: root.enabled;
+        mouse-cursor: pointer;
+        clicked => { fs.focus(); root.clicked(); }
+    }
+    // Focus ring.
+    Rectangle {
+        x: -3px;
+        y: -3px;
+        width: parent.width + 6px;
+        height: parent.height + 6px;
+        border-radius: 11px;
+        border-width: fs.has-focus ? 2px : 0px;
+        border-color: Theme.accent;
+    }
+}
+
+// A card to pick. Click, Enter or Space selects it.
+component ChoiceCard inherits Rectangle {
+    in property <Choice> choice;
+    in property <bool> selected;
+    callback picked;
+    accessible-role: list-item;
+    accessible-label: choice.title;
+    accessible-description: choice.detail;
+    accessible-item-selected: selected;
+    accessible-action-default => { root.picked(); }
+    height: col.preferred-height + 24px;
+    border-radius: 8px;
+    border-width: selected || fs.has-focus ? 2px : 1px;
+    border-color: selected ? Theme.accent : fs.has-focus ? Theme.edge : Theme.border;
+    background: selected ? Theme.accent-soft : ta.has-hover ? Theme.surface.brighter(0.2) : Theme.surface;
+    fs := FocusScope {
+        key-pressed(e) => {
+            if e.text == Key.Return || e.text == " " {
+                root.picked();
+                return accept;
+            }
+            reject
+        }
+    }
+    ta := TouchArea {
+        clicked => { fs.focus(); root.picked(); }
+    }
+    col := VerticalLayout {
+        padding: 12px;
+        padding-left: 16px;
+        spacing: 4px;
+        Text {
+            text: choice.title;
+            color: Theme.text;
+            font-size: 15px;
+            font-weight: 600;
+            wrap: word-wrap;
+        }
+        if choice.detail != "": Text {
+            text: choice.detail;
+            color: Theme.dim;
+            font-size: 13px;
+            wrap: word-wrap;
+        }
+    }
+}
+
+component ChoiceList inherits VerticalLayout {
+    in property <[Choice]> model;
+    in-out property <int> selected;
+    callback picked(int);
+    spacing: 8px;
+    for c[i] in model: ChoiceCard {
+        choice: c;
+        selected: i == root.selected;
+        picked => {
+            root.selected = i;
+            root.picked(i);
+        }
+    }
+}
+
+component Heading inherits VerticalLayout {
+    in property <string> title;
+    in property <string> text;
+    spacing: 6px;
+    Text {
+        text: title;
+        color: Theme.text;
+        font-size: 22px;
+        font-weight: 700;
+    }
+    if text != "": Text {
+        text: text;
+        color: Theme.dim;
+        font-size: 14px;
+        wrap: word-wrap;
+    }
+}
+
+// A message box: an error, a warning or a note.
+component Note inherits Rectangle {
+    in property <string> text;
+    in property <color> tint: Theme.warning;
+    height: t.preferred-height + 20px;
+    border-radius: 8px;
+    border-width: 1px;
+    border-color: tint;
+    background: tint.mix(Theme.bg, 0.12);
+    t := Text {
+        x: 12px;
+        width: parent.width - 24px;
+        text: root.text;
+        color: Theme.text;
+        font-size: 13px;
+        wrap: word-wrap;
+    }
+}
+
+export component AppWindow inherits Window {
+    title: @tr("Install Armbian");
+    preferred-width: 760px;
+    preferred-height: 700px;
+    min-width: 560px;
+    min-height: 480px;
+    background: Theme.bg;
+    default-font-size: 14px;
+
+    in-out property <Page> page: Page.welcome;
+    // A root call runs: the page waits. busy-text tells what runs.
+    in property <bool> busy;
+    in property <string> busy-text;
+    // An error of the last step, on the page that caused it.
+    in property <string> error;
+    in property <string> system-name;
+
+    in property <[Choice]> disks;
+    in-out property <int> disk: -1;
+    in property <string> disk-note;
+
+    in property <[Choice]> modes;
+    in-out property <int> mode: -1;
+    in property <string> mode-note;
+
+    in property <[string]> filesystems;
+    in-out property <int> fs: 0;
+    in property <bool> can-encrypt;
+    in-out property <bool> encrypt;
+    in-out property <string> pass1;
+    in-out property <string> pass2;
+    out property <bool> pass-ok: !encrypt || (pass1 != "" && pass1 == pass2);
+
+    // Dual-boot: where Armbian goes. Choice 0 is a new partition.
+    in property <bool> dualboot;
+    in property <[Choice]> places;
+    in-out property <int> place: 0;
+    // Smallest size for Armbian. An encrypted root needs 2 GiB more for /boot.
+    in property <int> min-system-gib: 8;
+    out property <int> min-gib: min-system-gib + (encrypt ? 2 : 0);
+    in property <int> max-gib: 8;
+    in-out property <float> size-gib: 32;
+    in property <int> free-gib;
+    in property <string> shrink-blocker;
+    out property <bool> needs-shrink: dualboot && place == 0 && round(size-gib) > free-gib;
+    changed min-gib => { if size-gib < min-gib { size-gib = min(min-gib, max-gib); } }
+    out property <bool> size-ok: !dualboot || place != 0 || (max-gib >= min-gib && !(needs-shrink && shrink-blocker != ""));
+
+    in property <[string]> summary;
+    in property <string> warning;
+    in property <string> confirm-label;
+
+    in property <float> progress;
+    in property <string> status;
+    in property <bool> ok;
+    in property <string> result;
+    in property <string> log;
+    in property <bool> can-reboot;
+
+    callback next();
+    callback back();
+    callback refresh();
+    callback disk-picked(int);
+    callback install();
+    callback reboot();
+    callback quit();
+
+    VerticalLayout {
+        // Header
+        Rectangle {
+            height: 64px;
+            background: Theme.bg;
+            border-width: 0px;
+            HorizontalLayout {
+                padding-left: 24px;
+                padding-right: 24px;
+                spacing: 12px;
+                alignment: start;
+                Image {
+                    source: @image-url("armbian-logo.svg");
+                    width: 150px;
+                    height: 24px;
+                    y: (parent.height - self.height) / 2;
+                    accessible-role: image;
+                    accessible-label: "Armbian";
+                }
+                Text {
+                    text: @tr("Installer");
+                    color: Theme.dim;
+                    font-size: 18px;
+                    vertical-alignment: center;
+                }
+            }
+            Rectangle {
+                y: parent.height - 1px;
+                height: 1px;
+                background: Theme.border;
+            }
+        }
+
+        // Page
+        // Shows the fields that a choice adds at the end of the page, after the layout grows.
+        scroll-end := Timer {
+            interval: 50ms;
+            running: false;
+            triggered => {
+                self.running = false;
+                sv.viewport-y = min(0px, sv.visible-height - sv.viewport-height);
+            }
+        }
+        sv := ScrollView {
+            vertical-stretch: 1;
+            VerticalLayout {
+                width: sv.visible-width;
+                padding: 24px;
+                spacing: 16px;
+                alignment: start;
+
+                if page == Page.welcome: VerticalLayout {
+                    spacing: 16px;
+                    Heading {
+                        title: @tr("Install Armbian to this device");
+                        text: @tr("This copies the running system to another disk: eMMC, NVMe, SATA or USB. Your settings, users and programs go with it. When it is done, the device can start from that disk.");
+                    }
+                    if system-name != "": Text {
+                        text: system-name;
+                        color: Theme.dim;
+                    }
+                    Note {
+                        text: @tr("Save your work first. The installer can erase the disk you pick. The next steps ask for the administrator password.");
+                    }
+                }
+
+                if page == Page.disk: VerticalLayout {
+                    spacing: 16px;
+                    Heading {
+                        title: @tr("Pick a disk");
+                        text: @tr("The disk that holds the running system is not on the list.");
+                    }
+                    if disks.length == 0 && !busy && error == "": Note {
+                        text: @tr("No disk found to install to. Connect a disk and click Refresh.");
+                    }
+                    ChoiceList {
+                        model: disks;
+                        selected <=> root.disk;
+                        picked(i) => { root.disk-picked(i); }
+                    }
+                    if disk-note != "": Note {
+                        text: disk-note;
+                        tint: Theme.error;
+                    }
+                }
+
+                if page == Page.method: VerticalLayout {
+                    spacing: 16px;
+                    Heading {
+                        title: @tr("How does the device start?");
+                        text: @tr("The installer offers only the methods that work on this device and disk.");
+                    }
+                    ChoiceList {
+                        model: modes;
+                        selected <=> root.mode;
+                    }
+                    if mode-note != "": Note {
+                        text: mode-note;
+                    }
+                }
+
+                if page == Page.options: VerticalLayout {
+                    spacing: 16px;
+                    Heading {
+                        title: @tr("Options");
+                    }
+                    if dualboot: VerticalLayout {
+                        spacing: 8px;
+                        Text {
+                            text: @tr("Where does Armbian go? Windows stays.");
+                            color: Theme.text;
+                            font-weight: 600;
+                        }
+                        ChoiceList {
+                            model: places;
+                            selected <=> root.place;
+                        }
+                        if place == 0 && max-gib >= min-gib: VerticalLayout {
+                            spacing: 6px;
+                            Text {
+                                text: @tr("Size for Armbian: {} GiB", round(size-gib));
+                                color: Theme.text;
+                            }
+                            Slider {
+                                minimum: min-gib;
+                                maximum: max-gib;
+                                value <=> root.size-gib;
+                                accessible-label: @tr("Size for Armbian in GiB");
+                            }
+                            Text {
+                                text: needs-shrink ? @tr("Windows gets smaller by {} GiB.", round(size-gib) - free-gib) : @tr("Free space only. Windows does not change.");
+                                color: Theme.dim;
+                                font-size: 13px;
+                            }
+                        }
+                        if place == 0 && max-gib < min-gib: Note {
+                            text: @tr("There is not enough free space for Armbian, and Windows cannot get smaller.");
+                            tint: Theme.error;
+                        }
+                        if needs-shrink && shrink-blocker != "": Note {
+                            text: shrink-blocker;
+                            tint: Theme.error;
+                        }
+                    }
+                    VerticalLayout {
+                        spacing: 8px;
+                        Text {
+                            text: @tr("File system");
+                            color: Theme.text;
+                            font-weight: 600;
+                        }
+                        HorizontalLayout {
+                            spacing: 8px;
+                            alignment: start;
+                            for f[i] in filesystems: Btn {
+                                text: f;
+                                primary: i == root.fs;
+                                accessible-checked: i == root.fs;
+                                clicked => { root.fs = i; }
+                            }
+                        }
+                        Text {
+                            text: filesystems[fs] == "btrfs" ? @tr("btrfs: snapshots and compression.") : filesystems[fs] == "f2fs" ? @tr("f2fs: made for flash memory.") : @tr("ext4: the default. It works everywhere.");
+                            color: Theme.dim;
+                            font-size: 13px;
+                        }
+                    }
+                    if can-encrypt: VerticalLayout {
+                        spacing: 8px;
+                        CheckBox {
+                            text: @tr("Encrypt the system (LUKS)");
+                            checked <=> root.encrypt;
+                            toggled => { if self.checked { scroll-end.running = true; } }
+                        }
+                        if encrypt: VerticalLayout {
+                            spacing: 8px;
+                            Text {
+                                text: @tr("The device asks for this passphrase at each start. If you lose it, your data is lost.");
+                                color: Theme.dim;
+                                font-size: 13px;
+                                wrap: word-wrap;
+                            }
+                            LineEdit {
+                                input-type: password;
+                                placeholder-text: @tr("Passphrase");
+                                text <=> root.pass1;
+                            }
+                            LineEdit {
+                                input-type: password;
+                                placeholder-text: @tr("Passphrase again");
+                                text <=> root.pass2;
+                            }
+                            if pass2 != "" && pass1 != pass2: Text {
+                                text: @tr("The passphrases are not the same.");
+                                color: Theme.error;
+                                font-size: 13px;
+                            }
+                        }
+                    }
+                }
+
+                if page == Page.confirm: VerticalLayout {
+                    spacing: 16px;
+                    Heading {
+                        title: @tr("Ready to install");
+                    }
+                    for line in summary: Text {
+                        text: line;
+                        color: Theme.text;
+                        wrap: word-wrap;
+                    }
+                    Note {
+                        text: warning;
+                        tint: Theme.error;
+                    }
+                }
+
+                if page == Page.progress: VerticalLayout {
+                    spacing: 16px;
+                    Heading {
+                        title: @tr("Installing");
+                        text: @tr("Do not turn off the device.");
+                    }
+                    ProgressIndicator {
+                        progress: root.progress;
+                        accessible-label: @tr("Install progress");
+                    }
+                    Text {
+                        text: status;
+                        color: Theme.dim;
+                        wrap: word-wrap;
+                    }
+                }
+
+                if page == Page.done: VerticalLayout {
+                    spacing: 16px;
+                    Heading {
+                        title: ok ? @tr("Armbian is installed") : @tr("The install failed");
+                        text: result;
+                    }
+                    if log != "": TextEdit {
+                        text: log;
+                        read-only: true;
+                        min-height: 200px;
+                        font-size: 12px;
+                        wrap: no-wrap;
+                    }
+                }
+
+                if error != "": Note {
+                    text: error;
+                    tint: Theme.error;
+                }
+            }
+        }
+
+        // Footer
+        Rectangle {
+            height: 1px;
+            background: Theme.border;
+        }
+        HorizontalLayout {
+            padding: 16px;
+            padding-left: 24px;
+            padding-right: 24px;
+            spacing: 12px;
+            if busy: Spinner {
+                indeterminate: true;
+                width: 24px;
+                height: 24px;
+                y: (parent.height - self.height) / 2;
+            }
+            Text {
+                text: busy ? busy-text : "";
+                color: Theme.dim;
+                vertical-alignment: center;
+                horizontal-stretch: 1;
+            }
+            if page == Page.disk: Btn {
+                text: @tr("Refresh");
+                enabled: !busy;
+                clicked => { root.refresh(); }
+            }
+            if page != Page.welcome && page != Page.progress && page != Page.done: Btn {
+                text: @tr("Back");
+                enabled: !busy;
+                clicked => { root.back(); }
+            }
+            if page == Page.welcome || page == Page.disk || page == Page.method || page == Page.options: Btn {
+                text: @tr("Next");
+                primary: true;
+                enabled: !busy && (page != Page.disk || disk >= 0) && (page != Page.method || mode >= 0) && (page != Page.options || (pass-ok && size-ok));
+                clicked => { root.next(); }
+            }
+            if page == Page.confirm: Btn {
+                text: confirm-label;
+                primary: true;
+                enabled: !busy;
+                clicked => { root.install(); }
+            }
+            if page == Page.done && ok && can-reboot: Btn {
+                text: @tr("Restart now");
+                primary: true;
+                clicked => { root.reboot(); }
+            }
+            if page == Page.welcome || page == Page.done: Btn {
+                text: @tr("Close");
+                clicked => { root.quit(); }
+            }
+        }
+    }
+}
