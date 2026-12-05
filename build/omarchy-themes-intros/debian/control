@@ -1,0 +1,17 @@
+Source: omarchy-themes-intros
+Section: x11
+Priority: optional
+Maintainer: Armbian <info@armbian.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Homepage: https://github.com/omacom/omarchy-themes-intros
+
+Package: omarchy-themes-intros
+Architecture: all
+Multi-Arch: foreign
+Depends: ${misc:Depends}
+Enhances: armbian-hyprland-shell
+Description: Background intro videos for the desktop themes
+ Videos that play when a theme of the armbian-hyprland-shell desktop starts.
+ .
+ Upstream: https://github.com/omacom/omarchy-themes-intros (MIT).
