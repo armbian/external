@@ -1,0 +1,18 @@
+name: fonts-maple-mono-nf-cn
+method: build
+# Maple Mono Nerd Font with Chinese glyphs (OFL-1.1), basic set, part of the
+# armbian-hyprland-shell desktop. Repacks the upstream release zip. Local
+# packaging in build/fonts-maple-mono-nf-cn/debian/, after the upstream Arch
+# PKGBUILD (omacom/omarchy-pkgs, pkgbuilds/maplemono-nf-cn-basic).
+upstream:
+  url: https://github.com/subframe7536/maple-font
+  ref: v7.9
+releases:
+- forky
+- sid
+architectures:
+- amd64
+- arm64
+target: desktop
+install:
+- fonts-maple-mono-nf-cn

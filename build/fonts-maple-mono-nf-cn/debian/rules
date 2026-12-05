@@ -1,0 +1,31 @@
+#!/usr/bin/make -f
+# Repack the upstream release zip that matches the tag, as the upstream Arch
+# PKGBUILD does (omacom/omarchy-pkgs, pkgbuilds/maplemono-nf-cn-basic).
+# Its SHA256 is the one in that PKGBUILD.
+include /usr/share/dpkg/pkg-info.mk
+
+DIR = debian/fonts-maple-mono-nf-cn/usr/share/fonts/truetype/maple-mono-nf-cn
+ZIP = MapleMono-NF-CN.zip
+SHA256 = af913b6322905348b3f50e4397fedc35b3a880db5effcce7969003051dcd3e94
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	curl -fsSL --retry 3 -o debian/$(ZIP) \
+		https://github.com/subframe7536/maple-font/releases/download/v$(DEB_VERSION_UPSTREAM)/$(ZIP)
+	echo "$(SHA256)  debian/$(ZIP)" | sha256sum -c -
+	mkdir -p debian/zip
+	unzip -q -o debian/$(ZIP) -d debian/zip
+
+override_dh_auto_install:
+	install -d $(DIR)
+	for font in Regular Bold Italic BoldItalic; do \
+		install -m644 debian/zip/MapleMono-NF-CN-$$font.ttf $(DIR)/ || exit 1; \
+	done
+	install -D -m644 debian/zip/LICENSE.txt debian/fonts-maple-mono-nf-cn/usr/share/doc/fonts-maple-mono-nf-cn/LICENSE.txt
+
+override_dh_auto_configure override_dh_auto_test:
+
+override_dh_auto_clean:
+	rm -rf debian/zip debian/$(ZIP)

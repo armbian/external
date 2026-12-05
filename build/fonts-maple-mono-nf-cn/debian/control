@@ -1,0 +1,20 @@
+Source: fonts-maple-mono-nf-cn
+Section: fonts
+Priority: optional
+Maintainer: Armbian <info@armbian.com>
+Build-Depends: debhelper-compat (= 13),
+ curl,
+ ca-certificates,
+ unzip
+Standards-Version: 4.7.0
+Homepage: https://github.com/subframe7536/maple-font
+
+Package: fonts-maple-mono-nf-cn
+Architecture: all
+Multi-Arch: foreign
+Depends: ${misc:Depends}
+Description: Maple Mono Nerd Font with Chinese glyphs, basic set
+ Regular, bold and their italics, hinted. Part of the armbian-hyprland-shell
+ desktop.
+ .
+ Upstream: https://github.com/subframe7536/maple-font (OFL-1.1).
