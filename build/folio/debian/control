@@ -1,0 +1,44 @@
+Source: folio
+Section: utils
+Priority: optional
+Maintainer: Armbian <info@armbian.com>
+Build-Depends: debhelper-compat (= 13),
+ cmake,
+ pkgconf,
+ qt6-base-dev,
+ qt6-base-private-dev,
+ qt6-declarative-dev,
+ libglib2.0-dev,
+ libfontconfig-dev,
+ libwayland-dev,
+ zlib1g-dev
+Standards-Version: 4.7.0
+Homepage: https://github.com/omacom/folio
+
+Package: folio
+Architecture: any
+Depends: ${shlibs:Depends},
+ ${misc:Depends},
+ qml6-module-qtcore,
+ qml6-module-qtmultimedia,
+ qml6-module-qtquick,
+ qml6-module-qtquick-controls,
+ qml6-module-qtquick-effects,
+ qml6-module-qtquick-layouts,
+ qml6-module-qtquick-shapes,
+ qml6-module-qtquick-window,
+ qt6-image-formats-plugins,
+ qt6-svg-plugins,
+ qt6-wayland,
+ xdg-utils,
+ libarchive-tools
+Recommends: qml6-module-qtquick-pdf,
+ ffmpegthumbnailer,
+ poppler-utils,
+ gvfs-backends,
+ jq,
+ xdg-terminal-exec
+Description: Keyboard-first file manager that follows the desktop theme
+ Omarchy app (Files), part of the armbian-hyprland-shell desktop.
+ .
+ Upstream: https://github.com/omacom/folio (MIT).

@@ -1,0 +1,12 @@
+#!/usr/bin/make -f
+# Upstream folio built with CMake (bin/build). Install steps follow the
+# upstream Arch PKGBUILD (omacom/omarchy-pkgs, pkgbuilds/folio): cmake --install.
+
+%:
+	dh $@ --buildsystem=cmake
+
+# The build does not run the tests (nocheck): do not build them.
+override_dh_auto_configure:
+	dh_auto_configure -- -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF
+
+override_dh_auto_test:
