@@ -1,0 +1,19 @@
+Source: opencode
+Section: devel
+Priority: optional
+Maintainer: Armbian <info@armbian.com>
+Build-Depends: debhelper-compat (= 13),
+ curl,
+ ca-certificates
+Standards-Version: 4.7.0
+Homepage: https://opencode.ai
+
+Package: opencode
+Architecture: amd64 arm64
+Depends: ${shlibs:Depends},
+ ${misc:Depends}
+Description: Terminal coding agent that works with any model provider
+ OpenCode reads, changes and runs code in a project, on request. It signs
+ in to Z.ai, Anthropic, OpenAI, OpenRouter and other providers.
+ .
+ Upstream: https://github.com/anomalyco/opencode (MIT).

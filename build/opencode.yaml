@@ -1,0 +1,15 @@
+name: opencode
+method: build
+# OpenCode, a terminal coding agent (MIT). The armbian-hyprland-shell agents
+# panel uses it for Z.ai and other providers. Repacks the upstream release
+# asset. Local packaging in build/opencode/debian/.
+upstream:
+  url: https://github.com/anomalyco/opencode
+  ref: v2.4.5
+releases: all
+architectures:
+- amd64
+- arm64
+target: utils
+install:
+- opencode
