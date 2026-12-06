@@ -135,9 +135,9 @@ impl Account {
     pub fn dotfiles_url(&self) -> String {
         format!("https://{}/{}/{REPO}.git", self.host, self.user)
     }
-    /// Web address of the dotfiles repository.
+    /// Dotfiles repository address to show, without the scheme.
     pub fn dotfiles_page(&self) -> String {
-        format!("https://{}/{}/{REPO}", self.host, self.user)
+        format!("{}/{}/{REPO}", self.host, self.user)
     }
     /// The URL that a git clone asks first. HTTP 200: a public repository.
     fn refs_url(&self) -> String {
@@ -509,9 +509,9 @@ mod tests {
         let a = Account { kind: Kind::GitHub, host: "github.com".into(), user: "u".into() };
         let f = Lookup::Found(Found { name: Some("Ana".into()), keys: 3, dotfiles: true, avatar: None, ..Default::default() });
         assert_eq!(title(&a, &f), "GitHub profile found");
-        assert_eq!(detail(&a, &f), "Ana · 3 SSH keys\nhttps://github.com/u/armbian-dotfiles");
+        assert_eq!(detail(&a, &f), "Ana · 3 SSH keys\ngithub.com/u/armbian-dotfiles");
         let f = Lookup::Found(Found { name: None, keys: 0, dotfiles: false, avatar: None, ..Default::default() });
-        assert_eq!(detail(&a, &f), "u · no SSH keys\nno https://github.com/u/armbian-dotfiles");
+        assert_eq!(detail(&a, &f), "u · no SSH keys\nno github.com/u/armbian-dotfiles");
         assert_eq!(title(&a, &Lookup::NotFound), "No account u on GitHub");
         assert_eq!(title(&a, &Lookup::Unreachable), "Could not reach github.com");
     }
