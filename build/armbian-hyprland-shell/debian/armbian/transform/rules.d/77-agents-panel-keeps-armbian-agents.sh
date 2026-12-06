@@ -1,10 +1,12 @@
-# The agents panel offers sign-in to Gemini (Antigravity), Muse, Cursor and
-# Copilot, and in China to Kimi. Armbian does not build their CLIs (deps.map:
-# source:). Leave them out of the add picker, as upstream does for Kimi. An
-# existing sign-in still works. adapt.list: done.
+# The agents panel offers sign-in to Grok, Gemini (Antigravity), Muse, Cursor
+# and Copilot, and in China to Kimi. Armbian ships Claude Code, Codex and
+# OpenCode. Leave the others out of the add picker, as upstream does for Kimi.
+# An existing sign-in still works. adapt.list: done.
 . "$TRANSFORM_LIB"
 
 f=shell/plugins/agents/Panel.qml
+replace "$f" '{ providerId: "grok", providerName: "Grok", group: "subscription" },' \
+	'{ providerId: "grok", providerName: "Grok", group: "" },' 1
 replace "$f" '{ providerId: "agy", providerName: "Gemini", group: "subscription" },' \
 	'{ providerId: "agy", providerName: "Gemini", group: "" },' 1
 replace "$f" '{ providerId: "muse", providerName: "Muse", group: "subscription", printsPage: true },' \
