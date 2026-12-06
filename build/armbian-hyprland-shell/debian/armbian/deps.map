@@ -313,6 +313,12 @@ oh-my-pi source:armbian-build
 openrouter-ori source:armbian-build
 qwen-code source:armbian-build
 hermes-desktop source:armbian-build
+opencode-desktop source:armbian-build
+antigravity source:vendor
+lmstudio-bin source:vendor
+ollama source:vendor
+ollama-cuda source:vendor
+ollama-rocm source:vendor
 plain plain
 playwright-cli playwright-cli
 qtengine qtengine

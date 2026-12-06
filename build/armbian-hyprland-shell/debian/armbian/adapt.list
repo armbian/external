@@ -84,3 +84,5 @@ omarchy-models (local models) | done | podman and crun through pkexec omarchy-pk
 omarchy-launch-versions (app versions in the app grid) | done | Owner and version from dpkg-query (transform 97-pacman-to-apt).
 omarchy-region-set (global, cn) | done | Armbian keeps its apt mirrors, set by armbian-config (transform 43-region-armbian-mirrors).
 omarchy-setup-security-passwordless-login | todo | Puts a key file into an mkinitcpio initramfs. Debian uses initramfs-tools: the menu entry shows only where mkinitcpio is set up (transform 81-passwordless-login-mkinitcpio).
+Install > AI and Remove > AI entries without a package | done | Armbian does not build every coding agent and AI app (deps.map: source:). The menu leaves their entries out (transform 76-menu-hides-unbuilt-agents). An entry comes back when deps.map maps its package.
+Agents panel sign-in to Gemini, Muse, Cursor, Copilot (and Kimi in China) | done | Their CLIs are not built (deps.map: source:). The add picker leaves them out, as upstream does for Kimi. An existing sign-in still works (transform 77-agents-panel-hides-unbuilt).
