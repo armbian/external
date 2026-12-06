@@ -5,7 +5,7 @@ method: build
 # Arch PKGBUILD (omacom/omarchy-pkgs, pkgbuilds/folio).
 upstream:
   url: https://github.com/omacom/folio
-  ref: v0.8.5
+  ref: v0.8.6
   bump_group: omarchy
 releases:
 - forky
