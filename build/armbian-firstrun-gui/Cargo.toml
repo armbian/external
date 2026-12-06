@@ -1,6 +1,6 @@
 [package]
 name = "armbian-firstrun-gui"
-version = "0.1.29"
+version = "0.1.30"
 edition = "2021"
 rust-version = "1.85"
 # Pick crate versions that build with rust-version (trixie: 1.85).
@@ -16,6 +16,8 @@ udev = "0.9"
 # Keymap of the on-screen keyboard. The Slint LinuxKMS backend uses the same version.
 xkbcommon = { version = "0.8", default-features = false }
 nix = { version = "0.30", features = ["poll"] }
+# Output and panel orientation of the touchscreen. The Slint LinuxKMS backend uses the same version.
+drm = "0.14"
 # Profile pictures. Slint uses the same version for its images.
 # The wizard in a terminal (--text).
 ratatui = { version = "0.29", default-features = false, features = ["crossterm"] }

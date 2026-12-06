@@ -550,8 +550,13 @@ fn screen_modes() -> (String, Vec<(u32, u32)>) {
     let Ok(dir) = fs::read_dir("/sys/class/drm") else { return Default::default() };
     let mut dirs: Vec<_> = dir.flatten().map(|e| e.path()).collect();
     dirs.sort();
+    let wanted = std::env::var("SLINT_DRM_OUTPUT").ok();
     dirs.iter()
         .filter(|d| fs::read_to_string(d.join("status")).is_ok_and(|s| s.trim() == "connected"))
+        .filter(|d| {
+            let name = d.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+            wanted.as_ref().is_none_or(|w| name.split_once('-').is_some_and(|(_, n)| n == w))
+        })
         .find_map(|d| {
             let modes: Vec<(u32, u32)> = fs::read_to_string(d.join("modes"))
                 .ok()?
@@ -567,6 +572,59 @@ fn screen_modes() -> (String, Vec<(u32, u32)>) {
         .unwrap_or_default()
 }
 
+/// The connected built-in panel (DSI, eDP, LVDS, DPI): its output name, as Slint names it,
+/// and the SLINT_KMS_ROTATION for its "panel orientation" (how the panel is mounted).
+fn panel_output() -> Option<(String, Option<&'static str>)> {
+    use drm::control::Device as _;
+    struct Card(fs::File);
+    impl std::os::fd::AsFd for Card {
+        fn as_fd(&self) -> std::os::fd::BorrowedFd<'_> {
+            self.0.as_fd()
+        }
+    }
+    impl drm::Device for Card {}
+    impl drm::control::Device for Card {}
+
+    let mut cards: Vec<PathBuf> = fs::read_dir("/dev/dri")
+        .ok()?
+        .flatten()
+        .map(|e| e.path())
+        .filter(|p| p.file_name().is_some_and(|n| n.to_string_lossy().starts_with("card")))
+        .collect();
+    cards.sort();
+    for path in cards {
+        let Ok(file) = fs::OpenOptions::new().read(true).write(true).open(&path) else { continue };
+        let card = Card(file);
+        let Ok(resources) = card.resource_handles() else { continue };
+        for &handle in resources.connectors() {
+            let Ok(info) = card.get_connector(handle, false) else { continue };
+            let kind = info.interface().as_str();
+            if info.state() != drm::control::connector::State::Connected || !["DSI", "eDP", "LVDS", "DPI"].contains(&kind) {
+                continue;
+            }
+            // Slint turns the picture to the right with 90, to the left with 270.
+            let rotation = card.get_properties(handle).ok().and_then(|props| {
+                props.iter().find_map(|(&id, &raw)| {
+                    let prop = card.get_property(id).ok()?;
+                    if prop.name().to_bytes() != b"panel orientation" {
+                        return None;
+                    }
+                    let drm::control::property::ValueType::Enum(values) = prop.value_type() else { return None };
+                    let (_, entries) = values.values();
+                    match entries.iter().find(|e| e.value() == raw)?.name().to_bytes() {
+                        b"Upside Down" => Some("180"),
+                        b"Left Side Up" => Some("270"),
+                        b"Right Side Up" => Some("90"),
+                        _ => None,
+                    }
+                })
+            });
+            return Some((format!("{kind}-{}", info.interface_id()), rotation));
+        }
+    }
+    None
+}
+
 /// Sets SLINT_DRM_MODE (index of a smaller mode with the same aspect) or SLINT_SCALE_FACTOR.
 fn choose_mode() {
     if std::env::var_os("SLINT_DRM_MODE").is_some() || std::env::var_os("SLINT_SCALE_FACTOR").is_some() {
@@ -574,7 +632,9 @@ fn choose_mode() {
     }
     let (output, modes) = screen_modes();
     let Some(&(pw, ph)) = modes.first() else { return };
-    if ph <= 1200 {
+    // A panel turned by 90 degrees: its width is the height of the picture.
+    let turned = std::env::var("SLINT_KMS_ROTATION").is_ok_and(|r| r == "90" || r == "270");
+    if (if turned { pw } else { ph }) <= 1200 {
         return;
     }
     let smaller = modes
@@ -765,6 +825,16 @@ fn main() {
     // Large screens: a mode of 1200 lines or less, else a scale factor. The software
     // renderer draws every pixel: 2880x1800 is slow on small CPUs.
     if kms && has_drm {
+        // A touchscreen belongs to the built-in panel: draw there, turned as the panel is
+        // mounted. Without this, Slint takes the first connected output, often HDMI.
+        if input_with("ID_INPUT_TOUCHSCREEN") && std::env::var_os("SLINT_DRM_OUTPUT").is_none() {
+            if let Some((output, rotation)) = panel_output() {
+                std::env::set_var("SLINT_DRM_OUTPUT", &output);
+                if let (Some(rotation), None) = (rotation, std::env::var_os("SLINT_KMS_ROTATION")) {
+                    std::env::set_var("SLINT_KMS_ROTATION", rotation);
+                }
+            }
+        }
         choose_mode();
     }
 

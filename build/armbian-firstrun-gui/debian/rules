@@ -21,6 +21,7 @@ override_dh_auto_configure:
 	mkdir -p $(SLINT_BACKEND)
 	tar -xzf $(SLINT_BACKEND).crate --strip-components=1 -C $(SLINT_BACKEND)
 	patch --batch --forward --fuzz=0 -p1 -d $(SLINT_BACKEND) < debian/slint-linuxkms-row-pitch.patch
+	patch --batch --forward --fuzz=0 -p1 -d $(SLINT_BACKEND) < debian/slint-linuxkms-rotate-input.patch
 
 override_dh_auto_build:
 	cargo build --release --locked

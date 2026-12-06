@@ -1,0 +1,81 @@
+Description: Turn touch and absolute pointer positions with SLINT_KMS_ROTATION
+ SLINT_KMS_ROTATION turns the picture, but not the positions of absolute input
+ devices. A touch on a rotated panel then lands in the wrong place.
+Author: Igor Pecovnik <igor@armbian.com>
+
+--- a/calloop_backend/input.rs
++++ b/calloop_backend/input.rs
+@@ -29,6 +29,23 @@
+ 
+ use crate::fullscreenwindowadapter::FullscreenWindowAdapter;
+ 
++/// SLINT_KMS_ROTATION turns the picture: turn absolute positions the same way.
++/// x and y: 0 to 1 on the screen, without rotation. width and height: the rotated window.
++fn rotated_position(x: f64, y: f64, width: f32, height: f32) -> LogicalPosition {
++    static ROTATION: std::sync::OnceLock<u32> = std::sync::OnceLock::new();
++    let rotation = *ROTATION.get_or_init(|| {
++        std::env::var("SLINT_KMS_ROTATION").ok().and_then(|r| r.parse().ok()).unwrap_or(0)
++    });
++    // Rotate90 turns the picture to the right, Rotate270 to the left.
++    let (u, v) = match rotation {
++        90 => (y, 1. - x),
++        180 => (1. - x, 1. - y),
++        270 => (1. - y, x),
++        _ => (x, y),
++    };
++    LogicalPosition::new(u as f32 * width, v as f32 * height)
++}
++
+ #[cfg(feature = "libseat")]
+ struct SeatWrap {
+     seat: Rc<RefCell<libseat::Seat>>,
+@@ -203,13 +220,12 @@
+                             window.try_dispatch_event(event).map_err(Self::Error::other)?;
+                         }
+                         input::event::PointerEvent::MotionAbsolute(abs_motion_event) => {
+-                            let mouse_pos = LogicalPosition {
+-                                x: abs_motion_event.absolute_x_transformed(screen_size.width as u32)
+-                                    as _,
+-                                y: abs_motion_event
+-                                    .absolute_y_transformed(screen_size.height as u32)
+-                                    as _,
+-                            };
++                            let mouse_pos = rotated_position(
++                                abs_motion_event.absolute_x_transformed(1),
++                                abs_motion_event.absolute_y_transformed(1),
++                                screen_size.width,
++                                screen_size.height,
++                            );
+                             self.mouse_pos.set(Some(mouse_pos));
+                             let event = WindowEvent::PointerMoved { position: mouse_pos };
+                             window.try_dispatch_event(event).map_err(Self::Error::other)?;
+@@ -241,9 +257,11 @@
+                 input::Event::Touch(touch_event) => {
+                     if let Some(event) = match touch_event {
+                         input::event::TouchEvent::Down(touch_down_event) => {
+-                            self.last_touch_pos = LogicalPosition::new(
+-                                touch_down_event.x_transformed(screen_size.width as u32) as _,
+-                                touch_down_event.y_transformed(screen_size.height as u32) as _,
++                            self.last_touch_pos = rotated_position(
++                                touch_down_event.x_transformed(1),
++                                touch_down_event.y_transformed(1),
++                                screen_size.width,
++                                screen_size.height,
+                             );
+                             Some(WindowEvent::PointerPressed {
+                                 position: self.last_touch_pos,
+@@ -255,9 +273,11 @@
+                             button: PointerEventButton::Left,
+                         }),
+                         input::event::TouchEvent::Motion(touch_motion_event) => {
+-                            self.last_touch_pos = LogicalPosition::new(
+-                                touch_motion_event.x_transformed(screen_size.width as u32) as _,
+-                                touch_motion_event.y_transformed(screen_size.height as u32) as _,
++                            self.last_touch_pos = rotated_position(
++                                touch_motion_event.x_transformed(1),
++                                touch_motion_event.y_transformed(1),
++                                screen_size.width,
++                                screen_size.height,
+                             );
+                             Some(WindowEvent::PointerMoved { position: self.last_touch_pos })
+                         }
