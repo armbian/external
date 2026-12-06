@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Install Armbian
+Comment=Copy this system to eMMC, NVMe, SATA or USB storage
+Exec=armbian-install-gui
+Icon=armbian-install-gui
+Terminal=false
+Categories=System;
+Keywords=install;installer;disk;eMMC;NVMe;SATA;USB;dual-boot;Windows;
