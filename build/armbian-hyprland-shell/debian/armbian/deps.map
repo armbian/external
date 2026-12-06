@@ -294,6 +294,25 @@ omarchy-themes-backgrounds omarchy-themes-backgrounds
 omarchy-themes-loops omarchy-themes-loops
 omaview omaview
 pi-coding-agent pi-coding-agent
+# Coding agents of Install > AI > CLI and the agents panel
+# (omarchy-install-ai-cli). Built ones map to their package name.
+openai-codex codex
+antigravity-cli source:armbian-build
+github-copilot-cli source:armbian-build
+cursor-cli source:armbian-build
+muse-code source:armbian-build
+amp-cli source:armbian-build
+crush-bin source:armbian-build
+deepseek-dsh source:armbian-build
+devin-cli source:armbian-build
+freebuff source:armbian-build
+kilocode-cli source:armbian-build
+kimi-code source:armbian-build
+minimax-code source:armbian-build
+oh-my-pi source:armbian-build
+openrouter-ori source:armbian-build
+qwen-code source:armbian-build
+hermes-desktop source:armbian-build
 plain plain
 playwright-cli playwright-cli
 qtengine qtengine
