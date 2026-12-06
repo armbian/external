@@ -634,13 +634,15 @@ fn choose_mode() {
     let Some(&(pw, ph)) = modes.first() else { return };
     // A panel turned by 90 degrees: its width is the height of the picture.
     let turned = std::env::var("SLINT_KMS_ROTATION").is_ok_and(|r| r == "90" || r == "270");
-    if (if turned { pw } else { ph }) <= 1200 {
+    let height = |(w, h): (u32, u32)| if turned { w } else { h };
+    let picture_height = height((pw, ph));
+    if picture_height <= 1200 {
         return;
     }
     let smaller = modes
         .iter()
         .enumerate()
-        .filter(|(_, &(w, h))| (720..=1200).contains(&h) && w * ph == h * pw)
+        .filter(|(_, &(w, h))| (720..=1200).contains(&height((w, h))) && w * ph == h * pw)
         .max_by_key(|(_, &(w, h))| w * h);
     match smaller {
         Some((i, _)) => {
@@ -649,7 +651,7 @@ fn choose_mode() {
             std::env::set_var("SLINT_DRM_MODE", i.to_string());
         }
         None => {
-            let scale = ((ph as f32 / 900.0) * 4.0).floor() / 4.0;
+            let scale = ((picture_height as f32 / 900.0) * 4.0).floor() / 4.0;
             std::env::set_var("SLINT_SCALE_FACTOR", scale.to_string());
         }
     }
