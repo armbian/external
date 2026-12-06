@@ -202,7 +202,8 @@ fi
 # overlay too, for a boot from the menu.
 mkdir -p "${rootmnt}/etc/systemd/system"
 # armbian-resize-filesystem changes the partitions and the LUKS device below.
-for unit in systemd-remount-fs.service snapper-boot.service armbian-luks-rekey.service armbian-snapshots.service armbian-resize-filesystem.service; do
+# snapper fails on the overlay: no snapper timers.
+for unit in systemd-remount-fs.service snapper-boot.service snapper-boot.timer snapper-timeline.timer snapper-cleanup.timer armbian-luks-rekey.service armbian-snapshots.service armbian-resize-filesystem.service; do
 	ln -sf /dev/null "${rootmnt}/etc/systemd/system/$unit"
 done
 # The snapshot shares /boot and /boot/* partitions with the system. Mount them
