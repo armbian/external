@@ -8,6 +8,10 @@
 //!
 //! A live ISO cannot be copied: its media is not an installed system. There the wizard
 //! installs: `armbian-install --target` makes new partitions and copies the files.
+//!
+//! On UEFI, a drive with Windows also gets an install next to Windows:
+//! `armbian-install --boot uefi-dualboot`. `armbian-install --api options` tells the
+//! sizes, and why Windows cannot get smaller.
 
 use std::io::{BufRead, BufReader, Read};
 use std::os::unix::process::CommandExt;
@@ -33,6 +37,157 @@ pub struct Target {
     pub dev: String,
     /// "Samsung SSD 980 · 500 GB · /dev/nvme0n1"
     pub label: String,
+    pub kind: Kind,
+    /// An install: the choices of the Advanced section. None: a raw copy, or no
+    /// `--api options`.
+    pub adv: Option<Advanced>,
+}
+
+/// What an install can choose, from `armbian-install --api options`.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct Advanced {
+    /// "ext4", "btrfs", "f2fs": the ones that the running kernel can mount.
+    pub fs: Vec<String>,
+    /// The boot mode can have an encrypted root.
+    pub crypt: bool,
+}
+
+/// The Advanced choices for boot mode `mode` ("uefi-dualboot", "uefi").
+pub fn parse_advanced(json: &str, mode: &str) -> Option<Advanced> {
+    let v: serde_json::Value = serde_json::from_str(json).ok()?;
+    let m = v["modes"].as_array()?.iter().find(|m| m["id"] == mode)?;
+    let fs: Vec<String> = v["fs"].as_array()?.iter().filter_map(|f| f.as_str().map(String::from)).collect();
+    (!fs.is_empty()).then(|| Advanced { fs, crypt: m["crypt"].as_bool().unwrap_or(false) })
+}
+
+/// The choices of the user for one run.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct Choice {
+    /// GiB for Armbian next to Windows.
+    pub size: u32,
+    /// The file system of the root. Empty: ext4.
+    pub fs: String,
+    /// Next to Windows: the partitions of the Linux install to replace, "/dev/sda5,/dev/sda6".
+    /// Empty: a new partition of `size` GiB.
+    pub replace: String,
+    /// An encrypted root.
+    pub encrypt: bool,
+    /// The passphrase of the encrypted root. Empty: a key file in the initramfs
+    /// unlocks it at each start (`--autounlock`).
+    pub passphrase: String,
+}
+
+/// What the wizard does on a drive.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Kind {
+    /// The copy, or on a live ISO the install. All data on the drive is lost.
+    Copy,
+    /// An install next to Windows. Windows and its files stay.
+    Dual(Dual),
+}
+
+/// The space for an install next to Windows.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct Dual {
+    /// GiB for Armbian: the smallest and the largest size.
+    pub min: u32,
+    pub max: u32,
+    /// MiB free now. A larger size makes Windows smaller.
+    pub free_mib: u64,
+    /// MiB free right after Windows: a shrink adds to it. Windows gets smaller by the
+    /// size minus this. An older armbian-install does not tell: then `free_mib`.
+    pub after_mib: u64,
+    /// Why Windows cannot get smaller. Empty: it can.
+    pub blocker: String,
+    /// Linux installs on the drive that Armbian can replace. Windows does not change then.
+    pub replace: Vec<Old>,
+}
+
+/// A Linux install that Armbian can replace: adjacent partitions, as `/boot` and root.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct Old {
+    /// "/dev/nvme0n1p5", "/dev/nvme0n1p6"
+    pub parts: Vec<String>,
+    /// Bytes of all its partitions.
+    pub size: u64,
+    /// "ext4", "btrfs": the file systems on them.
+    pub fs: Vec<String>,
+}
+
+impl Old {
+    /// For the page: "/dev/nvme0n1p5, /dev/nvme0n1p6 · 64.0 GB · ext4, encrypted".
+    pub fn label(&self) -> String {
+        let mut l = format!("{} · {}", self.parts.join(", "), size_text(self.size));
+        if !self.fs.is_empty() {
+            // blkid names: crypto_LUKS is an encrypted partition.
+            let fs: Vec<String> = self.fs.iter().map(|f| if f == "crypto_LUKS" { crate::i18n::tr("encrypted") } else { f.clone() }).collect();
+            l += &format!(" · {}", fs.join(", "));
+        }
+        l
+    }
+
+    /// Whole GiB, as the size of the install.
+    pub fn gib(&self) -> u32 {
+        u32::try_from(self.size / (1 << 30)).unwrap_or(u32::MAX)
+    }
+}
+
+impl Dual {
+    /// The first size that the page shows.
+    pub fn start(&self) -> u32 {
+        32.clamp(self.min, self.max.max(self.min))
+    }
+}
+
+/// The install next to Windows from `armbian-install --api options --target X`.
+/// None: no Windows, or not enough space and no reason to tell.
+pub fn parse_dual(json: &str) -> Option<Dual> {
+    let v: serde_json::Value = serde_json::from_str(json).ok()?;
+    if !v["error"].as_str().unwrap_or("").is_empty() {
+        return None;
+    }
+    if !v["modes"].as_array()?.iter().any(|m| m["id"] == "uefi-dualboot") {
+        return None;
+    }
+    let d = &v["dualboot"];
+    let min = u32::try_from(d["min_new_mib"].as_u64()?.div_ceil(1024)).ok()?;
+    let max = u32::try_from(d["max_new_mib"].as_u64()? / 1024).ok()?;
+    let blocker = d["blocker"].as_str().unwrap_or("").trim().to_string();
+    let strings = |v: &serde_json::Value| -> Vec<String> {
+        v.as_array().map(|a| a.iter().filter_map(|x| x.as_str().map(String::from)).collect()).unwrap_or_default()
+    };
+    let replace: Vec<Old> = d["replace"]
+        .as_array()
+        .map(|a| {
+            a.iter()
+                .filter_map(|g| Some(Old { parts: strings(&g["parts"]), size: g["size"].as_u64()?, fs: strings(&g["fs"]) }))
+                .filter(|o| !o.parts.is_empty())
+                .collect()
+        })
+        .unwrap_or_default();
+    // Too little space for Armbian, no Linux to replace, and nothing that the user can change.
+    if max < min && blocker.is_empty() && replace.is_empty() {
+        return None;
+    }
+    let free_mib = d["free_mib"].as_u64().unwrap_or(0);
+    let after_mib = d["after_windows_mib"].as_u64().unwrap_or(free_mib);
+    Some(Dual { min, max, free_mib, after_mib, blocker, replace })
+}
+
+/// The maker from a drive model: "SAMSUNG MZVLQ128HBHQ-00000" gives "Samsung",
+/// "Samsung SSD 980" gives "Samsung". The model number tells people nothing. None: the
+/// model has no maker word ("CT1000P3SSD8", "-"); the page shows the kind of drive.
+fn brand(model: &str) -> Option<String> {
+    let first = model.split([' ', '_']).next()?.trim();
+    if first.len() < 2 || !first.chars().all(|c| c.is_ascii_alphabetic()) {
+        return None;
+    }
+    // "SAMSUNG", "KINGSTON": capital first letter only. Short names stay: "WDC", "HP".
+    if first.len() > 3 && first.chars().all(|c| c.is_ascii_uppercase()) {
+        let lower = first.to_ascii_lowercase();
+        return Some(lower[..1].to_ascii_uppercase() + &lower[1..]);
+    }
+    Some(first.to_string())
 }
 
 /// A size for people: GB with one decimal under 100.
@@ -45,35 +200,44 @@ pub fn size_text(bytes: u64) -> String {
     }
 }
 
-/// The drives from `armbian-install --api detect` (TSV: name role size sector bus rota
-/// model) that hold `need` bytes. USB drives count too: a board can boot from one USB drive
-/// and install to another. armbian-install leaves out the boot media.
-pub fn parse_targets(detect: &str, need: u64) -> Vec<Target> {
-    detect
-        .lines()
-        .filter_map(|l| {
-            let f: Vec<&str> = l.split('\t').collect();
-            if f.len() < 7 {
-                return None;
-            }
-            let size: u64 = f[2].parse().ok()?;
-            if size < need || need == 0 {
-                return None;
-            }
-            let dev = format!("/dev/{}", f[0]);
-            let model = f[6].trim();
-            let kind = match f[1] {
-                "nvme" => "NVMe",
-                "mmc" => "eMMC",
-                "sata" => "SATA",
-                "ufs" => "UFS",
-                "usb" => "USB",
-                _ => "disk",
-            };
-            let name = if model.is_empty() || model == "-" { kind } else { model };
-            Some(Target { label: format!("{name} · {} · {dev}", size_text(size)), dev })
-        })
-        .collect()
+/// The choices from `armbian-install --api detect` (TSV: name role size sector bus rota
+/// model). A copy needs a drive with `need` bytes; 0: no copy. `options` gives the answer
+/// of `--api options` for a drive; with Windows on it, the install next to Windows comes
+/// first. USB drives count too: a board can boot from one USB drive and install to another.
+/// armbian-install leaves out the boot media.
+pub fn parse_targets(detect: &str, need: u64, options: impl Fn(&str) -> Option<String>) -> Vec<Target> {
+    let mut out = Vec::new();
+    for l in detect.lines() {
+        let f: Vec<&str> = l.split('\t').collect();
+        if f.len() < 7 {
+            continue;
+        }
+        let Ok(size) = f[2].parse::<u64>() else { continue };
+        let dev = format!("/dev/{}", f[0]);
+        let model = f[6].trim();
+        let kind = match f[1] {
+            "nvme" => "NVMe",
+            "mmc" => "eMMC",
+            "sata" => "SATA",
+            "ufs" => "UFS",
+            "usb" => "USB",
+            _ => "disk",
+        };
+        let name = brand(model).unwrap_or_else(|| kind.to_string());
+        let label = format!("{name} · {} · {dev}", size_text(size));
+        let json = options(&dev);
+        if let Some(d) = json.as_deref().and_then(parse_dual) {
+            let adv = json.as_deref().and_then(|j| parse_advanced(j, "uefi-dualboot"));
+            out.push(Target { dev: dev.clone(), label: label.clone(), kind: Kind::Dual(d), adv });
+        }
+        if need > 0 && size >= need {
+            // The Advanced choices of an install (UEFI only). On an installed system the
+            // copy stays the default; a file system or encryption makes it an install.
+            let adv = json.as_deref().and_then(|j| parse_advanced(j, "uefi"));
+            out.push(Target { dev, label, kind: Kind::Copy, adv });
+        }
+    }
+    out
 }
 
 fn output(args: &[&str]) -> Option<String> {
@@ -87,15 +251,20 @@ fn scan() -> Vec<Target> {
     }
     let need = if live() {
         live_size()
-    } else {
-        if !clone_supported() {
-            return vec![];
-        }
-        // An armbian-install without the clone mode answers with an error: no offer.
+    } else if clone_supported() {
+        // An armbian-install without the clone mode answers with an error: no copy.
         output(&["--api", "clone-size"]).and_then(|s| s.trim().parse::<u64>().ok())
+    } else {
+        None
     };
-    let Some(need) = need else { return vec![] };
-    output(&["--api", "detect"]).map(|d| parse_targets(&d, need)).unwrap_or_default()
+    // Windows needs UEFI. An armbian-install without --api options answers with an error:
+    // no install next to Windows.
+    let dual = efi();
+    if need.is_none() && !dual {
+        return vec![];
+    }
+    let options = |dev: &str| if dual { output(&["--api", "options", "--target", dev]) } else { None };
+    output(&["--api", "detect"]).map(|d| parse_targets(&d, need.unwrap_or(0), options)).unwrap_or_default()
 }
 
 fn efi() -> bool {
@@ -162,6 +331,11 @@ pub fn targets() -> &'static [Target] {
     TARGETS.get_or_init(scan)
 }
 
+/// The copies only, for the text wizard: it has no page for an install next to Windows.
+pub fn copies() -> Vec<&'static Target> {
+    targets().iter().filter(|t| t.kind == Kind::Copy).collect()
+}
+
 /// The disk of the running system, for people: "/dev/sda · 16.0 GB".
 pub fn source_label() -> String {
     let out = |cmd: &str, args: &[&str]| {
@@ -187,12 +361,12 @@ fn disk_of(tree: &str) -> String {
     tree.lines().find_map(|l| l.strip_suffix(" disk")).unwrap_or("").to_string()
 }
 
-/// Copy to `dev`. `progress`: 0 to 1. Ok: the seconds of the copy. Err: the end of the
-/// output of armbian-install.
-pub fn run(dev: &str, mut progress: impl FnMut(f32)) -> Result<u64, String> {
+/// Copy or install to `t` with the choices `c`. `progress`: 0 to 1.
+/// Ok: the seconds of the copy. Err: the end of the output of armbian-install.
+pub fn run(t: &Target, c: &Choice, mut progress: impl FnMut(f32)) -> Result<u64, String> {
     COPYING.store(true, Ordering::SeqCst);
     let start = std::time::Instant::now();
-    let r = copy(dev, &mut progress);
+    let r = copy(t, c, &mut progress);
     COPYING.store(false, Ordering::SeqCst);
     r.map(|()| start.elapsed().as_secs())
 }
@@ -204,19 +378,58 @@ fn still_listed(dev: &str, listed: &[Target], fresh: &[Target]) -> bool {
     fresh.iter().any(|f| f.dev == dev && f.label == t.label)
 }
 
-fn copy(dev: &str, progress: &mut impl FnMut(f32)) -> Result<(), String> {
-    // Scan again just before the erase.
+/// The arguments of armbian-install.
+/// The run makes new partitions and copies the files. False: the raw copy (clone).
+/// On an installed system the copy is the default; an offered file system or encryption
+/// in Advanced makes an install.
+pub fn installs(t: &Target, c: &Choice, live: bool) -> bool {
+    match &t.kind {
+        Kind::Dual(_) => true,
+        Kind::Copy => live || t.adv.as_ref().is_some_and(|a| a.fs.contains(&c.fs) || (c.encrypt && a.crypt)),
+    }
+}
+
+/// The arguments of armbian-install. The passphrase goes in the environment, not here.
+fn install_args(t: &Target, c: &Choice, live: bool, efi: bool) -> Vec<String> {
+    let dev = t.dev.as_str();
+    let size = c.size.to_string();
+    // Only a file system that armbian-install offered for this drive.
+    let fs = match &t.adv {
+        Some(a) if a.fs.contains(&c.fs) => c.fs.as_str(),
+        _ => "ext4",
+    };
+    let mut a: Vec<&str> = match &t.kind {
+        Kind::Dual(_) if !c.replace.is_empty() => vec!["--target", dev, "--boot", "uefi-dualboot", "--fs", fs, "--replace", &c.replace, "--progress"],
+        Kind::Dual(_) => vec!["--target", dev, "--boot", "uefi-dualboot", "--fs", fs, "--size", &size, "--progress"],
+        Kind::Copy if live => vec!["--target", dev, "--boot", if efi { "uefi" } else { "bios" }, "--fs", fs],
+        Kind::Copy if installs(t, c, live) => vec!["--target", dev, "--boot", "uefi", "--fs", fs, "--progress"],
+        Kind::Copy => return ["clone", "--target", dev, "--progress", "--yes"].map(String::from).to_vec(),
+    };
+    if c.encrypt && t.adv.as_ref().is_some_and(|a| a.crypt) {
+        a.push("--encrypt");
+        if c.passphrase.is_empty() {
+            a.push("--autounlock");
+        }
+    }
+    a.push("--yes");
+    a.into_iter().map(String::from).collect()
+}
+
+fn copy(t: &Target, c: &Choice, progress: &mut impl FnMut(f32)) -> Result<(), String> {
+    let dev = t.dev.as_str();
+    // Scan again just before the change of the drive.
     if !still_listed(dev, targets(), &scan()) {
         return Err(format!("{dev} is not the listed drive any more. Check the drives, then start the copy again."));
     }
-    let mut cmd = Command::new(INSTALL);
-    if live() {
-        // The installed system must not keep the resize deferred.
+    // An install copies the files: the installed system must not keep the resize deferred.
+    if installs(t, c, live()) {
         let _ = std::fs::remove_file(DEFER_FLAG);
-        let boot = if efi() { "uefi" } else { "bios" };
-        cmd.args(["--target", dev, "--boot", boot, "--fs", "ext4", "--yes"]);
-    } else {
-        cmd.args(["clone", "--target", dev, "--progress", "--yes"]);
+    }
+    let mut cmd = Command::new(INSTALL);
+    cmd.args(install_args(t, c, live(), efi()));
+    // armbian-install reads the passphrase from CRYPTROOT_PASSPHRASE: no file, no command line.
+    if c.encrypt && !c.passphrase.is_empty() {
+        cmd.env("CRYPTROOT_PASSPHRASE", &c.passphrase);
     }
     cmd.stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::piped());
     // A stop of the wizard service signals all its processes. The copy ignores SIGTERM
@@ -288,24 +501,143 @@ sda\tusb\t64000000000\t512\tusb\tfalse\tSanDisk\n\
 mmcblk0\tmmc\t31268536320\t512\t-\tfalse\t-\n\
 sdb\tsata\t1000000000\t512\tsata\ttrue\tSmall\n";
 
+    fn none(_: &str) -> Option<String> {
+        None
+    }
+
+    /// `armbian-install --api options` on a disk with Windows, as in the VM test.
+    const OPTIONS: &str = r#"{"target":"/dev/vdb","role":"disk","size":68719476736,"error":"",
+        "modes":[{"id":"uefi-dualboot","desc":"Dual-boot","crypt":true},{"id":"uefi","desc":"UEFI","crypt":true}],
+        "fs":["ext4","btrfs","f2fs"],"bitlocker":false,
+        "dualboot":{"windows":"/dev/vdb3","free_mib":0,"min_new_mib":2572,"max_new_mib":55718,"blocker":"","replace":[]}}"#;
+    const VDB: &str = "vdb\tdisk\t68719476736\t512\tvirtio\tfalse\t-\n";
+
+    #[test]
+    fn windows_gives_an_install_next_to_it() {
+        let d = parse_dual(OPTIONS).unwrap();
+        assert_eq!(d, Dual { min: 3, max: 54, free_mib: 0, after_mib: 0, blocker: String::new(), replace: vec![] });
+        // The free space after Windows, when armbian-install tells it.
+        let j = OPTIONS.replace(r#""free_mib":0"#, r#""free_mib":7900,"after_windows_mib":0"#);
+        assert_eq!((parse_dual(&j).unwrap().free_mib, parse_dual(&j).unwrap().after_mib), (7900, 0));
+        assert_eq!(d.start(), 32);
+        // The install next to Windows comes first, then the copy that erases the drive.
+        let t = parse_targets(VDB, 1, |_| Some(OPTIONS.into()));
+        assert_eq!(t.len(), 2);
+        assert!(matches!(t[0].kind, Kind::Dual(_)));
+        assert_eq!(t[1].kind, Kind::Copy);
+        assert_eq!(t[0].label, t[1].label);
+        // No copy: only the install next to Windows.
+        assert_eq!(parse_targets(VDB, 0, |_| Some(OPTIONS.into())).len(), 1);
+    }
+
+    #[test]
+    fn no_windows_no_install_next_to_it() {
+        // No dual-boot mode, an error, or no JSON (an older armbian-install).
+        assert!(parse_dual(&OPTIONS.replace("uefi-dualboot", "sd")).is_none());
+        assert!(parse_dual(&OPTIONS.replace(r#""error":"""#, r#""error":"in use""#)).is_none());
+        assert!(parse_dual("usage: armbian-install --api {detect|plan}").is_none());
+        // Too little space and no reason: no offer.
+        assert!(parse_dual(&OPTIONS.replace("55718", "1024")).is_none());
+    }
+
+    #[test]
+    fn advanced_choices() {
+        let a = parse_advanced(OPTIONS, "uefi-dualboot").unwrap();
+        assert_eq!(a.fs, ["ext4", "btrfs", "f2fs"]);
+        assert!(a.crypt);
+        // A mode without encryption, and a mode that the drive does not have.
+        assert!(!parse_advanced(&OPTIONS.replace(r#""desc":"UEFI","crypt":true"#, r#""desc":"UEFI","crypt":false"#), "uefi").unwrap().crypt);
+        assert!(parse_advanced(OPTIONS, "sd").is_none());
+        // Both rows have them: the copy can become an install.
+        let t = parse_targets(VDB, 1, |_| Some(OPTIONS.into()));
+        assert!(t[0].adv.is_some());
+        assert!(t[1].adv.is_some());
+        // Without --api options (a board): no Advanced, the copy only.
+        assert!(parse_targets(VDB, 1, none)[0].adv.is_none());
+    }
+
+    #[test]
+    fn an_old_linux_can_be_replaced() {
+        let j = OPTIONS.replace(r#""replace":[]"#, r#""replace":[{"parts":["/dev/vdb5","/dev/vdb6"],"size":21474836480,"fs":["ext4","btrfs"]}]"#);
+        let d = parse_dual(&j).unwrap();
+        assert_eq!(d.replace.len(), 1);
+        assert_eq!(d.replace[0].label(), "/dev/vdb5, /dev/vdb6 · 21.5 GB · ext4, btrfs");
+        assert_eq!(d.replace[0].gib(), 20);
+        let luks = Old { parts: vec!["/dev/sda5".into()], size: 2_000_000_000, fs: vec!["ext4".into(), "crypto_LUKS".into()] };
+        assert_eq!(luks.label(), "/dev/sda5 · 2.0 GB · ext4, encrypted");
+        // No space for a new partition, but an old Linux: the offer stays.
+        let full = j.replace("55718", "1024");
+        assert_eq!(parse_dual(&full).unwrap().replace.len(), 1);
+        // The arguments: --replace instead of --size.
+        let t = Target { dev: "/dev/vdb".into(), label: String::new(), kind: Kind::Dual(d), adv: parse_advanced(&j, "uefi-dualboot") };
+        let c = Choice { size: 16, replace: "/dev/vdb5,/dev/vdb6".into(), ..Choice::default() };
+        assert_eq!(install_args(&t, &c, false, true).join(" "), "--target /dev/vdb --boot uefi-dualboot --fs ext4 --replace /dev/vdb5,/dev/vdb6 --progress --yes");
+    }
+
+    #[test]
+    fn a_blocker_is_told() {
+        let j = OPTIONS.replace("55718", "1024").replace(r#""blocker":"""#, r#""blocker":"Turn off Fast Startup in Windows.""#);
+        let d = parse_dual(&j).unwrap();
+        assert_eq!((d.min, d.max), (3, 1));
+        assert_eq!(d.blocker, "Turn off Fast Startup in Windows.");
+        // No size fits: the page starts at the smallest.
+        assert_eq!(d.start(), 3);
+    }
+
+    #[test]
+    fn install_arguments() {
+        let adv = parse_advanced(OPTIONS, "uefi-dualboot");
+        let dual = Target { dev: "/dev/vdb".into(), label: String::new(), kind: Kind::Dual(Dual::default()), adv };
+        let c16 = Choice { size: 16, ..Choice::default() };
+        assert_eq!(install_args(&dual, &c16, false, true).join(" "), "--target /dev/vdb --boot uefi-dualboot --fs ext4 --size 16 --progress --yes");
+        // Advanced: btrfs with encryption. The passphrase is not an argument.
+        let enc = Choice { size: 16, fs: "btrfs".into(), encrypt: true, passphrase: "secret".into(), ..Choice::default() };
+        let args = install_args(&dual, &enc, false, true).join(" ");
+        assert_eq!(args, "--target /dev/vdb --boot uefi-dualboot --fs btrfs --size 16 --progress --encrypt --yes");
+        assert!(!args.contains("secret"));
+        // No passphrase: a key file unlocks the root.
+        let auto = Choice { passphrase: String::new(), ..enc.clone() };
+        assert!(install_args(&dual, &auto, false, true).join(" ").ends_with("--encrypt --autounlock --yes"));
+        // A drive whose mode cannot encrypt: no encryption.
+        let plain = Target { adv: Some(Advanced { crypt: false, ..dual.adv.clone().unwrap() }), ..dual.clone() };
+        assert!(!install_args(&plain, &enc, false, true).join(" ").contains("--encrypt"));
+        // A file system that armbian-install did not offer: ext4.
+        let xfs = Choice { fs: "xfs".into(), ..c16.clone() };
+        assert!(install_args(&dual, &xfs, false, true).join(" ").contains("--fs ext4"));
+        // A copy without Advanced choices (a board) stays a copy.
+        let copy = Target { kind: Kind::Copy, adv: None, ..dual.clone() };
+        assert_eq!(install_args(&copy, &enc, false, true).join(" "), "clone --target /dev/vdb --progress --yes");
+        // With them: "as is" is the copy; a file system or encryption is an install.
+        let copy_adv = Target { kind: Kind::Copy, ..dual.clone() };
+        let as_is = Choice { fs: "as is".into(), ..Choice::default() };
+        assert!(!installs(&copy_adv, &as_is, false));
+        assert_eq!(install_args(&copy_adv, &as_is, false, true).join(" "), "clone --target /dev/vdb --progress --yes");
+        assert_eq!(install_args(&copy_adv, &enc, false, true).join(" "), "--target /dev/vdb --boot uefi --fs btrfs --progress --encrypt --yes");
+        let enc_as_is = Choice { fs: "as is".into(), ..enc.clone() };
+        assert_eq!(install_args(&copy_adv, &enc_as_is, false, true).join(" "), "--target /dev/vdb --boot uefi --fs ext4 --progress --encrypt --yes");
+        let none = Choice::default();
+        assert_eq!(install_args(&copy, &none, true, true).join(" "), "--target /dev/vdb --boot uefi --fs ext4 --yes");
+        assert_eq!(install_args(&copy, &none, true, false).join(" "), "--target /dev/vdb --boot bios --fs ext4 --yes");
+    }
+
     #[test]
     fn targets_hold_the_copy() {
-        let t = parse_targets(DETECT, 2_000_000_000);
+        let t = parse_targets(DETECT, 2_000_000_000, none);
         let devs: Vec<&str> = t.iter().map(|t| t.dev.as_str()).collect();
         assert_eq!(devs, ["/dev/nvme0n1", "/dev/sda", "/dev/mmcblk0"]);
-        assert_eq!(t[0].label, "Samsung SSD 980 · 500 GB · /dev/nvme0n1");
+        assert_eq!(t[0].label, "Samsung · 500 GB · /dev/nvme0n1");
         assert_eq!(t[1].label, "SanDisk · 64.0 GB · /dev/sda");
         // No model: the kind of drive.
         assert_eq!(t[2].label, "eMMC · 31.3 GB · /dev/mmcblk0");
-        assert_eq!(parse_targets("sdc\tusb\t64000000000\t512\tusb\ttrue\t-\n", 1)[0].label, "USB · 64.0 GB · /dev/sdc");
+        assert_eq!(parse_targets("sdc\tusb\t64000000000\t512\tusb\ttrue\t-\n", 1, none)[0].label, "USB · 64.0 GB · /dev/sdc");
     }
 
     #[test]
     fn a_changed_drive_is_not_the_listed_one() {
-        let listed = parse_targets(DETECT, 2_000_000_000);
+        let listed = parse_targets(DETECT, 2_000_000_000, none);
         assert!(still_listed("/dev/sda", &listed, &listed));
         // Another drive on the same device: other model and size.
-        let other = parse_targets("sda\tusb\t32000000000\t512\tusb\ttrue\tKingston\n", 1);
+        let other = parse_targets("sda\tusb\t32000000000\t512\tusb\ttrue\tKingston\n", 1, none);
         assert!(!still_listed("/dev/sda", &listed, &other));
         // The drive is gone.
         assert!(!still_listed("/dev/sda", &listed, &[]));
@@ -338,9 +670,9 @@ sdb\tsata\t1000000000\t512\tsata\ttrue\tSmall\n";
 
     #[test]
     fn no_size_no_targets() {
-        assert!(parse_targets(DETECT, 0).is_empty());
-        assert!(parse_targets("", 1).is_empty());
-        assert!(parse_targets("short\tline", 1).is_empty());
+        assert!(parse_targets(DETECT, 0, none).is_empty());
+        assert!(parse_targets("", 1, none).is_empty());
+        assert!(parse_targets("short\tline", 1, none).is_empty());
     }
 
     #[test]
@@ -355,6 +687,20 @@ sdb\tsata\t1000000000\t512\tsata\ttrue\tSmall\n";
         assert_eq!(install_size("8000000000\t/\n"), Some(12_000_000_000));
         assert_eq!(install_size(""), None);
         assert_eq!(install_size("0\t/\n"), None);
+    }
+
+    #[test]
+    fn drive_maker() {
+        assert_eq!(brand("SAMSUNG MZVLQ128HBHQ-00000").as_deref(), Some("Samsung"));
+        assert_eq!(brand("Samsung SSD 980").as_deref(), Some("Samsung"));
+        assert_eq!(brand("KINGSTON SA400S37240G").as_deref(), Some("Kingston"));
+        assert_eq!(brand("Micron_2450_MTFDKCD512TFK").as_deref(), Some("Micron"));
+        assert_eq!(brand("WDC WD10EZEX-08WN4A0").as_deref(), Some("WDC"));
+        assert_eq!(brand("SanDisk").as_deref(), Some("SanDisk"));
+        // A model number only, or no model: no maker.
+        assert_eq!(brand("CT1000P3SSD8"), None);
+        assert_eq!(brand("-"), None);
+        assert_eq!(brand(""), None);
     }
 
     #[test]

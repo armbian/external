@@ -321,7 +321,7 @@ struct App {
     run_config: bool,
     /// A notice in place of the screen: another console took the setup over.
     notice: String,
-    // Install: row 0 keeps running from this media, the others are clone::targets().
+    // Install: row 0 keeps running from this media, the others are clone::copies().
     inst: Inst,
     inst_sel: usize,
     inst_rows: Vec<String>,
@@ -953,7 +953,7 @@ impl App {
                 // With another drive for a copy, the user chooses first.
                 self.progress = 1.0;
                 self.apply = Apply::Done;
-                if clone::targets().is_empty() {
+                if clone::copies().is_empty() {
                     self.exit = Some(0);
                 } else {
                     self.install_start();
@@ -973,8 +973,8 @@ impl App {
     fn install_start(&mut self) {
         // A live ISO keeps nothing: row 0 says so.
         let keep = if clone::live() { tr("Changes are lost at power-off.") } else { clone::source_label() };
-        self.inst_rows = std::iter::once(keep).chain(clone::targets().iter().map(|t| t.label.clone())).collect();
-        self.inst_devs = std::iter::once(String::new()).chain(clone::targets().iter().map(|t| t.dev.clone())).collect();
+        self.inst_rows = std::iter::once(keep).chain(clone::copies().iter().map(|t| t.label.clone())).collect();
+        self.inst_devs = std::iter::once(String::new()).chain(clone::copies().iter().map(|t| t.dev.clone())).collect();
         self.inst = Inst::Choose;
         self.inst_sel = 0;
         self.inst_typed.clear();
@@ -1030,9 +1030,7 @@ impl App {
                 }
                 KeyCode::Enter if self.inst_typed.trim() == "yes" => {
                     let dev = self.inst_dev();
-                    if dev.is_empty() {
-                        return;
-                    }
+                    let Some(t) = clone::copies().into_iter().find(|t| t.dev == dev).cloned() else { return };
                     self.error.clear();
                     self.inst_error.clear();
                     self.inst = Inst::Copying;
@@ -1042,7 +1040,7 @@ impl App {
                     self.inst_rx = Some(rx);
                     std::thread::spawn(move || {
                         let p = tx.clone();
-                        let r = clone::run(&dev, move |x| {
+                        let r = clone::run(&t, &clone::Choice::default(), move |x| {
                             let _ = p.send(CloneMsg::Progress(x));
                         });
                         let _ = tx.send(CloneMsg::End(r));
@@ -1128,7 +1126,7 @@ impl App {
             Screen::Install => self.key_install(k),
             Screen::Done => match k.code {
                 // The GitHub warning is read: the copy is offered next, if any.
-                KeyCode::Enter if !self.w.dry_run && !clone::targets().is_empty() => self.install_start(),
+                KeyCode::Enter if !self.w.dry_run && !clone::copies().is_empty() => self.install_start(),
                 KeyCode::Enter => self.exit = Some(0),
                 KeyCode::Char('c') if !self.w.dry_run => self.run_config = true,
                 _ => {}
@@ -1478,7 +1476,7 @@ impl App {
         }
         let mut vars = self.w.preset_vars();
         // A copy to another drive needs the small system: the wizard resizes later.
-        if !self.w.dry_run && !clone::targets().is_empty() {
+        if !self.w.dry_run && !clone::copies().is_empty() {
             vars.push((clone::DEFER_VAR, "1".into()));
         }
         self.goto(Screen::Apply);

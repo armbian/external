@@ -327,6 +327,11 @@ fn show_install(ui: &AppWindow) {
     let mut devs = vec![SharedString::new()];
     devs.extend(clone::targets().iter().map(|t| SharedString::from(t.dev.as_str())));
     ui.set_install_devs(ModelRc::new(VecModel::from(devs)));
+    // Row 0 keeps this media. Then 1: copy (or install) to the whole drive, 2: install next to Windows.
+    let mut kinds = vec![0];
+    kinds.extend(clone::targets().iter().map(|t| if matches!(t.kind, clone::Kind::Dual(_)) { 2 } else { 1 }));
+    ui.set_install_kinds(ModelRc::new(VecModel::from(kinds)));
+    ui.set_install_dual(false);
     ui.set_install_live(clone::live());
     ui.set_install_choice(0);
     ui.set_install_state(0);
@@ -347,6 +352,46 @@ fn install_go(ui: &AppWindow) {
                 Some(t) => {
                     ui.set_install_dev(t.dev.as_str().into());
                     ui.set_install_sure(false);
+                    if let clone::Kind::Dual(d) = &t.kind {
+                        ui.set_install_size_min(d.min.try_into().unwrap_or(i32::MAX));
+                        ui.set_install_size_max(d.max.try_into().unwrap_or(i32::MAX));
+                        ui.set_install_size(d.start().try_into().unwrap_or(i32::MAX));
+                        ui.set_install_free_mib(d.free_mib.try_into().unwrap_or(i32::MAX));
+                        ui.set_install_after_mib(d.after_mib.try_into().unwrap_or(i32::MAX));
+                        ui.set_install_blocker(d.blocker.as_str().into());
+                        // Where Armbian goes: 0 a new partition, then the Linux installs to replace.
+                        let mut places = vec![SharedString::new()];
+                        places.extend(d.replace.iter().map(|o| SharedString::from(o.label())));
+                        ui.set_install_places(ModelRc::new(VecModel::from(places)));
+                        let mut parts = vec![SharedString::new()];
+                        parts.extend(d.replace.iter().map(|o| SharedString::from(o.parts.join(", "))));
+                        ui.set_install_place_parts(ModelRc::new(VecModel::from(parts)));
+                        let mut gib = vec![0];
+                        gib.extend(d.replace.iter().map(|o| i32::try_from(o.gib()).unwrap_or(i32::MAX)));
+                        ui.set_install_place_gib(ModelRc::new(VecModel::from(gib)));
+                        // No room for a new partition: the first Linux install is the choice.
+                        let full = d.max < d.min && d.blocker.is_empty();
+                        ui.set_install_place(i32::from(full && !d.replace.is_empty()));
+                    }
+                    ui.set_install_dual(matches!(t.kind, clone::Kind::Dual(_)));
+                    // Advanced: the file systems and encryption that armbian-install offers here.
+                    let adv = t.adv.clone().unwrap_or_default();
+                    let mut fs: Vec<SharedString> = adv.fs.iter().map(|f| SharedString::from(f.as_str())).collect();
+                    ui.set_install_adv(!fs.is_empty());
+                    // The copy on an installed system: "as is" first, the copy. A file system
+                    // or encryption makes it an install.
+                    let as_is = if matches!(t.kind, clone::Kind::Copy) && !clone::live() && !fs.is_empty() { tr("as is") } else { String::new() };
+                    if !as_is.is_empty() {
+                        fs.insert(0, as_is.as_str().into());
+                    }
+                    ui.set_install_fs_copy(as_is.as_str().into());
+                    ui.set_install_fs(if as_is.is_empty() { "ext4".into() } else { as_is.as_str().into() });
+                    ui.set_install_fs_list(ModelRc::new(VecModel::from(fs)));
+                    ui.set_install_crypt(adv.crypt);
+                    ui.set_install_adv_open(false);
+                    ui.set_install_encrypt(false);
+                    ui.set_install_pass("".into());
+                    ui.set_install_pass2("".into());
                     ui.set_install_state(1);
                 }
                 None => {
@@ -355,15 +400,34 @@ fn install_go(ui: &AppWindow) {
                 }
             }
         }
-        1 if ui.get_install_sure() => {
-            let dev = ui.get_install_dev().to_string();
+        1 if ui.get_install_ok() => {
+            let Some(t) = usize::try_from(ui.get_install_choice() - 1).ok().and_then(|i| targets.get(i)).cloned() else { return };
+            let replace = match &t.kind {
+                clone::Kind::Dual(d) => usize::try_from(ui.get_install_place() - 1)
+                    .ok()
+                    .and_then(|i| d.replace.get(i))
+                    .map(|o| o.parts.join(","))
+                    .unwrap_or_default(),
+                clone::Kind::Copy => String::new(),
+            };
+            let c = clone::Choice {
+                replace,
+                size: u32::try_from(ui.get_install_size()).unwrap_or(0),
+                fs: ui.get_install_fs().to_string(),
+                encrypt: ui.get_install_encrypt() && t.adv.as_ref().is_some_and(|a| a.crypt),
+                passphrase: ui.get_install_pass().to_string(),
+            };
+            // The passphrase does not stay in the window.
+            ui.set_install_pass("".into());
+            ui.set_install_pass2("".into());
+            let dual = matches!(t.kind, clone::Kind::Dual(_));
             ui.set_install_state(2);
             // No percentage yet: "Preparing the copy" until the first one.
             ui.set_progress(-1.0);
             let weak = ui.as_weak();
             std::thread::spawn(move || {
                 let w = weak.clone();
-                let r = clone::run(&dev, move |p| {
+                let r = clone::run(&t, &c, move |p| {
                     let _ = w.upgrade_in_event_loop(move |ui| ui.set_progress(p));
                 });
                 // A stop signal came during the copy: the setup is complete, the wizard ends.
@@ -377,7 +441,8 @@ fn install_go(ui: &AppWindow) {
                         ui.set_install_state(3);
                     }
                     Err(e) => {
-                        ui.set_install_error(fill(&tr("The copy failed: {}"), &[&e]).into());
+                        let text = if dual { tr("The install failed: {}") } else { tr("The copy failed: {}") };
+                        ui.set_install_error(fill(&text, &[&e]).into());
                         ui.set_install_state(0);
                     }
                 });
@@ -1224,6 +1289,8 @@ fn main() {
         ui.on_install_back(move || {
             let ui = weak.unwrap();
             ui.set_install_sure(false);
+            ui.set_install_pass("".into());
+            ui.set_install_pass2("".into());
             ui.set_install_state(0);
         });
     }

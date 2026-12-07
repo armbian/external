@@ -1,3 +1,22 @@
+armbian-firstrun-gui (0.1.31) unstable; urgency=medium
+
+  * On UEFI, a drive with Windows gets "Install next to Windows": choose the
+    size for Armbian. Windows gets smaller only when the free space is not
+    enough, after a confirmation. armbian-install tells why Windows cannot
+    get smaller (BitLocker, Fast Startup). Needs armbian-install with
+    --api options and --progress.
+  * An install (next to Windows, or from a live ISO) has an Advanced section:
+    the file system (ext4, btrfs, f2fs) and an encrypted root with a
+    passphrase, as armbian-install offers them for the drive. No passphrase:
+    a key file in the initramfs unlocks the root at each start.
+  * Next to Windows, a Linux install on the drive can be replaced: Armbian
+    goes in place of its partitions. Windows does not change.
+  * The copy to another drive has the same Advanced section. The default is
+    the copy as it is; another file system or encryption makes a new install.
+  * Drives show their maker, size and device, without the model number.
+
+ -- Armbian <info@armbian.com>  Mon, 07 Dec 2026 18:00:00 +0100
+
 armbian-firstrun-gui (0.1.30) unstable; urgency=medium
 
   * Touchscreen: the wizard opens on the built-in panel (DSI, eDP, LVDS, DPI),

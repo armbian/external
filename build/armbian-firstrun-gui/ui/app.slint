@@ -323,9 +323,11 @@ component Segmented inherits Rectangle {
         root.value = root.options[max(0, min(root.options.length - 1, root.index() + d))];
     }
     pure function index() -> int {
-        return root.options[0] == root.value ? 0 : 1;
+        return root.options[0] == root.value ? 0
+            : root.options.length < 3 || root.options[1] == root.value ? 1
+            : root.options.length < 4 || root.options[2] == root.value ? 2 : 3;
     }
-    width: root.options.length * 96 * root.px;
+    width: root.options.length * 104 * root.px;
     height: 42 * root.px;
     horizontal-stretch: 0;
     border-radius: self.height / 2;
@@ -343,7 +345,7 @@ component Segmented inherits Rectangle {
                 return accept;
             }
             if event.text == " " {
-                root.value = root.options[root.index() == 0 ? 1 : 0];
+                root.value = root.options[mod(root.index() + 1, root.options.length)];
                 return accept;
             }
             return reject;
@@ -395,6 +397,62 @@ component Bar inherits Rectangle {
         animate width {
             duration: 400ms;
             easing: ease-out;
+        }
+    }
+}
+
+// A number on a track: a press or a drag sets it. The page sets it with the arrow keys.
+component SizeSlider inherits Rectangle {
+    in property <int> minimum;
+    in property <int> maximum;
+    in-out property <int> value;
+    in property <bool> focused;
+    in property <length> px: 1px;
+    property <length> knob: 22 * root.px;
+    property <float> f: root.maximum > root.minimum ? (root.value - root.minimum) / (root.maximum - root.minimum) : 1;
+    height: 36 * root.px;
+    Rectangle {
+        x: root.knob / 2;
+        y: (parent.height - self.height) / 2;
+        width: parent.width - root.knob;
+        height: 4 * root.px;
+        border-radius: self.height / 2;
+        background: Theme.border;
+        Rectangle {
+            x: 0;
+            width: parent.width * root.f;
+            height: 100%;
+            border-radius: self.height / 2;
+            background: Theme.accent;
+        }
+    }
+
+    Rectangle {
+        x: (parent.width - self.width) * root.f;
+        y: (parent.height - self.height) / 2;
+        width: root.knob;
+        height: root.knob;
+        border-radius: self.width / 2;
+        background: Theme.accent-solid;
+        border-width: root.focused ? 2px : 0;
+        border-color: Theme.text;
+    }
+
+    TouchArea {
+        function set(x: length) {
+            if root.maximum > root.minimum {
+                root.value = max(root.minimum, min(root.maximum, root.minimum + round((x - root.knob / 2) / (root.width - root.knob) * (root.maximum - root.minimum))));
+            }
+        }
+        pointer-event(e) => {
+            if e.kind == PointerEventKind.down {
+                self.set(self.mouse-x);
+            }
+        }
+        moved => {
+            if self.pressed {
+                self.set(self.mouse-x);
+            }
         }
     }
 }
@@ -1372,6 +1430,61 @@ export component AppWindow inherits Window {
     in-out property <bool> install-sure;
     in property <string> install-dev;
     in property <string> install-error;
+    // The kind of each row: 0 keep this media, 1 the whole drive, 2 next to Windows.
+    in property <[int]> install-kinds;
+    // The chosen row installs next to Windows. Sizes in GiB, free space in MiB.
+    in property <bool> install-dual;
+    in-out property <int> install-size;
+    in property <int> install-size-min;
+    in property <int> install-size-max;
+    in property <int> install-free-mib;
+    // MiB free right after Windows: a shrink adds to it.
+    in property <int> install-after-mib;
+    // Why Windows cannot get smaller. Empty: it can.
+    in property <string> install-blocker;
+    // Where Armbian goes next to Windows. Row 0: a new partition. Then the Linux installs
+    // to replace: their label, their partitions, their whole GiB.
+    in property <[string]> install-places;
+    in property <[string]> install-place-parts;
+    in property <[int]> install-place-gib;
+    in-out property <int> install-place;
+    // Another place: the confirmation starts again.
+    changed install-place => {
+        root.install-sure = false;
+    }
+    out property <bool> install-replacing: root.install-dual && root.install-place > 0;
+    // The copy on an installed system: the label of the first file system choice, "as is".
+    // Empty: no such choice.
+    in property <string> install-fs-copy;
+    // The page installs: a live ISO, next to Windows, or a copy that Advanced made an install.
+    out property <bool> install-installs: root.install-live || root.install-dual
+        || (root.install-fs-copy != "" && (root.install-fs != root.install-fs-copy || (root.install-encrypt && root.install-crypt)));
+    // Advanced: the file system and encryption of an install, as armbian-install offers them.
+    in property <bool> install-adv;
+    in-out property <bool> install-adv-open;
+    in property <[string]> install-fs-list;
+    in-out property <string> install-fs: "ext4";
+    in property <bool> install-crypt;
+    in-out property <bool> install-encrypt;
+    in-out property <string> install-pass;
+    in-out property <string> install-pass2;
+    // Both empty: a key file unlocks the root at each start.
+    out property <bool> install-pass-ok: !root.install-encrypt || root.install-pass == root.install-pass2;
+    // An encrypted root needs 2 GiB more: /boot stays unencrypted on its own partition.
+    out property <int> install-min-now: root.install-size-min + (root.install-encrypt ? 2 : 0);
+    changed install-min-now => {
+        if root.install-size < root.install-min-now {
+            root.install-size = min(root.install-min-now, root.install-size-max);
+        }
+    }
+    // The size needs more than the free space: Windows gets smaller.
+    out property <bool> install-shrink: root.install-dual && !root.install-replacing && root.install-size * 1024 > root.install-free-mib;
+    // The Linux install to replace holds Armbian.
+    out property <bool> install-place-fits: root.install-replacing && root.install-place-gib[root.install-place] >= root.install-min-now;
+    out property <bool> install-ok: root.install-pass-ok && (!root.install-dual ? root.install-sure
+        : root.install-replacing ? root.install-place-fits && root.install-sure
+        : root.install-size-max >= root.install-min-now && root.install-size >= root.install-min-now
+            && !(root.install-shrink && (root.install-blocker != "" || !root.install-sure)));
     callback install-go();
     callback install-back();
 
@@ -1492,7 +1605,8 @@ export component AppWindow inherits Window {
                 x: (flick.width - root.col-w) / 2;
                 width: root.col-w;
                 height: flick.viewport-height;
-                padding-top: root.vpad;
+                // The language switch is at the top: a tall page starts below it.
+                padding-top: root.language-switch != "" ? max(root.vpad, 60 * root.px) : root.vpad;
                 padding-bottom: root.vpad;
                 alignment: root.page == 3 || root.with-log ? stretch : center;
 
@@ -2511,6 +2625,15 @@ export component AppWindow inherits Window {
                             root.install-choice = min(root.install-rows.length - 1, root.install-choice + 1);
                             return accept;
                         }
+                        if root.install-state == 1 && root.install-dual && root.install-places.length > 1 && (event.text == Key.UpArrow || event.text == Key.DownArrow) {
+                            root.install-place = max(0, min(root.install-places.length - 1, root.install-place + (event.text == Key.UpArrow ? -1 : 1)));
+                            return accept;
+                        }
+                        if root.install-state == 1 && root.install-dual && !root.install-replacing && (event.text == Key.LeftArrow || event.text == Key.RightArrow || event.text == Key.PageDown || event.text == Key.PageUp) {
+                            root.install-size = max(root.install-min-now, min(root.install-size-max,
+                                root.install-size + (event.text == Key.LeftArrow ? -1 : event.text == Key.RightArrow ? 1 : event.text == Key.PageDown ? -10 : 10)));
+                            return accept;
+                        }
                         if root.install-state == 1 && event.text == " " {
                             root.install-sure = !root.install-sure;
                             return accept;
@@ -2548,16 +2671,22 @@ export component AppWindow inherits Window {
                             px: root.px;
                             small: true;
                             title: root.install-state == 0 ? @tr("Install to another drive?")
+                                : root.install-state == 1 && root.install-dual ? @tr("Install next to Windows?")
                                 : root.install-state == 1 ? @tr("Erase {}?", root.install-dev)
-                                : root.install-state == 2 && root.progress < 0 ? (root.install-live ? @tr("Preparing the install") : @tr("Preparing the copy"))
-                                : root.install-state == 2 ? (root.install-live ? @tr("Installing to {}", root.install-dev) : @tr("Copying to {}", root.install-dev))
-                                : root.install-live ? @tr("Install complete") : @tr("Copy complete");
+                                : root.install-state == 2 && root.progress < 0 ? (root.install-installs ? @tr("Preparing the install") : @tr("Preparing the copy"))
+                                : root.install-state == 2 ? (root.install-installs ? @tr("Installing to {}", root.install-dev) : @tr("Copying to {}", root.install-dev))
+                                : root.install-installs ? @tr("Install complete") : @tr("Copy complete");
                             subtitle: root.install-state == 0 ? @tr("Choose where this system runs.")
+                                : root.install-state == 1 && root.install-dual ? @tr("Own partition on {}. Windows and its files stay.", root.install-dev)
+                                : root.install-state == 1 && root.install-live && root.install-adv ? @tr("New partitions. Advanced: file system, encryption.")
                                 : root.install-state == 1 && root.install-live ? @tr("The install makes new partitions with an ext4 file system. For encryption or another file system, use armbian-install.")
+                                : root.install-state == 1 && root.install-fs-copy != "" ? @tr("Copies this system as it is. Advanced: a new install.")
                                 : root.install-state == 1 ? @tr("The copy is this system as it is. For your own partitions, encryption or file system, keep running from this media and use armbian-install later.")
+                                : root.install-state == 2 && root.progress < 0 && root.install-dual && root.install-shrink ? @tr("Making Windows smaller. This can take some minutes. Do not power off.")
                                 : root.install-state == 2 && root.progress < 0 ? @tr("Checking the drives and saving open files. Do not power off.")
                                 : root.install-state == 2 ? @tr("Do not power off.")
-                                : root.install-live ? @tr("The install took {} s. Power off, remove the install media, then start the computer again.", root.install-seconds)
+                                : root.install-dual ? @tr("The install took {} s. Power off, remove the install media, then start the computer again. In the boot menu, choose Armbian or Windows.", root.install-seconds)
+                                : root.install-installs ? @tr("The install took {} s. Power off, remove the install media, then start the computer again.", root.install-seconds)
                                 : @tr("The copy took {} s. Power off, remove the install media, then start the computer again.", root.install-seconds);
                         }
 
@@ -2571,6 +2700,7 @@ export component AppWindow inherits Window {
                                 dense: root.dense;
                                 radio: true;
                                 label: i == 0 ? (root.install-live ? @tr("Try without installing") : @tr("Keep running from this media"))
+                                    : root.install-kinds[i] == 2 ? @tr("Install next to Windows on")
                                     : root.install-live ? @tr("Install this system to") : @tr("Copy this system to");
                                 value: row;
                                 active: i == root.install-choice;
@@ -2588,16 +2718,182 @@ export component AppWindow inherits Window {
                             text: root.install-error;
                         }
 
-                        if root.install-state == 1: Note {
+                        if root.install-state == 1 && !root.install-dual: Note {
                             px: root.px;
                             error: true;
                             text: @tr("All partitions and all data on {} are lost.", root.install-dev);
                         }
 
-                        if root.install-state == 1: CheckRow {
+                        if root.install-state == 1 && !root.install-dual: CheckRow {
                             px: root.px;
                             text: @tr("Erase all data on {}", root.install-dev);
                             checked <=> root.install-sure;
+                        }
+
+                        // Next to Windows with Linux installs on the drive: a new partition, or one of them.
+                        if root.install-state == 1 && root.install-dual && root.install-places.length > 1: VerticalLayout {
+                            spacing: 10 * root.px;
+                            for place[i] in root.install-places: RegionTab {
+                                reveal(y, h) => {
+                                    root.reveal(y, h);
+                                }
+                                px: root.px;
+                                dense: true;
+                                radio: true;
+                                label: i == 0 ? @tr("New partition") : @tr("Replace the Linux on");
+                                value: i == 0 ? @tr("Free space first, then space from Windows") : place;
+                                active: i == root.install-place;
+                                focused: install.has-focus;
+                                clicked => {
+                                    root.install-place = i;
+                                    install.focus();
+                                }
+                            }
+                        }
+
+                        if root.install-state == 1 && root.install-replacing && !root.install-place-fits: Note {
+                            px: root.px;
+                            error: true;
+                            text: @tr("{} is too small for Armbian.", root.install-place-parts[root.install-place]);
+                        }
+
+                        if root.install-state == 1 && root.install-replacing && root.install-place-fits: CheckRow {
+                            px: root.px;
+                            text: @tr("Erase all data on {}", root.install-place-parts[root.install-place]);
+                            detail: @tr("Windows does not change.");
+                            wrap-detail: true;
+                            checked <=> root.install-sure;
+                        }
+
+                        // Next to Windows: the size, what happens to Windows, and the reason
+                        // when Windows cannot get smaller.
+                        if root.install-state == 1 && root.install-dual && !root.install-replacing && root.install-size-max >= root.install-min-now: VerticalLayout {
+                            spacing: 6 * root.px;
+                            Text {
+                                text: @tr("Size for Armbian: {} GiB", root.install-size);
+                                color: Theme.text;
+                                font-size: 15 * root.px;
+                            }
+
+                            SizeSlider {
+                                px: root.px;
+                                minimum: root.install-min-now;
+                                maximum: root.install-size-max;
+                                value <=> root.install-size;
+                                focused: install.has-focus;
+                            }
+
+                            Note {
+                                px: root.px;
+                                text: root.install-shrink ? @tr("Windows gets {} GiB smaller.", ceil(root.install-size - root.install-after-mib / 1024))
+                                    : @tr("Only free space is used. Windows does not change.");
+                            }
+                        }
+
+                        if root.install-state == 1 && root.install-dual && !root.install-replacing && root.install-size-max < root.install-min-now: Note {
+                            px: root.px;
+                            error: true;
+                            text: @tr("There is not enough free space for Armbian, and Windows cannot get smaller.");
+                        }
+
+                        if root.install-state == 1 && root.install-dual && !root.install-replacing && root.install-blocker != "" && (root.install-shrink || root.install-size-max < root.install-min-now): Note {
+                            px: root.px;
+                            error: true;
+                            text: root.install-blocker;
+                        }
+
+                        if root.install-state == 1 && root.install-dual && root.install-shrink && root.install-blocker == "": Note {
+                            px: root.px;
+                            error: true;
+                            text: @tr("Back up first: a power cut can damage Windows.");
+                        }
+
+                        if root.install-state == 1 && root.install-dual && root.install-shrink && root.install-blocker == "": CheckRow {
+                            px: root.px;
+                            text: @tr("Make Windows smaller on {}", root.install-dev);
+                            checked <=> root.install-sure;
+                        }
+
+                        // Advanced: closed at first. The summary shows the choices.
+                        if root.install-state == 1 && root.install-adv: Disclosure {
+                            reveal(y, h) => {
+                                root.reveal(y, h);
+                            }
+                            px: root.px;
+                            text: @tr("Advanced");
+                            summary: root.install-encrypt ? @tr("{} · encrypted", root.install-fs) : root.install-fs;
+                            open <=> root.install-adv-open;
+                        }
+
+                        if root.install-state == 1 && root.install-adv && root.install-adv-open: HorizontalLayout {
+                            padding-left: 8 * root.px;
+                            spacing: 16 * root.px;
+                            Text {
+                                horizontal-stretch: 1;
+                                text: @tr("File system");
+                                color: Theme.text;
+                                font-size: 15 * root.px;
+                                vertical-alignment: center;
+                            }
+
+                            Segmented {
+                                px: root.px;
+                                options: root.install-fs-list;
+                                value <=> root.install-fs;
+                            }
+                        }
+
+                        if root.install-state == 1 && root.install-adv && root.install-adv-open && root.install-crypt: CheckRow {
+                            reveal(y, h) => {
+                                root.reveal(y, h);
+                            }
+                            px: root.px;
+                            text: @tr("Encrypt Armbian");
+                            detail: @tr("A passphrase unlocks Armbian at each start.");
+                            wrap-detail: true;
+                            checked <=> root.install-encrypt;
+                        }
+
+                        if root.install-state == 1 && root.install-adv && root.install-adv-open && root.install-crypt && root.install-encrypt: HorizontalLayout {
+                            spacing: 16 * root.px;
+                            // Each field in a column from the top: an error under one does not move the other.
+                            VerticalLayout {
+                                alignment: start;
+                                Field {
+                                    px: root.px;
+                                    dense: root.dense;
+                                    label: @tr("Passphrase");
+                                    text <=> root.install-pass;
+                                    password: true;
+                                    watch: root.content-height;
+                                    reveal(y, h) => {
+                                        root.reveal(y, h);
+                                    }
+                                }
+                            }
+
+                            VerticalLayout {
+                                alignment: start;
+                                Field {
+                                    px: root.px;
+                                    dense: root.dense;
+                                    label: @tr("Confirm passphrase");
+                                    text <=> root.install-pass2;
+                                    password: true;
+                                    invalid: root.install-pass2 != "" && root.install-pass2 != root.install-pass;
+                                    error-text: self.invalid ? @tr("The passphrases are not the same.") : "";
+                                    watch: root.content-height;
+                                    reveal(y, h) => {
+                                        root.reveal(y, h);
+                                    }
+                                }
+                            }
+                        }
+
+                        if root.install-state == 1 && root.install-adv && root.install-adv-open && root.install-crypt && root.install-encrypt && root.install-pass == "": Note {
+                            px: root.px;
+                            error: true;
+                            text: @tr("No passphrase: unlocks itself, no protection if stolen.");
                         }
 
                         if root.install-state >= 2: HorizontalLayout {
@@ -2619,10 +2915,12 @@ export component AppWindow inherits Window {
                             px: root.px;
                             primary: true;
                             wide: true;
-                            enabled: (root.install-state != 1 || root.install-sure) && !root.install-off;
+                            enabled: (root.install-state != 1 || root.install-ok) && !root.install-off;
                             text: root.install-state == 0 ? (root.install-choice == 0 ? (root.install-live ? @tr("Start without installing") : @tr("Keep this media and start"))
+                                    : root.install-kinds[root.install-choice] == 2 ? @tr("Install next to Windows")
                                     : root.install-live ? @tr("Install to {}", root.install-devs[root.install-choice]) : @tr("Copy to {}", root.install-devs[root.install-choice]))
-                                : root.install-state == 1 ? (root.install-live ? @tr("Erase and install") : @tr("Erase and copy"))
+                                : root.install-state == 1 && root.install-dual ? @tr("Install")
+                                : root.install-state == 1 ? (root.install-installs ? @tr("Erase and install") : @tr("Erase and copy"))
                                 : root.install-off ? @tr("Powering off")
                                 : @tr("Power off");
                             // The copy ends: Enter powers off.
