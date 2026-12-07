@@ -44,6 +44,8 @@ pub struct Target {
     /// An install: the choices of the Advanced section. None: a raw copy, or no
     /// `--api options`.
     pub adv: Option<Advanced>,
+    /// The copy starts only with u-boot in the SPI flash: `clone --spi` writes it.
+    pub spi: bool,
 }
 
 /// What an install can choose, from `armbian-install --api options`.
@@ -226,8 +228,15 @@ pub fn size_text(bytes: u64) -> String {
 /// model). A copy needs a drive with `need` bytes; 0: no copy. `options` gives the answer
 /// of `--api options` for a drive; with Windows on it, the install next to Windows comes
 /// first. USB drives count too: a board can boot from one USB drive and install to another.
-/// armbian-install leaves out the boot media.
-pub fn parse_targets(detect: &str, need: u64, options: impl Fn(&str) -> Option<String>) -> Vec<Target> {
+/// armbian-install leaves out the boot media. `clone_boot` gives `--api clone-boot` for a
+/// drive: "no" drops the copy (the board does not start from it), "spi" needs the SPI
+/// write. No answer (an older armbian-install): the copy as before.
+pub fn parse_targets(
+    detect: &str,
+    need: u64,
+    options: impl Fn(&str) -> Option<String>,
+    clone_boot: impl Fn(&str) -> Option<String>,
+) -> Vec<Target> {
     let mut out = Vec::new();
     for l in detect.lines() {
         let f: Vec<&str> = l.split('\t').collect();
@@ -251,13 +260,19 @@ pub fn parse_targets(detect: &str, need: u64, options: impl Fn(&str) -> Option<S
         let json = options(&dev);
         if let Some(d) = json.as_deref().and_then(parse_dual) {
             let adv = json.as_deref().and_then(|j| parse_advanced(j, "uefi-dualboot"));
-            out.push(Target { dev: dev.clone(), label: label.clone(), model: model.clone(), kind: Kind::Dual(d), adv });
+            out.push(Target { dev: dev.clone(), label: label.clone(), model: model.clone(), kind: Kind::Dual(d), adv, spi: false });
         }
         if need > 0 && size >= need {
             // The Advanced choices of an install (UEFI only). On an installed system the
             // copy stays the default; a file system or encryption makes it an install.
             let adv = json.as_deref().and_then(|j| parse_advanced(j, "uefi"));
-            out.push(Target { dev, label, model, kind: Kind::Copy, adv });
+            let boot = clone_boot(&dev);
+            let spi = match boot.as_deref().map(str::trim) {
+                Some("no") => continue,
+                Some("spi") => true,
+                _ => false,
+            };
+            out.push(Target { dev, label, model, kind: Kind::Copy, adv, spi });
         }
     }
     out
@@ -287,7 +302,10 @@ fn scan() -> Vec<Target> {
         return vec![];
     }
     let options = |dev: &str| if dual { output(&["--api", "options", "--target", dev]) } else { None };
-    output(&["--api", "detect"]).map(|d| parse_targets(&d, need.unwrap_or(0), options)).unwrap_or_default()
+    // A live ISO installs: no clone to check.
+    let live = live();
+    let clone_boot = |dev: &str| if live { None } else { output(&["--api", "clone-boot", "--target", dev]) };
+    output(&["--api", "detect"]).map(|d| parse_targets(&d, need.unwrap_or(0), options, clone_boot)).unwrap_or_default()
 }
 
 fn efi() -> bool {
@@ -354,9 +372,10 @@ pub fn targets() -> &'static [Target] {
     TARGETS.get_or_init(scan)
 }
 
-/// The copies only, for the text wizard: it has no page for an install next to Windows.
+/// The copies only, for the text wizard: it has no page for an install next to Windows,
+/// and none for the SPI write.
 pub fn copies() -> Vec<&'static Target> {
-    targets().iter().filter(|t| t.kind == Kind::Copy).collect()
+    targets().iter().filter(|t| t.kind == Kind::Copy && !t.spi).collect()
 }
 
 /// The disk of the running system, for people: "/dev/sda · 16.0 GB".
@@ -426,7 +445,14 @@ fn install_args(t: &Target, c: &Choice, live: bool, efi: bool) -> Vec<String> {
         Kind::Dual(_) => vec!["--target", dev, "--boot", "uefi-dualboot", "--fs", fs, "--size", &size, "--progress"],
         Kind::Copy if live => vec!["--target", dev, "--boot", if efi { "uefi" } else { "bios" }, "--fs", fs],
         Kind::Copy if installs(t, c, live) => vec!["--target", dev, "--boot", "uefi", "--fs", fs, "--progress"],
-        Kind::Copy => return ["clone", "--target", dev, "--progress", "--yes"].map(String::from).to_vec(),
+        Kind::Copy => {
+            let mut a = vec!["clone", "--target", dev, "--progress"];
+            if t.spi {
+                a.push("--spi");
+            }
+            a.push("--yes");
+            return a.into_iter().map(String::from).collect();
+        }
     };
     if c.encrypt && t.adv.as_ref().is_some_and(|a| a.crypt) {
         a.push("--encrypt");
@@ -559,13 +585,13 @@ sdb\tsata\t1000000000\t512\tsata\ttrue\tSmall\n";
         assert!(parse_dual(&j).unwrap().after_known);
         assert_eq!(d.start(), 32);
         // The install next to Windows comes first, then the copy that erases the drive.
-        let t = parse_targets(VDB, 1, |_| Some(OPTIONS.into()));
+        let t = parse_targets(VDB, 1, |_| Some(OPTIONS.into()), none);
         assert_eq!(t.len(), 2);
         assert!(matches!(t[0].kind, Kind::Dual(_)));
         assert_eq!(t[1].kind, Kind::Copy);
         assert_eq!(t[0].label, t[1].label);
         // No copy: only the install next to Windows.
-        assert_eq!(parse_targets(VDB, 0, |_| Some(OPTIONS.into())).len(), 1);
+        assert_eq!(parse_targets(VDB, 0, |_| Some(OPTIONS.into()), none).len(), 1);
     }
 
     #[test]
@@ -590,11 +616,11 @@ sdb\tsata\t1000000000\t512\tsata\ttrue\tSmall\n";
         assert!(!parse_advanced(&OPTIONS.replace(r#""desc":"UEFI","crypt":true"#, r#""desc":"UEFI","crypt":false"#), "uefi").unwrap().crypt);
         assert!(parse_advanced(OPTIONS, "sd").is_none());
         // Both rows have them: the copy can become an install.
-        let t = parse_targets(VDB, 1, |_| Some(OPTIONS.into()));
+        let t = parse_targets(VDB, 1, |_| Some(OPTIONS.into()), none);
         assert!(t[0].adv.is_some());
         assert!(t[1].adv.is_some());
         // Without --api options (a board): no Advanced, the copy only.
-        assert!(parse_targets(VDB, 1, none)[0].adv.is_none());
+        assert!(parse_targets(VDB, 1, none, none)[0].adv.is_none());
     }
 
     #[test]
@@ -610,7 +636,7 @@ sdb\tsata\t1000000000\t512\tsata\ttrue\tSmall\n";
         let full = j.replace("55718", "1024");
         assert_eq!(parse_dual(&full).unwrap().replace.len(), 1);
         // The arguments: --replace instead of --size.
-        let t = Target { dev: "/dev/vdb".into(), label: String::new(), model: String::new(), kind: Kind::Dual(d), adv: parse_advanced(&j, "uefi-dualboot") };
+        let t = Target { dev: "/dev/vdb".into(), label: String::new(), model: String::new(), kind: Kind::Dual(d), adv: parse_advanced(&j, "uefi-dualboot"), spi: false };
         let c = Choice { size: 16, replace: "/dev/vdb5,/dev/vdb6".into(), ..Choice::default() };
         assert_eq!(install_args(&t, &c, false, true).join(" "), "--target /dev/vdb --boot uefi-dualboot --fs ext4 --replace /dev/vdb5,/dev/vdb6 --progress --yes");
     }
@@ -628,7 +654,7 @@ sdb\tsata\t1000000000\t512\tsata\ttrue\tSmall\n";
     #[test]
     fn install_arguments() {
         let adv = parse_advanced(OPTIONS, "uefi-dualboot");
-        let dual = Target { dev: "/dev/vdb".into(), label: String::new(), model: String::new(), kind: Kind::Dual(Dual::default()), adv };
+        let dual = Target { dev: "/dev/vdb".into(), label: String::new(), model: String::new(), kind: Kind::Dual(Dual::default()), adv, spi: false };
         let c16 = Choice { size: 16, ..Choice::default() };
         assert_eq!(install_args(&dual, &c16, false, true).join(" "), "--target /dev/vdb --boot uefi-dualboot --fs ext4 --size 16 --progress --yes");
         // Advanced: btrfs with encryption. The passphrase is not an argument.
@@ -663,22 +689,22 @@ sdb\tsata\t1000000000\t512\tsata\ttrue\tSmall\n";
 
     #[test]
     fn targets_hold_the_copy() {
-        let t = parse_targets(DETECT, 2_000_000_000, none);
+        let t = parse_targets(DETECT, 2_000_000_000, none, none);
         let devs: Vec<&str> = t.iter().map(|t| t.dev.as_str()).collect();
         assert_eq!(devs, ["/dev/nvme0n1", "/dev/sda", "/dev/mmcblk0"]);
         assert_eq!(t[0].label, "Samsung · 500 GB · /dev/nvme0n1");
         assert_eq!(t[1].label, "SanDisk · 64.0 GB · /dev/sda");
         // No model: the kind of drive.
         assert_eq!(t[2].label, "eMMC · 31.3 GB · /dev/mmcblk0");
-        assert_eq!(parse_targets("sdc\tusb\t64000000000\t512\tusb\ttrue\t-\n", 1, none)[0].label, "USB · 64.0 GB · /dev/sdc");
+        assert_eq!(parse_targets("sdc\tusb\t64000000000\t512\tusb\ttrue\t-\n", 1, none, none)[0].label, "USB · 64.0 GB · /dev/sdc");
     }
 
     #[test]
     fn a_changed_drive_is_not_the_listed_one() {
-        let listed = parse_targets(DETECT, 2_000_000_000, none);
+        let listed = parse_targets(DETECT, 2_000_000_000, none, none);
         assert!(still_listed("/dev/sda", &listed, &listed));
         // Another drive on the same device: other model and size.
-        let other = parse_targets("sda\tusb\t32000000000\t512\tusb\ttrue\tKingston\n", 1, none);
+        let other = parse_targets("sda\tusb\t32000000000\t512\tusb\ttrue\tKingston\n", 1, none, none);
         assert!(!still_listed("/dev/sda", &listed, &other));
         // The drive is gone.
         assert!(!still_listed("/dev/sda", &listed, &[]));
@@ -711,9 +737,9 @@ sdb\tsata\t1000000000\t512\tsata\ttrue\tSmall\n";
 
     #[test]
     fn no_size_no_targets() {
-        assert!(parse_targets(DETECT, 0, none).is_empty());
-        assert!(parse_targets("", 1, none).is_empty());
-        assert!(parse_targets("short\tline", 1, none).is_empty());
+        assert!(parse_targets(DETECT, 0, none, none).is_empty());
+        assert!(parse_targets("", 1, none, none).is_empty());
+        assert!(parse_targets("short\tline", 1, none, none).is_empty());
     }
 
     #[test]
@@ -733,8 +759,8 @@ sdb\tsata\t1000000000\t512\tsata\ttrue\tSmall\n";
     #[test]
     fn same_maker_and_size_is_another_drive() {
         // Two drives of one maker and size: the same label, another model.
-        let a = parse_targets("sda\tusb\t64000000000\t512\tusb\ttrue\tSanDisk Ultra\n", 1, none);
-        let b = parse_targets("sda\tusb\t64000000000\t512\tusb\ttrue\tSanDisk Extreme\n", 1, none);
+        let a = parse_targets("sda\tusb\t64000000000\t512\tusb\ttrue\tSanDisk Ultra\n", 1, none, none);
+        let b = parse_targets("sda\tusb\t64000000000\t512\tusb\ttrue\tSanDisk Extreme\n", 1, none, none);
         assert_eq!(a[0].label, b[0].label);
         assert!(!still_listed("/dev/sda", &a, &b));
         assert!(still_listed("/dev/sda", &a, &a));
@@ -762,6 +788,25 @@ sdb\tsata\t1000000000\t512\tsata\ttrue\tSmall\n";
         assert!(!shrink_unconfirmed(&c, &d, Some(&Dual { after_known: false, ..d.clone() })));
         // A replace does not shrink Windows.
         assert!(!shrink_unconfirmed(&Choice { replace: "/dev/sda5".into(), ..c }, &d, Some(&less)));
+    }
+
+    #[test]
+    fn the_copy_follows_clone_boot() {
+        let yes = |_: &str| Some("yes\n".to_string());
+        let no = |_: &str| Some("no\n".to_string());
+        let spi = |_: &str| Some("spi\n".to_string());
+        // The board starts from the drive: the copy, no SPI write.
+        let t = parse_targets(VDB, 1, none, yes);
+        assert_eq!(t.len(), 1);
+        assert!(!t[0].spi);
+        // It does not: no copy.
+        assert!(parse_targets(VDB, 1, none, no).is_empty());
+        // Only with u-boot in SPI: the copy writes it.
+        let t = parse_targets(VDB, 1, none, spi);
+        assert!(t[0].spi);
+        assert_eq!(install_args(&t[0], &Choice::default(), false, false).join(" "), "clone --target /dev/vdb --progress --spi --yes");
+        // An older armbian-install: the copy as before.
+        assert!(!parse_targets(VDB, 1, none, none)[0].spi);
     }
 
     #[test]

@@ -374,6 +374,9 @@ fn install_go(ui: &AppWindow) {
                         ui.set_install_place(i32::from(full && !d.replace.is_empty()));
                     }
                     ui.set_install_dual(matches!(t.kind, clone::Kind::Dual(_)));
+                    // The copy starts only with u-boot in SPI: a second confirmation.
+                    ui.set_install_spi(t.spi);
+                    ui.set_install_spi_sure(false);
                     // Advanced: the file systems and encryption that armbian-install offers here.
                     let adv = t.adv.clone().unwrap_or_default();
                     let mut fs: Vec<SharedString> = adv.fs.iter().map(|f| SharedString::from(f.as_str())).collect();
@@ -1290,6 +1293,7 @@ fn main() {
         ui.on_install_back(move || {
             let ui = weak.unwrap();
             ui.set_install_sure(false);
+            ui.set_install_spi_sure(false);
             ui.set_install_pass("".into());
             ui.set_install_pass2("".into());
             ui.set_install_state(0);

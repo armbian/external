@@ -14,6 +14,9 @@ armbian-firstrun-gui (0.1.31) unstable; urgency=medium
   * The copy to another drive has the same Advanced section. The default is
     the copy as it is; another file system or encryption makes a new install.
   * Drives show their maker, size and device, without the model number.
+  * The copy is offered only to drives the board starts from
+    (armbian-install --api clone-boot). Where the board needs u-boot in the
+    SPI flash, a second confirmation writes it (clone --spi).
 
  -- Armbian <info@armbian.com>  Mon, 07 Dec 2026 18:00:00 +0100
 

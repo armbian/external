@@ -61,185 +61,185 @@ msgctxt "AppWindow"
 msgid "Armbian setup"
 msgstr "Nastavení Armbian"
 
-#: ui/app.slint:1572
+#: ui/app.slint:1577
 msgctxt "AppWindow"
 msgid "Setup failed"
 msgstr "Nastavení selhalo"
 
-#: ui/app.slint:1572
+#: ui/app.slint:1577
 msgctxt "AppWindow"
 msgid "Setup complete"
 msgstr "Nastavení dokončeno"
 
-#: ui/app.slint:1572
+#: ui/app.slint:1577
 msgctxt "AppWindow"
 msgid "Dry run complete"
 msgstr "Zkušební běh dokončen"
 
-#: ui/app.slint:1572
+#: ui/app.slint:1577
 msgctxt "AppWindow"
 msgid "Applying settings"
 msgstr "Použití nastavení"
 
-#: ui/app.slint:1573
+#: ui/app.slint:1578
 msgctxt "AppWindow"
 msgid "The text setup asks the same questions on this screen."
 msgstr "Textové nastavení klade stejné otázky na této obrazovce."
 
-#: ui/app.slint:1573
+#: ui/app.slint:1578
 msgctxt "AppWindow"
 msgid "The GitHub setup was skipped. Press Enter to close."
 msgstr "Nastavení GitHubu bylo přeskočeno. Stiskni Enter pro zavření."
 
-#: ui/app.slint:1573
+#: ui/app.slint:1578
 msgctxt "AppWindow"
 msgid "Press Enter to close."
 msgstr "Stiskněte Enter pro zavření."
 
-#: ui/app.slint:1766
+#: ui/app.slint:1771
 msgctxt "AppWindow"
 msgid "Connect to Wi-Fi"
 msgstr "Připojit k Wi-Fi"
 
-#: ui/app.slint:1767
+#: ui/app.slint:1772
 msgctxt "AppWindow"
 msgid "Choose a network and enter the password."
 msgstr "Vyberte síť a zadejte heslo."
 
-#: ui/app.slint:1776 ui/app.slint:2257 ui/app.slint:2447
+#: ui/app.slint:1781 ui/app.slint:2262 ui/app.slint:2452
 msgctxt "AppWindow"
 msgid "Keyboard"
 msgstr "Klávesnice"
 
-#: ui/app.slint:1797
+#: ui/app.slint:1802
 msgctxt "AppWindow"
 msgid "Change"
 msgstr "Změnit"
 
-#: ui/app.slint:1810
+#: ui/app.slint:1815
 msgctxt "AppWindow"
 msgid "Scan"
 msgstr "Skenovat"
 
-#: ui/app.slint:1868
+#: ui/app.slint:1873
 msgctxt "AppWindow"
 msgid "Open"
 msgstr "Otevřená"
 
-#: ui/app.slint:1929 ui/app.slint:2107
+#: ui/app.slint:1934 ui/app.slint:2112
 msgctxt "AppWindow"
 msgid "Password"
 msgstr "Heslo"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:1933
+#: ui/app.slint:1938
 msgctxt "AppWindow"
 msgid "Password for {}"
 msgstr "Heslo pro {}"
 
-#: ui/app.slint:1967
+#: ui/app.slint:1972
 msgctxt "AppWindow"
 msgid "Connect  →"
 msgstr "Připojit  →"
 
-#: ui/app.slint:1981
+#: ui/app.slint:1986
 msgctxt "AppWindow"
 msgid "Skip for now"
 msgstr "Zatím přeskočit"
 
-#: ui/app.slint:2041
+#: ui/app.slint:2046
 msgctxt "AppWindow"
 msgid "Quick setup"
 msgstr "Rychlé nastavení"
 
-#: ui/app.slint:2043
+#: ui/app.slint:2048
 msgctxt "AppWindow"
 msgid "Create your account and finish the setup."
 msgstr "Vytvořte účet a dokončete nastavení."
 
-#: ui/app.slint:2051
+#: ui/app.slint:2056
 msgctxt "AppWindow"
 msgid "Username"
 msgstr "Uživatelské jméno"
 
-#: ui/app.slint:2052
+#: ui/app.slint:2057
 msgctxt "AppWindow"
 msgid "username or @github-user"
 msgstr "uživatelské jméno nebo @github-user"
 
-#: ui/app.slint:2052
+#: ui/app.slint:2057
 msgctxt "AppWindow"
 msgid "username"
 msgstr "uživatelské jméno"
 
-#: ui/app.slint:2053
+#: ui/app.slint:2058
 msgctxt "AppWindow"
 msgid "Use username for a local account or @username to import your GitHub profile."
 msgstr "Napiš uživatelské jméno pro místní účet nebo @uživatel pro import profilu GitHub."
 
-#: ui/app.slint:2110
+#: ui/app.slint:2115
 msgctxt "AppWindow"
 msgid "This password is also the root password."
 msgstr "Toto heslo je také heslo účtu root."
 
-#: ui/app.slint:2127
+#: ui/app.slint:2132
 msgctxt "AppWindow"
 msgid "Confirm password"
 msgstr "Potvrdit heslo"
 
-#: ui/app.slint:2132
+#: ui/app.slint:2137
 msgctxt "AppWindow"
 msgid "The passwords are not the same."
 msgstr "Hesla se neshodují."
 
-#: ui/app.slint:2150
+#: ui/app.slint:2155
 msgctxt "AppWindow"
 msgid "Customize"
 msgstr "Přizpůsobit"
 
-#: ui/app.slint:2163
+#: ui/app.slint:2168
 msgctxt "AppWindow"
 msgid "Full name"
 msgstr "Celé jméno"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2164 ui/app.slint:2182
+#: ui/app.slint:2169 ui/app.slint:2187
 msgctxt "AppWindow"
 msgid "from {}"
 msgstr "z {}"
 
-#: ui/app.slint:2181
+#: ui/app.slint:2186
 msgctxt "AppWindow"
 msgid "Local username"
 msgstr "Místní jméno"
 
-#: ui/app.slint:2205 ui/app.slint:2413
+#: ui/app.slint:2210 ui/app.slint:2418
 msgctxt "AppWindow"
 msgid "Time zone"
 msgstr "Časové pásmo"
 
-#: ui/app.slint:2219 ui/app.slint:2430
+#: ui/app.slint:2224 ui/app.slint:2435
 msgctxt "AppWindow"
 msgid "Language"
 msgstr "Jazyk"
 
-#: ui/app.slint:2236
+#: ui/app.slint:2241
 msgctxt "AppWindow"
 msgid "Shell"
 msgstr "Shell"
 
-#: ui/app.slint:2272
+#: ui/app.slint:2277
 msgctxt "AppWindow"
 msgid "Disable root password login over SSH"
 msgstr "Zakázat přihlášení roota heslem přes SSH"
 
-#: ui/app.slint:2274
+#: ui/app.slint:2279
 msgctxt "AppWindow"
 msgid "Root logs in over SSH with a key only: the imported SSH keys work for root too."
 msgstr "Root se přes SSH přihlašuje jen klíčem: importované klíče SSH platí i pro roota."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2286
+#: ui/app.slint:2291
 msgctxt "AppWindow"
 msgid "Import {n} SSH key"
 msgid_plural "Import {n} SSH keys"
@@ -247,378 +247,389 @@ msgstr[0] "Importovat {n} klíč SSH"
 msgstr[1] "Importovat {n} klíče SSH"
 msgstr[2] "Importovat {n} klíčů SSH"
 
-#: ui/app.slint:2296
+#: ui/app.slint:2301
 msgctxt "AppWindow"
 msgid "Apply armbian-dotfiles"
 msgstr "Použít armbian-dotfiles"
 
-#: ui/app.slint:2307
+#: ui/app.slint:2312
 msgctxt "AppWindow"
 msgid "Dry run: the settings go to a file only."
 msgstr "Zkušební běh: nastavení se uloží jen do souboru."
 
-#: ui/app.slint:2317
+#: ui/app.slint:2322
 msgctxt "AppWindow"
 msgid "Set up  →"
 msgstr "Nastavit  →"
 
-#: ui/app.slint:2332
+#: ui/app.slint:2337
 msgctxt "AppWindow"
 msgid "Choose your keyboard"
 msgstr "Vyberte klávesnici"
 
-#: ui/app.slint:2332
+#: ui/app.slint:2337
 msgctxt "AppWindow"
 msgid "Region and keyboard"
 msgstr "Oblast a klávesnice"
 
-#: ui/app.slint:2333
+#: ui/app.slint:2338
 msgctxt "AppWindow"
 msgid "You type the Wi-Fi password with this keyboard."
 msgstr "Touto klávesnicí zadáte heslo k Wi-Fi."
 
-#: ui/app.slint:2465
+#: ui/app.slint:2470
 msgctxt "AppWindow"
 msgid "Search a time zone"
 msgstr "Hledat časové pásmo"
 
-#: ui/app.slint:2482
+#: ui/app.slint:2487
 msgctxt "AppWindow"
 msgid "Search a language"
 msgstr "Hledat jazyk"
 
-#: ui/app.slint:2499
+#: ui/app.slint:2504
 msgctxt "AppWindow"
 msgid "Search a keyboard"
 msgstr "Hledat klávesnici"
 
-#: ui/app.slint:2528
+#: ui/app.slint:2533
 msgctxt "AppWindow"
 msgid "Cancel"
 msgstr "Zrušit"
 
-#: ui/app.slint:2540
+#: ui/app.slint:2545
 msgctxt "AppWindow"
 msgid "Done"
 msgstr "Hotovo"
 
-#: ui/app.slint:2611
+#: ui/app.slint:2616
 msgctxt "AppWindow"
 msgid "Close"
 msgstr "Zavřít"
 
-#: ui/app.slint:2624
+#: ui/app.slint:2629
 msgctxt "AppWindow"
 msgid "Continue in text mode"
 msgstr "Pokračovat v textovém režimu"
 
-#: ui/app.slint:2697
+#: ui/app.slint:2702
 msgctxt "AppWindow"
 msgid "Install to another drive?"
 msgstr "Nainstalovat na jiný disk?"
 
-#: ui/app.slint:2698
+#: ui/app.slint:2703
 msgctxt "AppWindow"
 msgid "Install next to Windows?"
 msgstr "Instalovat vedle Windows?"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2699
+#: ui/app.slint:2704
 msgctxt "AppWindow"
 msgid "Erase {}?"
 msgstr "Smazat {}?"
 
-#: ui/app.slint:2700
+#: ui/app.slint:2705
 msgctxt "AppWindow"
 msgid "Preparing the install"
 msgstr "Příprava instalace"
 
-#: ui/app.slint:2700
+#: ui/app.slint:2705
 msgctxt "AppWindow"
 msgid "Preparing the copy"
 msgstr "Příprava kopie"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2701
+#: ui/app.slint:2706
 msgctxt "AppWindow"
 msgid "Installing to {}"
 msgstr "Instalace na {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2701
+#: ui/app.slint:2706
 msgctxt "AppWindow"
 msgid "Copying to {}"
 msgstr "Kopírování na {}"
 
-#: ui/app.slint:2702
+#: ui/app.slint:2707
 msgctxt "AppWindow"
 msgid "Install complete"
 msgstr "Instalace dokončena"
 
-#: ui/app.slint:2702
+#: ui/app.slint:2707
 msgctxt "AppWindow"
 msgid "Copy complete"
 msgstr "Kopírování dokončeno"
 
-#: ui/app.slint:2703
+#: ui/app.slint:2708
 msgctxt "AppWindow"
 msgid "Choose where this system runs."
 msgstr "Vyberte, odkud bude systém běžet."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2704
+#: ui/app.slint:2709
 msgctxt "AppWindow"
 msgid "Own partition on {}. Windows and its files stay."
 msgstr "Vlastní oddíl na {}. Windows a soubory zůstanou."
 
-#: ui/app.slint:2705
+#: ui/app.slint:2710
 msgctxt "AppWindow"
 msgid "New partitions. Advanced: file system, encryption."
 msgstr "Nové oddíly. Pokročilé: souborový systém, šifrování."
 
-#: ui/app.slint:2706
+#: ui/app.slint:2711
 msgctxt "AppWindow"
 msgid "The install makes new partitions with an ext4 file system. For encryption or another file system, use armbian-install."
 msgstr "Instalace vytvoří nové oddíly se souborovým systémem ext4. Pro šifrování nebo jiný souborový systém použijte armbian-install."
 
-#: ui/app.slint:2707
+#: ui/app.slint:2712
 msgctxt "AppWindow"
 msgid "Copies this system as it is. Advanced: a new install."
 msgstr "Zkopíruje tento systém, jak je. Pokročilé: nová instalace."
 
-#: ui/app.slint:2708
+#: ui/app.slint:2713
 msgctxt "AppWindow"
 msgid "The copy is this system as it is. For your own partitions, encryption or file system, keep running from this media and use armbian-install later."
 msgstr "Kopie je tento systém tak, jak je. Pro vlastní oddíly, šifrování nebo souborový systém jej dál používejte z tohoto média a později použijte armbian-install."
 
-#: ui/app.slint:2709
+#: ui/app.slint:2714
 msgctxt "AppWindow"
 msgid "Making Windows smaller. This can take some minutes. Do not power off."
 msgstr "Zmenšování Windows. Může to trvat několik minut. Nevypínejte počítač."
 
-#: ui/app.slint:2710
+#: ui/app.slint:2715
 msgctxt "AppWindow"
 msgid "Checking the drives and saving open files. Do not power off."
 msgstr "Kontrola disků a ukládání otevřených souborů. Nevypínejte počítač."
 
-#: ui/app.slint:2711
+#: ui/app.slint:2716
 msgctxt "AppWindow"
 msgid "Do not power off."
 msgstr "Nevypínejte počítač."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2712
+#: ui/app.slint:2717
 msgctxt "AppWindow"
 msgid "The install took {} s. Power off, remove the install media, then start the computer again. In the boot menu, choose Armbian or Windows."
 msgstr "Instalace trvala {} s. Vypněte počítač, vyjměte instalační médium a znovu jej spusťte. V nabídce spuštění zvolte Armbian nebo Windows."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2713
+#: ui/app.slint:2718
 msgctxt "AppWindow"
 msgid "The install took {} s. Power off, remove the install media, then start the computer again."
 msgstr "Instalace trvala {} s. Vypněte počítač, vyjměte instalační médium a poté počítač znovu spusťte."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2714
+#: ui/app.slint:2719
 msgctxt "AppWindow"
 msgid "The copy took {} s. Power off, remove the install media, then start the computer again."
 msgstr "Kopírování trvalo {} s. Vypněte počítač, vyjměte instalační médium a poté počítač znovu spusťte."
 
-#: ui/app.slint:2726
+#: ui/app.slint:2731
 msgctxt "AppWindow"
 msgid "Try without installing"
 msgstr "Vyzkoušet bez instalace"
 
-#: ui/app.slint:2726
+#: ui/app.slint:2731
 msgctxt "AppWindow"
 msgid "Keep running from this media"
 msgstr "Dál používat z tohoto média"
 
-#: ui/app.slint:2727
+#: ui/app.slint:2732
 msgctxt "AppWindow"
 msgid "Install next to Windows on"
 msgstr "Instalovat vedle Windows na"
 
-#: ui/app.slint:2728
+#: ui/app.slint:2733
 msgctxt "AppWindow"
 msgid "Install this system to"
 msgstr "Nainstalovat tento systém na"
 
-#: ui/app.slint:2728
+#: ui/app.slint:2733
 msgctxt "AppWindow"
 msgid "Copy this system to"
 msgstr "Zkopírovat tento systém na"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2748
+#: ui/app.slint:2753
 msgctxt "AppWindow"
 msgid "All partitions and all data on {} are lost."
 msgstr "Všechny oddíly a všechna data na {} budou ztracena."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2753 ui/app.slint:2786
+#: ui/app.slint:2758 ui/app.slint:2799
 msgctxt "AppWindow"
 msgid "Erase all data on {}"
 msgstr "Smazat všechna data na {}"
 
-#: ui/app.slint:2767
+#: ui/app.slint:2764
+msgctxt "AppWindow"
+msgid "Write u-boot to the SPI flash"
+msgstr "Zapsat u-boot do SPI flash"
+
+#. Keep the {} and {n} places: the program fills them.
+#: ui/app.slint:2765
+msgctxt "AppWindow"
+msgid "The board starts from {} only this way. It replaces the bootloader in SPI."
+msgstr "Deska se z {} spustí jen takto. Nahradí zavaděč v SPI."
+
+#: ui/app.slint:2780
 msgctxt "AppWindow"
 msgid "New partition"
 msgstr "Nový oddíl"
 
-#: ui/app.slint:2767
+#: ui/app.slint:2780
 msgctxt "AppWindow"
 msgid "Replace the Linux on"
 msgstr "Nahradit Linux na"
 
-#: ui/app.slint:2768
+#: ui/app.slint:2781
 msgctxt "AppWindow"
 msgid "Free space first, then space from Windows"
 msgstr "Nejprve volné místo, pak místo z Windows"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2781
+#: ui/app.slint:2794
 msgctxt "AppWindow"
 msgid "{} is too small for Armbian."
 msgstr "{} je pro Armbian příliš malý."
 
-#: ui/app.slint:2787
+#: ui/app.slint:2800
 msgctxt "AppWindow"
 msgid "Windows does not change."
 msgstr "Windows se nezmění."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2797
+#: ui/app.slint:2810
 msgctxt "AppWindow"
 msgid "Size for Armbian: {} GiB"
 msgstr "Velikost pro Armbian: {} GiB"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2812
+#: ui/app.slint:2825
 msgctxt "AppWindow"
 msgid "Windows gets {} GiB smaller."
 msgstr "Windows se zmenší o {} GiB."
 
-#: ui/app.slint:2813
+#: ui/app.slint:2826
 msgctxt "AppWindow"
 msgid "Only free space is used. Windows does not change."
 msgstr "Použije se jen volné místo. Windows se nezmění."
 
-#: ui/app.slint:2820
+#: ui/app.slint:2833
 msgctxt "AppWindow"
 msgid "There is not enough free space for Armbian, and Windows cannot get smaller."
 msgstr "Pro Armbian není dost volného místa a Windows nelze zmenšit."
 
-#: ui/app.slint:2832
+#: ui/app.slint:2845
 msgctxt "AppWindow"
 msgid "Back up first: a power cut can damage Windows."
 msgstr "Nejprve zálohujte: výpadek proudu může poškodit Windows."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2837
+#: ui/app.slint:2850
 msgctxt "AppWindow"
 msgid "Make Windows smaller on {}"
 msgstr "Zmenšit Windows na {}"
 
-#: ui/app.slint:2847
+#: ui/app.slint:2860
 msgctxt "AppWindow"
 msgid "Advanced"
 msgstr "Pokročilé"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2848
+#: ui/app.slint:2861
 msgctxt "AppWindow"
 msgid "{} · encrypted"
 msgstr "{} · šifrováno"
 
-#: ui/app.slint:2857
+#: ui/app.slint:2870
 msgctxt "AppWindow"
 msgid "File system"
 msgstr "Souborový systém"
 
-#: ui/app.slint:2878
+#: ui/app.slint:2891
 msgctxt "AppWindow"
 msgid "Encrypt Armbian"
 msgstr "Šifrovat Armbian"
 
-#: ui/app.slint:2879
+#: ui/app.slint:2892
 msgctxt "AppWindow"
 msgid "A passphrase unlocks Armbian at each start."
 msgstr "Armbian se při každém spuštění odemkne heslem."
 
-#: ui/app.slint:2892
+#: ui/app.slint:2905
 msgctxt "AppWindow"
 msgid "Passphrase"
 msgstr "Heslo k šifrování"
 
-#: ui/app.slint:2907
+#: ui/app.slint:2920
 msgctxt "AppWindow"
 msgid "Confirm passphrase"
 msgstr "Potvrzení hesla"
 
-#: ui/app.slint:2911
+#: ui/app.slint:2924
 msgctxt "AppWindow"
 msgid "The passphrases are not the same."
 msgstr "Hesla nejsou stejná."
 
-#: ui/app.slint:2923
+#: ui/app.slint:2936
 msgctxt "AppWindow"
 msgid "No passphrase: unlocks itself, no protection if stolen."
 msgstr "Bez hesla: odemkne se sám, bez ochrany při krádeži."
 
-#: ui/app.slint:2946
+#: ui/app.slint:2959
 msgctxt "AppWindow"
 msgid "Start without installing"
 msgstr "Spustit bez instalace"
 
-#: ui/app.slint:2946
+#: ui/app.slint:2959
 msgctxt "AppWindow"
 msgid "Keep this media and start"
 msgstr "Ponechat toto médium a spustit"
 
-#: ui/app.slint:2947
+#: ui/app.slint:2960
 msgctxt "AppWindow"
 msgid "Install next to Windows"
 msgstr "Instalovat vedle Windows"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2948
+#: ui/app.slint:2961
 msgctxt "AppWindow"
 msgid "Install to {}"
 msgstr "Nainstalovat na {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2948
+#: ui/app.slint:2961
 msgctxt "AppWindow"
 msgid "Copy to {}"
 msgstr "Kopírovat na {}"
 
-#: ui/app.slint:2949
+#: ui/app.slint:2962
 msgctxt "AppWindow"
 msgid "Install"
 msgstr "Instalovat"
 
-#: ui/app.slint:2950
+#: ui/app.slint:2963
 msgctxt "AppWindow"
 msgid "Erase and install"
 msgstr "Smazat a nainstalovat"
 
-#: ui/app.slint:2950
+#: ui/app.slint:2963
 msgctxt "AppWindow"
 msgid "Erase and copy"
 msgstr "Smazat a zkopírovat"
 
-#: ui/app.slint:2951
+#: ui/app.slint:2964
 msgctxt "AppWindow"
 msgid "Powering off"
 msgstr "Vypínání"
 
-#: ui/app.slint:2952
+#: ui/app.slint:2965
 msgctxt "AppWindow"
 msgid "Power off"
 msgstr "Vypnout"
 
-#: ui/app.slint:2966
+#: ui/app.slint:2979
 msgctxt "AppWindow"
 msgid "Back"
 msgstr "Zpět"
@@ -653,11 +664,11 @@ msgctxt "VirtualKeyboard"
 msgid "Hide"
 msgstr "Skrýt"
 
-#: src/clone.rs:139
+#: src/clone.rs:141
 msgid "encrypted"
 msgstr "šifrováno"
 
-#: src/clone.rs:170
+#: src/clone.rs:172
 msgid "Windows uses BitLocker. Armbian cannot make it smaller. In Windows, run manage-bde -off C:, wait until it is decrypted, then start again."
 msgstr "Windows používá BitLocker. Armbian jej nemůže zmenšit. Ve Windows spusťte manage-bde -off C:, počkejte na dešifrování a pak začněte znovu."
 
@@ -756,58 +767,58 @@ msgstr "Nastavení GitHubu přeskočeno: {}"
 msgid "Changes are lost at power-off."
 msgstr "Změny se při vypnutí ztratí."
 
-#: src/main.rs:383
+#: src/main.rs:386
 msgid "as is"
 msgstr "beze změny"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:445
+#: src/main.rs:448
 msgid "The install failed: {}"
 msgstr "Instalace selhala: {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:445 src/tui.rs:1002
+#: src/main.rs:448 src/tui.rs:1002
 msgid "The copy failed: {}"
 msgstr "Kopírování selhalo: {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:472
+#: src/main.rs:475
 msgid "Cannot save the answers: {}"
 msgstr "Nelze uložit odpovědi: {}"
 
-#: src/main.rs:517 src/tui.rs:831
+#: src/main.rs:520 src/tui.rs:831
 msgid "Searching for networks"
 msgstr "Hledání sítí"
 
-#: src/main.rs:544 src/tui.rs:860
+#: src/main.rs:547 src/tui.rs:860
 msgid "No networks found."
 msgstr "Nenalezeny žádné sítě."
 
-#: src/main.rs:1159 src/tui.rs:1426
+#: src/main.rs:1162 src/tui.rs:1426
 msgid "Enter the password of the network."
 msgstr "Zadejte heslo sítě."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1164 src/tui.rs:1431 src/tui.rs:1651
+#: src/main.rs:1167 src/tui.rs:1431 src/tui.rs:1651
 msgid "Connecting to {}"
 msgstr "Připojování k {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1256 src/tui.rs:1494
+#: src/main.rs:1259 src/tui.rs:1494
 msgid "Not done in a dry run: add an SSH key of this device to the GitHub account {}."
 msgstr "Neprovedeno ve zkušebním běhu: přidání klíče SSH tohoto zařízení k účtu GitHub {}."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1259 src/tui.rs:1491
+#: src/main.rs:1262 src/tui.rs:1491
 msgid "Dry run. Written to {}:"
 msgstr "Zkušební běh. Zapsáno do {}:"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1260 src/main.rs:1264 src/tui.rs:1498 src/tui.rs:1509 src/wifi.rs:320 src/wifi.rs:338
+#: src/main.rs:1263 src/main.rs:1267 src/tui.rs:1498 src/tui.rs:1509 src/wifi.rs:320 src/wifi.rs:338
 msgid "Cannot write {}: {}"
 msgstr "Nelze zapsat {}: {}"
 
-#: src/main.rs:1377 src/tui.rs:1807
+#: src/main.rs:1381 src/tui.rs:1807
 msgid "Checking the network"
 msgstr "Kontrola sítě"
 

@@ -1490,7 +1490,12 @@ export component AppWindow inherits Window {
     out property <bool> install-shrink: root.install-dual && !root.install-replacing && root.install-size * 1024 > root.install-free-mib;
     // The Linux install to replace holds Armbian.
     out property <bool> install-place-fits: root.install-replacing && root.install-place-gib[root.install-place] >= root.install-min-now;
-    out property <bool> install-ok: root.install-pass-ok && (!root.install-dual ? root.install-sure
+    // The copy starts only with u-boot in the SPI flash: clone --spi writes it, after a
+    // second confirmation. An install (Advanced) does not write SPI.
+    in property <bool> install-spi;
+    in-out property <bool> install-spi-sure;
+    out property <bool> install-spi-ask: root.install-spi && !root.install-dual && !root.install-installs;
+    out property <bool> install-ok: root.install-pass-ok && (!root.install-dual ? root.install-sure && (!root.install-spi-ask || root.install-spi-sure)
         : root.install-replacing ? root.install-place-fits && root.install-sure
         : root.install-size-max >= root.install-min-now && root.install-size >= root.install-min-now
             && root.install-size <= root.install-size-max
@@ -2752,6 +2757,14 @@ export component AppWindow inherits Window {
                             px: root.px;
                             text: @tr("Erase all data on {}", root.install-dev);
                             checked <=> root.install-sure;
+                        }
+
+                        if root.install-state == 1 && root.install-spi-ask: CheckRow {
+                            px: root.px;
+                            text: @tr("Write u-boot to the SPI flash");
+                            detail: @tr("The board starts from {} only this way. It replaces the bootloader in SPI.", root.install-dev);
+                            wrap-detail: true;
+                            checked <=> root.install-spi-sure;
                         }
 
                         // Next to Windows with Linux installs on the drive: a new partition, or one of them.
