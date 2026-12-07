@@ -1,0 +1,13 @@
+Send a User-Agent in the downloader. The Python nala sent "nala/<version>".
+The Rust client sends none, and some mirrors answer HTTP 403.
+
+--- a/src/download/downloader.rs
++++ b/src/download/downloader.rs
+@@ -217,6 +217,7 @@ impl Downloader {
+ 
+ 		Ok(Downloader {
+ 			client: reqwest::Client::builder()
++				.user_agent(concat!("nala/", env!("CARGO_PKG_VERSION")))
+ 				.connect_timeout(Duration::from_secs(30))
+ 				.read_timeout(Duration::from_secs(120))
+ 				.proxy(proxy)
