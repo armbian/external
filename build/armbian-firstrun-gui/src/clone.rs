@@ -37,6 +37,9 @@ pub struct Target {
     pub dev: String,
     /// "Samsung SSD 980 · 500 GB · /dev/nvme0n1"
     pub label: String,
+    /// The full model and the size, for the check before the copy: the label shows the
+    /// maker only, and two drives of one maker and size have the same label.
+    pub model: String,
     pub kind: Kind,
     /// An install: the choices of the Advanced section. None: a raw copy, or no
     /// `--api options`.
@@ -75,6 +78,14 @@ pub struct Choice {
     /// The passphrase of the encrypted root. Empty: a key file in the initramfs
     /// unlocks it at each start (`--autounlock`).
     pub passphrase: String,
+    /// Next to Windows: the user agreed that Windows gets smaller.
+    pub shrink_ok: bool,
+}
+
+/// Next to Windows, a new partition without the shrink consent: the free space must still
+/// hold the size. Else the install would make Windows smaller.
+fn shrink_unconfirmed(c: &Choice, fresh: Option<&Dual>) -> bool {
+    !c.shrink_ok && c.replace.is_empty() && fresh.is_none_or(|d| u64::from(c.size) * 1024 > d.free_mib)
 }
 
 /// What the wizard does on a drive.
@@ -225,16 +236,17 @@ pub fn parse_targets(detect: &str, need: u64, options: impl Fn(&str) -> Option<S
         };
         let name = brand(model).unwrap_or_else(|| kind.to_string());
         let label = format!("{name} · {} · {dev}", size_text(size));
+        let model = format!("{model} {size}");
         let json = options(&dev);
         if let Some(d) = json.as_deref().and_then(parse_dual) {
             let adv = json.as_deref().and_then(|j| parse_advanced(j, "uefi-dualboot"));
-            out.push(Target { dev: dev.clone(), label: label.clone(), kind: Kind::Dual(d), adv });
+            out.push(Target { dev: dev.clone(), label: label.clone(), model: model.clone(), kind: Kind::Dual(d), adv });
         }
         if need > 0 && size >= need {
             // The Advanced choices of an install (UEFI only). On an installed system the
             // copy stays the default; a file system or encryption makes it an install.
             let adv = json.as_deref().and_then(|j| parse_advanced(j, "uefi"));
-            out.push(Target { dev, label, kind: Kind::Copy, adv });
+            out.push(Target { dev, label, model, kind: Kind::Copy, adv });
         }
     }
     out
@@ -372,10 +384,10 @@ pub fn run(t: &Target, c: &Choice, mut progress: impl FnMut(f32)) -> Result<u64,
 }
 
 /// The drive at `dev` must still be the listed one: a USB drive can change
-/// after the scan. The same device, model and size.
+/// after the scan. The same device, full model and size.
 fn still_listed(dev: &str, listed: &[Target], fresh: &[Target]) -> bool {
     let Some(t) = listed.iter().find(|t| t.dev == dev) else { return false };
-    fresh.iter().any(|f| f.dev == dev && f.label == t.label)
+    fresh.iter().any(|f| f.dev == dev && f.model == t.model)
 }
 
 /// The arguments of armbian-install.
@@ -421,10 +433,24 @@ fn copy(t: &Target, c: &Choice, progress: &mut impl FnMut(f32)) -> Result<(), St
     if !still_listed(dev, targets(), &scan()) {
         return Err(format!("{dev} is not the listed drive any more. Check the drives, then start the copy again."));
     }
-    // An install copies the files: the installed system must not keep the resize deferred.
-    if installs(t, c, live()) {
-        let _ = std::fs::remove_file(DEFER_FLAG);
+    if matches!(t.kind, Kind::Dual(_)) {
+        let fresh = output(&["--api", "options", "--target", dev]).as_deref().and_then(parse_dual);
+        if shrink_unconfirmed(c, fresh.as_ref()) {
+            return Err(format!("The free space on {dev} changed: Windows would get smaller. Check the size, then start again."));
+        }
     }
+    // An install copies the files: the installed system must not keep the resize deferred.
+    // A failure gives it back: the wizard offers the drives only with it.
+    let removed = installs(t, c, live()) && std::fs::remove_file(DEFER_FLAG).is_ok();
+    let r = start(t, c, progress);
+    if r.is_err() && removed {
+        let _ = std::fs::File::create(DEFER_FLAG);
+    }
+    r
+}
+
+/// Run armbian-install for `t` and report its percentages.
+fn start(t: &Target, c: &Choice, progress: &mut impl FnMut(f32)) -> Result<(), String> {
     let mut cmd = Command::new(INSTALL);
     cmd.args(install_args(t, c, live(), efi()));
     // armbian-install reads the passphrase from CRYPTROOT_PASSPHRASE: no file, no command line.
@@ -569,7 +595,7 @@ sdb\tsata\t1000000000\t512\tsata\ttrue\tSmall\n";
         let full = j.replace("55718", "1024");
         assert_eq!(parse_dual(&full).unwrap().replace.len(), 1);
         // The arguments: --replace instead of --size.
-        let t = Target { dev: "/dev/vdb".into(), label: String::new(), kind: Kind::Dual(d), adv: parse_advanced(&j, "uefi-dualboot") };
+        let t = Target { dev: "/dev/vdb".into(), label: String::new(), model: String::new(), kind: Kind::Dual(d), adv: parse_advanced(&j, "uefi-dualboot") };
         let c = Choice { size: 16, replace: "/dev/vdb5,/dev/vdb6".into(), ..Choice::default() };
         assert_eq!(install_args(&t, &c, false, true).join(" "), "--target /dev/vdb --boot uefi-dualboot --fs ext4 --replace /dev/vdb5,/dev/vdb6 --progress --yes");
     }
@@ -587,7 +613,7 @@ sdb\tsata\t1000000000\t512\tsata\ttrue\tSmall\n";
     #[test]
     fn install_arguments() {
         let adv = parse_advanced(OPTIONS, "uefi-dualboot");
-        let dual = Target { dev: "/dev/vdb".into(), label: String::new(), kind: Kind::Dual(Dual::default()), adv };
+        let dual = Target { dev: "/dev/vdb".into(), label: String::new(), model: String::new(), kind: Kind::Dual(Dual::default()), adv };
         let c16 = Choice { size: 16, ..Choice::default() };
         assert_eq!(install_args(&dual, &c16, false, true).join(" "), "--target /dev/vdb --boot uefi-dualboot --fs ext4 --size 16 --progress --yes");
         // Advanced: btrfs with encryption. The passphrase is not an argument.
@@ -687,6 +713,32 @@ sdb\tsata\t1000000000\t512\tsata\ttrue\tSmall\n";
         assert_eq!(install_size("8000000000\t/\n"), Some(12_000_000_000));
         assert_eq!(install_size(""), None);
         assert_eq!(install_size("0\t/\n"), None);
+    }
+
+    #[test]
+    fn same_maker_and_size_is_another_drive() {
+        // Two drives of one maker and size: the same label, another model.
+        let a = parse_targets("sda\tusb\t64000000000\t512\tusb\ttrue\tSanDisk Ultra\n", 1, none);
+        let b = parse_targets("sda\tusb\t64000000000\t512\tusb\ttrue\tSanDisk Extreme\n", 1, none);
+        assert_eq!(a[0].label, b[0].label);
+        assert!(!still_listed("/dev/sda", &a, &b));
+        assert!(still_listed("/dev/sda", &a, &a));
+    }
+
+    #[test]
+    fn a_shrink_needs_the_consent() {
+        let d = Dual { free_mib: 8 * 1024, ..Dual::default() };
+        let c = Choice { size: 6, ..Choice::default() };
+        // Fits in the free space: no consent needed.
+        assert!(!shrink_unconfirmed(&c, Some(&d)));
+        // The free space shrank since the page: stop.
+        let less = Dual { free_mib: 4 * 1024, ..Dual::default() };
+        assert!(shrink_unconfirmed(&c, Some(&less)));
+        // Unknown now: stop too, unless the user agreed to a shrink.
+        assert!(shrink_unconfirmed(&c, None));
+        assert!(!shrink_unconfirmed(&Choice { shrink_ok: true, ..c.clone() }, Some(&less)));
+        // A replace does not shrink Windows.
+        assert!(!shrink_unconfirmed(&Choice { replace: "/dev/sda5".into(), ..c }, Some(&less)));
     }
 
     #[test]

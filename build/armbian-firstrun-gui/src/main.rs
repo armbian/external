@@ -416,6 +416,7 @@ fn install_go(ui: &AppWindow) {
                 fs: ui.get_install_fs().to_string(),
                 encrypt: ui.get_install_encrypt() && t.adv.as_ref().is_some_and(|a| a.crypt),
                 passphrase: ui.get_install_pass().to_string(),
+                shrink_ok: ui.get_install_shrink() && ui.get_install_sure(),
             };
             // The passphrase does not stay in the window.
             ui.set_install_pass("".into());
