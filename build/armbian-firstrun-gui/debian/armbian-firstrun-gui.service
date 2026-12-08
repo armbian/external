@@ -9,6 +9,8 @@ Before=getty@tty1.service
 
 [Service]
 Type=simple
+# The text wizard returns 3 when another console owns setup and 4 on handoff.
+SuccessExitStatus=3 4
 # With a screen: the graphical wizard on desktop images (or a touchscreen without a
 # keyboard), the text wizard on tty1 on CLI images. Presets, no screen, or
 # /root/provisioning.sh: no wizard here; tty1 starts with its login and the setup.
@@ -28,7 +30,11 @@ ExecStopPost=/bin/rm -f /run/armbian-firstrun-gui.active
 # The install page kept the display manager and the autologin timer from the start:
 # armbian-firstlogin wrote them to this file. A copy removes the file before the power-off.
 ExecStopPost=-/bin/sh -c 'f=/run/armbian-firstrun-gui.start-later; [ -f "$f" ] || exit 0; xargs -r systemctl --no-block start < "$f"; rm -f "$f"'
-ExecStopPost=-/bin/sh -c 'if [ "$SERVICE_RESULT" != success ] || [ ! -e /etc/systemd/system/display-manager.service ]; then systemctl --no-block start getty@tty1.service; fi'
+# Leave a running display manager and queued conflicting jobs in place.
+ExecStopPost=-/bin/sh -c 'if [ "$SERVICE_RESULT" != success ] || [ ! -e /etc/systemd/system/display-manager.service ]; then \
+    case "$(systemctl is-active display-manager.service)" in \
+        inactive|failed|unknown) systemctl --job-mode=fail --no-block start getty@tty1.service ;; \
+    esac; fi'
 
 [Install]
 WantedBy=multi-user.target

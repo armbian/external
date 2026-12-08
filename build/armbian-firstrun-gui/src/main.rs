@@ -621,6 +621,7 @@ fn screen_modes() -> (String, Vec<(u32, u32)>) {
     dirs.sort();
     let wanted = std::env::var("SLINT_DRM_OUTPUT").ok();
     dirs.iter()
+        .filter(|d| !d.file_name().is_some_and(|n| n.to_string_lossy().contains("-Writeback-")))
         .filter(|d| fs::read_to_string(d.join("status")).is_ok_and(|s| s.trim() == "connected"))
         .filter(|d| {
             let name = d.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
@@ -772,8 +773,8 @@ fn decide(conf: &std::collections::BTreeMap<String, String>, preset: &std::colle
     if has("PRESET_ROOT_PASSWORD") || has("PRESET_USER_NAME") {
         return (Mode::Login, "presets: armbian-firstlogin applies them");
     }
-    let screen = fs::read_dir("/dev/dri").map(|d| d.flatten().any(|e| e.file_name().to_string_lossy().starts_with("card"))).unwrap_or(false)
-        || std::path::Path::new("/dev/fb0").exists();
+    // Render-only cards and disconnected connectors cannot show a wizard.
+    let screen = !screen_modes().1.is_empty() || std::path::Path::new("/dev/fb0").exists();
     if !screen {
         return (Mode::Login, "no screen");
     }

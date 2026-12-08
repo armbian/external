@@ -16,6 +16,9 @@ use ratatui::text::{Line, Span};
 use ratatui::widgets::Paragraph;
 use ratatui::Frame;
 use std::collections::BTreeMap;
+use std::io::{self, Write};
+use std::os::fd::AsRawFd;
+use std::path::Path;
 use std::process::{Command, Stdio};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{channel, Receiver, Sender};
@@ -202,21 +205,30 @@ struct Session {
     tty: String,
 }
 
-impl Session {
-    /// The lock for this console. None: another console holds the setup.
-    fn take(tty: &str) -> Option<Session> {
-        use std::os::fd::AsRawFd;
-        let lock = std::fs::OpenOptions::new().read(true).write(true).create(true).truncate(false).open(LOCK).ok()?;
-        // SAFETY: flock on an open file descriptor.
-        if unsafe { nix::libc::flock(lock.as_raw_fd(), nix::libc::LOCK_EX | nix::libc::LOCK_NB) } != 0 {
-            return None;
+/// Return None only when another console holds the lock.
+fn try_session_lock(path: &Path, tty: &str) -> io::Result<Option<std::fs::File>> {
+    let mut lock = std::fs::OpenOptions::new().read(true).write(true).create(true).truncate(false).open(path)?;
+    // SAFETY: flock on an open file descriptor.
+    if unsafe { nix::libc::flock(lock.as_raw_fd(), nix::libc::LOCK_EX | nix::libc::LOCK_NB) } != 0 {
+        let err = io::Error::last_os_error();
+        if err.kind() == io::ErrorKind::WouldBlock {
+            return Ok(None);
         }
-        let _ = std::fs::write(LOCK, format!("{tty}\n"));
+        return Err(err);
+    }
+    lock.set_len(0)?;
+    writeln!(lock, "{tty}")?;
+    Ok(Some(lock))
+}
+
+impl Session {
+    fn take(tty: &str) -> io::Result<Option<Session>> {
+        let Some(lock) = try_session_lock(Path::new(LOCK), tty)? else { return Ok(None) };
         // A takeover reserved this session (armbian-firstlogin): it holds now.
         let _ = std::fs::remove_file(TAKEOVER);
         let s = Session { _lock: lock, tty: tty.to_string() };
         s.state("asking");
-        Some(s)
+        Ok(Some(s))
     }
 
     fn state(&self, state: &str) {
@@ -264,6 +276,19 @@ static QUIT: AtomicBool = AtomicBool::new(false);
 
 extern "C" fn on_signal(_: nix::libc::c_int) {
     QUIT.store(true, Ordering::SeqCst);
+}
+
+/// armbian-firstlogin reserves the next session for another tty for 30 seconds.
+fn takeover_tty(path: &Path, tty: &str) -> Option<String> {
+    use std::io::Read;
+    let mut reservation = std::fs::File::open(path).ok()?;
+    if reservation.metadata().ok()?.modified().ok()?.elapsed().unwrap_or_default() >= Duration::from_secs(30) {
+        return None;
+    }
+    let mut holder = String::new();
+    reservation.read_to_string(&mut holder).ok()?;
+    let holder = holder.trim();
+    (holder.starts_with("/dev/") && holder != tty).then(|| holder.to_owned())
 }
 
 struct App {
@@ -353,8 +378,12 @@ pub fn run(preset: &BTreeMap<String, String>, preset_path: &str, firstlogin: &st
         None
     } else {
         match Session::take(&tty) {
-            Some(s) => Some(s),
-            None => return BUSY,
+            Ok(Some(s)) => Some(s),
+            Ok(None) => return BUSY,
+            Err(err) => {
+                eprintln!("cannot acquire first-run lock {LOCK}: {err}");
+                return 1;
+            }
         }
     };
     let font = if console { bigger_font() } else { None };
@@ -442,18 +471,18 @@ pub fn run(preset: &BTreeMap<String, String>, preset_path: &str, firstlogin: &st
             if stop_after_copy {
                 break 0;
             }
-            // A running setup ends first. Else another console took the setup over: this
-            // screen says where it continues.
+            // A running setup ends first. Otherwise, check who requested the stop.
             if app.apply_rx.is_some() {
                 break app.wait_for_setup();
             }
-            if let Ok(holder) = std::fs::read_to_string(TAKEOVER) {
-                app.notice = fill(&tr("The setup continues on {}."), &[holder.trim()]);
+            if let Some(holder) = takeover_tty(Path::new(TAKEOVER), &tty) {
+                app.notice = fill(&tr("The setup continues on {}."), &[&holder]);
                 let _ = term.clear();
                 let _ = term.draw(|f| app.draw(f));
                 std::thread::sleep(Duration::from_secs(3));
+                break TAKEN;
             }
-            break TAKEN;
+            break 1;
         }
         // The language follows the locale. On the Linux console, the font follows the language.
         if app.w.locale.value != locale || app.relanguage {
@@ -2324,5 +2353,52 @@ impl App {
                 line((top + i) as u16, x as u16, spans, f);
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod session_tests {
+    use super::*;
+
+    #[test]
+    fn busy_lock_preserves_its_owner_until_release() {
+        let dir = std::env::temp_dir().join(format!("armbian-firstrun-lock-{}", std::process::id()));
+        std::fs::create_dir(&dir).unwrap();
+        let path = dir.join("lock");
+        let owner = try_session_lock(&path, "/dev/ttyS2").unwrap().unwrap();
+        assert!(try_session_lock(&path, "/dev/tty1").unwrap().is_none());
+        assert_eq!(std::fs::read_to_string(&path).unwrap(), "/dev/ttyS2\n");
+        drop(owner);
+        assert!(try_session_lock(&path, "/dev/tty1").unwrap().is_some());
+        assert_eq!(std::fs::read_to_string(&path).unwrap(), "/dev/tty1\n");
+        std::fs::remove_file(path).unwrap();
+        std::fs::remove_dir(dir).unwrap();
+    }
+
+    #[test]
+    fn lock_open_error_is_not_contention() {
+        let path = std::env::current_exe().unwrap().join("lock");
+        let err = try_session_lock(&path, "/dev/tty1").unwrap_err();
+        assert_eq!(err.kind(), io::ErrorKind::NotADirectory);
+    }
+
+    #[test]
+    fn takeover_requires_a_current_reservation_for_another_tty() {
+        use std::fs::{self, File};
+        use std::time::SystemTime;
+        let dir = std::env::temp_dir().join(format!("armbian-firstrun-takeover-{}", std::process::id()));
+        fs::create_dir(&dir).unwrap();
+        let path = dir.join("takeover");
+        assert_eq!(takeover_tty(&path, "/dev/tty1"), None);
+        fs::write(&path, "").unwrap();
+        assert_eq!(takeover_tty(&path, "/dev/tty1"), None);
+        fs::write(&path, "/dev/tty1\n").unwrap();
+        assert_eq!(takeover_tty(&path, "/dev/tty1"), None);
+        fs::write(&path, "/dev/ttyS2\n").unwrap();
+        assert_eq!(takeover_tty(&path, "/dev/tty1").as_deref(), Some("/dev/ttyS2"));
+        File::open(&path).unwrap().set_modified(SystemTime::now() - Duration::from_secs(31)).unwrap();
+        assert_eq!(takeover_tty(&path, "/dev/tty1"), None);
+        fs::remove_file(path).unwrap();
+        fs::remove_dir(dir).unwrap();
     }
 }

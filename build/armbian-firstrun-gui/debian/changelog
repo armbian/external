@@ -1,3 +1,12 @@
+armbian-firstrun-gui (0.1.32) unstable; urgency=medium
+
+  * Skip the boot wizard when no physical DRM output has a display mode
+    and no framebuffer is available.
+  * Treat lock contention and confirmed console handoffs as successful
+    exits. Report lock errors and restore an idle tty1 after a stop.
+
+ -- JasonYANG170 <39414350+JasonYANG170@users.noreply.github.com>  Wed, 09 Dec 2026 00:18:00 +0800
+
 armbian-firstrun-gui (0.1.31) unstable; urgency=medium
 
   * On UEFI, a drive with Windows gets "Install next to Windows": choose the
