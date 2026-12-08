@@ -157,13 +157,18 @@ impl Dual {
 
 /// The install next to Windows from `armbian-install --api options --target X`.
 /// None: no Windows, or not enough space and no reason to tell.
+/// BitLocker: no install, only the reason.
 pub fn parse_dual(json: &str) -> Option<Dual> {
     let v: serde_json::Value = serde_json::from_str(json).ok()?;
     if !v["error"].as_str().unwrap_or("").is_empty() {
         return None;
     }
     if !v["modes"].as_array()?.iter().any(|m| m["id"] == "uefi-dualboot") {
-        return None;
+        if v["bitlocker"] != true {
+            return None;
+        }
+        let blocker = crate::i18n::tr("Windows uses BitLocker. Armbian cannot make it smaller. In Windows, run manage-bde -off C:, wait until it is decrypted, then start again.");
+        return Some(Dual { min: 1, max: 0, blocker, ..Dual::default() });
     }
     let d = &v["dualboot"];
     let min = u32::try_from(d["min_new_mib"].as_u64()?.div_ceil(1024)).ok()?;
@@ -567,6 +572,9 @@ sdb\tsata\t1000000000\t512\tsata\ttrue\tSmall\n";
     fn no_windows_no_install_next_to_it() {
         // No dual-boot mode, an error, or no JSON (an older armbian-install).
         assert!(parse_dual(&OPTIONS.replace("uefi-dualboot", "sd")).is_none());
+        // BitLocker: no install, only the reason.
+        let b = parse_dual(&OPTIONS.replace("uefi-dualboot", "sd").replace(r#""bitlocker":false"#, r#""bitlocker":true"#)).unwrap();
+        assert!(b.max < b.min && b.blocker.contains("BitLocker") && b.replace.is_empty());
         assert!(parse_dual(&OPTIONS.replace(r#""error":"""#, r#""error":"in use""#)).is_none());
         assert!(parse_dual("usage: armbian-install --api {detect|plan}").is_none());
         // Too little space and no reason: no offer.

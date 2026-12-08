@@ -11,235 +11,235 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-#: ui/app.slint:1051
+#: ui/app.slint:1059
 msgctxt "GitCard"
 msgid "Sign in to push and sign commits from this device."
 msgstr "Zaloguj się, aby wysyłać (push) i podpisywać commity z tego urządzenia."
 
-#: ui/app.slint:1051
+#: ui/app.slint:1059
 msgctxt "GitCard"
 msgid "Sign in to sign commits from this device."
 msgstr "Zaloguj się, aby podpisywać commity z tego urządzenia."
 
-#: ui/app.slint:1060
+#: ui/app.slint:1068
 msgctxt "GitCard"
 msgid "Push from this device"
 msgstr "Wysyłanie (push) z tego urządzenia"
 
-#: ui/app.slint:1088
+#: ui/app.slint:1096
 msgctxt "GitCard"
 msgid "Sign in"
 msgstr "Zaloguj się"
 
-#: ui/app.slint:1088
+#: ui/app.slint:1096
 msgctxt "GitCard"
 msgid "Try again"
 msgstr "Spróbuj ponownie"
 
-#: ui/app.slint:1098
+#: ui/app.slint:1106
 msgctxt "GitCard"
 msgid "Cancel"
 msgstr "Anuluj"
 
-#: ui/app.slint:1108
+#: ui/app.slint:1116
 msgctxt "GitCard"
 msgid "Sign out"
 msgstr "Wyloguj się"
 
-#: ui/app.slint:1144
+#: ui/app.slint:1152
 msgctxt "GitCard"
 msgid "Scan the QR code, or open"
 msgstr "Zeskanuj kod QR lub otwórz"
 
-#: ui/app.slint:1162
+#: ui/app.slint:1170
 msgctxt "GitCard"
 msgid "Code:"
 msgstr "Kod:"
 
-#: ui/app.slint:1321
+#: ui/app.slint:1329
 msgctxt "AppWindow"
 msgid "Armbian setup"
 msgstr "Konfiguracja Armbian"
 
-#: ui/app.slint:1546
+#: ui/app.slint:1572
 msgctxt "AppWindow"
 msgid "Setup failed"
 msgstr "Konfiguracja nie powiodła się"
 
-#: ui/app.slint:1546
+#: ui/app.slint:1572
 msgctxt "AppWindow"
 msgid "Setup complete"
 msgstr "Konfiguracja zakończona"
 
-#: ui/app.slint:1546
+#: ui/app.slint:1572
 msgctxt "AppWindow"
 msgid "Dry run complete"
 msgstr "Przebieg próbny zakończony"
 
-#: ui/app.slint:1546
+#: ui/app.slint:1572
 msgctxt "AppWindow"
 msgid "Applying settings"
 msgstr "Stosowanie ustawień"
 
-#: ui/app.slint:1547
+#: ui/app.slint:1573
 msgctxt "AppWindow"
 msgid "The text setup asks the same questions on this screen."
 msgstr "Konfiguracja tekstowa zadaje te same pytania na tym ekranie."
 
-#: ui/app.slint:1547
+#: ui/app.slint:1573
 msgctxt "AppWindow"
 msgid "The GitHub setup was skipped. Press Enter to close."
 msgstr "Konfiguracja GitHuba została pominięta. Naciśnij Enter, aby zamknąć."
 
-#: ui/app.slint:1547
+#: ui/app.slint:1573
 msgctxt "AppWindow"
 msgid "Press Enter to close."
 msgstr "Naciśnij Enter, aby zamknąć."
 
-#: ui/app.slint:1740
+#: ui/app.slint:1766
 msgctxt "AppWindow"
 msgid "Connect to Wi-Fi"
 msgstr "Połącz z Wi-Fi"
 
-#: ui/app.slint:1741
+#: ui/app.slint:1767
 msgctxt "AppWindow"
 msgid "Choose a network and enter the password."
 msgstr "Wybierz sieć i wpisz hasło."
 
-#: ui/app.slint:1750 ui/app.slint:2231 ui/app.slint:2421
+#: ui/app.slint:1776 ui/app.slint:2257 ui/app.slint:2447
 msgctxt "AppWindow"
 msgid "Keyboard"
 msgstr "Klawiatura"
 
-#: ui/app.slint:1771
+#: ui/app.slint:1797
 msgctxt "AppWindow"
 msgid "Change"
 msgstr "Zmień"
 
-#: ui/app.slint:1784
+#: ui/app.slint:1810
 msgctxt "AppWindow"
 msgid "Scan"
 msgstr "Skanuj"
 
-#: ui/app.slint:1842
+#: ui/app.slint:1868
 msgctxt "AppWindow"
 msgid "Open"
 msgstr "Otwarta"
 
-#: ui/app.slint:1903 ui/app.slint:2081
+#: ui/app.slint:1929 ui/app.slint:2107
 msgctxt "AppWindow"
 msgid "Password"
 msgstr "Hasło"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:1907
+#: ui/app.slint:1933
 msgctxt "AppWindow"
 msgid "Password for {}"
 msgstr "Hasło do {}"
 
-#: ui/app.slint:1941
+#: ui/app.slint:1967
 msgctxt "AppWindow"
 msgid "Connect  →"
 msgstr "Połącz  →"
 
-#: ui/app.slint:1955
+#: ui/app.slint:1981
 msgctxt "AppWindow"
 msgid "Skip for now"
 msgstr "Pomiń na razie"
 
-#: ui/app.slint:2015
+#: ui/app.slint:2041
 msgctxt "AppWindow"
 msgid "Quick setup"
 msgstr "Szybka konfiguracja"
 
-#: ui/app.slint:2017
+#: ui/app.slint:2043
 msgctxt "AppWindow"
 msgid "Create your account and finish the setup."
 msgstr "Utwórz konto i zakończ konfigurację."
 
-#: ui/app.slint:2025
+#: ui/app.slint:2051
 msgctxt "AppWindow"
 msgid "Username"
 msgstr "Nazwa użytkownika"
 
-#: ui/app.slint:2026
+#: ui/app.slint:2052
 msgctxt "AppWindow"
 msgid "username or @github-user"
 msgstr "nazwa użytkownika lub @github-user"
 
-#: ui/app.slint:2026
+#: ui/app.slint:2052
 msgctxt "AppWindow"
 msgid "username"
 msgstr "nazwa użytkownika"
 
-#: ui/app.slint:2027
+#: ui/app.slint:2053
 msgctxt "AppWindow"
 msgid "Use username for a local account or @username to import your GitHub profile."
 msgstr "Wpisz nazwę użytkownika dla konta lokalnego lub @użytkownik, aby zaimportować profil GitHub."
 
-#: ui/app.slint:2084
+#: ui/app.slint:2110
 msgctxt "AppWindow"
 msgid "This password is also the root password."
 msgstr "To hasło jest też hasłem konta root."
 
-#: ui/app.slint:2101
+#: ui/app.slint:2127
 msgctxt "AppWindow"
 msgid "Confirm password"
 msgstr "Potwierdź hasło"
 
-#: ui/app.slint:2106
+#: ui/app.slint:2132
 msgctxt "AppWindow"
 msgid "The passwords are not the same."
 msgstr "Hasła nie są takie same."
 
-#: ui/app.slint:2124
+#: ui/app.slint:2150
 msgctxt "AppWindow"
 msgid "Customize"
 msgstr "Dostosuj"
 
-#: ui/app.slint:2137
+#: ui/app.slint:2163
 msgctxt "AppWindow"
 msgid "Full name"
 msgstr "Imię i nazwisko"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2138 ui/app.slint:2156
+#: ui/app.slint:2164 ui/app.slint:2182
 msgctxt "AppWindow"
 msgid "from {}"
 msgstr "z {}"
 
-#: ui/app.slint:2155
+#: ui/app.slint:2181
 msgctxt "AppWindow"
 msgid "Local username"
 msgstr "Nazwa lokalna"
 
-#: ui/app.slint:2179 ui/app.slint:2387
+#: ui/app.slint:2205 ui/app.slint:2413
 msgctxt "AppWindow"
 msgid "Time zone"
 msgstr "Strefa czasowa"
 
-#: ui/app.slint:2193 ui/app.slint:2404
+#: ui/app.slint:2219 ui/app.slint:2430
 msgctxt "AppWindow"
 msgid "Language"
 msgstr "Język"
 
-#: ui/app.slint:2210
+#: ui/app.slint:2236
 msgctxt "AppWindow"
 msgid "Shell"
 msgstr "Powłoka"
 
-#: ui/app.slint:2246
+#: ui/app.slint:2272
 msgctxt "AppWindow"
 msgid "Disable root password login over SSH"
 msgstr "Wyłącz logowanie roota hasłem przez SSH"
 
-#: ui/app.slint:2248
+#: ui/app.slint:2274
 msgctxt "AppWindow"
 msgid "Root logs in over SSH with a key only: the imported SSH keys work for root too."
 msgstr "Root loguje się przez SSH tylko kluczem: zaimportowane klucze SSH działają też dla roota."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2260
+#: ui/app.slint:2286
 msgctxt "AppWindow"
 msgid "Import {n} SSH key"
 msgid_plural "Import {n} SSH keys"
@@ -247,378 +247,378 @@ msgstr[0] "Importuj {n} klucz SSH"
 msgstr[1] "Importuj {n} klucze SSH"
 msgstr[2] "Importuj {n} kluczy SSH"
 
-#: ui/app.slint:2270
+#: ui/app.slint:2296
 msgctxt "AppWindow"
 msgid "Apply armbian-dotfiles"
 msgstr "Zastosuj armbian-dotfiles"
 
-#: ui/app.slint:2281
+#: ui/app.slint:2307
 msgctxt "AppWindow"
 msgid "Dry run: the settings go to a file only."
 msgstr "Przebieg próbny: ustawienia trafiają tylko do pliku."
 
-#: ui/app.slint:2291
+#: ui/app.slint:2317
 msgctxt "AppWindow"
 msgid "Set up  →"
 msgstr "Konfiguruj  →"
 
-#: ui/app.slint:2306
+#: ui/app.slint:2332
 msgctxt "AppWindow"
 msgid "Choose your keyboard"
 msgstr "Wybierz klawiaturę"
 
-#: ui/app.slint:2306
+#: ui/app.slint:2332
 msgctxt "AppWindow"
 msgid "Region and keyboard"
 msgstr "Region i klawiatura"
 
-#: ui/app.slint:2307
+#: ui/app.slint:2333
 msgctxt "AppWindow"
 msgid "You type the Wi-Fi password with this keyboard."
 msgstr "Tą klawiaturą wpiszesz hasło Wi-Fi."
 
-#: ui/app.slint:2439
+#: ui/app.slint:2465
 msgctxt "AppWindow"
 msgid "Search a time zone"
 msgstr "Szukaj strefy czasowej"
 
-#: ui/app.slint:2456
+#: ui/app.slint:2482
 msgctxt "AppWindow"
 msgid "Search a language"
 msgstr "Szukaj języka"
 
-#: ui/app.slint:2473
+#: ui/app.slint:2499
 msgctxt "AppWindow"
 msgid "Search a keyboard"
 msgstr "Szukaj klawiatury"
 
-#: ui/app.slint:2502
+#: ui/app.slint:2528
 msgctxt "AppWindow"
 msgid "Cancel"
 msgstr "Anuluj"
 
-#: ui/app.slint:2514
+#: ui/app.slint:2540
 msgctxt "AppWindow"
 msgid "Done"
 msgstr "Gotowe"
 
-#: ui/app.slint:2585
+#: ui/app.slint:2611
 msgctxt "AppWindow"
 msgid "Close"
 msgstr "Zamknij"
 
-#: ui/app.slint:2598
+#: ui/app.slint:2624
 msgctxt "AppWindow"
 msgid "Continue in text mode"
 msgstr "Kontynuuj w trybie tekstowym"
 
-#: ui/app.slint:2671
+#: ui/app.slint:2697
 msgctxt "AppWindow"
 msgid "Install to another drive?"
 msgstr "Zainstalować na innym dysku?"
 
-#: ui/app.slint:2672
+#: ui/app.slint:2698
 msgctxt "AppWindow"
 msgid "Install next to Windows?"
 msgstr "Zainstalować obok systemu Windows?"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2673
+#: ui/app.slint:2699
 msgctxt "AppWindow"
 msgid "Erase {}?"
 msgstr "Wymazać {}?"
 
-#: ui/app.slint:2674
+#: ui/app.slint:2700
 msgctxt "AppWindow"
 msgid "Preparing the install"
 msgstr "Przygotowywanie instalacji"
 
-#: ui/app.slint:2674
+#: ui/app.slint:2700
 msgctxt "AppWindow"
 msgid "Preparing the copy"
 msgstr "Przygotowywanie kopii"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2675
+#: ui/app.slint:2701
 msgctxt "AppWindow"
 msgid "Installing to {}"
 msgstr "Instalowanie na {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2675
+#: ui/app.slint:2701
 msgctxt "AppWindow"
 msgid "Copying to {}"
 msgstr "Kopiowanie na {}"
 
-#: ui/app.slint:2676
+#: ui/app.slint:2702
 msgctxt "AppWindow"
 msgid "Install complete"
 msgstr "Instalacja zakończona"
 
-#: ui/app.slint:2676
+#: ui/app.slint:2702
 msgctxt "AppWindow"
 msgid "Copy complete"
 msgstr "Kopiowanie zakończone"
 
-#: ui/app.slint:2677
+#: ui/app.slint:2703
 msgctxt "AppWindow"
 msgid "Choose where this system runs."
 msgstr "Wybierz, skąd ma działać ten system."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2678
+#: ui/app.slint:2704
 msgctxt "AppWindow"
 msgid "Own partition on {}. Windows and its files stay."
 msgstr "Własna partycja na {}. Windows i pliki zostają."
 
-#: ui/app.slint:2679
+#: ui/app.slint:2705
 msgctxt "AppWindow"
 msgid "New partitions. Advanced: file system, encryption."
 msgstr "Nowe partycje. Zaawansowane: system plików, szyfrowanie."
 
-#: ui/app.slint:2680
+#: ui/app.slint:2706
 msgctxt "AppWindow"
 msgid "The install makes new partitions with an ext4 file system. For encryption or another file system, use armbian-install."
 msgstr "Instalacja tworzy nowe partycje z systemem plików ext4. Do szyfrowania lub innego systemu plików użyj armbian-install."
 
-#: ui/app.slint:2681
+#: ui/app.slint:2707
 msgctxt "AppWindow"
 msgid "Copies this system as it is. Advanced: a new install."
 msgstr "Kopiuje ten system bez zmian. Zaawansowane: nowa instalacja."
 
-#: ui/app.slint:2682
+#: ui/app.slint:2708
 msgctxt "AppWindow"
 msgid "The copy is this system as it is. For your own partitions, encryption or file system, keep running from this media and use armbian-install later."
 msgstr "Kopia to ten system w obecnym stanie. Aby mieć własne partycje, szyfrowanie lub system plików, dalej korzystaj z tego nośnika i później użyj armbian-install."
 
-#: ui/app.slint:2683
+#: ui/app.slint:2709
 msgctxt "AppWindow"
 msgid "Making Windows smaller. This can take some minutes. Do not power off."
 msgstr "Zmniejszanie systemu Windows. Może to potrwać kilka minut. Nie wyłączaj komputera."
 
-#: ui/app.slint:2684
+#: ui/app.slint:2710
 msgctxt "AppWindow"
 msgid "Checking the drives and saving open files. Do not power off."
 msgstr "Sprawdzanie dysków i zapisywanie otwartych plików. Nie wyłączaj komputera."
 
-#: ui/app.slint:2685
+#: ui/app.slint:2711
 msgctxt "AppWindow"
 msgid "Do not power off."
 msgstr "Nie wyłączaj komputera."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2686
+#: ui/app.slint:2712
 msgctxt "AppWindow"
 msgid "The install took {} s. Power off, remove the install media, then start the computer again. In the boot menu, choose Armbian or Windows."
 msgstr "Instalacja trwała {} s. Wyłącz komputer, wyjmij nośnik instalacyjny i uruchom go ponownie. W menu rozruchu wybierz Armbian lub Windows."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2687
+#: ui/app.slint:2713
 msgctxt "AppWindow"
 msgid "The install took {} s. Power off, remove the install media, then start the computer again."
 msgstr "Instalacja trwała {} s. Wyłącz komputer, wyjmij nośnik instalacyjny, a następnie uruchom komputer ponownie."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2688
+#: ui/app.slint:2714
 msgctxt "AppWindow"
 msgid "The copy took {} s. Power off, remove the install media, then start the computer again."
 msgstr "Kopiowanie trwało {} s. Wyłącz komputer, wyjmij nośnik instalacyjny, a następnie uruchom komputer ponownie."
 
-#: ui/app.slint:2700
+#: ui/app.slint:2726
 msgctxt "AppWindow"
 msgid "Try without installing"
 msgstr "Wypróbuj bez instalacji"
 
-#: ui/app.slint:2700
+#: ui/app.slint:2726
 msgctxt "AppWindow"
 msgid "Keep running from this media"
 msgstr "Zostań na tym nośniku"
 
-#: ui/app.slint:2701
+#: ui/app.slint:2727
 msgctxt "AppWindow"
 msgid "Install next to Windows on"
 msgstr "Zainstaluj obok systemu Windows na"
 
-#: ui/app.slint:2702
+#: ui/app.slint:2728
 msgctxt "AppWindow"
 msgid "Install this system to"
 msgstr "Zainstaluj ten system na"
 
-#: ui/app.slint:2702
+#: ui/app.slint:2728
 msgctxt "AppWindow"
 msgid "Copy this system to"
 msgstr "Skopiuj ten system na"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2722
+#: ui/app.slint:2748
 msgctxt "AppWindow"
 msgid "All partitions and all data on {} are lost."
 msgstr "Wszystkie partycje i wszystkie dane na {} zostaną utracone."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2727 ui/app.slint:2760
+#: ui/app.slint:2753 ui/app.slint:2786
 msgctxt "AppWindow"
 msgid "Erase all data on {}"
 msgstr "Wymaż wszystkie dane na {}"
 
-#: ui/app.slint:2741
+#: ui/app.slint:2767
 msgctxt "AppWindow"
 msgid "New partition"
 msgstr "Nowa partycja"
 
-#: ui/app.slint:2741
+#: ui/app.slint:2767
 msgctxt "AppWindow"
 msgid "Replace the Linux on"
 msgstr "Zastąp Linuksa na"
 
-#: ui/app.slint:2742
+#: ui/app.slint:2768
 msgctxt "AppWindow"
 msgid "Free space first, then space from Windows"
 msgstr "Najpierw wolne miejsce, potem miejsce z Windows"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2755
+#: ui/app.slint:2781
 msgctxt "AppWindow"
 msgid "{} is too small for Armbian."
 msgstr "{} jest za mały dla Armbiana."
 
-#: ui/app.slint:2761
+#: ui/app.slint:2787
 msgctxt "AppWindow"
 msgid "Windows does not change."
 msgstr "Windows się nie zmienia."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2771
+#: ui/app.slint:2797
 msgctxt "AppWindow"
 msgid "Size for Armbian: {} GiB"
 msgstr "Rozmiar dla Armbiana: {} GiB"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2786
+#: ui/app.slint:2812
 msgctxt "AppWindow"
 msgid "Windows gets {} GiB smaller."
 msgstr "Windows zmniejszy się o {} GiB."
 
-#: ui/app.slint:2787
+#: ui/app.slint:2813
 msgctxt "AppWindow"
 msgid "Only free space is used. Windows does not change."
 msgstr "Używane jest tylko wolne miejsce. Windows się nie zmienia."
 
-#: ui/app.slint:2794
+#: ui/app.slint:2820
 msgctxt "AppWindow"
 msgid "There is not enough free space for Armbian, and Windows cannot get smaller."
 msgstr "Brak wystarczającej ilości wolnego miejsca dla Armbiana, a systemu Windows nie można zmniejszyć."
 
-#: ui/app.slint:2806
+#: ui/app.slint:2832
 msgctxt "AppWindow"
 msgid "Back up first: a power cut can damage Windows."
 msgstr "Najpierw kopia: zanik prądu może uszkodzić Windows."
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2811
+#: ui/app.slint:2837
 msgctxt "AppWindow"
 msgid "Make Windows smaller on {}"
 msgstr "Zmniejsz system Windows na {}"
 
-#: ui/app.slint:2821
+#: ui/app.slint:2847
 msgctxt "AppWindow"
 msgid "Advanced"
 msgstr "Zaawansowane"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2822
+#: ui/app.slint:2848
 msgctxt "AppWindow"
 msgid "{} · encrypted"
 msgstr "{} · zaszyfrowany"
 
-#: ui/app.slint:2831
+#: ui/app.slint:2857
 msgctxt "AppWindow"
 msgid "File system"
 msgstr "System plików"
 
-#: ui/app.slint:2849
+#: ui/app.slint:2878
 msgctxt "AppWindow"
 msgid "Encrypt Armbian"
 msgstr "Zaszyfruj Armbiana"
 
-#: ui/app.slint:2850
+#: ui/app.slint:2879
 msgctxt "AppWindow"
 msgid "A passphrase unlocks Armbian at each start."
 msgstr "Hasło odblokowuje Armbiana przy każdym uruchomieniu."
 
-#: ui/app.slint:2863
+#: ui/app.slint:2892
 msgctxt "AppWindow"
 msgid "Passphrase"
 msgstr "Hasło szyfrowania"
 
-#: ui/app.slint:2878
+#: ui/app.slint:2907
 msgctxt "AppWindow"
 msgid "Confirm passphrase"
 msgstr "Potwierdź hasło"
 
-#: ui/app.slint:2882
+#: ui/app.slint:2911
 msgctxt "AppWindow"
 msgid "The passphrases are not the same."
 msgstr "Hasła nie są takie same."
 
-#: ui/app.slint:2894
+#: ui/app.slint:2923
 msgctxt "AppWindow"
 msgid "No passphrase: unlocks itself, no protection if stolen."
 msgstr "Bez hasła: odblokowuje się sam, brak ochrony przed kradzieżą."
 
-#: ui/app.slint:2917
+#: ui/app.slint:2946
 msgctxt "AppWindow"
 msgid "Start without installing"
 msgstr "Uruchom bez instalacji"
 
-#: ui/app.slint:2917
+#: ui/app.slint:2946
 msgctxt "AppWindow"
 msgid "Keep this media and start"
 msgstr "Zostaw ten nośnik i uruchom"
 
-#: ui/app.slint:2918
+#: ui/app.slint:2947
 msgctxt "AppWindow"
 msgid "Install next to Windows"
 msgstr "Zainstaluj obok systemu Windows"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2919
+#: ui/app.slint:2948
 msgctxt "AppWindow"
 msgid "Install to {}"
 msgstr "Zainstaluj na {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: ui/app.slint:2919
+#: ui/app.slint:2948
 msgctxt "AppWindow"
 msgid "Copy to {}"
 msgstr "Kopiuj na {}"
 
-#: ui/app.slint:2920
+#: ui/app.slint:2949
 msgctxt "AppWindow"
 msgid "Install"
 msgstr "Zainstaluj"
 
-#: ui/app.slint:2921
+#: ui/app.slint:2950
 msgctxt "AppWindow"
 msgid "Erase and install"
 msgstr "Wymaż i zainstaluj"
 
-#: ui/app.slint:2921
+#: ui/app.slint:2950
 msgctxt "AppWindow"
 msgid "Erase and copy"
 msgstr "Wymaż i skopiuj"
 
-#: ui/app.slint:2922
+#: ui/app.slint:2951
 msgctxt "AppWindow"
 msgid "Powering off"
 msgstr "Wyłączanie"
 
-#: ui/app.slint:2923
+#: ui/app.slint:2952
 msgctxt "AppWindow"
 msgid "Power off"
 msgstr "Wyłącz"
 
-#: ui/app.slint:2937
+#: ui/app.slint:2966
 msgctxt "AppWindow"
 msgid "Back"
 msgstr "Wstecz"
@@ -653,9 +653,13 @@ msgctxt "VirtualKeyboard"
 msgid "Hide"
 msgstr "Ukryj"
 
-#: src/clone.rs:120
+#: src/clone.rs:139
 msgid "encrypted"
 msgstr "zaszyfrowany"
+
+#: src/clone.rs:170
+msgid "Windows uses BitLocker. Armbian cannot make it smaller. In Windows, run manage-bde -off C:, wait until it is decrypted, then start again."
+msgstr "Windows używa funkcji BitLocker. Armbian nie może go zmniejszyć. W Windows uruchom manage-bde -off C:, poczekaj na odszyfrowanie i zacznij ponownie."
 
 #. Keep the {} and {n} places: the program fills them.
 #: src/git.rs:348
@@ -752,58 +756,58 @@ msgstr "Konfiguracja GitHuba pominięta: {}"
 msgid "Changes are lost at power-off."
 msgstr "Zmiany zostaną utracone po wyłączeniu."
 
-#: src/main.rs:382
+#: src/main.rs:383
 msgid "as is"
 msgstr "bez zmian"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:443
+#: src/main.rs:445
 msgid "The install failed: {}"
 msgstr "Instalacja nie powiodła się: {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:443 src/tui.rs:1002
+#: src/main.rs:445 src/tui.rs:1002
 msgid "The copy failed: {}"
 msgstr "Kopiowanie nie powiodło się: {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:470
+#: src/main.rs:472
 msgid "Cannot save the answers: {}"
 msgstr "Nie można zapisać odpowiedzi: {}"
 
-#: src/main.rs:515 src/tui.rs:831
+#: src/main.rs:517 src/tui.rs:831
 msgid "Searching for networks"
 msgstr "Wyszukiwanie sieci"
 
-#: src/main.rs:542 src/tui.rs:860
+#: src/main.rs:544 src/tui.rs:860
 msgid "No networks found."
 msgstr "Nie znaleziono sieci."
 
-#: src/main.rs:1157 src/tui.rs:1426
+#: src/main.rs:1159 src/tui.rs:1426
 msgid "Enter the password of the network."
 msgstr "Wpisz hasło sieci."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1162 src/tui.rs:1431 src/tui.rs:1651
+#: src/main.rs:1164 src/tui.rs:1431 src/tui.rs:1651
 msgid "Connecting to {}"
 msgstr "Łączenie z {}"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1254 src/tui.rs:1494
+#: src/main.rs:1256 src/tui.rs:1494
 msgid "Not done in a dry run: add an SSH key of this device to the GitHub account {}."
 msgstr "Nie wykonano w próbnym uruchomieniu: dodanie klucza SSH tego urządzenia do konta GitHub {}."
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1257 src/tui.rs:1491
+#: src/main.rs:1259 src/tui.rs:1491
 msgid "Dry run. Written to {}:"
 msgstr "Przebieg próbny. Zapisano do {}:"
 
 #. Keep the {} and {n} places: the program fills them.
-#: src/main.rs:1258 src/main.rs:1262 src/tui.rs:1498 src/tui.rs:1509 src/wifi.rs:320 src/wifi.rs:338
+#: src/main.rs:1260 src/main.rs:1264 src/tui.rs:1498 src/tui.rs:1509 src/wifi.rs:320 src/wifi.rs:338
 msgid "Cannot write {}: {}"
 msgstr "Nie można zapisać {}: {}"
 
-#: src/main.rs:1375 src/tui.rs:1807
+#: src/main.rs:1377 src/tui.rs:1807
 msgid "Checking the network"
 msgstr "Sprawdzanie sieci"
 

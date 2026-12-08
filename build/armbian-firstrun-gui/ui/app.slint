@@ -2814,7 +2814,7 @@ export component AppWindow inherits Window {
                             }
                         }
 
-                        if root.install-state == 1 && root.install-dual && !root.install-replacing && root.install-size-max < root.install-min-now: Note {
+                        if root.install-state == 1 && root.install-dual && !root.install-replacing && root.install-size-max < root.install-min-now && root.install-blocker == "": Note {
                             px: root.px;
                             error: true;
                             text: @tr("There is not enough free space for Armbian, and Windows cannot get smaller.");
