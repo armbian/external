@@ -2757,6 +2757,9 @@ export component AppWindow inherits Window {
                             px: root.px;
                             text: @tr("Erase all data on {}", root.install-dev);
                             checked <=> root.install-sure;
+                            reveal(y, h) => {
+                                root.reveal(y, h);
+                            }
                         }
 
                         if root.install-state == 1 && root.install-spi-ask: CheckRow {
@@ -2765,6 +2768,9 @@ export component AppWindow inherits Window {
                             detail: @tr("The board starts from {} only this way. It replaces the bootloader in SPI.", root.install-dev);
                             wrap-detail: true;
                             checked <=> root.install-spi-sure;
+                            reveal(y, h) => {
+                                root.reveal(y, h);
+                            }
                         }
 
                         // Next to Windows with Linux installs on the drive: a new partition, or one of them.
@@ -2800,6 +2806,9 @@ export component AppWindow inherits Window {
                             detail: @tr("Windows does not change.");
                             wrap-detail: true;
                             checked <=> root.install-sure;
+                            reveal(y, h) => {
+                                root.reveal(y, h);
+                            }
                         }
 
                         // Next to Windows: the size, what happens to Windows, and the reason
@@ -2849,6 +2858,9 @@ export component AppWindow inherits Window {
                             px: root.px;
                             text: @tr("Make Windows smaller on {}", root.install-dev);
                             checked <=> root.install-sure;
+                            reveal(y, h) => {
+                                root.reveal(y, h);
+                            }
                         }
 
                         // Advanced: closed at first. The summary shows the choices.
