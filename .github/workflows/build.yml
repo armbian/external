@@ -387,4 +387,5 @@ jobs:
             exit 0
           fi
           # --match-head-commit: only the commit that these builds checked.
-          gh pr merge "$PR" --repo "$REPO" --squash --delete-branch --match-head-commit "$SHA"
+          # --auto: GitHub merges when the required checks pass.
+          gh pr merge "$PR" --auto --repo "$REPO" --squash --delete-branch --match-head-commit "$SHA"
