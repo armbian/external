@@ -84,10 +84,11 @@ pub struct Choice {
 
 /// Next to Windows, a new partition: the free space now (`fresh`) must still hold the size.
 /// Else Windows gets smaller: only with the consent, and not by more than the page (`seen`) showed.
+/// Without `after_windows_mib` that cannot be checked: stop.
 fn shrink_unconfirmed(c: &Choice, seen: &Dual, fresh: Option<&Dual>) -> bool {
     let need = u64::from(c.size) * 1024;
     c.replace.is_empty()
-        && fresh.is_none_or(|d| need > d.free_mib && (!c.shrink_ok || d.after_mib < seen.after_mib))
+        && fresh.is_none_or(|d| need > d.free_mib && (!c.shrink_ok || !d.after_known || d.after_mib < seen.after_mib))
 }
 
 /// What the wizard does on a drive.
@@ -110,6 +111,8 @@ pub struct Dual {
     /// MiB free right after Windows: a shrink adds to it. Windows gets smaller by the
     /// size minus this. An older armbian-install does not tell: then `free_mib`.
     pub after_mib: u64,
+    /// armbian-install told `after_mib`. Else a shrink cannot be checked: the install stops.
+    pub after_known: bool,
     /// Why Windows cannot get smaller. Empty: it can.
     pub blocker: String,
     /// Linux installs on the drive that Armbian can replace. Windows does not change then.
@@ -183,8 +186,9 @@ pub fn parse_dual(json: &str) -> Option<Dual> {
         return None;
     }
     let free_mib = d["free_mib"].as_u64().unwrap_or(0);
-    let after_mib = d["after_windows_mib"].as_u64().unwrap_or(free_mib);
-    Some(Dual { min, max, free_mib, after_mib, blocker, replace })
+    let after = d["after_windows_mib"].as_u64();
+    let (after_mib, after_known) = (after.unwrap_or(free_mib), after.is_some());
+    Some(Dual { min, max, free_mib, after_mib, after_known, blocker, replace })
 }
 
 /// The maker from a drive model: "SAMSUNG MZVLQ128HBHQ-00000" gives "Samsung",
@@ -543,10 +547,11 @@ sdb\tsata\t1000000000\t512\tsata\ttrue\tSmall\n";
     #[test]
     fn windows_gives_an_install_next_to_it() {
         let d = parse_dual(OPTIONS).unwrap();
-        assert_eq!(d, Dual { min: 3, max: 54, free_mib: 0, after_mib: 0, blocker: String::new(), replace: vec![] });
+        assert_eq!(d, Dual { min: 3, max: 54, free_mib: 0, after_mib: 0, after_known: false, blocker: String::new(), replace: vec![] });
         // The free space after Windows, when armbian-install tells it.
         let j = OPTIONS.replace(r#""free_mib":0"#, r#""free_mib":7900,"after_windows_mib":0"#);
         assert_eq!((parse_dual(&j).unwrap().free_mib, parse_dual(&j).unwrap().after_mib), (7900, 0));
+        assert!(parse_dual(&j).unwrap().after_known);
         assert_eq!(d.start(), 32);
         // The install next to Windows comes first, then the copy that erases the drive.
         let t = parse_targets(VDB, 1, |_| Some(OPTIONS.into()));
@@ -729,12 +734,12 @@ sdb\tsata\t1000000000\t512\tsata\ttrue\tSmall\n";
 
     #[test]
     fn a_shrink_needs_the_consent() {
-        let d = Dual { free_mib: 8 * 1024, after_mib: 8 * 1024, ..Dual::default() };
+        let d = Dual { free_mib: 8 * 1024, after_mib: 8 * 1024, after_known: true, ..Dual::default() };
         let c = Choice { size: 6, ..Choice::default() };
         // Fits in the free space: no consent needed.
         assert!(!shrink_unconfirmed(&c, &d, Some(&d)));
         // The free space shrank since the page: stop.
-        let less = Dual { free_mib: 4 * 1024, after_mib: 4 * 1024, ..Dual::default() };
+        let less = Dual { free_mib: 4 * 1024, after_mib: 4 * 1024, after_known: true, ..Dual::default() };
         assert!(shrink_unconfirmed(&c, &d, Some(&less)));
         // Unknown now: stop, also with the consent.
         assert!(shrink_unconfirmed(&c, &d, None));
@@ -743,6 +748,10 @@ sdb\tsata\t1000000000\t512\tsata\ttrue\tSmall\n";
         // The consent covers the shrink that the page showed, not a larger one.
         assert!(!shrink_unconfirmed(&ok, &less, Some(&less)));
         assert!(shrink_unconfirmed(&ok, &d, Some(&less)));
+        // No after_windows_mib: the shrink cannot be checked. Stop, unless the size fits.
+        let unknown = Dual { after_known: false, ..less.clone() };
+        assert!(shrink_unconfirmed(&ok, &less, Some(&unknown)));
+        assert!(!shrink_unconfirmed(&c, &d, Some(&Dual { after_known: false, ..d.clone() })));
         // A replace does not shrink Windows.
         assert!(!shrink_unconfirmed(&Choice { replace: "/dev/sda5".into(), ..c }, &d, Some(&less)));
     }
