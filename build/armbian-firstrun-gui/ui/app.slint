@@ -1495,6 +1495,12 @@ export component AppWindow inherits Window {
     changed install-shrink => {
         root.install-sure = false;
     }
+    // Another size while Windows gets smaller: another shrink, the consent starts again.
+    changed install-size => {
+        if root.install-shrink {
+            root.install-sure = false;
+        }
+    }
     callback install-go();
     callback install-back();
 
