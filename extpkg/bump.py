@@ -6,13 +6,16 @@ The tag pattern is upstream.tags, else the prefix of the pinned tag (v1.2.0 give
 A pinned tag that upstream deleted (some projects delete old pre-releases) is
 bumped to the newest tag, even when that one is older: the build cannot fetch
 the deleted tag.
+upstream.bump: releases takes only published GitHub releases, not pre-releases.
+It never bumps to an older version: some projects delete their nightly
+pre-release tags within a day.
 """
 
 import json
 import os
 import re
 
-from . import config, debver, net, source
+from . import config, debver, github, net, source
 
 MARKER = "<!-- extpkg-bump: {} -->"
 
@@ -38,7 +41,8 @@ def _ref_line(old):
     return re.compile(r"^(\s+ref:\s*)(['\"]?)" + re.escape(old) + r"\2(\s*(?:#.*)?)$", re.M)
 
 
-def find(directory, names=None, tags_of=source.remote_tags, heads_of=source.remote_heads):
+def find(directory, names=None, tags_of=source.remote_tags, heads_of=source.remote_heads,
+         releases_of=github.stable_tags):
     """Configs with a newer upstream release tag, or with a deleted pinned tag:
     a list of dicts, sorted by config."""
     tags_cache = {}
@@ -69,7 +73,20 @@ def find(directory, names=None, tags_of=source.remote_tags, heads_of=source.remo
             except net.FetchError as e:
                 net.warn(f"{pkg['name']}: {e}")
                 continue
-        new = source.newest_tag(tags, up.get("tags") or default_pattern(old))
+        candidates = tags
+        if up.get("bump") == "releases":
+            try:
+                if ("releases", up["url"]) not in tags_cache:
+                    tags_cache[("releases", up["url"])] = releases_of(up["url"])
+            except net.FetchError as e:
+                net.warn(f"{pkg['name']}: {e}")
+                continue
+            candidates = [t for t in tags_cache[("releases", up["url"])] if t in tags]
+        new = source.newest_tag(candidates, up.get("tags") or default_pattern(old))
+        if new and gone and up.get("bump") == "releases" \
+                and debver.compare(source.tag_version(new), old_ver) <= 0:
+            net.warn(f"{pkg['name']}: pinned tag {old!r} is gone upstream and no newer release: skipped")
+            continue
         if not new:
             if gone:
                 net.warn(f"{pkg['name']}: pinned tag {old!r} is gone upstream and no tag matches")

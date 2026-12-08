@@ -184,7 +184,7 @@ install: [fastfetch]
 | `packaging.url`, `.suite`, `.components`, `.package` | apt repository and source package. Signature and hashes are checked, as for `apt`. |
 | `upstream.url`, `.ref` | git repository and tag or branch. `latest` (default): the latest GitHub release, or on other hosts the newest release tag. |
 | `upstream.tags` | Pattern for `latest`, for example `mesa-*`. Release candidates are left out. |
-| `upstream.bump` | `pr` (default) or `off`. With a tag in `ref`: the Upstream bump workflow opens a pull request for a newer release tag. See [Upstream bump](#upstream-bump-githubworkflowsbumpyml). |
+| `upstream.bump` | `pr` (default), `releases` or `off`. `releases`: only published GitHub releases, no pre-releases. With a tag in `ref`: the Upstream bump workflow opens a pull request for a newer release tag. See [Upstream bump](#upstream-bump-githubworkflowsbumpyml). |
 | `upstream.bump_group` | One bump pull request for all configs with this name, for example `omarchy`. Default: the config name. |
 | `upstream.version` | For a branch: the next upstream release, for example `27.0.0`. |
 | `upstream.version_file` | For a branch: a file that holds that version, for example `VERSION` (`27.0.0-devel` gives `27.0.0`). Read from the rebase base when `rebase` is set. |
@@ -318,6 +318,7 @@ It finds build configs whose `upstream.ref` tag has a newer release tag, and ope
 
 - Candidates: a tag in `upstream.ref`, written as a block-style `ref:` line. Not `latest`, a branch, `rebase`, `version`, `version_file`, `version_url` or `bump: off`.
 - Newest tag: `upstream.tags`, else the prefix of the pinned tag (`v1.2.0` gives `v*`). Release candidates are left out. Only a newer version opens a pull request.
+- `bump: releases`: only published GitHub releases, no pre-releases. A deleted pinned tag is not bumped to an older release. Use it when upstream deletes nightly pre-release tags.
 - The bump sets `ref` and resets `revision` to 1. Comments stay.
 - One branch per group: `bump/<group>`. A newer tag updates the open pull request. A branch with manual commits is not updated.
 - A closed pull request refuses its tags. The same tags do not open it again.

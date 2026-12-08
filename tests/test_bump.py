@@ -120,6 +120,22 @@ class Find(unittest.TestCase):
         self.assertIn("Upstream deleted the pinned tag of: pre.", body)
         self.assertNotIn("/compare/", body)
 
+    def test_releases(self):
+        """bump: releases takes no pre-release and never goes to an older release."""
+        TAGS["https://github.com/o/nightly"] = ["v2026.914.1", "v2026.1207.2", "v2026.1208.3"]
+        self.addCleanup(TAGS.pop, "https://github.com/o/nightly")
+        rels = {"https://github.com/o/nightly": ["v2026.914.1"]}
+        write_config(self.dir, "gone", "  url: https://github.com/o/nightly\n  ref: v2026.1205.0\n  bump: releases\n")
+        write_config(self.dir, "older", "  url: https://github.com/o/nightly\n  ref: v2026.906.0\n  bump: releases\n")
+        found = {b["config"]: (b["old"], b["new"])
+                 for b in bump.find(self.dir, tags_of=TAGS.__getitem__, heads_of=lambda u: HEADS.get(u, []),
+                                    releases_of=rels.__getitem__)}
+        self.assertNotIn("gone", found)
+        self.assertEqual(found["older"], ("v2026.906.0", "v2026.914.1"))
+        path = write_config(self.dir, "notgh", "  url: https://example.org/x.git\n  ref: v1.0\n  bump: releases\n")
+        with self.assertRaises(config.ConfigError):
+            config.load_one(path)
+
     def test_group_names(self):
         for name in ("foo..bar", "-x", "x.", "x.lock", "Upper"):
             path = write_config(self.dir, f"g{abs(hash(name))}", f"  url: https://github.com/o/tool\n  ref: v0.2.0\n  bump_group: '{name}'\n")

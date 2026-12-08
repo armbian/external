@@ -9,6 +9,8 @@ method: build
 upstream:
   url: https://github.com/LizardByte/Sunshine
   ref: v2026.1205.172947
+  # Nightly pre-release tags are deleted within a day.
+  bump: releases
   submodules: true
 releases:
 - forky

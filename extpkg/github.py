@@ -40,6 +40,19 @@ def release(url, tag=None):
     return _cache[key]
 
 
+def stable_tags(url):
+    """Tag names of the published GitHub releases. Drafts and pre-releases are left out."""
+    repo = _repo(url)
+    tags = []
+    for page in range(1, 11):
+        rels = net.get_json(f"https://api.github.com/repos/{repo}/releases?per_page=100&page={page}",
+                            net.github_headers())
+        tags += [r["tag_name"] for r in rels if not r.get("draft") and not r.get("prerelease")]
+        if len(rels) < 100:
+            break
+    return tags
+
+
 def resolve(pkg, release_name, arch, keyring=None):
     src = pkg["source"]
     rel = release(src["url"], src.get("tag"))
