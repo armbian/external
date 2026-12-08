@@ -82,10 +82,12 @@ pub struct Choice {
     pub shrink_ok: bool,
 }
 
-/// Next to Windows, a new partition without the shrink consent: the free space must still
-/// hold the size. Else the install would make Windows smaller.
-fn shrink_unconfirmed(c: &Choice, fresh: Option<&Dual>) -> bool {
-    !c.shrink_ok && c.replace.is_empty() && fresh.is_none_or(|d| u64::from(c.size) * 1024 > d.free_mib)
+/// Next to Windows, a new partition: the free space now (`fresh`) must still hold the size.
+/// Else Windows gets smaller: only with the consent, and not by more than the page (`seen`) showed.
+fn shrink_unconfirmed(c: &Choice, seen: &Dual, fresh: Option<&Dual>) -> bool {
+    let need = u64::from(c.size) * 1024;
+    c.replace.is_empty()
+        && fresh.is_none_or(|d| need > d.free_mib && (!c.shrink_ok || d.after_mib < seen.after_mib))
 }
 
 /// What the wizard does on a drive.
@@ -433,9 +435,9 @@ fn copy(t: &Target, c: &Choice, progress: &mut impl FnMut(f32)) -> Result<(), St
     if !still_listed(dev, targets(), &scan()) {
         return Err(format!("{dev} is not the listed drive any more. Check the drives, then start the copy again."));
     }
-    if matches!(t.kind, Kind::Dual(_)) {
+    if let Kind::Dual(seen) = &t.kind {
         let fresh = output(&["--api", "options", "--target", dev]).as_deref().and_then(parse_dual);
-        if shrink_unconfirmed(c, fresh.as_ref()) {
+        if shrink_unconfirmed(c, seen, fresh.as_ref()) {
             return Err(format!("The free space on {dev} changed: Windows would get smaller. Check the size, then start again."));
         }
     }
@@ -727,18 +729,22 @@ sdb\tsata\t1000000000\t512\tsata\ttrue\tSmall\n";
 
     #[test]
     fn a_shrink_needs_the_consent() {
-        let d = Dual { free_mib: 8 * 1024, ..Dual::default() };
+        let d = Dual { free_mib: 8 * 1024, after_mib: 8 * 1024, ..Dual::default() };
         let c = Choice { size: 6, ..Choice::default() };
         // Fits in the free space: no consent needed.
-        assert!(!shrink_unconfirmed(&c, Some(&d)));
+        assert!(!shrink_unconfirmed(&c, &d, Some(&d)));
         // The free space shrank since the page: stop.
-        let less = Dual { free_mib: 4 * 1024, ..Dual::default() };
-        assert!(shrink_unconfirmed(&c, Some(&less)));
-        // Unknown now: stop too, unless the user agreed to a shrink.
-        assert!(shrink_unconfirmed(&c, None));
-        assert!(!shrink_unconfirmed(&Choice { shrink_ok: true, ..c.clone() }, Some(&less)));
+        let less = Dual { free_mib: 4 * 1024, after_mib: 4 * 1024, ..Dual::default() };
+        assert!(shrink_unconfirmed(&c, &d, Some(&less)));
+        // Unknown now: stop, also with the consent.
+        assert!(shrink_unconfirmed(&c, &d, None));
+        let ok = Choice { shrink_ok: true, ..c.clone() };
+        assert!(shrink_unconfirmed(&ok, &d, None));
+        // The consent covers the shrink that the page showed, not a larger one.
+        assert!(!shrink_unconfirmed(&ok, &less, Some(&less)));
+        assert!(shrink_unconfirmed(&ok, &d, Some(&less)));
         // A replace does not shrink Windows.
-        assert!(!shrink_unconfirmed(&Choice { replace: "/dev/sda5".into(), ..c }, Some(&less)));
+        assert!(!shrink_unconfirmed(&Choice { replace: "/dev/sda5".into(), ..c }, &d, Some(&less)));
     }
 
     #[test]

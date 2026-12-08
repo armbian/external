@@ -313,6 +313,14 @@ component Field inherits VerticalLayout {
 
 // Two or more choices, all in view. Left and Right change the choice.
 component Segmented inherits Rectangle {
+    // Slint 1.13 does not scroll a focused control into view.
+    callback reveal(length, length);
+    out property <bool> has-keyboard-focus: fs.has-focus;
+    changed has-keyboard-focus => {
+        if self.has-keyboard-focus {
+            root.reveal(self.absolute-position.y, self.height);
+        }
+    }
     in property <[string]> options;
     in-out property <string> value;
     in property <length> px: 1px;
@@ -2853,6 +2861,9 @@ export component AppWindow inherits Window {
                             }
 
                             Segmented {
+                                reveal(y, h) => {
+                                    root.reveal(y, h);
+                                }
                                 px: root.px;
                                 options: root.install-fs-list;
                                 value <=> root.install-fs;
