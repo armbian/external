@@ -1,5 +1,6 @@
 # Upstream Arch package -> Debian source. See AGENTS.md, rule 4.
 # <arch-name> <debian-name>             same name or Debian rename
+# <arch-name> <debian-name> optional    only for a menu entry: Suggests, not Recommends
 # <arch-name> source:<kind> [note]      no Debian package:
 #   armbian-platform  Armbian kernel, firmware and board support
 #   arch-only         Arch tooling, replaced by an entry in adapt.list
@@ -323,6 +324,17 @@ plain plain
 playwright-cli playwright-cli
 qtengine qtengine
 maplemono-nf-cn-basic fonts-maple-mono-nf-cn
+# Fonts of Install > Style > Font, built in armbian/external (fonts-nerd-extra).
+ttf-cascadia-mono-nerd fonts-cascadia-mono-nerd optional
+ttf-meslo-nerd fonts-meslo-nerd optional
+ttf-firacode-nerd fonts-firacode-nerd optional
+ttf-victor-mono-nerd fonts-victor-mono-nerd optional
+ttf-bitstream-vera-mono-nerd fonts-bitstream-vera-mono-nerd optional
+ttf-iosevka-nerd fonts-iosevka-nerd optional
+# Install menu apps.
+github-cli gh optional
+lib32-mangohud mangohud:i386 optional
+lib32-gamemode libgamemode0:i386 optional
 # Debian packages.
 adwaita-cursors adwaita-icon-theme
 cmake cmake

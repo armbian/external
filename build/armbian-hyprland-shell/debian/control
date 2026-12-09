@@ -32,6 +32,7 @@ Depends: ${misc:Depends},
  papirus-icon-theme,
  armbian-snapshots
 Recommends: ${armbian:Recommends}
+Suggests: ${armbian:Suggests}
 Description: Omarchy desktop for Hyprland with Armbian branding
  The Omarchy desktop: Hyprland configuration in Lua, a Quickshell shell
  with bar, menus and panels, helper commands and themes. Armbian changes

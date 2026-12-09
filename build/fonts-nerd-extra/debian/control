@@ -1,0 +1,71 @@
+Source: fonts-nerd-extra
+Section: fonts
+Priority: optional
+Maintainer: Armbian <info@armbian.com>
+Build-Depends: debhelper-compat (= 13),
+ curl,
+ ca-certificates,
+ unzip
+Standards-Version: 4.7.0
+Homepage: https://www.nerdfonts.com
+
+Package: fonts-cascadia-mono-nerd
+Architecture: all
+Multi-Arch: foreign
+Depends: ${misc:Depends}
+Description: Cascadia Mono Nerd Font (Caskaydia Mono)
+ Cascadia Mono with the Nerd Fonts glyphs, all styles. Offered in the
+ armbian-hyprland-shell Install > Style > Font menu (Arch: ttf-cascadia-mono-nerd).
+ .
+ Upstream: https://github.com/ryanoasis/nerd-fonts (CascadiaMono.zip).
+
+Package: fonts-meslo-nerd
+Architecture: all
+Multi-Arch: foreign
+Depends: ${misc:Depends}
+Description: Meslo LG Nerd Font
+ Meslo LG with the Nerd Fonts glyphs, all styles. Offered in the
+ armbian-hyprland-shell Install > Style > Font menu (Arch: ttf-meslo-nerd).
+ .
+ Upstream: https://github.com/ryanoasis/nerd-fonts (Meslo.zip).
+
+Package: fonts-firacode-nerd
+Architecture: all
+Multi-Arch: foreign
+Depends: ${misc:Depends}
+Description: Fira Code Nerd Font
+ Fira Code with the Nerd Fonts glyphs, all styles. Offered in the
+ armbian-hyprland-shell Install > Style > Font menu (Arch: ttf-firacode-nerd).
+ .
+ Upstream: https://github.com/ryanoasis/nerd-fonts (FiraCode.zip).
+
+Package: fonts-victor-mono-nerd
+Architecture: all
+Multi-Arch: foreign
+Depends: ${misc:Depends}
+Description: Victor Mono Nerd Font
+ Victor Mono with the Nerd Fonts glyphs, all styles. Offered in the
+ armbian-hyprland-shell Install > Style > Font menu (Arch: ttf-victor-mono-nerd).
+ .
+ Upstream: https://github.com/ryanoasis/nerd-fonts (VictorMono.zip).
+
+Package: fonts-bitstream-vera-mono-nerd
+Architecture: all
+Multi-Arch: foreign
+Depends: ${misc:Depends}
+Description: Bitstream Vera Sans Mono Nerd Font (BitstromWera)
+ Bitstream Vera Sans Mono with the Nerd Fonts glyphs, all styles. Offered
+ in the armbian-hyprland-shell Install > Style > Font menu
+ (Arch: ttf-bitstream-vera-mono-nerd).
+ .
+ Upstream: https://github.com/ryanoasis/nerd-fonts (BitstreamVeraSansMono.zip).
+
+Package: fonts-iosevka-nerd
+Architecture: all
+Multi-Arch: foreign
+Depends: ${misc:Depends}
+Description: Iosevka Nerd Font
+ Iosevka with the Nerd Fonts glyphs, all styles. Offered in the
+ armbian-hyprland-shell Install > Style > Font menu (Arch: ttf-iosevka-nerd).
+ .
+ Upstream: https://github.com/ryanoasis/nerd-fonts (Iosevka.zip).
