@@ -1,4 +1,1 @@
-drop-backports.patch
-glx-dri-common-27.patch
-mesa-27-packaging.patch
 mesa-libclc.patch

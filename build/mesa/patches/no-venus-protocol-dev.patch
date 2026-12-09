@@ -1,0 +1,23 @@
+trixie and resolute have no venus-protocol-dev.
+The build takes the venus-protocol meson subproject.
+
+--- a/debian/control
++++ b/debian/control
+@@ -62,7 +62,6 @@
+  rustfmt [amd64 arm64 armhf i386 loong64 ppc64el riscv64 x32],
+  spirv-tools-dev (>= 2025.1~rc1) [amd64 arm64 armhf i386 loong64 powerpc ppc64 ppc64el riscv64 s390x sparc64 x32],
+  valgrind [amd64 arm64 armhf i386 powerpc ppc64 ppc64el riscv64 s390x],
+- venus-protocol-dev [amd64 arm64 armhf i386 loong64 powerpc ppc64 ppc64el riscv64 s390x sparc64 x32],
+  wayland-protocols (>= 1.41),
+  x11proto-dev,
+  zlib1g-dev
+--- a/debian/control.in
++++ b/debian/control.in
+@@ -62,7 +62,6 @@
+  rustfmt [@RUSTICL_ARCHS@],
+  spirv-tools-dev (>= 2025.1~rc1) [@LLVM_ARCHS@],
+  valgrind [@VALGRIND_ARCHS@],
+- venus-protocol-dev [@LLVM_ARCHS@],
+  wayland-protocols (>= 1.41),
+  x11proto-dev,
+  zlib1g-dev
