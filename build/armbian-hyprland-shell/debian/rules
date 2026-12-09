@@ -88,7 +88,14 @@ override_dh_auto_install:
 		$(SKEL)/.local/state/omarchy/toggles/hypr $(SKEL)/.local/state/omarchy/migrations \
 		$(SKEL)/.local/share/nautilus-python/extensions $(SKEL)/.config/omarchy/branding
 	cp -a config/. $(SKEL)/.config/
-	cp -a applications/*.desktop $(SKEL)/.local/share/applications/
+	# Only the global launchers: first login adds the region's own.
+	# Names can contain spaces: read one name per line.
+	sed -e 's/[[:space:]]*#.*//' -e 's/[[:space:]]*$$//' -e '/^$$/d' \
+		default/regions/global/applications > debian/global-launchers && \
+		test -s debian/global-launchers && \
+		while IFS= read -r name; do \
+			cp -a "applications/$$name.desktop" $(SKEL)/.local/share/applications/ || exit 1; \
+		done < debian/global-launchers
 	cp -a default/hypr/toggles/flags.lua default/hypr/toggles/single-window-aspect-ratio.lua \
 		default/hypr/toggles/window-no-gaps.lua $(SKEL)/.local/state/omarchy/toggles/hypr/
 	cp -a default/nautilus-python/extensions/*.py $(SKEL)/.local/share/nautilus-python/extensions/
