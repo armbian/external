@@ -8,6 +8,8 @@ method: build
 upstream:
   url: https://github.com/zed-industries/zed
   ref: v1.32.0
+  # Release assets appear after the tag: take only published releases.
+  bump: releases
 releases: all
 architectures:
 - amd64
