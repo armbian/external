@@ -1,6 +1,8 @@
 #!/bin/bash
 
 # Armbian: apt version. Remove the given packages that are installed.
+# No --autoremove: apt then also removes every other unused package on the
+# system. pacman -Rns removes only the unused dependencies of these packages.
 
 installed=()
 for pkg in "$@"; do
@@ -11,8 +13,8 @@ done
 
 if (( ${#installed[@]} > 0 )); then
   if (( EUID == 0 )); then
-    apt-get purge -y --autoremove -- "${installed[@]}"
+    apt-get purge -y -- "${installed[@]}"
   else
-    sudo apt-get purge -y --autoremove -- "${installed[@]}"
+    sudo apt-get purge -y -- "${installed[@]}"
   fi
 fi
