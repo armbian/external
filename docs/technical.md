@@ -267,7 +267,8 @@ A build dependency that a release lacks: a build config for it, limited to that 
 ### Write a patch
 
 A patch applies to the tree after the packaging, the upstream code and the earlier patches. Paths start with `a/` and `b/`, for example `a/debian/rules`.
-A patch can change `debian/` or the code. To drop a patch of the source package, change `debian/patches/series` (example: `build/mesa/patches/drop-lp2143073.patch`).
+A patch can change `debian/` or the code. To drop a patch of the source package, change `debian/patches/series`.
+A patch for some releases only: name it in `patches/<release>/series`. A series entry can be a path, for example `../shared.patch`.
 
 ### Test a build locally
 
