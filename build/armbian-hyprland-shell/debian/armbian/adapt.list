@@ -23,7 +23,7 @@ default/plymouth | done | Installed, not used: Armbian ships armbian-plymouth-th
 install/user/theme.sh | done | New users start with the armbian theme (transform 50-default-theme).
 config/chromium-flags.conf | done | The Arch Chromium launcher reads it; the Debian wrapper does not. overlay etc/chromium.d/zz-omarchy-flags adds its flags and merges its extensions into --load-extension.
 /usr/share/chromium/extensions/*.json (Claude, 1Password) | done | Debian /etc/chromium.d/extensions loads every entry there as an unpacked extension, and Chromium shows an error dialog. overlay etc/chromium.d/extensions-armbian passes only folders; Chromium reads the .json files itself.
-default/omarchy/launcher.hides | done | Also hides im-config: Debian fcitx5 depends on it, and its entry opens nothing (transform 75-launcher-hides-im-config).
+default/omarchy/launcher.hides | done | Also hides im-config: Debian fcitx5 depends on it, and its entry opens nothing (transform 75-launcher-hides-im-config). Also hides Chromium: Browser opens it (transform 74-launcher-hides-chromium).
 
 omarchy-pkg-* (pacman, yay) | done | apt versions, same names and arguments (overlay usr/share/omarchy/bin). omarchy-pkg-debname translates Arch names with deps.map, installed at /usr/share/armbian-hyprland-shell/deps.map.
 omarchy-pkg-aur-* | done | Debian has no AUR: the commands use the Debian and Armbian repositories (overlay).
