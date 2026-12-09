@@ -1,0 +1,18 @@
+Source: armbian-speedtest-server
+Section: net
+Priority: optional
+Maintainer: Armbian <info@armbian.com>
+Build-Depends: debhelper-compat (= 13),
+ golang-go
+Standards-Version: 4.7.0
+Homepage: https://www.armbian.com
+
+Package: armbian-speedtest-server
+Architecture: any
+Depends: ${shlibs:Depends},
+ ${misc:Depends}
+Suggests: caddy | nginx
+Description: Server for the Armbian network speed test
+ Answers the speed test of the Armbian desktop: latency, download and
+ upload. It listens on 127.0.0.1:8085. Serve it with TLS through a web
+ server: the package has Caddy and nginx snippets for the /speedtest path.

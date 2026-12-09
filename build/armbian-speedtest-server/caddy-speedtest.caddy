@@ -1,0 +1,13 @@
+# Armbian speed test: import in a site block, for example
+#   www.armbian.com {
+#       import /etc/caddy/armbian-speedtest.caddy
+#   }
+# The client then uses https://www.armbian.com/speedtest.
+handle_path /speedtest/* {
+	request_body {
+		max_size 64MB
+	}
+	reverse_proxy 127.0.0.1:8085 {
+		flush_interval -1
+	}
+}

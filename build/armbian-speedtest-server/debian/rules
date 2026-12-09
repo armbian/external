@@ -1,0 +1,28 @@
+#!/usr/bin/make -f
+# Armbian speed test server, built with Go. No module dependencies.
+include /usr/share/dpkg/pkg-info.mk
+PKG = debian/armbian-speedtest-server
+export GOPATH = $(CURDIR)/debian/go
+export GOCACHE = $(CURDIR)/debian/go-cache
+# The CI build tree is inside a git checkout: no VCS stamp.
+export GOFLAGS = -modcacherw -buildvcs=false
+export GOTOOLCHAIN = local
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+
+override_dh_auto_build:
+	go build -trimpath -ldflags="-s -w -X main.Version=$(DEB_VERSION_UPSTREAM)" -o armbian-speedtest-server .
+
+override_dh_auto_install:
+	install -D -m755 armbian-speedtest-server $(PKG)/usr/sbin/armbian-speedtest-server
+	install -D -m644 nginx-speedtest.conf $(PKG)/etc/nginx/snippets/armbian-speedtest.conf
+	install -D -m644 caddy-speedtest.caddy $(PKG)/etc/caddy/armbian-speedtest.caddy
+
+override_dh_auto_test:
+	go test ./...
+
+override_dh_auto_clean:
+	rm -rf armbian-speedtest-server debian/go debian/go-cache

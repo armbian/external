@@ -1,0 +1,17 @@
+[Unit]
+Description=Armbian network speed test server
+After=network.target
+
+[Service]
+ExecStart=/usr/sbin/armbian-speedtest-server -listen 127.0.0.1:8085
+DynamicUser=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+RestrictAddressFamilies=AF_INET AF_INET6
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
