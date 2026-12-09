@@ -1,5 +1,6 @@
-# Menu entries without a Debian or Armbian package: removed, as Zen
-# (transform 83). The install fails with "package was not found".
+# Menu entries without a Debian or Armbian package: hidden until they are
+# packaged, as Zen (transform 83). The install fails with "package was not
+# found". Maintainer exception to "do not remove a feature" (adapt.list todo).
 # Ladybird, Ghostty, WeChat, Epic Games Launcher; the Basecamp, HEY,
 # Hunk and Cloudflare command line tools.
 . "$TRANSFORM_LIB"
