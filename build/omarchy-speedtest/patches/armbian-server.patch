@@ -1,0 +1,22 @@
+Measure against the Armbian server, not speed.omarchy.org.
+
+www.armbian.com/speedtest runs armbian-speedtest-server behind Caddy. It
+answers the same requests: /latency, /down?bytes=N and /upload.
+OMARCHY_SPEEDTEST_URL still overrides the address.
+
+Upstream file: speedtest.go (v0.2.4).
+--- a/speedtest.go
++++ b/speedtest.go
+@@ -21,10 +21,10 @@
+ )
+ 
+ const (
+-	defaultURL         = "https://speed.omarchy.org"
++	defaultURL         = "https://www.armbian.com/speedtest"
+ 	defaultConnections = 8
+ 	maxConnections     = 16
+-	userAgent          = "Omarchy-Speedtest/1.0 (+https://omarchy.org)"
++	userAgent          = "Armbian-Speedtest/1.0 (+https://www.armbian.com)"
+ )
+ 
+ // The service offers downloads of exactly these sizes and takes uploads of
