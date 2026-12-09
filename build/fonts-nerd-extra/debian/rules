@@ -5,7 +5,9 @@
 include /usr/share/dpkg/pkg-info.mk
 SHELL = /bin/bash
 
-URL = https://github.com/ryanoasis/nerd-fonts/releases/download/v$(DEB_VERSION_UPSTREAM)
+# The package version is <release>+armbian<n>~<suite>: the tag is the release.
+NERD_FONTS = $(firstword $(subst +, ,$(DEB_VERSION_UPSTREAM)))
+URL = https://github.com/ryanoasis/nerd-fonts/releases/download/v$(NERD_FONTS)
 # <package>:<zip>:<sha256>:<license file>
 FONTS = \
 	fonts-cascadia-mono-nerd:CascadiaMono:de0cf0969685720f958788400cce5a065d6bb49ff1f865c964341a604b01cbd8:LICENSE \
