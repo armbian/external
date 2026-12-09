@@ -78,6 +78,26 @@ class Repack(unittest.TestCase):
                          "9:159.0+build1-0ubuntu0.24.04.1~mt1armbian1")
         self.assertEqual(debfile.repack_version("1:2.0-1", None, "armbian1"), "1:2.0-1armbian1")
 
+    def test_control_relations(self):
+        old, new = "1:140.17.0+build3-0ubuntu0.24.04.1~mt1", "9:140.17.0+build3-0ubuntu0.24.04.1~mt1armbian1"
+        text = ("Package: thunderbird-locale-af\n"
+                f"Version: {old}\n"
+                f"Depends: thunderbird (>= {old}),\n thunderbird (<< {old}.1~), libc6 (>= {old})\n"
+                f"Breaks: thunderbird-dev (= {old})\n"
+                "Description: x\n .\n more\n")
+        got = debfile.repack_control(text, old, new, lambda n: n.startswith("thunderbird"))
+        self.assertIn(f"Version: {new}\n", got)
+        self.assertIn(f"Depends: thunderbird (>= {new}),\n thunderbird (<< {new}.1~), libc6 (>= {old})\n", got)
+        self.assertIn(f"Breaks: thunderbird-dev (= {new})\n", got)
+        self.assertTrue(debver.compare(new, f"{new}.1~") < 0)
+        self.assertIn("Description: x\n .\n more\n", got)
+
+    def test_patterns(self):
+        pkg = {"repack": {"packages": ["thunderbird*"]}}
+        self.assertTrue(config.repacked(pkg, "thunderbird-locale-af"))
+        self.assertFalse(config.repacked(pkg, "firefox"))
+        self.assertFalse(config.repacked({}, "thunderbird"))
+
 
 if __name__ == "__main__":
     unittest.main()

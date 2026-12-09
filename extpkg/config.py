@@ -143,6 +143,13 @@ def is_debug(package):
     return any(fnmatch.fnmatchcase(package, p) for p in DEBUG_PATTERNS)
 
 
+def repacked(pkg, package):
+    """True when the config repacks this package. repack.packages entries are shell patterns."""
+    import fnmatch
+    rp = pkg.get("repack")
+    return bool(rp) and any(fnmatch.fnmatchcase(package, p) for p in _list(rp["packages"]))
+
+
 def load_one(path):
     with open(path) as f:
         pkg = yaml.safe_load(f)

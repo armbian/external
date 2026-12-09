@@ -16,3 +16,9 @@ target: desktop
 install:
 - thunderbird
 filter: Name (% thunderbird*)
+repack:
+  packages:
+  - thunderbird*
+  epoch: 9
+  suffix: armbian1
+notes: Epoch 9 wins over the Ubuntu snap transitional package. All thunderbird* packages get it, so the version relations among them still match.
