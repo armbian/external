@@ -4,7 +4,10 @@ method: build
 # (omarchy-speedtest). Runs on www.armbian.com behind Caddy. Local source
 # and packaging in build/armbian-speedtest-server/. Go 1.18 or newer.
 version: 1.0.0
-releases: all
+# Server package: the hosts run Debian trixie or Ubuntu resolute.
+releases:
+- trixie
+- resolute
 architectures:
 - amd64
 - arm64
