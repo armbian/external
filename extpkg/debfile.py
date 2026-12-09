@@ -64,6 +64,18 @@ def repack_control(text, old_version, new_version, repacked=None):
     return "\n".join(out) + "\n"
 
 
+def _ar_mtime(path):
+    """Timestamp of the first ar member of a .deb."""
+    with open(path, "rb") as f:
+        head = f.read(8 + 60)
+    if head[:8] != b"!<arch>\n":
+        raise DebError(f"{os.path.basename(path)} is not an ar archive")
+    try:
+        return int(head[8 + 16:8 + 28].strip() or 0)
+    except ValueError:
+        raise DebError(f"{os.path.basename(path)}: bad ar timestamp") from None
+
+
 def repack(path, new_version, out_dir, repacked=None):
     """Rebuild a .deb with a new Version. Return the new file path.
     repacked(name) tells which relations follow the new version."""
@@ -88,7 +100,10 @@ def repack(path, new_version, out_dir, repacked=None):
                    'dpkg-deb -R "$1" "$2" && cp "$3" "$2/DEBIAN/control" && '
                    'dpkg-deb --root-owner-group -Zxz -b "$2" "$4"',
                    "sh", path, root, ctl, tmp + "/out.deb"]
-        r = subprocess.run(cmd, capture_output=True, text=True)
+        # The same input gives the same bytes: an all-arch package is repacked once
+        # per architecture, and the copies must match.
+        env = dict(os.environ, SOURCE_DATE_EPOCH=str(_ar_mtime(path)))
+        r = subprocess.run(cmd, capture_output=True, text=True, env=env)
         if r.returncode != 0:
             raise DebError(f"repack of {os.path.basename(path)} failed: {r.stderr.strip()[-400:]}")
         dest = os.path.join(out_dir, deb_name(fields["Package"], new_version, fields["Architecture"]))

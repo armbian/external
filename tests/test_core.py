@@ -1,4 +1,5 @@
 import itertools
+import os
 import shutil
 import subprocess
 import unittest
@@ -91,6 +92,26 @@ class Repack(unittest.TestCase):
         self.assertIn(f"Breaks: thunderbird-dev (= {new})\n", got)
         self.assertTrue(debver.compare(new, f"{new}.1~") < 0)
         self.assertIn("Description: x\n .\n more\n", got)
+
+    @unittest.skipUnless(shutil.which("dpkg-deb"), "dpkg-deb missing")
+    def test_reproducible(self):
+        """An all-arch package is repacked once per architecture: the copies must match."""
+        import hashlib, tempfile, time
+        with tempfile.TemporaryDirectory() as tmp:
+            root = os.path.join(tmp, "p")
+            os.makedirs(os.path.join(root, "DEBIAN"))
+            with open(os.path.join(root, "DEBIAN", "control"), "w") as f:
+                f.write("Package: t\nVersion: 1.0-1\nArchitecture: all\nMaintainer: x <x@x>\nDescription: t\n")
+            src = os.path.join(tmp, "t.deb")
+            subprocess.run(["dpkg-deb", "--root-owner-group", "-b", root, src], check=True, capture_output=True)
+            sums = []
+            for d in ("a", "b"):
+                os.makedirs(os.path.join(tmp, d))
+                out = debfile.repack(src, "9:1.0-1armbian1", os.path.join(tmp, d))
+                with open(out, "rb") as f:
+                    sums.append(hashlib.sha256(f.read()).hexdigest())
+                time.sleep(1.1)
+            self.assertEqual(sums[0], sums[1])
 
     def test_patterns(self):
         pkg = {"repack": {"packages": ["thunderbird*"]}}
