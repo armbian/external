@@ -1,0 +1,25 @@
+Hooks do nothing when omarchy-restart-emacs is gone.
+
+The setup copies these hooks to ~/.config/omarchy/hooks. Removing the
+package leaves them, and each theme or font change then prints
+"omarchy-restart-emacs: command not found".
+
+Upstream files: hooks/theme-set, hooks/font-set (v1.10.1).
+--- a/hooks/theme-set
++++ b/hooks/theme-set
+@@ -3,4 +3,6 @@
+ # Remove this marker to keep your customizations.
+ 
+ # Sync Emacs theme to match Omarchy
++# The package can be removed while this hook stays: then do nothing.
++command -v omarchy-restart-emacs >/dev/null || exit 0
+ omarchy-restart-emacs
+--- a/hooks/font-set
++++ b/hooks/font-set
+@@ -3,4 +3,6 @@
+ # Remove this marker to keep your customizations.
+ 
+ # Sync Emacs font to match Omarchy
++# The package can be removed while this hook stays: then do nothing.
++command -v omarchy-restart-emacs >/dev/null || exit 0
+ omarchy-restart-emacs
