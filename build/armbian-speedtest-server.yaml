@@ -1,0 +1,13 @@
+name: armbian-speedtest-server
+method: build
+# Server for the network speed test of the Armbian desktop
+# (omarchy-speedtest). Runs on www.armbian.com behind Caddy. Local source
+# and packaging in build/armbian-speedtest-server/. Go 1.18 or newer.
+version: 1.0.0
+releases: all
+architectures:
+- amd64
+- arm64
+target: utils
+install:
+- armbian-speedtest-server
