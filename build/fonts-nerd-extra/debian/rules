@@ -8,13 +8,14 @@ SHELL = /bin/bash
 # The package version is <release>+armbian<n>~<suite>: the tag is the release.
 NERD_FONTS = $(firstword $(subst +, ,$(DEB_VERSION_UPSTREAM)))
 URL = https://github.com/ryanoasis/nerd-fonts/releases/download/v$(NERD_FONTS)
-# <package>:<zip>:<sha256>:<license file>
+# <package>:<zip>:<sha256>:<license file>. A license file in debian/ is
+# for a zip that has none.
 FONTS = \
 	fonts-cascadia-mono-nerd:CascadiaMono:de0cf0969685720f958788400cce5a065d6bb49ff1f865c964341a604b01cbd8:LICENSE \
 	fonts-meslo-nerd:Meslo:fb104893ecd8f57e8afacbc0a7086b42657120448d056d6093c728a9afb8e237:LICENSE.txt \
 	fonts-firacode-nerd:FiraCode:239395baf60c89b2eaf4862b6b09db0ef95605cd3e8eef51c00345822a81a665:LICENSE \
 	fonts-victor-mono-nerd:VictorMono:81cf501f80581bc2e73f70264441cf96980736a4bbb07c090996af6ab8f19013:LICENSE.txt \
-	fonts-bitstream-vera-mono-nerd:BitstreamVeraSansMono:ac8881393a262f53da48d9abe3c3a5aa86dffe581a556f94a09107532fdd62e1:README.md \
+	fonts-bitstream-vera-mono-nerd:BitstreamVeraSansMono:ac8881393a262f53da48d9abe3c3a5aa86dffe581a556f94a09107532fdd62e1:debian/bitstream-vera.copyright \
 	fonts-iosevka-nerd:Iosevka:0512c8561fdcfed03c5cae130d1c01f279cfad19467337f9eab98a2b730ecc50:LICENSE.md
 
 %:
@@ -34,7 +35,24 @@ override_dh_auto_install:
 		dir=debian/$$pkg/usr/share/fonts/truetype/$${pkg#fonts-}; \
 		install -d $$dir || exit 1; \
 		install -m644 debian/zip/$$zip/*.ttf $$dir/ || exit 1; \
-		install -D -m644 debian/zip/$$zip/$$lic debian/$$pkg/usr/share/doc/$$pkg/$$lic || exit 1; \
+		src=debian/zip/$$zip/$$lic; [[ $$lic == debian/* ]] && src=$$lic; \
+		doc=debian/$$pkg/usr/share/doc/$$pkg; \
+		install -d $$doc || exit 1; \
+		{ echo "$$pkg repacks $$zip.zip of the Nerd Fonts release v$(NERD_FONTS):"; \
+		  echo "https://github.com/ryanoasis/nerd-fonts/releases/tag/v$(NERD_FONTS)"; \
+		  echo; \
+		  echo "The Nerd Fonts glyphs that the font patcher adds come from several"; \
+		  echo "icon sets. Their licenses: LICENSE and license-audit.md in"; \
+		  echo "https://github.com/ryanoasis/nerd-fonts."; \
+		  echo; \
+		  echo "The license of the font:"; \
+		  echo; \
+		  cat $$src; \
+		  if grep -q 'Apache License, Version 2.0' $$src; then \
+		    echo; echo "On Debian systems, the full text of the Apache License 2.0 is in"; \
+		    echo "/usr/share/common-licenses/Apache-2.0."; \
+		  fi; } > $$doc/copyright || exit 1; \
+		chmod 644 $$doc/copyright; \
 	done
 
 override_dh_auto_configure override_dh_auto_test:
