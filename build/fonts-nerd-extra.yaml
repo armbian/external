@@ -1,0 +1,22 @@
+name: fonts-nerd-extra
+method: build
+# Nerd Fonts (OFL-1.1, Bitstream Vera license) for the armbian-hyprland-shell
+# Install > Style > Font menu: Cascadia Mono, Meslo, Fira Code, Victor Mono,
+# Bitstream Vera Sans Mono and Iosevka. Repacks the Nerd Fonts release zips,
+# as the Arch ttf-*-nerd packages do. Local packaging in
+# build/fonts-nerd-extra/debian/. The version is the Nerd Fonts release.
+version: 3.5.1
+releases:
+- forky
+- sid
+architectures:
+- amd64
+- arm64
+target: desktop
+install:
+- fonts-cascadia-mono-nerd
+- fonts-meslo-nerd
+- fonts-firacode-nerd
+- fonts-victor-mono-nerd
+- fonts-bitstream-vera-mono-nerd
+- fonts-iosevka-nerd

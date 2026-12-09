@@ -1,0 +1,41 @@
+#!/usr/bin/make -f
+# Repack the Nerd Fonts release zips, as the Arch ttf-*-nerd packages do.
+# One binary package per zip. A new release needs a new version and new
+# SHA256 sums.
+include /usr/share/dpkg/pkg-info.mk
+SHELL = /bin/bash
+
+URL = https://github.com/ryanoasis/nerd-fonts/releases/download/v$(DEB_VERSION_UPSTREAM)
+# <package>:<zip>:<sha256>:<license file>
+FONTS = \
+	fonts-cascadia-mono-nerd:CascadiaMono:de0cf0969685720f958788400cce5a065d6bb49ff1f865c964341a604b01cbd8:LICENSE \
+	fonts-meslo-nerd:Meslo:fb104893ecd8f57e8afacbc0a7086b42657120448d056d6093c728a9afb8e237:LICENSE.txt \
+	fonts-firacode-nerd:FiraCode:239395baf60c89b2eaf4862b6b09db0ef95605cd3e8eef51c00345822a81a665:LICENSE \
+	fonts-victor-mono-nerd:VictorMono:81cf501f80581bc2e73f70264441cf96980736a4bbb07c090996af6ab8f19013:LICENSE.txt \
+	fonts-bitstream-vera-mono-nerd:BitstreamVeraSansMono:ac8881393a262f53da48d9abe3c3a5aa86dffe581a556f94a09107532fdd62e1:README.md \
+	fonts-iosevka-nerd:Iosevka:0512c8561fdcfed03c5cae130d1c01f279cfad19467337f9eab98a2b730ecc50:LICENSE.md
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	for f in $(FONTS); do \
+		IFS=: read -r pkg zip sha lic <<<"$$f"; \
+		curl -fsSL --retry 3 -o debian/$$zip.zip $(URL)/$$zip.zip || exit 1; \
+		echo "$$sha  debian/$$zip.zip" | sha256sum -c - || exit 1; \
+		mkdir -p debian/zip/$$zip && unzip -q -o debian/$$zip.zip -d debian/zip/$$zip || exit 1; \
+	done
+
+override_dh_auto_install:
+	for f in $(FONTS); do \
+		IFS=: read -r pkg zip sha lic <<<"$$f"; \
+		dir=debian/$$pkg/usr/share/fonts/truetype/$${pkg#fonts-}; \
+		install -d $$dir || exit 1; \
+		install -m644 debian/zip/$$zip/*.ttf $$dir/ || exit 1; \
+		install -D -m644 debian/zip/$$zip/$$lic debian/$$pkg/usr/share/doc/$$pkg/$$lic || exit 1; \
+	done
+
+override_dh_auto_configure override_dh_auto_test:
+
+override_dh_auto_clean:
+	rm -rf debian/zip debian/*.zip

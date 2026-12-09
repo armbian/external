@@ -105,7 +105,9 @@ override_dh_auto_install:
 	# Armbian files over the upstream ones: theme, fonts, branding.
 	cp -a debian/armbian/overlay/. $(PKG)/
 	# Upstream runs the commands from /usr/bin when OMARCHY_PATH is
-	# /usr/share/omarchy. The overlay adds commands too.
+	# /usr/share/omarchy. The overlay adds commands too. Upstream git has
+	# some commands without the executable bit: set it on all.
+	chmod 755 $(SHARE)/bin/*
 	for f in $(SHARE)/bin/*; do ln -s ../share/omarchy/bin/$${f##*/} $(PKG)/usr/bin/$${f##*/}; done
 	# Arch to Debian package names, for the omarchy-pkg-* commands.
 	install -D -m644 debian/armbian/deps.map $(PKG)/usr/share/armbian-hyprland-shell/deps.map
@@ -116,9 +118,12 @@ override_dh_auto_install:
 	install -m644 $(SHARE)/logo.txt $(SKEL)/.config/omarchy/branding/screensaver.txt
 
 # Recommends come from debian/armbian/deps.map: every Debian package that
-# upstream's Arch package list maps to.
+# upstream's Arch package list maps to. Lines marked "optional" are only for
+# a menu entry: Suggests.
 override_dh_gencontrol:
-	dh_gencontrol -- -Varmbian:Recommends="$$(awk '!/^#/ && $$2 !~ /^source:/ {print $$2}' \
+	dh_gencontrol -- -Varmbian:Recommends="$$(awk '!/^#/ && $$2 !~ /^source:/ && $$3 != "optional" {print $$2}' \
+		debian/armbian/deps.map | sort -u | paste -sd, | sed 's/,/, /g')" \
+		-Varmbian:Suggests="$$(awk '!/^#/ && $$3 == "optional" {print $$2}' \
 		debian/armbian/deps.map | sort -u | paste -sd, | sed 's/,/, /g')"
 
 override_dh_auto_test:
