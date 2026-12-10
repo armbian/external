@@ -11,6 +11,7 @@ releases:
 - bookworm
 - trixie
 - forky
+- sid
 architectures:
 - armhf
 - arm64
@@ -24,4 +25,5 @@ skip:
 - resolute/armhf
 - trixie/armhf
 - forky/armhf
+- sid/armhf
 notes: 'armhf: upstream builds against the library names before the 64-bit time_t transition (libasound2, not libasound2t64).'
