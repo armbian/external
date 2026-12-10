@@ -388,7 +388,10 @@ fn install_go(ui: &AppWindow) {
                         fs.insert(0, as_is.as_str().into());
                     }
                     ui.set_install_fs_copy(as_is.as_str().into());
-                    ui.set_install_fs(if as_is.is_empty() { "ext4".into() } else { as_is.as_str().into() });
+                    // Else the first file system that armbian-install offers: its default. On a
+                    // live ISO with a btrfs image that is btrfs, the clone of the image.
+                    let first = adv.fs.first().map(String::as_str).unwrap_or("ext4");
+                    ui.set_install_fs(if as_is.is_empty() { first.into() } else { as_is.as_str().into() });
                     ui.set_install_fs_list(ModelRc::new(VecModel::from(fs)));
                     ui.set_install_crypt(adv.crypt);
                     ui.set_install_adv_open(false);

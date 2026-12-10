@@ -436,14 +436,20 @@ fn install_args(t: &Target, c: &Choice, live: bool, efi: bool) -> Vec<String> {
     let dev = t.dev.as_str();
     let size = c.size.to_string();
     // Only a file system that armbian-install offered for this drive.
-    let fs = match &t.adv {
-        Some(a) if a.fs.contains(&c.fs) => c.fs.as_str(),
-        _ => "ext4",
+    let chosen = match &t.adv {
+        Some(a) if a.fs.contains(&c.fs) => Some(c.fs.as_str()),
+        _ => None,
     };
+    let fs = chosen.unwrap_or("ext4");
+    let boot = if efi { "uefi" } else { "bios" };
     let mut a: Vec<&str> = match &t.kind {
         Kind::Dual(_) if !c.replace.is_empty() => vec!["--target", dev, "--boot", "uefi-dualboot", "--fs", fs, "--replace", &c.replace, "--progress"],
         Kind::Dual(_) => vec!["--target", dev, "--boot", "uefi-dualboot", "--fs", fs, "--size", &size, "--progress"],
-        Kind::Copy if live => vec!["--target", dev, "--boot", if efi { "uefi" } else { "bios" }, "--fs", fs],
+        // A live ISO: armbian-install picks the file system. btrfs clones the ISO image.
+        Kind::Copy if live => match chosen {
+            Some(fs) => vec!["--target", dev, "--boot", boot, "--fs", fs],
+            None => vec!["--target", dev, "--boot", boot],
+        },
         Kind::Copy if installs(t, c, live) => vec!["--target", dev, "--boot", "uefi", "--fs", fs, "--progress"],
         Kind::Copy => {
             let mut a = vec!["clone", "--target", dev, "--progress"];
@@ -683,8 +689,10 @@ sdb\tsata\t1000000000\t512\tsata\ttrue\tSmall\n";
         let enc_as_is = Choice { fs: "as is".into(), ..enc.clone() };
         assert_eq!(install_args(&copy_adv, &enc_as_is, false, true).join(" "), "--target /dev/vdb --boot uefi --fs ext4 --progress --encrypt --yes");
         let none = Choice::default();
-        assert_eq!(install_args(&copy, &none, true, true).join(" "), "--target /dev/vdb --boot uefi --fs ext4 --yes");
-        assert_eq!(install_args(&copy, &none, true, false).join(" "), "--target /dev/vdb --boot bios --fs ext4 --yes");
+        assert_eq!(install_args(&copy, &none, true, true).join(" "), "--target /dev/vdb --boot uefi --yes");
+        assert_eq!(install_args(&copy, &none, true, false).join(" "), "--target /dev/vdb --boot bios --yes");
+        let btrfs = Choice { fs: "btrfs".into(), ..Choice::default() };
+        assert_eq!(install_args(&copy_adv, &btrfs, true, true).join(" "), "--target /dev/vdb --boot uefi --fs btrfs --yes");
     }
 
     #[test]
