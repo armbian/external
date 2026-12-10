@@ -320,12 +320,12 @@ class Fetcher:
             # skip existing files, so the server keeps the first version.
             name = url_name(fields["Package"], version, fields["Architecture"])
         rp = pkg.get("repack")
-        if rp and fields["Package"] in rp["packages"]:
+        if config.repacked(pkg, fields["Package"]):
             new_version = debfile.repack_version(version, rp.get("epoch"), rp.get("suffix", ""))
             rdir = os.path.join(self.cache, "repack", entry["release"], entry["arch"])
             os.makedirs(rdir, exist_ok=True)
             with self._lock("repack:" + path):
-                path = debfile.repack(path, new_version, rdir)
+                path = debfile.repack(path, new_version, rdir, lambda n: config.repacked(pkg, n))
             with self._guard:
                 self.used.add(path)
             # A url download keeps its own name rule (epoch as %3a): _legacy_name checks it.

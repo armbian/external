@@ -122,6 +122,8 @@ repack:
 
 The new version is `<epoch>:<upstream version without epoch><suffix>`, for example `9:159.0+build1-0ubuntu0.24.04.1~mt1armbian1`.
 Firefox needs epoch 9 to win over the Ubuntu snap transitional package.
+A `packages` entry is a shell pattern, for example `thunderbird*`.
+A relation to a repacked package that names the old version gets the new version. Repack all packages that depend on each other with exact versions, or exclude them.
 
 ### Releases
 
