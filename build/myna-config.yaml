@@ -1,0 +1,19 @@
+name: myna-config
+method: build
+# Myna: offline speech-to-text for GNOME, Xfce and KDE Plasma (canonical/myna).
+# The PPA source package holds the vendored Rust crates. Upstream has no Debian build.
+packaging:
+  url: https://ppa.launchpadcontent.net/canonical-desktop-team/myna/ubuntu
+  suite: resolute
+  components: [main]
+  package: myna-config
+releases:
+- resolute
+- trixie
+- forky
+architectures:
+- amd64
+- arm64
+target: desktop
+install:
+- myna-config
