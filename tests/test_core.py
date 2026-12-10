@@ -90,6 +90,9 @@ class Repack(unittest.TestCase):
         self.assertIn(f"Version: {new}\n", got)
         self.assertIn(f"Depends: thunderbird (>= {new}),\n thunderbird (<< {new}.1~), libc6 (>= {old})\n", got)
         self.assertIn(f"Breaks: thunderbird-dev (= {new})\n", got)
+        # A different version that starts with the old version stays unchanged.
+        other = debfile.repack_control("Depends: a (<< 1.0-10), a (= 1.0-1)\n", "1.0-1", "9:1.0-1x1", lambda n: True)
+        self.assertEqual(other, "Depends: a (<< 1.0-10), a (= 9:1.0-1x1)\n")
         self.assertTrue(debver.compare(new, f"{new}.1~") < 0)
         self.assertIn("Description: x\n .\n more\n", got)
 
@@ -103,7 +106,10 @@ class Repack(unittest.TestCase):
             with open(os.path.join(root, "DEBIAN", "control"), "w") as f:
                 f.write("Package: t\nVersion: 1.0-1\nArchitecture: all\nMaintainer: x <x@x>\nDescription: t\n")
             src = os.path.join(tmp, "t.deb")
-            subprocess.run(["dpkg-deb", "--root-owner-group", "-b", root, src], check=True, capture_output=True)
+            # Dated in the future: dpkg-deb clamping alone does not fix the timestamps.
+            future = dict(os.environ, SOURCE_DATE_EPOCH=str(int(time.time()) + 86400))
+            subprocess.run(["dpkg-deb", "--root-owner-group", "-b", root, src], check=True,
+                           capture_output=True, env=future)
             sums = []
             for d in ("a", "b"):
                 os.makedirs(os.path.join(tmp, d))

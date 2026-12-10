@@ -41,6 +41,9 @@ def repack_version(version, epoch=None, suffix=""):
 
 RELATIONS = ("Depends", "Pre-Depends", "Recommends", "Suggests", "Enhances",
              "Breaks", "Conflicts", "Replaces", "Provides")
+# A relation version is the old version, or the old version with one of these
+# upper-bound suffixes. Any other version names a different package version.
+BOUNDS = ("", ".1~", "+1~")
 RELATION = re.compile(r"([a-z0-9][a-z0-9+.-]*)(:[a-z0-9-]+)?(\s*\(\s*(?:<<|<=|=|>=|>>)\s*)([^)\s]+)")
 
 
@@ -56,7 +59,8 @@ def repack_control(text, old_version, new_version, repacked=None):
         if field in RELATIONS and repacked:
             def fix(m):
                 ver = m.group(4)
-                if repacked(m.group(1)) and ver.startswith(old_version):
+                if (repacked(m.group(1)) and ver.startswith(old_version)
+                        and ver[len(old_version):] in BOUNDS):
                     ver = new_version + ver[len(old_version):]
                 return m.group(1) + (m.group(2) or "") + m.group(3) + ver
             line = RELATION.sub(fix, line)
@@ -91,14 +95,16 @@ def repack(path, new_version, out_dir, repacked=None):
             f.write(text)
         # fakeroot keeps file ownership through extract and build. Without it,
         # build with root:root ownership, as a normal package build does.
+        # Files written now get the input timestamp. dpkg-deb clamps only newer
+        # times, so an input dated in the future still gives the same bytes.
+        prep = ('dpkg-deb -R "$1" "$2" && cp "$3" "$2/DEBIAN/control" && '
+                'find "$2/DEBIAN" -exec touch -h -d "@$SOURCE_DATE_EPOCH" {} + && '
+                'touch -h -d "@$SOURCE_DATE_EPOCH" "$2" && ')
         if net.have("fakeroot"):
-            script = ('dpkg-deb -R "$1" "$2" && cp "$3" "$2/DEBIAN/control" && '
-                      'dpkg-deb -Zxz -b "$2" "$4"')
-            cmd = ["fakeroot", "sh", "-c", script, "sh", path, root, ctl, tmp + "/out.deb"]
+            cmd = ["fakeroot", "sh", "-c", prep + 'dpkg-deb -Zxz -b "$2" "$4"',
+                   "sh", path, root, ctl, tmp + "/out.deb"]
         else:
-            cmd = ["sh", "-c",
-                   'dpkg-deb -R "$1" "$2" && cp "$3" "$2/DEBIAN/control" && '
-                   'dpkg-deb --root-owner-group -Zxz -b "$2" "$4"',
+            cmd = ["sh", "-c", prep + 'dpkg-deb --root-owner-group -Zxz -b "$2" "$4"',
                    "sh", path, root, ctl, tmp + "/out.deb"]
         # The same input gives the same bytes: an all-arch package is repacked once
         # per architecture, and the copies must match.
