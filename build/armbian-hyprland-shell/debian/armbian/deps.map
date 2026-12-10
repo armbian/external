@@ -364,6 +364,7 @@ acer-aspire-16-ai-audio source:armbian-platform
 amdsmi source:armbian-platform
 anduril-bluechip-support source:armbian-platform
 asus-proart-p14-audio source:armbian-platform
+asus-proart-p16-audio source:armbian-platform
 asus-proart-pz13-audio source:armbian-platform
 asus-zenbook-14-ux3480qa-audio source:armbian-platform
 asus-zenbook-a16-audio source:armbian-platform

@@ -32,6 +32,7 @@ omarchy-update-available | done | Reports a new armbian-hyprland-shell in the ap
 omarchy-update-system-pkgs | done | apt-get update and upgrade, changed conffiles kept (overlay).
 omarchy-update-keyring, omarchy-update-aur-pkgs | done | No-op: apt keys come from keyring packages; no AUR (overlay).
 omarchy-update-time | done | Armbian uses chrony, not systemd-timesyncd. Restart chrony, else timesyncd (overlay).
+etc/NetworkManager/dispatcher.d/90-omarchy-resync-time | done | Restarts systemd-timesyncd only when it runs. Armbian uses chrony: its own dispatcher 20-chrony-onoffline resyncs after a network change.
 omarchy-update-pkg-prune, omarchy-update-orphan-pkgs | done | apt-get autoclean and autoremove, same prompts (overlay).
 omarchy-update-restart | done | dpkg -S finds the package of a kernel (transform 60-kernel-owner-dpkg).
 omarchy-menu-keybindings (lua) | done | Debian keeps lua at 5.1, which has no -E. The key sheet calls lua5.5 (transform 85-keybindings-lua55, deps.map lua).

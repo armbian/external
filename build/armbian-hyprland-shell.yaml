@@ -6,9 +6,9 @@ method: build
 # Hyprland 0.55 or newer (Lua config) and Quickshell are only in forky and sid.
 upstream:
   url: https://github.com/basecamp/omarchy
-  ref: v4.6.0
+  ref: v4.6.1
 # Packaging changes without a new upstream tag.
-revision: 7
+revision: 1
 releases:
 - forky
 - sid
