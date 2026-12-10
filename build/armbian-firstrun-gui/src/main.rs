@@ -645,29 +645,58 @@ fn screen_modes() -> (String, Vec<(u32, u32)>) {
         .unwrap_or_default()
 }
 
+/// A DRM card (/dev/dri/card*) for the drm crate.
+struct Card(fs::File);
+impl std::os::fd::AsFd for Card {
+    fn as_fd(&self) -> std::os::fd::BorrowedFd<'_> {
+        self.0.as_fd()
+    }
+}
+impl drm::Device for Card {}
+impl drm::control::Device for Card {}
+
+/// The DRM cards that open, in the order of their names.
+fn drm_cards() -> Vec<Card> {
+    let mut paths: Vec<PathBuf> = fs::read_dir("/dev/dri")
+        .map(|dir| dir.flatten().map(|e| e.path()).collect())
+        .unwrap_or_default();
+    paths.retain(|p| p.file_name().is_some_and(|n| n.to_string_lossy().starts_with("card")));
+    paths.sort();
+    paths.iter().filter_map(|p| fs::OpenOptions::new().read(true).write(true).open(p).ok().map(Card)).collect()
+}
+
+/// The mode that `video=` on the kernel command line sets for a connected output, for
+/// example `video=HDMI-A-1:1920x1080@60`: the output name, as Slint names it, and the
+/// index of the mode in the mode list of the output. The kernel marks this mode as
+/// user-defined. Only SLINT_DRM_OUTPUT, when it is set.
+fn video_mode() -> Option<(String, usize)> {
+    use drm::control::Device as _;
+    let wanted = std::env::var("SLINT_DRM_OUTPUT").ok();
+    for card in drm_cards() {
+        let Ok(resources) = card.resource_handles() else { continue };
+        for &handle in resources.connectors() {
+            // Without a probe: Slint reads the same mode list, so the index is the same.
+            let Ok(info) = card.get_connector(handle, false) else { continue };
+            if info.state() != drm::control::connector::State::Connected {
+                continue;
+            }
+            let output = format!("{}-{}", info.interface().as_str(), info.interface_id());
+            if wanted.as_ref().is_some_and(|w| *w != output) {
+                continue;
+            }
+            if let Some(index) = info.modes().iter().position(|m| m.mode_type().contains(drm::control::ModeTypeFlags::USERDEF)) {
+                return Some((output, index));
+            }
+        }
+    }
+    None
+}
+
 /// The connected built-in panel (DSI, eDP, LVDS, DPI): its output name, as Slint names it,
 /// and the SLINT_KMS_ROTATION for its "panel orientation" (how the panel is mounted).
 fn panel_output() -> Option<(String, Option<&'static str>)> {
     use drm::control::Device as _;
-    struct Card(fs::File);
-    impl std::os::fd::AsFd for Card {
-        fn as_fd(&self) -> std::os::fd::BorrowedFd<'_> {
-            self.0.as_fd()
-        }
-    }
-    impl drm::Device for Card {}
-    impl drm::control::Device for Card {}
-
-    let mut cards: Vec<PathBuf> = fs::read_dir("/dev/dri")
-        .ok()?
-        .flatten()
-        .map(|e| e.path())
-        .filter(|p| p.file_name().is_some_and(|n| n.to_string_lossy().starts_with("card")))
-        .collect();
-    cards.sort();
-    for path in cards {
-        let Ok(file) = fs::OpenOptions::new().read(true).write(true).open(&path) else { continue };
-        let card = Card(file);
+    for card in drm_cards() {
         let Ok(resources) = card.resource_handles() else { continue };
         for &handle in resources.connectors() {
             let Ok(info) = card.get_connector(handle, false) else { continue };
@@ -908,6 +937,15 @@ fn main() {
                 if let (Some(rotation), None) = (rotation, std::env::var_os("SLINT_KMS_ROTATION")) {
                     std::env::set_var("SLINT_KMS_ROTATION", rotation);
                 }
+            }
+        }
+        // A mode on the kernel command line (video=): draw in that mode, as the console
+        // does. Without it, Slint takes the preferred mode of the display, which some
+        // boards cannot drive: the display stays black.
+        if std::env::var_os("SLINT_DRM_MODE").is_none() {
+            if let Some((output, index)) = video_mode() {
+                std::env::set_var("SLINT_DRM_OUTPUT", output);
+                std::env::set_var("SLINT_DRM_MODE", index.to_string());
             }
         }
         choose_mode();
