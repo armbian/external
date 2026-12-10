@@ -19,6 +19,7 @@ GitHub sign-in (optional): a found GitHub account offers "Sign in" (text wizard:
 - Image: install the package, for example in the package list of a desktop. The service starts only while `/root/.not_logged_in_yet` exists.
 - Test without changes: `armbian-firstrun-gui --dry-run` as root on a free console (`chvt 8; systemd-run armbian-firstrun-gui --dry-run`). The answers go to `/tmp/armbian-firstrun-gui.preset`.
 - Theme: `/etc/armbian/firstrun-gui.conf` (`BACKGROUND`, `LOGO`, `TITLE`, `FONT`, `ACCENT`, `MODE`).
+- Display mode: the graphical wizard uses the mode that `video=` on the kernel command line sets, for example `video=HDMI-A-1:1920x1080@60` in `extraargs` of `/boot/armbianEnv.txt`. Without it, it uses the preferred mode of the display. `SLINT_DRM_OUTPUT` and `SLINT_DRM_MODE` in the environment override both.
 - Text wizard: `armbian-firstrun-gui --text [--dry-run]` in a terminal. On a large Linux console it loads a larger Terminus font and restores the font at the end. A serial line without a size gets the size of the terminal, else 80x24. Ctrl-C leaves to the text prompts of `armbian-firstlogin`.
 - Languages: the language follows the locale (detected or chosen). F2, or the button in the top corner, switches to English and back. The Linux console shows Chinese, Japanese and Korean in English: it has no font for them.
 - Screen keyboard: available when a touchscreen is detected. A mouse or touchpad alone does not enable it.

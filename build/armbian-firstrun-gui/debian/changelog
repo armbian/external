@@ -1,3 +1,11 @@
+armbian-firstrun-gui (0.1.33) unstable; urgency=medium
+
+  * Use the display mode that video= on the kernel command line sets, as
+    the console does. The preferred mode of a display can be a mode that
+    the board cannot drive.
+
+ -- Bert Outtier <outtierbert@gmail.com>  Thu, 10 Dec 2026 12:45:00 +0100
+
 armbian-firstrun-gui (0.1.32) unstable; urgency=medium
 
   * Skip the boot wizard when no physical DRM output has a display mode
