@@ -6,7 +6,7 @@ method: build
 # Local packaging in build/bitwarden-cli/debian/.
 upstream:
   url: https://github.com/bitwarden/clients
-  ref: cli-v2026.11.1
+  ref: cli-v2026.11.2
   tags: cli-v*
 releases: all
 architectures:
