@@ -2085,7 +2085,8 @@ impl App {
                         b.extend(self.para(&fill(&tr("All partitions and all data on {} are lost."), &[&dev]), p.err, max).into_iter().map(Some));
                         b.push(None);
                         let about = if clone::live() {
-                            tr("The install makes new partitions with an ext4 file system. For encryption or another file system, use armbian-install.")
+                            let fs = clone::copies().into_iter().find(|t| t.dev == dev).map(clone::default_fs).unwrap_or("ext4");
+                            fill(&tr("The install makes new partitions with a {} file system. For encryption or another file system, use armbian-install."), &[fs])
                         } else {
                             tr("The copy is this system as it is. For your own partitions, encryption or file system, keep running from this media and use armbian-install later.")
                         };

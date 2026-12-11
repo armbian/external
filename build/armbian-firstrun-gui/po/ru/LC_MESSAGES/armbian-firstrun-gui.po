@@ -378,8 +378,8 @@ msgstr "Новые разделы. Дополнительно: файловая 
 
 #: ui/app.slint:2711
 msgctxt "AppWindow"
-msgid "The install makes new partitions with an ext4 file system. For encryption or another file system, use armbian-install."
-msgstr "Установка создаёт новые разделы с файловой системой ext4. Для шифрования или другой файловой системы используйте armbian-install."
+msgid "The install makes new partitions with a {} file system. For encryption or another file system, use armbian-install."
+msgstr "Установка создаёт новые разделы с файловой системой {}. Для шифрования или другой файловой системы используйте armbian-install."
 
 #: ui/app.slint:2712
 msgctxt "AppWindow"
@@ -1043,8 +1043,8 @@ msgid "All partitions and all data on {} are lost."
 msgstr "Все разделы и все данные на {} будут потеряны."
 
 #: src/tui.rs:2059
-msgid "The install makes new partitions with an ext4 file system. For encryption or another file system, use armbian-install."
-msgstr "Установка создаёт новые разделы с файловой системой ext4. Для шифрования или другой файловой системы используйте armbian-install."
+msgid "The install makes new partitions with a {} file system. For encryption or another file system, use armbian-install."
+msgstr "Установка создаёт новые разделы с файловой системой {}. Для шифрования или другой файловой системы используйте armbian-install."
 
 #: src/tui.rs:2061
 msgid "The copy is this system as it is. For your own partitions, encryption or file system, keep running from this media and use armbian-install later."

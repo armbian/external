@@ -377,8 +377,8 @@ msgstr "Particiones nuevas. Avanzado: sistema de archivos, cifrado."
 
 #: ui/app.slint:2711
 msgctxt "AppWindow"
-msgid "The install makes new partitions with an ext4 file system. For encryption or another file system, use armbian-install."
-msgstr "La instalación crea particiones nuevas con un sistema de archivos ext4. Para cifrado u otro sistema de archivos, use armbian-install."
+msgid "The install makes new partitions with a {} file system. For encryption or another file system, use armbian-install."
+msgstr "La instalación crea particiones nuevas con un sistema de archivos {}. Para cifrado u otro sistema de archivos, use armbian-install."
 
 #: ui/app.slint:2712
 msgctxt "AppWindow"
@@ -1040,8 +1040,8 @@ msgid "All partitions and all data on {} are lost."
 msgstr "Se perderán todas las particiones y todos los datos de {}."
 
 #: src/tui.rs:2059
-msgid "The install makes new partitions with an ext4 file system. For encryption or another file system, use armbian-install."
-msgstr "La instalación crea particiones nuevas con un sistema de archivos ext4. Para cifrado u otro sistema de archivos, use armbian-install."
+msgid "The install makes new partitions with a {} file system. For encryption or another file system, use armbian-install."
+msgstr "La instalación crea particiones nuevas con un sistema de archivos {}. Para cifrado u otro sistema de archivos, use armbian-install."
 
 #: src/tui.rs:2061
 msgid "The copy is this system as it is. For your own partitions, encryption or file system, keep running from this media and use armbian-install later."

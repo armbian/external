@@ -378,8 +378,8 @@ msgstr "Partiții noi. Avansat: sistem de fișiere, criptare."
 
 #: ui/app.slint:2711
 msgctxt "AppWindow"
-msgid "The install makes new partitions with an ext4 file system. For encryption or another file system, use armbian-install."
-msgstr "Instalarea creează partiții noi cu un sistem de fișiere ext4. Pentru criptare sau alt sistem de fișiere, folosiți armbian-install."
+msgid "The install makes new partitions with a {} file system. For encryption or another file system, use armbian-install."
+msgstr "Instalarea creează partiții noi cu un sistem de fișiere {}. Pentru criptare sau alt sistem de fișiere, folosiți armbian-install."
 
 #: ui/app.slint:2712
 msgctxt "AppWindow"
@@ -1043,8 +1043,8 @@ msgid "All partitions and all data on {} are lost."
 msgstr "Toate partițiile și toate datele de pe {} se vor pierde."
 
 #: src/tui.rs:2059
-msgid "The install makes new partitions with an ext4 file system. For encryption or another file system, use armbian-install."
-msgstr "Instalarea creează partiții noi cu un sistem de fișiere ext4. Pentru criptare sau alt sistem de fișiere, folosiți armbian-install."
+msgid "The install makes new partitions with a {} file system. For encryption or another file system, use armbian-install."
+msgstr "Instalarea creează partiții noi cu un sistem de fișiere {}. Pentru criptare sau alt sistem de fișiere, folosiți armbian-install."
 
 #: src/tui.rs:2061
 msgid "The copy is this system as it is. For your own partitions, encryption or file system, keep running from this media and use armbian-install later."
