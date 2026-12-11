@@ -347,14 +347,23 @@ pub fn live() -> bool {
 }
 
 /// The smallest install target on a live ISO: the files, a quarter more, and 2 GB for
-/// the boot partitions.
+/// the boot partitions. `du -x /` counts 0 there: the files of the overlay have the
+/// device of the root image below it. So count the root image: live-boot mounts it
+/// under /run/live/rootfs.
 fn live_size() -> Option<u64> {
-    let o = Command::new("du").args(["-sxb", "/"]).stderr(Stdio::null()).output().ok()?;
+    let dirs: Vec<_> = std::fs::read_dir(LIVE_ROOTFS).ok()?.flatten().map(|e| e.path()).filter(|p| p.is_dir()).collect();
+    if dirs.is_empty() {
+        return None;
+    }
+    let o = Command::new("du").arg("-sxbc").args(&dirs).stderr(Stdio::null()).output().ok()?;
     install_size(&String::from_utf8_lossy(&o.stdout))
 }
 
+const LIVE_ROOTFS: &str = "/run/live/rootfs";
+
+/// The size from `du` output: the last line, the total of `du -c`.
 fn install_size(du: &str) -> Option<u64> {
-    let used: u64 = du.split_whitespace().next()?.parse().ok()?;
+    let used: u64 = du.lines().last()?.split_whitespace().next()?.parse().ok()?;
     (used > 0).then(|| used + used / 4 + 2_000_000_000)
 }
 
@@ -762,6 +771,8 @@ sdb\tsata\t1000000000\t512\tsata\ttrue\tSmall\n";
         assert_eq!(install_size("8000000000\t/\n"), Some(12_000_000_000));
         assert_eq!(install_size(""), None);
         assert_eq!(install_size("0\t/\n"), None);
+        // du -c: the last line is the total.
+        assert_eq!(install_size("4000000000\t/a\n4000000000\t/b\n8000000000\ttotal\n"), Some(12_000_000_000));
     }
 
     #[test]

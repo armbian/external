@@ -1,3 +1,10 @@
+armbian-firstrun-gui (0.1.35) unstable; urgency=medium
+
+  * A live ISO offers the install again. The install size counted 0 on
+    the overlay root: count the root image below it.
+
+ -- Igor Pecovnik <igor@armbian.com>  Fri, 11 Dec 2026 10:10:28 +0100
+
 armbian-firstrun-gui (0.1.34) unstable; urgency=medium
 
   * Use the display mode that video= on the kernel command line sets, as
