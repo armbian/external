@@ -377,7 +377,7 @@ msgstr ""
 
 #: ui/app.slint:2711
 msgctxt "AppWindow"
-msgid "The install makes new partitions with an ext4 file system. For encryption or another file system, use armbian-install."
+msgid "The install makes new partitions with a {} file system. For encryption or another file system, use armbian-install."
 msgstr ""
 
 #: ui/app.slint:2712
@@ -1040,7 +1040,7 @@ msgid "All partitions and all data on {} are lost."
 msgstr ""
 
 #: src/tui.rs:2059
-msgid "The install makes new partitions with an ext4 file system. For encryption or another file system, use armbian-install."
+msgid "The install makes new partitions with a {} file system. For encryption or another file system, use armbian-install."
 msgstr ""
 
 #: src/tui.rs:2061

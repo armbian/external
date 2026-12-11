@@ -2708,7 +2708,7 @@ export component AppWindow inherits Window {
                             subtitle: root.install-state == 0 ? @tr("Choose where this system runs.")
                                 : root.install-state == 1 && root.install-dual ? @tr("Own partition on {}. Windows and its files stay.", root.install-dev)
                                 : root.install-state == 1 && root.install-live && root.install-adv ? @tr("New partitions. Advanced: file system, encryption.")
-                                : root.install-state == 1 && root.install-live ? @tr("The install makes new partitions with an ext4 file system. For encryption or another file system, use armbian-install.")
+                                : root.install-state == 1 && root.install-live ? @tr("The install makes new partitions with a {} file system. For encryption or another file system, use armbian-install.", root.install-fs)
                                 : root.install-state == 1 && root.install-fs-copy != "" ? @tr("Copies this system as it is. Advanced: a new install.")
                                 : root.install-state == 1 ? @tr("The copy is this system as it is. For your own partitions, encryption or file system, keep running from this media and use armbian-install later.")
                                 : root.install-state == 2 && root.progress < 0 && root.install-dual && root.install-shrink ? @tr("Making Windows smaller. This can take some minutes. Do not power off.")

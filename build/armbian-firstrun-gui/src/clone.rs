@@ -429,6 +429,12 @@ fn still_listed(dev: &str, listed: &[Target], fresh: &[Target]) -> bool {
     fresh.iter().any(|f| f.dev == dev && f.model == t.model)
 }
 
+/// The file system of an install from a live ISO without a choice: the first one that
+/// armbian-install offers for the drive, its default. ext4 when it did not tell.
+pub fn default_fs(t: &Target) -> &str {
+    t.adv.as_ref().and_then(|a| a.fs.first()).map(String::as_str).unwrap_or("ext4")
+}
+
 /// The arguments of armbian-install.
 /// The run makes new partitions and copies the files. False: the raw copy (clone).
 /// On an installed system the copy is the default; an offered file system or encryption

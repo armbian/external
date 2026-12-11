@@ -2,6 +2,9 @@ armbian-firstrun-gui (0.1.35) unstable; urgency=medium
 
   * A live ISO offers the install again. The install size counted 0 on
     the overlay root: count the root image below it.
+  * The install page of a live ISO names the file system of the install,
+    the default of armbian-install. Before, it said ext4 also when the
+    install cloned a btrfs image.
 
  -- Igor Pecovnik <igor@armbian.com>  Fri, 11 Dec 2026 10:10:28 +0100
 

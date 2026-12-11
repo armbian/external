@@ -377,8 +377,8 @@ msgstr "Új partíciók. Speciális: fájlrendszer, titkosítás."
 
 #: ui/app.slint:2711
 msgctxt "AppWindow"
-msgid "The install makes new partitions with an ext4 file system. For encryption or another file system, use armbian-install."
-msgstr "A telepítés új partíciókat hoz létre ext4 fájlrendszerrel. Titkosításhoz vagy más fájlrendszerhez használja az armbian-install programot."
+msgid "The install makes new partitions with a {} file system. For encryption or another file system, use armbian-install."
+msgstr "A telepítés új partíciókat hoz létre {} fájlrendszerrel. Titkosításhoz vagy más fájlrendszerhez használja az armbian-install programot."
 
 #: ui/app.slint:2712
 msgctxt "AppWindow"
@@ -1040,8 +1040,8 @@ msgid "All partitions and all data on {} are lost."
 msgstr "A(z) {} összes partíciója és minden adata elvész."
 
 #: src/tui.rs:2059
-msgid "The install makes new partitions with an ext4 file system. For encryption or another file system, use armbian-install."
-msgstr "A telepítés új partíciókat hoz létre ext4 fájlrendszerrel. Titkosításhoz vagy más fájlrendszerhez használja az armbian-install programot."
+msgid "The install makes new partitions with a {} file system. For encryption or another file system, use armbian-install."
+msgstr "A telepítés új partíciókat hoz létre {} fájlrendszerrel. Titkosításhoz vagy más fájlrendszerhez használja az armbian-install programot."
 
 #: src/tui.rs:2061
 msgid "The copy is this system as it is. For your own partitions, encryption or file system, keep running from this media and use armbian-install later."

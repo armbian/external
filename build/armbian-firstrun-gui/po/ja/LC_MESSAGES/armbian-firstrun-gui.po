@@ -376,8 +376,8 @@ msgstr "新しいパーティション。詳細設定: ファイルシステム�
 
 #: ui/app.slint:2711
 msgctxt "AppWindow"
-msgid "The install makes new partitions with an ext4 file system. For encryption or another file system, use armbian-install."
-msgstr "インストールでは ext4 ファイルシステムの新しいパーティションを作成します。暗号化や別のファイルシステムには armbian-install を使ってください。"
+msgid "The install makes new partitions with a {} file system. For encryption or another file system, use armbian-install."
+msgstr "インストールでは {} ファイルシステムの新しいパーティションを作成します。暗号化や別のファイルシステムには armbian-install を使ってください。"
 
 #: ui/app.slint:2712
 msgctxt "AppWindow"
@@ -1037,8 +1037,8 @@ msgid "All partitions and all data on {} are lost."
 msgstr "{} のすべてのパーティションとデータが失われます。"
 
 #: src/tui.rs:2059
-msgid "The install makes new partitions with an ext4 file system. For encryption or another file system, use armbian-install."
-msgstr "インストールでは ext4 ファイルシステムの新しいパーティションを作成します。暗号化や別のファイルシステムには armbian-install を使ってください。"
+msgid "The install makes new partitions with a {} file system. For encryption or another file system, use armbian-install."
+msgstr "インストールでは {} ファイルシステムの新しいパーティションを作成します。暗号化や別のファイルシステムには armbian-install を使ってください。"
 
 #: src/tui.rs:2061
 msgid "The copy is this system as it is. For your own partitions, encryption or file system, keep running from this media and use armbian-install later."

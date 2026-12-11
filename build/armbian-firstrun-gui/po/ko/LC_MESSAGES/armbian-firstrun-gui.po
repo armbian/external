@@ -376,8 +376,8 @@ msgstr "새 파티션. 고급: 파일 시스템, 암호화."
 
 #: ui/app.slint:2711
 msgctxt "AppWindow"
-msgid "The install makes new partitions with an ext4 file system. For encryption or another file system, use armbian-install."
-msgstr "설치하면 ext4 파일 시스템으로 새 파티션을 만듭니다. 암호화나 다른 파일 시스템은 armbian-install을 사용하세요."
+msgid "The install makes new partitions with a {} file system. For encryption or another file system, use armbian-install."
+msgstr "설치하면 {} 파일 시스템으로 새 파티션을 만듭니다. 암호화나 다른 파일 시스템은 armbian-install을 사용하세요."
 
 #: ui/app.slint:2712
 msgctxt "AppWindow"
@@ -1037,8 +1037,8 @@ msgid "All partitions and all data on {} are lost."
 msgstr "{}의 모든 파티션과 데이터가 삭제됩니다."
 
 #: src/tui.rs:2059
-msgid "The install makes new partitions with an ext4 file system. For encryption or another file system, use armbian-install."
-msgstr "설치하면 ext4 파일 시스템으로 새 파티션을 만듭니다. 암호화나 다른 파일 시스템은 armbian-install을 사용하세요."
+msgid "The install makes new partitions with a {} file system. For encryption or another file system, use armbian-install."
+msgstr "설치하면 {} 파일 시스템으로 새 파티션을 만듭니다. 암호화나 다른 파일 시스템은 armbian-install을 사용하세요."
 
 #: src/tui.rs:2061
 msgid "The copy is this system as it is. For your own partitions, encryption or file system, keep running from this media and use armbian-install later."

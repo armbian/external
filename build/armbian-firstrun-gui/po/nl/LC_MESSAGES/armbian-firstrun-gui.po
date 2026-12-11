@@ -377,8 +377,8 @@ msgstr "Nieuwe partities. Geavanceerd: bestandssysteem, versleuteling."
 
 #: ui/app.slint:2711
 msgctxt "AppWindow"
-msgid "The install makes new partitions with an ext4 file system. For encryption or another file system, use armbian-install."
-msgstr "De installatie maakt nieuwe partities met een ext4-bestandssysteem. Gebruik armbian-install voor versleuteling of een ander bestandssysteem."
+msgid "The install makes new partitions with a {} file system. For encryption or another file system, use armbian-install."
+msgstr "De installatie maakt nieuwe partities met een {}-bestandssysteem. Gebruik armbian-install voor versleuteling of een ander bestandssysteem."
 
 #: ui/app.slint:2712
 msgctxt "AppWindow"
@@ -1040,8 +1040,8 @@ msgid "All partitions and all data on {} are lost."
 msgstr "Alle partities en alle gegevens op {} gaan verloren."
 
 #: src/tui.rs:2059
-msgid "The install makes new partitions with an ext4 file system. For encryption or another file system, use armbian-install."
-msgstr "De installatie maakt nieuwe partities met een ext4-bestandssysteem. Gebruik armbian-install voor versleuteling of een ander bestandssysteem."
+msgid "The install makes new partitions with a {} file system. For encryption or another file system, use armbian-install."
+msgstr "De installatie maakt nieuwe partities met een {}-bestandssysteem. Gebruik armbian-install voor versleuteling of een ander bestandssysteem."
 
 #: src/tui.rs:2061
 msgid "The copy is this system as it is. For your own partitions, encryption or file system, keep running from this media and use armbian-install later."
