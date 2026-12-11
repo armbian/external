@@ -348,18 +348,22 @@ pub fn live() -> bool {
 
 /// The smallest install target on a live ISO: the files, a quarter more, and 2 GB for
 /// the boot partitions. `du -x /` counts 0 there: the files of the overlay have the
-/// device of the root image below it. So count the root image: live-boot mounts it
-/// under /run/live/rootfs.
+/// device of the root image below it. So count the root image, which live-boot mounts
+/// under /run/live/rootfs, and the files of the live session in the writable overlay.
 fn live_size() -> Option<u64> {
-    let dirs: Vec<_> = std::fs::read_dir(LIVE_ROOTFS).ok()?.flatten().map(|e| e.path()).filter(|p| p.is_dir()).collect();
+    let mut dirs: Vec<_> = std::fs::read_dir(LIVE_ROOTFS).ok()?.flatten().map(|e| e.path()).filter(|p| p.is_dir()).collect();
     if dirs.is_empty() {
         return None;
+    }
+    if Path::new(LIVE_OVERLAY).is_dir() {
+        dirs.push(LIVE_OVERLAY.into());
     }
     let o = Command::new("du").arg("-sxbc").args(&dirs).stderr(Stdio::null()).output().ok()?;
     install_size(&String::from_utf8_lossy(&o.stdout))
 }
 
 const LIVE_ROOTFS: &str = "/run/live/rootfs";
+const LIVE_OVERLAY: &str = "/run/live/overlay";
 
 /// The size from `du` output: the last line, the total of `du -c`.
 fn install_size(du: &str) -> Option<u64> {
