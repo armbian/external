@@ -7,5 +7,8 @@ create-snapshot-post | delete-snapshot-post) ;;
 esac
 [ "$2" = / ] || exit 0
 [ -x /etc/grub.d/42_armbian-snapshots ] && command -v update-grub > /dev/null || exit 0
-update-grub > /dev/null 2>&1 || logger -t armbian-snapshots "update-grub failed"
+# The first boot runs update-grub from more places (armbian-firstrun, the
+# armbian-grub-update.service of armbian-install). Each writes grub.cfg.new:
+# one lock for all of them.
+flock /run/lock/armbian-update-grub update-grub > /dev/null 2>&1 || logger -t armbian-snapshots "update-grub failed"
 exit 0
