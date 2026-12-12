@@ -175,8 +175,8 @@ fn show_desktops(ui: &AppWindow, w: &Wizard) {
 }
 
 /// A live ISO: the copy takes the switch request to the target. Its first boot switches
-/// the desktop. No change: no request.
-fn desktop_request(ui: &AppWindow) {
+/// the desktop. No change: no request. Returns the desktop and tier of the request.
+fn desktop_request(ui: &AppWindow) -> Option<(String, String)> {
     use slint::Model;
     let (i, now) = (ui.get_desk_index(), ui.get_desk_now());
     let name = usize::try_from(i).ok().and_then(|i| ui.get_desk_names().row_data(i));
@@ -186,10 +186,27 @@ fn desktop_request(ui: &AppWindow) {
             let text = format!("DESKTOP={}\nDESKTOP_TIER={}\n", wizard::shell_quote(&name), wizard::shell_quote(&tier));
             let _ = fs::create_dir_all("/etc/armbian/desktop");
             let _ = fs::write(wizard::DESKTOP_SWITCH, text);
+            Some((name.to_string(), tier.to_string()))
         }
         _ => {
             let _ = fs::remove_file(wizard::DESKTOP_SWITCH);
+            None
         }
+    }
+}
+
+/// The packages of the new desktop go to the apt cache of the live ISO. The copy takes
+/// them along: the first boot only installs. A failure only costs time: the first boot
+/// downloads them.
+fn desktop_download(de: &str, tier: &str) {
+    let ok = Command::new("armbian-config")
+        .args(["--api", "module_desktops", "switch", &format!("de={de}"), &format!("tier={tier}"), "stage=download"])
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
+        .status()
+        .is_ok_and(|s| s.success());
+    if !ok {
+        eprintln!("desktop download for {de} failed: the first boot downloads the packages");
     }
 }
 
@@ -460,9 +477,7 @@ fn install_go(ui: &AppWindow) {
                 passphrase: ui.get_install_pass().to_string(),
                 shrink_ok: ui.get_install_shrink() && ui.get_install_sure(),
             };
-            if !ui.get_dry_run() {
-                desktop_request(ui);
-            }
+            let desk = if ui.get_dry_run() { None } else { desktop_request(ui) };
             // The passphrase does not stay in the window.
             ui.set_install_pass("".into());
             ui.set_install_pass2("".into());
@@ -472,6 +487,9 @@ fn install_go(ui: &AppWindow) {
             ui.set_progress(-1.0);
             let weak = ui.as_weak();
             std::thread::spawn(move || {
+                if let Some((de, tier)) = desk {
+                    desktop_download(&de, &tier);
+                }
                 let w = weak.clone();
                 let r = clone::run(&t, &c, move |p| {
                     let _ = w.upgrade_in_event_loop(move |ui| ui.set_progress(p));
