@@ -134,6 +134,16 @@ pub enum Msg {
 /// The desktop switch request on the system: armbian-desktop-switch reads it.
 pub const DESKTOP_SWITCH: &str = "/etc/armbian/desktop/switch";
 pub const TIERS: [&str; 3] = ["minimal", "mid", "full"];
+/// The tier as the user reads it. The request keeps the value.
+pub fn tier_label(tier: &str) -> String {
+    match tier {
+        "minimal" => tr("minimal"),
+        "mid" => tr("mid"),
+        "full" => tr("full"),
+        t => t.to_string(),
+    }
+}
+
 /// Removed before each write: no choice, no switch.
 const DESKTOP_VARS: [&str; 2] = ["PRESET_DESKTOP", "PRESET_DESKTOP_TIER"];
 
@@ -607,6 +617,10 @@ impl Wizard {
         });
         // A dry run on a system without a desktop: GNOME, for a look at the desktop page.
         let desk_now = installed_desktop().or_else(|| dry_run.then(|| ("gnome".to_string(), "mid".to_string()))).unwrap_or_default();
+        // The start choice: the answer before a restart, else the preset of the image.
+        let pick = |r: &str, p: &str| resume.get(r).or_else(|| preset.get(p)).filter(|v| !v.is_empty()).cloned();
+        let desk_start = pick("DESKTOP", "PRESET_DESKTOP");
+        let tier_start = pick("DESKTOP_TIER", "PRESET_DESKTOP_TIER").filter(|t| TIERS.contains(&t.as_str()));
         let mut w = Wizard {
             form,
             signin: SignIn::Idle,
@@ -624,10 +638,10 @@ impl Wizard {
             },
             locale: List::new(data::locales(), start("PRESET_LOCALE", "LOCALE", locale)),
             kb: List::new(data::keyboards(), kb_preset.clone().or_else(|| resume.get("KB").cloned()).unwrap_or(kb)),
-            desk: List::new(vec![], String::new()),
+            desk: List::new(vec![], desk_start.unwrap_or_default()),
             desk_now: desk_now.0.clone(),
             tier_now: desk_now.1.clone(),
-            tier: desk_now.1,
+            tier: tier_start.unwrap_or(desk_now.1),
             desk_details: vec![],
             touched: [has("PRESET_TIMEZONE") || resumed, has("PRESET_LOCALE") || resumed, kb_preset.is_some() || resumed],
             // After a restart: the user edited a field when its flag is 0.
@@ -815,7 +829,9 @@ impl Wizard {
             found.insert(0, (self.desk_now.clone(), self.desk_now.clone(), String::new()));
         }
         let item = |value: &str, label: &str| Item { value: value.into(), label: label.into(), countries: vec![] };
-        self.desk = List::new(found.iter().map(|(n, t, _)| item(n, t)).collect(), self.desk_now.clone());
+        // A start choice (preset or restart) that the list has, else the installed desktop.
+        let start = if found.iter().any(|(n, _, _)| *n == self.desk.value) { self.desk.value.clone() } else { self.desk_now.clone() };
+        self.desk = List::new(found.iter().map(|(n, t, _)| item(n, t)).collect(), start);
         self.desk_details = found.into_iter().map(|(_, _, d)| d).collect();
     }
 
@@ -1246,7 +1262,9 @@ impl Wizard {
         let one = |s: &str| s.replace('\n', " ");
         let (f, g) = (&self.form, &self.git);
         format!(
-            "NEXT={next}\nTZ={}\nLOCALE={}\nKB={}\nACCOUNT={}\nNAME_AUTO={}\nUSER_AUTO={}\nIMPORT_KEYS={}\nIMPORT_DOTFILES={}\nROOT_SSH_KEY_ONLY={}\nGH_PUSH={}\nNAME={}\nUSER={}\nSHELL={}\nGIT={git}\nGIT_KEYS={keys}\nGIT_DOTFILES={dotfiles}\nGIT_EMAIL={email}\nGIT_NAME={}\nGIT_USERNAME={}\nGIT_SOURCE={}\n",
+            "NEXT={next}\nDESKTOP={}\nDESKTOP_TIER={}\nTZ={}\nLOCALE={}\nKB={}\nACCOUNT={}\nNAME_AUTO={}\nUSER_AUTO={}\nIMPORT_KEYS={}\nIMPORT_DOTFILES={}\nROOT_SSH_KEY_ONLY={}\nGH_PUSH={}\nNAME={}\nUSER={}\nSHELL={}\nGIT={git}\nGIT_KEYS={keys}\nGIT_DOTFILES={dotfiles}\nGIT_EMAIL={email}\nGIT_NAME={}\nGIT_USERNAME={}\nGIT_SOURCE={}\n",
+            self.desk.value,
+            self.tier,
             self.tz.value,
             self.locale.value,
             self.kb.value,

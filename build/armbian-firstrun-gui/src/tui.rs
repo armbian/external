@@ -1903,8 +1903,14 @@ impl App {
                 let values: Vec<String> = rows.iter().map(|s| self.setting_value(*s)).collect();
                 let lw = labels.iter().map(|l| l.width()).max().unwrap_or(0);
                 let vw = values.iter().map(|v| v.width()).max().unwrap_or(0).min(max.saturating_sub(lw + 6));
-                for (i, (l, v)) in labels.iter().zip(&values).enumerate() {
-                    let sel = i == self.setting.min(rows.len() - 1);
+                // A short screen: no empty rows, then a window around the selection.
+                let n = rows.len();
+                let gaps = 2 * n - 1 <= room;
+                let win = if gaps { n } else { n.min(room.max(1)) };
+                let at = self.setting.min(n - 1);
+                let first = at.saturating_sub(win / 2).min(n - win);
+                for (i, (l, v)) in labels.iter().zip(&values).enumerate().skip(first).take(win) {
+                    let sel = i == at;
                     let mark = if sel { format!("{} ", self.g.prompt) } else { "  ".into() };
                     let mut val: String = v.clone();
                     while val.width() > vw {
@@ -1915,7 +1921,7 @@ impl App {
                         Span::styled(format!("{l:<lw$}   "), self.st(p.dim)),
                         Span::styled(format!("{val:<vw$}"), self.st(if sel { p.bright } else { p.text })),
                     ]));
-                    if i + 1 < rows.len() {
+                    if gaps && i + 1 < n {
                         b.push(None);
                     }
                 }
@@ -2306,7 +2312,7 @@ impl App {
             Setting::RootSsh => yes(f.root_ssh_key_only),
             Setting::GhPush => yes(f.gh_push),
             Setting::Desktop => self.w.desk.label(),
-            Setting::Tier => self.w.tier.clone(),
+            Setting::Tier => wizard::tier_label(&self.w.tier),
         }
     }
 

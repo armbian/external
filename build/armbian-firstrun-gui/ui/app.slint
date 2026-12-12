@@ -322,6 +322,8 @@ component Segmented inherits Rectangle {
         }
     }
     in property <[string]> options;
+    // Shown in place of the options when set: translated names of the values.
+    in property <[string]> labels;
     in-out property <string> value;
     in property <length> px: 1px;
     function step(d: int) {
@@ -362,13 +364,13 @@ component Segmented inherits Rectangle {
 
     HorizontalLayout {
         padding: 3 * root.px;
-        for option in root.options: Rectangle {
+        for option[i] in root.options: Rectangle {
             border-radius: self.height / 2;
             background: option == root.value ? Theme.accent-soft : transparent;
             border-width: option == root.value ? 1px : 0px;
             border-color: Theme.accent-line;
             Text {
-                text: option;
+                text: i < root.labels.length ? root.labels[i] : option;
                 color: option == root.value ? Theme.text : Theme.dim;
                 font-size: 15 * root.px;
                 font-weight: 600;
@@ -1193,6 +1195,8 @@ component GitCard inherits Rectangle {
 // A setting with its value. A press opens its list.
 // A desktop in the list of the desktop page. One of the rows is selected.
 component DeskRow inherits Rectangle {
+    // Slint 1.13 does not scroll a selected row into view.
+    callback reveal(length, length);
     in property <string> title;
     in property <string> detail;
     in property <string> note;
@@ -1200,6 +1204,11 @@ component DeskRow inherits Rectangle {
     in property <bool> focused;
     in property <length> px: 1px;
     callback clicked;
+    changed selected => {
+        if self.selected {
+            root.reveal(self.absolute-position.y, self.height);
+        }
+    }
     min-height: 56 * root.px;
     border-radius: 8 * root.px;
     background: root.selected ? Theme.field : ta.has-hover ? Theme.field.with-alpha(0.5) : transparent;
@@ -1668,7 +1677,8 @@ export component AppWindow inherits Window {
     property <string> desk-saved-tier;
     property <bool> desk-offer: root.desk-titles.length > 1 && root.desk-now >= 0;
     property <bool> desk-changed: root.desk-offer && (root.desk-index != root.desk-now || root.desk-tier != root.tier-now);
-    property <string> desk-label: root.desk-index >= 0 && root.desk-index < root.desk-titles.length ? root.desk-titles[root.desk-index] + " · " + root.desk-tier : "";
+    property <string> desk-tier-label: root.desk-tier == "minimal" ? @tr("minimal") : root.desk-tier == "mid" ? @tr("mid") : root.desk-tier == "full" ? @tr("full") : root.desk-tier;
+    property <string> desk-label: root.desk-index >= 0 && root.desk-index < root.desk-titles.length ? root.desk-titles[root.desk-index] + " · " + root.desk-tier-label : "";
     property <string> summary: (root.shell == "zsh" ? "Zsh" : "Bash") + " · " + root.locale + " · " + root.timezone + " · " + root.keyboard + (root.desk-changed ? " · " + root.desk-label : "");
     function open-desktops() {
         root.desk-saved-index = root.desk-index;
@@ -2710,6 +2720,9 @@ export component AppWindow inherits Window {
                         VerticalLayout {
                             spacing: 4 * root.px;
                             for title[i] in root.desk-titles: DeskRow {
+                                reveal(y, h) => {
+                                    root.reveal(y, h);
+                                }
                                 px: root.px;
                                 title: title;
                                 detail: root.desk-details[i];
@@ -2735,8 +2748,12 @@ export component AppWindow inherits Window {
                             }
 
                             Segmented {
+                                reveal(y, h) => {
+                                    root.reveal(y, h);
+                                }
                                 px: root.px;
                                 options: ["minimal", "mid", "full"];
+                                labels: [@tr("minimal"), @tr("mid"), @tr("full")];
                                 value <=> root.desk-tier;
                             }
                         }
@@ -2745,6 +2762,9 @@ export component AppWindow inherits Window {
                             spacing: 12 * root.px;
                             alignment: end;
                             PillButton {
+                                reveal(y, h) => {
+                                    root.reveal(y, h);
+                                }
                                 px: root.px;
                                 text: @tr("Cancel");
                                 clicked => {
@@ -2753,6 +2773,9 @@ export component AppWindow inherits Window {
                             }
 
                             PillButton {
+                                reveal(y, h) => {
+                                    root.reveal(y, h);
+                                }
                                 px: root.px;
                                 primary: true;
                                 text: @tr("Done");

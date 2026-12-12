@@ -167,7 +167,8 @@ fn show_desktops(ui: &AppWindow, w: &Wizard) {
     ui.set_desk_names(strings(w.desk.all.iter().map(|i| i.value.clone()).collect()));
     ui.set_desk_titles(strings(w.desk.all.iter().map(|i| i.label.clone()).collect()));
     ui.set_desk_details(strings(w.desk_details.clone()));
-    ui.set_desk_now(w.desk.current());
+    let now = w.desk.all.iter().position(|i| i.value == w.desk_now).map_or(-1, |p| p as i32);
+    ui.set_desk_now(now);
     ui.set_desk_index(w.desk.current());
     ui.set_tier_now(w.tier_now.as_str().into());
     ui.set_desk_tier(w.tier.as_str().into());
@@ -175,8 +176,8 @@ fn show_desktops(ui: &AppWindow, w: &Wizard) {
 }
 
 /// A live ISO: the copy takes the switch request to the target. Its first boot switches
-/// the desktop. No change: no request. Returns the desktop and tier of the request.
-fn desktop_request(ui: &AppWindow) -> Option<(String, String)> {
+/// the desktop. No change: no request. Ok: the desktop and tier of the request.
+fn desktop_request(ui: &AppWindow) -> Result<Option<(String, String)>, String> {
     use slint::Model;
     let (i, now) = (ui.get_desk_index(), ui.get_desk_now());
     let name = usize::try_from(i).ok().and_then(|i| ui.get_desk_names().row_data(i));
@@ -184,14 +185,13 @@ fn desktop_request(ui: &AppWindow) -> Option<(String, String)> {
     match name {
         Some(name) if now >= 0 && (i != now || tier != ui.get_tier_now()) => {
             let text = format!("DESKTOP={}\nDESKTOP_TIER={}\n", wizard::shell_quote(&name), wizard::shell_quote(&tier));
-            let _ = fs::create_dir_all("/etc/armbian/desktop");
-            let _ = fs::write(wizard::DESKTOP_SWITCH, text);
-            Some((name.to_string(), tier.to_string()))
+            fs::create_dir_all("/etc/armbian/desktop").and_then(|()| fs::write(wizard::DESKTOP_SWITCH, text)).map_err(|e| e.to_string())?;
+            Ok(Some((name.to_string(), tier.to_string())))
         }
-        _ => {
-            let _ = fs::remove_file(wizard::DESKTOP_SWITCH);
-            None
-        }
+        _ => match fs::remove_file(wizard::DESKTOP_SWITCH) {
+            Err(e) if e.kind() != std::io::ErrorKind::NotFound => Err(e.to_string()),
+            _ => Ok(None),
+        },
     }
 }
 
@@ -477,7 +477,17 @@ fn install_go(ui: &AppWindow) {
                 passphrase: ui.get_install_pass().to_string(),
                 shrink_ok: ui.get_install_shrink() && ui.get_install_sure(),
             };
-            let desk = if ui.get_dry_run() { None } else { desktop_request(ui) };
+            let desk = if ui.get_dry_run() {
+                None
+            } else {
+                match desktop_request(ui) {
+                    Ok(d) => d,
+                    Err(e) => {
+                        ui.set_install_error(fill(&tr("The desktop choice cannot be saved: {}"), &[&e]).into());
+                        return;
+                    }
+                }
+            };
             // The passphrase does not stay in the window.
             ui.set_install_pass("".into());
             ui.set_install_pass2("".into());
