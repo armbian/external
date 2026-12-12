@@ -477,6 +477,7 @@ fn install_go(ui: &AppWindow) {
                 passphrase: ui.get_install_pass().to_string(),
                 shrink_ok: ui.get_install_shrink() && ui.get_install_sure(),
             };
+            ui.set_install_error("".into());
             let desk = if ui.get_dry_run() {
                 None
             } else {

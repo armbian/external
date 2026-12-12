@@ -830,7 +830,15 @@ impl Wizard {
         }
         let item = |value: &str, label: &str| Item { value: value.into(), label: label.into(), countries: vec![] };
         // A start choice (preset or restart) that the list has, else the installed desktop.
-        let start = if found.iter().any(|(n, _, _)| *n == self.desk.value) { self.desk.value.clone() } else { self.desk_now.clone() };
+        let start = if found.iter().any(|(n, _, _)| *n == self.desk.value) {
+            self.desk.value.clone()
+        } else {
+            // The list rejects the desktop of the start choice: its tier goes too.
+            if !self.desk.value.is_empty() {
+                self.tier = self.tier_now.clone();
+            }
+            self.desk_now.clone()
+        };
         self.desk = List::new(found.iter().map(|(n, t, _)| item(n, t)).collect(), start);
         self.desk_details = found.into_iter().map(|(_, _, d)| d).collect();
     }
@@ -1566,6 +1574,21 @@ mod tests {
         // The same account again: from the cache, with the earlier choices.
         assert!(w.account_edited("@octo").is_none());
         assert!(!w.form.import_dotfiles && w.git.filled == 2);
+    }
+
+    #[test]
+    fn rejected_preset_desktop_drops_its_tier() {
+        let mut w = wizard();
+        w.desk.value = "xfce".into();
+        w.tier = "full".into();
+        w.set_desktops(vec![("cinnamon".into(), "Cinnamon".into(), String::new())]);
+        assert_eq!((w.desk.value.as_str(), w.tier.as_str()), ("gnome", "mid"));
+        assert!(w.desktop_choice().is_none());
+        // A tier-only change stays.
+        let mut w = wizard();
+        w.tier = "full".into();
+        w.set_desktops(vec![("xfce".into(), "XFCE".into(), String::new())]);
+        assert_eq!(w.desktop_choice(), Some(("gnome".into(), "full".into())));
     }
 
     #[test]

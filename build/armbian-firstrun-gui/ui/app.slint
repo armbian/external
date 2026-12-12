@@ -2978,7 +2978,7 @@ export component AppWindow inherits Window {
                             }
                         }
 
-                        if root.install-state == 0 && root.install-error != "": Note {
+                        if root.install-state <= 1 && root.install-error != "": Note {
                             px: root.px;
                             error: true;
                             text: root.install-error;
