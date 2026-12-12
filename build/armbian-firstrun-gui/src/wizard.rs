@@ -1578,14 +1578,21 @@ mod tests {
 
     #[test]
     fn rejected_preset_desktop_drops_its_tier() {
-        let mut w = wizard();
+        // Installed GNOME mid: not the desktop of the build host.
+        let base = || {
+            let mut w = wizard();
+            (w.desk_now, w.tier_now, w.tier) = ("gnome".into(), "mid".into(), "mid".into());
+            w.desk.value = "gnome".into();
+            w
+        };
+        let mut w = base();
         w.desk.value = "xfce".into();
         w.tier = "full".into();
         w.set_desktops(vec![("cinnamon".into(), "Cinnamon".into(), String::new())]);
         assert_eq!((w.desk.value.as_str(), w.tier.as_str()), ("gnome", "mid"));
         assert!(w.desktop_choice().is_none());
         // A tier-only change stays.
-        let mut w = wizard();
+        let mut w = base();
         w.tier = "full".into();
         w.set_desktops(vec![("xfce".into(), "XFCE".into(), String::new())]);
         assert_eq!(w.desktop_choice(), Some(("gnome".into(), "full".into())));
