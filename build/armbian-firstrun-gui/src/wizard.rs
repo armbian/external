@@ -134,6 +134,8 @@ pub enum Msg {
 /// The desktop switch request on the system: armbian-desktop-switch reads it.
 pub const DESKTOP_SWITCH: &str = "/etc/armbian/desktop/switch";
 pub const TIERS: [&str; 3] = ["minimal", "mid", "full"];
+/// Removed before each write: no choice, no switch.
+const DESKTOP_VARS: [&str; 2] = ["PRESET_DESKTOP", "PRESET_DESKTOP_TIER"];
 
 /// The installed desktop and its tier, from /etc/armbian/desktop/<name>.tier.
 pub fn installed_desktop() -> Option<(String, String)> {
@@ -324,7 +326,7 @@ pub fn write_preset(path: &str, vars: &[(&str, String)]) -> std::io::Result<()> 
     for line in fs::read_to_string(path).unwrap_or_default().lines() {
         let key = line.split('=').next().unwrap_or("").trim();
         // An option that is off removes the value of the image too.
-        if !vars.iter().any(|(k, _)| *k == key) && !GIT_VARS.contains(&key) && key != ROOT_SSH_VAR {
+        if !vars.iter().any(|(k, _)| *k == key) && !GIT_VARS.contains(&key) && key != ROOT_SSH_VAR && !DESKTOP_VARS.contains(&key) {
             out.push_str(line);
             out.push('\n');
         }
@@ -363,7 +365,8 @@ pub fn strip_ansi(s: &str) -> String {
 
 /// Progress of armbian-firstlogin from its output: known steps, else a small step per line.
 pub fn setup_progress(line: &str, current: f32) -> f32 {
-    const STEPS: [(&str, f32); 8] = [
+    const STEPS: [(&str, f32); 9] = [
+        ("Switching the desktop", 0.02),
         ("Waiting for system to finish booting", 0.10),
         ("Waiting for network startup", 0.20),
         ("Welcome to", 0.30),
@@ -374,6 +377,11 @@ pub fn setup_progress(line: &str, current: f32) -> f32 {
         ("Now starting desktop", 0.95),
     ];
     let step = STEPS.iter().filter(|(s, _)| line.contains(s)).map(|(_, p)| *p).fold(0.0, f32::max);
+    // A desktop switch prints thousands of package lines: they do not move the bar.
+    const APT: [&str; 9] = ["Get:", "Unpacking", "Setting up", "Selecting", "Preparing", "Removing", "Purging", "Processing", "Reading"];
+    if APT.iter().any(|a| line.trim_start().starts_with(a)) {
+        return step.max(current);
+    }
     step.max(current).max((current + 0.02).min(0.9))
 }
 
@@ -532,7 +540,8 @@ pub struct Wizard {
 /// The step of the setup that a line of armbian-firstlogin starts. The text for the
 /// progress, to translate with tr().
 pub fn setup_step(line: &str) -> Option<&'static str> {
-    const STEPS: [(&str, &str); 9] = [
+    const STEPS: [(&str, &str); 10] = [
+        ("Switching the desktop", n_("Switching the desktop")),
         ("Waiting for system to finish booting", n_("Waiting for the system to start")),
         ("Waiting for network startup", n_("Waiting for the network")),
         ("Shell:", n_("Setting the shell")),
@@ -1269,6 +1278,15 @@ impl Wizard {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn desktop_switch_lines_do_not_move_the_bar() {
+        let near = |a: f32, b: f32| (a - b).abs() < 1e-6;
+        assert!(near(setup_progress("Switching the desktop to xfce.", 0.0), 0.02));
+        assert!(near(setup_progress("Get:12 http://archive.ubuntu.com x", 0.05), 0.05));
+        assert!(near(setup_progress("Setting up xfce4 (4.20) ...", 0.05), 0.05));
+        assert!(near(setup_progress("Waiting for system to finish booting", 0.05), 0.10));
+    }
 
     #[test]
     fn desktops_from_json() {
