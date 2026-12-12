@@ -127,6 +127,59 @@ pub enum Msg {
     /// GitHub sign-in: the code to show. `id`: the sign-in that it is for.
     Device { id: u64, result: Result<github::DeviceCode, String> },
     SignedIn { id: u64, result: Result<github::SignedIn, String> },
+    /// The supported desktops: name, title, description.
+    Desktops(Vec<(String, String, String)>),
+}
+
+/// The desktop switch request on the system: armbian-desktop-switch reads it.
+pub const DESKTOP_SWITCH: &str = "/etc/armbian/desktop/switch";
+pub const TIERS: [&str; 3] = ["minimal", "mid", "full"];
+
+/// The installed desktop and its tier, from /etc/armbian/desktop/<name>.tier.
+pub fn installed_desktop() -> Option<(String, String)> {
+    let mut found: Vec<(String, String)> = fs::read_dir("/etc/armbian/desktop")
+        .ok()?
+        .filter_map(|e| {
+            let path = e.ok()?.path();
+            let name = path.file_name()?.to_str()?.strip_suffix(".tier")?.to_string();
+            let tier = fs::read_to_string(&path).ok()?.trim().to_string();
+            TIERS.contains(&tier.as_str()).then_some((name, tier))
+        })
+        .collect();
+    found.sort();
+    found.into_iter().next()
+}
+
+/// The available desktops from the JSON of "module_desktops supported": name, title, description.
+/// "XFCE - lightweight and fast desktop" gives the title "XFCE".
+pub fn parse_desktops(out: &str) -> Vec<(String, String, String)> {
+    let json = out.find('[').map_or("", |i| &out[i..]);
+    let Ok(serde_json::Value::Array(all)) = serde_json::from_str::<serde_json::Value>(json) else {
+        return vec![];
+    };
+    all.iter()
+        .filter(|d| d["available"].as_bool() == Some(true))
+        .filter_map(|d| {
+            let name = d["name"].as_str()?.to_string();
+            let desc = d["description"].as_str().unwrap_or(&name).to_string();
+            let (title, detail) = desc.split_once(" - ").map_or((desc.clone(), String::new()), |(t, d)| (t.to_string(), d.to_string()));
+            Some((name, title, detail))
+        })
+        .collect()
+}
+
+/// The supported desktops for this release and architecture, in a thread.
+pub fn spawn_desktops(tx: &Sender<Msg>) {
+    let tx = tx.clone();
+    std::thread::spawn(move || {
+        let out = Command::new("armbian-config")
+            .args(["--api", "module_desktops", "supported", "status=supported"])
+            .stderr(Stdio::null())
+            .output()
+            .map(|o| String::from_utf8_lossy(&o.stdout).into_owned())
+            .unwrap_or_default();
+        let _ = tx.send(Msg::Desktops(parse_desktops(&out)));
+    });
 }
 
 /// Wi-Fi scan in a thread.
@@ -426,6 +479,15 @@ pub struct Wizard {
     pub tz: List,
     pub locale: List,
     pub kb: List,
+    /// List 3: the desktops to switch to. Empty: no desktop, or no list yet.
+    pub desk: List,
+    /// The installed desktop and its tier. Empty: no desktop.
+    pub desk_now: String,
+    pub tier_now: String,
+    /// The tier of the chosen desktop.
+    pub tier: String,
+    /// The desktop descriptions, as `desk.all`.
+    pub desk_details: Vec<String>,
     /// The user changed the value: detection must not replace it.
     pub touched: [bool; 3],
     /// The username follows the first field (or the git login) until the user edits it.
@@ -534,6 +596,8 @@ impl Wizard {
             )),
             _ => None,
         });
+        // A dry run on a system without a desktop: GNOME, for a look at the desktop page.
+        let desk_now = installed_desktop().or_else(|| dry_run.then(|| ("gnome".to_string(), "mid".to_string()))).unwrap_or_default();
         let mut w = Wizard {
             form,
             signin: SignIn::Idle,
@@ -551,6 +615,11 @@ impl Wizard {
             },
             locale: List::new(data::locales(), start("PRESET_LOCALE", "LOCALE", locale)),
             kb: List::new(data::keyboards(), kb_preset.clone().or_else(|| resume.get("KB").cloned()).unwrap_or(kb)),
+            desk: List::new(vec![], String::new()),
+            desk_now: desk_now.0.clone(),
+            tier_now: desk_now.1.clone(),
+            tier: desk_now.1,
+            desk_details: vec![],
             touched: [has("PRESET_TIMEZONE") || resumed, has("PRESET_LOCALE") || resumed, kb_preset.is_some() || resumed],
             // After a restart: the user edited a field when its flag is 0.
             username_auto: resume.get("USER_AUTO").is_none_or(|v| v != "0"),
@@ -710,7 +779,9 @@ impl Wizard {
         list.pick(row);
         let changed = list.value != before;
         if changed {
-            self.touched[n] = true;
+            if let Some(t) = self.touched.get_mut(n) {
+                *t = true;
+            }
         }
         changed
     }
@@ -719,8 +790,36 @@ impl Wizard {
         match n {
             0 => &mut self.tz,
             1 => &mut self.locale,
+            3 => &mut self.desk,
             _ => &mut self.kb,
         }
+    }
+
+    /// The supported desktops came. The installed desktop is in the list, also when it is
+    /// not supported here.
+    pub fn set_desktops(&mut self, found: Vec<(String, String, String)>) {
+        if self.desk_now.is_empty() {
+            return;
+        }
+        let mut found = found;
+        if !found.iter().any(|(n, _, _)| *n == self.desk_now) {
+            found.insert(0, (self.desk_now.clone(), self.desk_now.clone(), String::new()));
+        }
+        let item = |value: &str, label: &str| Item { value: value.into(), label: label.into(), countries: vec![] };
+        self.desk = List::new(found.iter().map(|(n, t, _)| item(n, t)).collect(), self.desk_now.clone());
+        self.desk_details = found.into_iter().map(|(_, _, d)| d).collect();
+    }
+
+    /// The chosen desktop and tier, when they differ from the installed ones.
+    pub fn desktop_choice(&self) -> Option<(String, String)> {
+        let changed = !self.desk_now.is_empty() && !self.desk.value.is_empty() && (self.desk.value != self.desk_now || self.tier != self.tier_now);
+        changed.then(|| (self.desk.value.clone(), self.tier.clone()))
+    }
+
+    /// The next tier, for the text setup.
+    pub fn next_tier(&mut self) {
+        let i = TIERS.iter().position(|t| *t == self.tier).map_or(0, |i| (i + 1) % TIERS.len());
+        self.tier = TIERS[i].into();
     }
 
     /// The region page opens: keep the values for Cancel.
@@ -1096,6 +1195,11 @@ impl Wizard {
         if f.root_ssh_key_only {
             vars.push((ROOT_SSH_VAR, "yes".into()));
         }
+        // armbian-firstlogin switches the desktop before it starts.
+        if let Some((de, tier)) = self.desktop_choice() {
+            vars.push(("PRESET_DESKTOP", de));
+            vars.push(("PRESET_DESKTOP_TIER", tier));
+        }
         vars.extend(self.git_vars());
         vars
     }
@@ -1165,6 +1269,17 @@ impl Wizard {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn desktops_from_json() {
+        let out = "noise\n[{\"name\":\"xfce\",\"description\":\"XFCE - lightweight and fast desktop\",\"available\":true},\
+                   {\"name\":\"mate\",\"description\":\"MATE\",\"available\":false},{\"name\":\"gnome\",\"available\":true}]";
+        let d = parse_desktops(out);
+        assert_eq!(d.len(), 2);
+        assert_eq!(d[0], ("xfce".into(), "XFCE".into(), "lightweight and fast desktop".into()));
+        assert_eq!(d[1], ("gnome".into(), "gnome".into(), String::new()));
+        assert!(parse_desktops("no json").is_empty());
+    }
 
     fn wizard() -> Wizard {
         let (tx, _rx) = std::sync::mpsc::channel();

@@ -151,9 +151,45 @@ fn pull(ui: &AppWindow, w: &mut Wizard) {
     f.import_keys = ui.get_import_keys();
     f.import_dotfiles = ui.get_import_dotfiles();
     f.root_ssh_key_only = ui.get_root_ssh_key_only();
+    if let Some(item) = usize::try_from(ui.get_desk_index()).ok().and_then(|i| w.desk.all.get(i)) {
+        w.desk.value = item.value.clone();
+        w.tier = ui.get_desk_tier().into();
+    }
     // A change during a sign-in starts a new one: its scopes were for the other mode.
     if let Some((id, cancel)) = w.set_gh_push(ui.get_gh_push()) {
         wizard::spawn_signin(&w.tx, id, cancel, w.form.gh_push);
+    }
+}
+
+/// The desktop list: the account page offers it on an image, the install page on a live ISO.
+fn show_desktops(ui: &AppWindow, w: &Wizard) {
+    let strings = |v: Vec<String>| ModelRc::new(VecModel::from(v.into_iter().map(SharedString::from).collect::<Vec<_>>()));
+    ui.set_desk_names(strings(w.desk.all.iter().map(|i| i.value.clone()).collect()));
+    ui.set_desk_titles(strings(w.desk.all.iter().map(|i| i.label.clone()).collect()));
+    ui.set_desk_details(strings(w.desk_details.clone()));
+    ui.set_desk_now(w.desk.current());
+    ui.set_desk_index(w.desk.current());
+    ui.set_tier_now(w.tier_now.as_str().into());
+    ui.set_desk_tier(w.tier.as_str().into());
+    ui.set_desk_live(clone::live());
+}
+
+/// A live ISO: the copy takes the switch request to the target. Its first boot switches
+/// the desktop. No change: no request.
+fn desktop_request(ui: &AppWindow) {
+    use slint::Model;
+    let (i, now) = (ui.get_desk_index(), ui.get_desk_now());
+    let name = usize::try_from(i).ok().and_then(|i| ui.get_desk_names().row_data(i));
+    let tier = ui.get_desk_tier();
+    match name {
+        Some(name) if now >= 0 && (i != now || tier != ui.get_tier_now()) => {
+            let text = format!("DESKTOP={}\nDESKTOP_TIER={}\n", wizard::shell_quote(&name), wizard::shell_quote(&tier));
+            let _ = fs::create_dir_all("/etc/armbian/desktop");
+            let _ = fs::write(wizard::DESKTOP_SWITCH, text);
+        }
+        _ => {
+            let _ = fs::remove_file(wizard::DESKTOP_SWITCH);
+        }
     }
 }
 
@@ -424,6 +460,9 @@ fn install_go(ui: &AppWindow) {
                 passphrase: ui.get_install_pass().to_string(),
                 shrink_ok: ui.get_install_shrink() && ui.get_install_sure(),
             };
+            if !ui.get_dry_run() {
+                desktop_request(ui);
+            }
             // The passphrase does not stay in the window.
             ui.set_install_pass("".into());
             ui.set_install_pass2("".into());
@@ -581,6 +620,10 @@ fn handle(ui: &AppWindow, st: &mut State, msg: Msg, debounce: &slint::Timer) {
         }
         Msg::Device { id, result } => st.w.signin_code(id, result),
         Msg::SignedIn { id, result } => st.w.signin_done(id, result),
+        Msg::Desktops(found) => {
+            st.w.set_desktops(found);
+            show_desktops(ui, &st.w);
+        }
     }
 }
 
@@ -1422,6 +1465,11 @@ fn main() {
         ui.set_page(PAGE_CHECK);
         ui.set_status(tr("Checking the network").into());
         st.borrow_mut().w.start_check(false);
+    }
+
+    // The desktops to switch to: on a system with a desktop.
+    if !st.borrow().w.desk_now.is_empty() {
+        wizard::spawn_desktops(&st.borrow().w.tx);
     }
 
     // Worker results. On the Wi-Fi page: check every 5 s for a cable.
