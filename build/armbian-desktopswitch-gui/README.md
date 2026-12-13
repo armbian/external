@@ -2,7 +2,7 @@
 
 Choose another desktop and its package tier on a running Armbian system.
 
-- The list shows the supported desktops of `armbian-config --api module_desktops supported`.
+- The list shows the supported desktops of `armbian-config --api module_desktops supported`, each with an icon of its layout (`icons/gen.py`).
 - Apply downloads the packages at once (`pkexec armbian-desktop-switch --request <desktop> <tier>`).
 - The switch runs at the next start, before the display manager (`armbian-desktop-switch.service`).
 - The old desktop goes after the new one starts.

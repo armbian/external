@@ -2,7 +2,7 @@
 //! download now (pkexec armbian-desktop-switch --request). The switch runs at
 //! the next start, before the display manager.
 
-use slint::{ComponentHandle, ModelRc, SharedString, StandardListViewItem, VecModel, Weak};
+use slint::{ComponentHandle, ModelRc, SharedString, VecModel, Weak};
 use std::io::{BufRead, BufReader};
 use std::path::Path;
 use std::process::{Command, Stdio};
@@ -169,9 +169,10 @@ fn main() -> Result<(), slint::PlatformError> {
                     ui.set_status_error(true);
                     return;
                 }
-                let items: Vec<StandardListViewItem> = s.list.iter().map(|d| StandardListViewItem::from(SharedString::from(d.title.as_str()))).collect();
+                let items: Vec<Desk> =
+                    s.list.iter().map(|d| Desk { name: d.name.as_str().into(), title: d.title.as_str().into(), detail: d.detail.as_str().into() }).collect();
                 ui.set_desktops(ModelRc::new(VecModel::from(items)));
-                ui.set_details(ModelRc::new(VecModel::from(s.list.iter().map(|d| SharedString::from(d.detail.as_str())).collect::<Vec<_>>())));
+                ui.set_installed_name(s.now.as_ref().map_or(SharedString::new(), |(n, _)| n.as_str().into()));
                 let start = s.asked.clone().or(s.now.clone());
                 if let Some((d, t)) = start {
                     ui.set_desktop(s.list.iter().position(|x| x.name == d).map_or(-1, |i| i as i32));
