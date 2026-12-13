@@ -330,8 +330,8 @@ msgstr "Odaberite radnu površinu"
 #. Keep the {} and {n} places: the program fills them.
 #: ui/app.slint:2717
 msgctxt "AppWindow"
-msgid "Another desktop downloads at the first start of the installed system and replaces {}."
-msgstr "Druga radna površina preuzima se pri prvom pokretanju instaliranog sustava i zamjenjuje {}."
+msgid "Another desktop downloads during the install and replaces {} at the first start."
+msgstr "Druga radna površina preuzima se tijekom instalacije i zamjenjuje {} pri prvom pokretanju."
 
 #. Keep the {} and {n} places: the program fills them.
 #: ui/app.slint:2717

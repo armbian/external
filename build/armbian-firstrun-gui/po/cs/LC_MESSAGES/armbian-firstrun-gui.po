@@ -330,8 +330,8 @@ msgstr "Vyberte desktop"
 #. Keep the {} and {n} places: the program fills them.
 #: ui/app.slint:2717
 msgctxt "AppWindow"
-msgid "Another desktop downloads at the first start of the installed system and replaces {}."
-msgstr "Jiný desktop se stáhne při prvním spuštění nainstalovaného systému a nahradí {}."
+msgid "Another desktop downloads during the install and replaces {} at the first start."
+msgstr "Jiný desktop se stáhne během instalace a při prvním spuštění nahradí {}."
 
 #. Keep the {} and {n} places: the program fills them.
 #: ui/app.slint:2717

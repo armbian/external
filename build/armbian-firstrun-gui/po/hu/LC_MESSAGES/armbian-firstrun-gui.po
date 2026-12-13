@@ -329,8 +329,8 @@ msgstr "Válasszon asztali környezetet"
 #. Keep the {} and {n} places: the program fills them.
 #: ui/app.slint:2717
 msgctxt "AppWindow"
-msgid "Another desktop downloads at the first start of the installed system and replaces {}."
-msgstr "Egy másik asztali környezet a telepített rendszer első indításakor töltődik le, és lecseréli ezt: {}."
+msgid "Another desktop downloads during the install and replaces {} at the first start."
+msgstr "Egy másik asztali környezet a telepítés közben töltődik le, és az első indításkor lecseréli ezt: {}."
 
 #. Keep the {} and {n} places: the program fills them.
 #: ui/app.slint:2717

@@ -330,8 +330,8 @@ msgstr "Виберіть робочий стіл"
 #. Keep the {} and {n} places: the program fills them.
 #: ui/app.slint:2717
 msgctxt "AppWindow"
-msgid "Another desktop downloads at the first start of the installed system and replaces {}."
-msgstr "Інший робочий стіл завантажується під час першого запуску встановленої системи та замінює {}."
+msgid "Another desktop downloads during the install and replaces {} at the first start."
+msgstr "Інший робочий стіл завантажується під час встановлення та замінює {} під час першого запуску."
 
 #. Keep the {} and {n} places: the program fills them.
 #: ui/app.slint:2717

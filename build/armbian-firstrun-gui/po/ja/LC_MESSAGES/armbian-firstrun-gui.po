@@ -328,8 +328,8 @@ msgstr "デスクトップを選択"
 #. Keep the {} and {n} places: the program fills them.
 #: ui/app.slint:2717
 msgctxt "AppWindow"
-msgid "Another desktop downloads at the first start of the installed system and replaces {}."
-msgstr "別のデスクトップは、インストールしたシステムの初回起動時にダウンロードされ、{} と置き換わります。"
+msgid "Another desktop downloads during the install and replaces {} at the first start."
+msgstr "別のデスクトップはインストール中にダウンロードされ、初回起動時に {} と置き換わります。"
 
 #. Keep the {} and {n} places: the program fills them.
 #: ui/app.slint:2717

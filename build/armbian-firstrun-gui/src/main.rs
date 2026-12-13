@@ -478,7 +478,8 @@ fn install_go(ui: &AppWindow) {
                 shrink_ok: ui.get_install_shrink() && ui.get_install_sure(),
             };
             ui.set_install_error("".into());
-            let desk = if ui.get_dry_run() {
+            // An installed system copies its own desktop: no request.
+            let desk = if ui.get_dry_run() || !clone::live() {
                 None
             } else {
                 match desktop_request(ui) {

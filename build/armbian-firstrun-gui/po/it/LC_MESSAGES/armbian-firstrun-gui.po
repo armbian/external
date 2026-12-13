@@ -329,8 +329,8 @@ msgstr "Scegli un desktop"
 #. Keep the {} and {n} places: the program fills them.
 #: ui/app.slint:2717
 msgctxt "AppWindow"
-msgid "Another desktop downloads at the first start of the installed system and replaces {}."
-msgstr "Un altro desktop viene scaricato al primo avvio del sistema installato e sostituisce {}."
+msgid "Another desktop downloads during the install and replaces {} at the first start."
+msgstr "Un altro desktop viene scaricato durante l'installazione e sostituisce {} al primo avvio."
 
 #. Keep the {} and {n} places: the program fills them.
 #: ui/app.slint:2717

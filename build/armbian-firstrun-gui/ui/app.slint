@@ -2714,7 +2714,7 @@ export component AppWindow inherits Window {
                             px: root.px;
                             small: true;
                             title: @tr("Choose a desktop");
-                            subtitle: root.dense ? "" : root.desk-live ? @tr("Another desktop downloads at the first start of the installed system and replaces {}.", root.desk-now >= 0 ? root.desk-titles[root.desk-now] : "") : @tr("Another desktop downloads at setup and replaces {}.", root.desk-now >= 0 ? root.desk-titles[root.desk-now] : "");
+                            subtitle: root.dense ? "" : root.desk-live ? @tr("Another desktop downloads during the install and replaces {} at the first start.", root.desk-now >= 0 ? root.desk-titles[root.desk-now] : "") : @tr("Another desktop downloads at setup and replaces {}.", root.desk-now >= 0 ? root.desk-titles[root.desk-now] : "");
                         }
 
                         VerticalLayout {

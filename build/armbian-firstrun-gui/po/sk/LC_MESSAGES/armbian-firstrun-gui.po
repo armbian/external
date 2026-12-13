@@ -330,8 +330,8 @@ msgstr "Vyberte pracovné prostredie"
 #. Keep the {} and {n} places: the program fills them.
 #: ui/app.slint:2717
 msgctxt "AppWindow"
-msgid "Another desktop downloads at the first start of the installed system and replaces {}."
-msgstr "Iné pracovné prostredie sa stiahne pri prvom spustení nainštalovaného systému a nahradí {}."
+msgid "Another desktop downloads during the install and replaces {} at the first start."
+msgstr "Iné pracovné prostredie sa stiahne počas inštalácie a pri prvom spustení nahradí {}."
 
 #. Keep the {} and {n} places: the program fills them.
 #: ui/app.slint:2717

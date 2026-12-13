@@ -328,8 +328,8 @@ msgstr "데스크톱 선택"
 #. Keep the {} and {n} places: the program fills them.
 #: ui/app.slint:2717
 msgctxt "AppWindow"
-msgid "Another desktop downloads at the first start of the installed system and replaces {}."
-msgstr "다른 데스크톱은 설치된 시스템을 처음 시작할 때 다운로드되어 {}을(를) 대체합니다."
+msgid "Another desktop downloads during the install and replaces {} at the first start."
+msgstr "다른 데스크톱은 설치 중에 다운로드되어 처음 시작할 때 {}을(를) 대체합니다."
 
 #. Keep the {} and {n} places: the program fills them.
 #: ui/app.slint:2717

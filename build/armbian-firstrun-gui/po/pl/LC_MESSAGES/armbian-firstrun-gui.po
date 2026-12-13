@@ -330,8 +330,8 @@ msgstr "Wybierz pulpit"
 #. Keep the {} and {n} places: the program fills them.
 #: ui/app.slint:2717
 msgctxt "AppWindow"
-msgid "Another desktop downloads at the first start of the installed system and replaces {}."
-msgstr "Inny pulpit zostanie pobrany przy pierwszym uruchomieniu zainstalowanego systemu i zastąpi {}."
+msgid "Another desktop downloads during the install and replaces {} at the first start."
+msgstr "Inny pulpit zostanie pobrany podczas instalacji i zastąpi {} przy pierwszym uruchomieniu."
 
 #. Keep the {} and {n} places: the program fills them.
 #: ui/app.slint:2717

@@ -331,8 +331,8 @@ msgstr "Izberite namizje"
 #. Keep the {} and {n} places: the program fills them.
 #: ui/app.slint:2717
 msgctxt "AppWindow"
-msgid "Another desktop downloads at the first start of the installed system and replaces {}."
-msgstr "Drugo namizje se prenese ob prvem zagonu nameščenega sistema in zamenja {}."
+msgid "Another desktop downloads during the install and replaces {} at the first start."
+msgstr "Drugo namizje se prenese med namestitvijo in ob prvem zagonu zamenja {}."
 
 #. Keep the {} and {n} places: the program fills them.
 #: ui/app.slint:2717

@@ -329,8 +329,8 @@ msgstr "Kies een bureaublad"
 #. Keep the {} and {n} places: the program fills them.
 #: ui/app.slint:2717
 msgctxt "AppWindow"
-msgid "Another desktop downloads at the first start of the installed system and replaces {}."
-msgstr "Een ander bureaublad wordt bij de eerste start van het geïnstalleerde systeem gedownload en vervangt {}."
+msgid "Another desktop downloads during the install and replaces {} at the first start."
+msgstr "Een ander bureaublad wordt tijdens de installatie gedownload en vervangt {} bij de eerste start."
 
 #. Keep the {} and {n} places: the program fills them.
 #: ui/app.slint:2717

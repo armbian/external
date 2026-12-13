@@ -329,8 +329,8 @@ msgstr "Escolha um ambiente de trabalho"
 #. Keep the {} and {n} places: the program fills them.
 #: ui/app.slint:2717
 msgctxt "AppWindow"
-msgid "Another desktop downloads at the first start of the installed system and replaces {}."
-msgstr "Outro ambiente de trabalho é transferido no primeiro arranque do sistema instalado e substitui {}."
+msgid "Another desktop downloads during the install and replaces {} at the first start."
+msgstr "Outro ambiente de trabalho é transferido durante a instalação e substitui {} no primeiro arranque."
 
 #. Keep the {} and {n} places: the program fills them.
 #: ui/app.slint:2717

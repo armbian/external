@@ -330,8 +330,8 @@ msgstr "Alegeți un desktop"
 #. Keep the {} and {n} places: the program fills them.
 #: ui/app.slint:2717
 msgctxt "AppWindow"
-msgid "Another desktop downloads at the first start of the installed system and replaces {}."
-msgstr "Alt desktop se descarcă la prima pornire a sistemului instalat și înlocuiește {}."
+msgid "Another desktop downloads during the install and replaces {} at the first start."
+msgstr "Alt desktop se descarcă în timpul instalării și înlocuiește {} la prima pornire."
 
 #. Keep the {} and {n} places: the program fills them.
 #: ui/app.slint:2717

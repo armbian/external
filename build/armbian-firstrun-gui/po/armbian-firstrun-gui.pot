@@ -329,7 +329,7 @@ msgstr ""
 #. Keep the {} and {n} places: the program fills them.
 #: ui/app.slint:2717
 msgctxt "AppWindow"
-msgid "Another desktop downloads at the first start of the installed system and replaces {}."
+msgid "Another desktop downloads during the install and replaces {} at the first start."
 msgstr ""
 
 #. Keep the {} and {n} places: the program fills them.
