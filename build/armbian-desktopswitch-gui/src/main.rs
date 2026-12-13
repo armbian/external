@@ -140,8 +140,14 @@ fn pick(ui: &AppWindow, st: &State) -> Option<(String, String)> {
 /// suite, the architecture, the package, its architecture and its version before the
 /// size: "Get:5 http://host/debian trixie/main amd64 xfce4 amd64 4.20 [12 kB]".
 /// Index lines have fewer fields: "Get:1 http://host/debian trixie InRelease [140 kB]".
+/// A flat repository has a suite such as "./" and no component or architecture:
+/// "Get:1 file:/repo ./ xfce4 4.20 [12 kB]". The size is the last "[": an IPv6 host
+/// has one too.
 fn is_package_get(line: &str) -> bool {
-    line.starts_with("Get:") && line.split('[').next().is_some_and(|head| head.split_whitespace().count() >= 7)
+    let Some((head, _)) = line.rsplit_once(" [") else { return false };
+    let f: Vec<&str> = head.split_whitespace().collect();
+    let flat = f.get(2).is_some_and(|s| s.ends_with('/'));
+    f.first().is_some_and(|g| g.starts_with("Get:")) && f.len() >= if flat { 5 } else { 7 }
 }
 
 fn set(weak: &Weak<AppWindow>, f: impl FnOnce(&AppWindow) + Send + 'static) {
@@ -348,6 +354,12 @@ mod tests {
         assert!(!is_package_get("Get:4 http://archive.ubuntu.com/ubuntu resolute/main amd64 DEP-11 Metadata [421 kB]"));
         assert!(!is_package_get("Get:6 http://archive.ubuntu.com/ubuntu resolute/main DEP-11 48x48 Icons [100 kB]"));
         assert!(!is_package_get("Hit:1 http://deb.debian.org/debian trixie InRelease"));
+        assert!(is_package_get("Get:1 file:/repo ./ xfce4 4.20 [12 kB]"));
+        assert!(is_package_get("Get:7 http://example.com/repo ./ xfce4 amd64 4.20 [12 kB]"));
+        assert!(!is_package_get("Get:1 file:/repo ./ InRelease [1,234 B]"));
+        assert!(!is_package_get("Get:2 file:/repo ./ Packages [5,678 B]"));
+        assert!(is_package_get("Get:8 http://[2001:db8::1]/debian trixie/main amd64 xfce4 amd64 4.20 [12 kB]"));
+        assert!(!is_package_get("Get:1 http://[2001:db8::1]/debian trixie InRelease [140 kB]"));
     }
 
     #[test]
