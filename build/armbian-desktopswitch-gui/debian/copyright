@@ -7,7 +7,3 @@ Copyright: Armbian <info@armbian.com>
 License: GPL-3.0-only
  On Debian systems, the full text is in /usr/share/common-licenses/GPL-3.
 
-Files: ui/armbian.png
-Copyright: Armbian <info@armbian.com>
-License: GPL-3.0-only
- The Armbian logo, from armbian/build packages/bsp/common/usr/share/pixmaps/.

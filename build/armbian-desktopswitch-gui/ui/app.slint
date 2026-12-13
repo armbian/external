@@ -31,7 +31,7 @@ global Icons {
 
 export component AppWindow inherits Window {
     title: @tr("Switch desktop");
-    icon: @image-url("armbian.png");
+    icon: @image-url("app-icon.png");
     preferred-width: 460px;
     preferred-height: 480px;
     min-width: 360px;
@@ -88,6 +88,7 @@ export component AppWindow inherits Window {
                         height: 44px;
                     }
                     VerticalLayout {
+                        horizontal-stretch: 1;
                         alignment: center;
                         spacing: 2px;
                         Text { text: d.title; font-weight: 600; }

@@ -147,6 +147,9 @@ fn set(weak: &Weak<AppWindow>, f: impl FnOnce(&AppWindow) + Send + 'static) {
 
 fn main() -> Result<(), slint::PlatformError> {
     let ui = AppWindow::new()?;
+    // The desktop file name: the dock and the overview show its icon. After
+    // the platform starts (AppWindow::new), before the window shows (run).
+    let _ = slint::set_xdg_app_id("armbian-desktopswitch-gui");
     let st = std::sync::Arc::new(std::sync::Mutex::new(State::read()));
     show(&ui, &st.lock().unwrap());
 
