@@ -766,9 +766,16 @@ fn firmware_display() -> bool {
 
 /// Some boards load the display driver late, after the root mount. A wizard that starts
 /// on the firmware display shows a black screen when the display driver replaces it.
-/// Wait up to 10 seconds for the display driver.
+/// Wait up to 10 seconds for the display driver. Also wait without any display: the
+/// driver removed the firmware display and did not register its own yet.
 fn wait_for_display() {
-    if display_ready() || !firmware_display() {
+    // The firmware state first: the driver can remove the firmware display meanwhile.
+    let firmware = firmware_display();
+    if display_ready() {
+        return;
+    }
+    // A native framebuffer without DRM: no driver comes.
+    if !firmware && std::path::Path::new("/dev/fb0").exists() {
         return;
     }
     let start = std::time::Instant::now();
