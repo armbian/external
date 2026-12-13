@@ -267,20 +267,48 @@ fn main() -> Result<(), slint::PlatformError> {
     let weak = ui.as_weak();
     ui.on_cancel_request(move || {
         let Some(ui) = weak.upgrade() else { return };
-        let ok = Command::new("pkexec").args([SWITCH, "--cancel"]).status().is_ok_and(|s| s.success());
-        let mut s = st2.lock().unwrap();
-        if ok {
-            s.asked = None;
-        }
-        show(&ui, &s);
-        let msg = if ok { "The switch is cancelled. The installed desktop stays." } else { "The switch is not cancelled." };
-        ui.set_status(tr(msg).into());
-        ui.set_status_error(!ok);
-        ui.set_can_apply(pick(&ui, &s).is_some_and(|p| s.changes(&p)));
+        // pkexec can wait for the password: not in the window callback.
+        ui.set_state(2);
+        ui.set_status(tr("Cancelling the switch ...").into());
+        ui.set_status_error(false);
+        let weak = ui.as_weak();
+        let st3 = st2.clone();
+        std::thread::spawn(move || {
+            let ok = Command::new("pkexec").args([SWITCH, "--cancel"]).status().is_ok_and(|s| s.success());
+            let _ = slint::invoke_from_event_loop(move || {
+                let Some(ui) = weak.upgrade() else { return };
+                let mut s = st3.lock().unwrap();
+                if ok {
+                    s.asked = None;
+                }
+                show(&ui, &s);
+                let msg = if ok { "The switch is cancelled. The installed desktop stays." } else { "The switch is not cancelled." };
+                ui.set_status(tr(msg).into());
+                ui.set_status_error(!ok);
+                // A cancelled request needs no restart.
+                ui.set_state(if ok || s.asked.is_none() { 1 } else { 3 });
+                ui.set_can_apply(pick(&ui, &s).is_some_and(|p| s.changes(&p)));
+            });
+        });
     });
 
-    ui.on_restart(|| {
-        let _ = Command::new("systemctl").arg("reboot").status();
+    let weak = ui.as_weak();
+    ui.on_restart(move || {
+        // polkit can ask for a password: not in the window callback.
+        let weak = weak.clone();
+        std::thread::spawn(move || {
+            let why = match Command::new("systemctl").arg("reboot").status() {
+                Ok(s) if s.success() => return,
+                Ok(s) => s.code().map_or(tr("Unknown error."), |c| fill(&tr("systemctl exit status {}."), &[&c.to_string()])),
+                Err(e) => e.to_string(),
+            };
+            // The request stays: a later start switches.
+            let msg = fill(&tr("The restart failed. {} Restart later: the switch runs then."), &[&why]);
+            set(&weak, move |ui| {
+                ui.set_status(msg.into());
+                ui.set_status_error(true);
+            });
+        });
     });
 
     ui.run()

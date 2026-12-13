@@ -55,10 +55,10 @@ export component AppWindow inherits Window {
         Text { text: @tr("Packages"); }
         HorizontalBox {
             padding: 0;
+            // Not checkable: the button would toggle itself. The tier marks the choice.
             for name[i] in [@tr("Minimal"), @tr("Mid"), @tr("Full")]: Button {
                 text: name;
-                checkable: true;
-                checked: root.tier == i;
+                primary: root.tier == i;
                 enabled: root.state == 1;
                 clicked => {
                     root.tier = i;
@@ -77,7 +77,7 @@ export component AppWindow inherits Window {
         HorizontalBox {
             padding: 0;
             alignment: end;
-            if root.has-request && root.state == 1: Button {
+            if root.has-request && (root.state == 1 || root.state == 3): Button {
                 text: @tr("Cancel the switch");
                 clicked => { root.cancel-request(); }
             }
