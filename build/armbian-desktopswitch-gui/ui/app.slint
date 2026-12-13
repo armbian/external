@@ -1,0 +1,97 @@
+// Armbian desktop switch: choose a desktop and a tier. The switch runs at the next start.
+import { Button, StandardListView, VerticalBox, HorizontalBox, Palette } from "std-widgets.slint";
+
+export component AppWindow inherits Window {
+    title: @tr("Switch desktop");
+    icon: @image-url("armbian.png");
+    preferred-width: 460px;
+    preferred-height: 480px;
+    min-width: 360px;
+    min-height: 380px;
+
+    // 0: the list loads, 1: choose, 2: download, 3: restart, 4: no switch here.
+    in property <int> state;
+    in property <[StandardListViewItem]> desktops;
+    in property <[string]> details;
+    in-out property <int> desktop: -1;
+    in-out property <int> tier: 1;
+    in property <string> installed;
+    in property <string> status;
+    in property <bool> status-error;
+    in property <bool> can-apply;
+    in property <bool> has-request;
+
+    callback changed();
+    callback apply();
+    callback cancel-request();
+    callback restart();
+
+    VerticalBox {
+        Text {
+            text: root.installed;
+            wrap: word-wrap;
+            font-weight: 600;
+        }
+
+        if root.state == 0: Text {
+            text: @tr("Reading the desktop list ...");
+            horizontal-alignment: center;
+        }
+
+        StandardListView {
+            vertical-stretch: 1;
+            model: root.desktops;
+            enabled: root.state == 1;
+            current-item <=> root.desktop;
+            current-item-changed => { root.changed(); }
+        }
+
+        Text {
+            text: root.desktop >= 0 && root.desktop < root.details.length ? root.details[root.desktop] : "";
+            wrap: word-wrap;
+            color: Palette.foreground.transparentize(40%);
+        }
+
+        Text { text: @tr("Packages"); }
+        HorizontalBox {
+            padding: 0;
+            for name[i] in [@tr("Minimal"), @tr("Mid"), @tr("Full")]: Button {
+                text: name;
+                checkable: true;
+                checked: root.tier == i;
+                enabled: root.state == 1;
+                clicked => {
+                    root.tier = i;
+                    root.changed();
+                }
+            }
+        }
+
+        // No animation: a window that redraws all the time can stop on GNOME (Wayland).
+        Text {
+            text: root.status;
+            wrap: word-wrap;
+            color: root.status-error ? #c01c28 : Palette.foreground;
+        }
+
+        HorizontalBox {
+            padding: 0;
+            alignment: end;
+            if root.has-request && root.state == 1: Button {
+                text: @tr("Cancel the switch");
+                clicked => { root.cancel-request(); }
+            }
+            if root.state == 3: Button {
+                text: @tr("Restart now");
+                primary: true;
+                clicked => { root.restart(); }
+            }
+            if root.state != 3: Button {
+                text: @tr("Apply");
+                primary: true;
+                enabled: root.can-apply && root.state == 1;
+                clicked => { root.apply(); }
+            }
+        }
+    }
+}
