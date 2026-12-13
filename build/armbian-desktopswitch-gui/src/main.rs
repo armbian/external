@@ -272,6 +272,7 @@ fn main() -> Result<(), slint::PlatformError> {
     ui.on_cancel_request(move || {
         let Some(ui) = weak.upgrade() else { return };
         // pkexec can wait for the password: not in the window callback.
+        let before = ui.get_state();
         ui.set_state(2);
         ui.set_status(tr("Cancelling the switch ...").into());
         ui.set_status_error(false);
@@ -289,8 +290,8 @@ fn main() -> Result<(), slint::PlatformError> {
                 let msg = if ok { "The switch is cancelled. The installed desktop stays." } else { "The switch is not cancelled." };
                 ui.set_status(tr(msg).into());
                 ui.set_status_error(!ok);
-                // A cancelled request needs no restart.
-                ui.set_state(if ok || s.asked.is_none() { 1 } else { 3 });
+                // A cancelled request needs no restart. A failed cancel keeps the screen.
+                ui.set_state(if ok { 1 } else { before });
                 ui.set_can_apply(pick(&ui, &s).is_some_and(|p| s.changes(&p)));
             });
         });
@@ -298,7 +299,13 @@ fn main() -> Result<(), slint::PlatformError> {
 
     let weak = ui.as_weak();
     ui.on_restart(move || {
-        // polkit can ask for a password: not in the window callback.
+        // polkit can ask for a password: not in the window callback. State 2
+        // disables Cancel until the restart answer comes.
+        if let Some(ui) = weak.upgrade() {
+            ui.set_state(2);
+            ui.set_status(tr("Restarting ...").into());
+            ui.set_status_error(false);
+        }
         let weak = weak.clone();
         std::thread::spawn(move || {
             let why = match Command::new("systemctl").arg("reboot").status() {
@@ -309,6 +316,7 @@ fn main() -> Result<(), slint::PlatformError> {
             // The request stays: a later start switches.
             let msg = fill(&tr("The restart failed. {} Restart later: the switch runs then."), &[&why]);
             set(&weak, move |ui| {
+                ui.set_state(3);
                 ui.set_status(msg.into());
                 ui.set_status_error(true);
             });

@@ -54,6 +54,8 @@ export component AppWindow inherits Window {
     callback cancel-request();
     callback restart();
 
+    init => { keys.focus(); }
+
     VerticalBox {
         Text {
             text: root.installed;
@@ -66,42 +68,61 @@ export component AppWindow inherits Window {
             horizontal-alignment: center;
         }
 
-        ListView {
+        // Up and Down select a desktop: the rows themselves take no focus.
+        keys := FocusScope {
             vertical-stretch: 1;
-            for d[i] in root.desktops: Rectangle {
-                height: 60px;
-                border-radius: 8px;
-                background: i == root.desktop ? Palette.selection-background.transparentize(65%) : area.has-hover && root.state == 1 ? Palette.foreground.transparentize(94%) : transparent;
-                area := TouchArea {
-                    enabled: root.state == 1;
-                    clicked => {
-                        root.desktop = i;
-                        root.changed();
-                    }
+            key-pressed(event) => {
+                if root.state != 1 { return reject; }
+                if event.text == Key.UpArrow && root.desktop > 0 {
+                    root.desktop -= 1;
+                    root.changed();
+                    return accept;
                 }
-                HorizontalLayout {
-                    padding: 8px;
-                    spacing: 12px;
-                    Image {
-                        source: Icons.of(d.name);
-                        width: 44px;
-                        height: 44px;
-                    }
-                    VerticalLayout {
-                        horizontal-stretch: 1;
-                        alignment: center;
-                        spacing: 2px;
-                        Text { text: d.title; font-weight: 600; }
-                        Text {
-                            text: d.detail;
-                            color: Palette.foreground.transparentize(40%);
-                            overflow: elide;
+                if event.text == Key.DownArrow && root.desktop < root.desktops.length - 1 {
+                    root.desktop += 1;
+                    root.changed();
+                    return accept;
+                }
+                return reject;
+            }
+            ListView {
+                vertical-stretch: 1;
+                for d[i] in root.desktops: Rectangle {
+                    height: 60px;
+                    border-radius: 8px;
+                    background: i == root.desktop ? Palette.selection-background.transparentize(65%) : area.has-hover && root.state == 1 ? Palette.foreground.transparentize(94%) : transparent;
+                    area := TouchArea {
+                        enabled: root.state == 1;
+                        clicked => {
+                            root.desktop = i;
+                            root.changed();
+                            keys.focus();
                         }
                     }
-                    if d.name == root.installed-name: Text {
-                        text: @tr("Installed");
-                        vertical-alignment: center;
-                        color: Palette.foreground.transparentize(40%);
+                    HorizontalLayout {
+                        padding: 8px;
+                        spacing: 12px;
+                        Image {
+                            source: Icons.of(d.name);
+                            width: 44px;
+                            height: 44px;
+                        }
+                        VerticalLayout {
+                            horizontal-stretch: 1;
+                            alignment: center;
+                            spacing: 2px;
+                            Text { text: d.title; font-weight: 600; }
+                            Text {
+                                text: d.detail;
+                                color: Palette.foreground.transparentize(40%);
+                                overflow: elide;
+                            }
+                        }
+                        if d.name == root.installed-name: Text {
+                            text: @tr("Installed");
+                            vertical-alignment: center;
+                            color: Palette.foreground.transparentize(40%);
+                        }
                     }
                 }
             }
