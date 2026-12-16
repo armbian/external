@@ -7,7 +7,8 @@
 //! fallback boot loader, so the firmware starts it without a boot entry.
 //!
 //! A live ISO cannot be copied: its media is not an installed system. There the wizard
-//! installs: `armbian-install --target` makes new partitions and copies the files.
+//! installs: `armbian-install --target` makes new partitions and copies the files. It
+//! needs no flag: the family can have no copy (INSTALL_CLONE_SUPPORTED=no).
 //!
 //! On UEFI, a drive with Windows also gets an install next to Windows:
 //! `armbian-install --boot uefi-dualboot`. `armbian-install --api options` tells the
@@ -392,7 +393,8 @@ fn output(args: &[&str]) -> Option<String> {
 }
 
 fn scan() -> Vec<Target> {
-    if !Path::new(DEFER_FLAG).exists() {
+    // A live ISO always installs: it has no resize to defer, so the build may not set the flag.
+    if !live() && !Path::new(DEFER_FLAG).exists() {
         return vec![];
     }
     let need = if live() {
