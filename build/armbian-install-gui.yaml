@@ -1,0 +1,20 @@
+name: armbian-install-gui
+method: build
+# Armbian desktop installer (GPL-3.0): a graphical frontend for armbian-install.
+# Local source and packaging in build/armbian-install-gui/. It needs
+# "armbian-install --api options" from armbian-config.
+# Rust 1.85 or newer: not bookworm and jammy. noble uses rustc-1.85.
+version: 0.1.0
+releases:
+- trixie
+- forky
+- sid
+- noble
+- resolute
+architectures:
+- amd64
+- arm64
+- riscv64
+target: desktop
+install:
+- armbian-install-gui

@@ -1,0 +1,23 @@
+#!/usr/bin/make -f
+# Source: build/armbian-install-gui/ in armbian/external.
+# Rust 1.85 or newer. Ubuntu noble has it in /usr/lib/rust-1.85/bin (rustc-1.85,
+# cargo-1.85). Build scripts call "rustc": put that directory first in PATH.
+export CARGO_HOME = $(CURDIR)/debian/cargo-home
+export CARGO_TARGET_DIR = $(CURDIR)/target
+export PATH := $(if $(wildcard /usr/lib/rust-1.85/bin),/usr/lib/rust-1.85/bin:)$(PATH)
+PKG = debian/armbian-install-gui
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	cargo build --release --locked
+
+override_dh_auto_install:
+	install -D -m755 target/release/armbian-install-gui $(PKG)/usr/bin/armbian-install-gui
+	install -D -m644 debian/armbian-install-gui.desktop $(PKG)/usr/share/applications/armbian-install-gui.desktop
+	install -D -m644 debian/armbian-install-gui.svg $(PKG)/usr/share/icons/hicolor/scalable/apps/armbian-install-gui.svg
+	install -D -m644 debian/com.armbian.install-gui.policy $(PKG)/usr/share/polkit-1/actions/com.armbian.install-gui.policy
+
+override_dh_auto_test:
+	cargo test --release --locked
