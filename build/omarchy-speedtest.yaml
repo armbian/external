@@ -7,6 +7,8 @@ upstream:
   url: https://github.com/omacom/omarchy-speedtest
   ref: v0.2.4
   bump_group: omarchy
+# Patches: measure against www.armbian.com (armbian-speedtest-server).
+revision: 2
 releases:
 - forky
 - sid
