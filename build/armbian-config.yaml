@@ -1,0 +1,18 @@
+name: armbian-config
+method: build
+# Armbian config (GPL-2.0) from armbian/configng main. Packaging in
+# build/armbian-config/debian/. Before this, configng published the package
+# in github.armbian.com/configng as 26.8.0-trunk.<n>.<date>. The version
+# must stay above that one, so systems upgrade to this package.
+upstream:
+  url: https://github.com/armbian/configng
+  ref: main
+  version: 26.8.1
+releases: all
+architectures:
+- amd64
+- arm64
+- riscv64
+target: main
+install:
+- armbian-config
