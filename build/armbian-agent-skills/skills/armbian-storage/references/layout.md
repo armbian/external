@@ -35,6 +35,7 @@ Keys that the boot scripts read:
 | `overlay_prefix`, `overlays`, `user_overlays` | Device tree overlays. See the `armbian-hardware` skill. |
 | `console` | `display`, `serial` or `both` |
 | `verbosity` | Kernel log level at boot, `1` to `7` |
+| `bootlogo` | `true` shows the boot splash (Plymouth) in place of kernel messages |
 | `extraargs` | More kernel command line options |
 | `usbstoragequirks` | USB storage quirks, `vid:pid:u` |
 | `docker_optimizations` | `on` adds memory cgroup options to the kernel command line |
