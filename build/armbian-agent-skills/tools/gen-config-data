@@ -32,8 +32,11 @@ def main():
         if m.get("status", "").lower() in ("disabled", "deprecated"):
             continue
         cmds = m.get("example", "").split()
-        # Only words: an example like "module_x arg" names no commands.
-        cmds = [c for c in cmds if re.fullmatch(r"[a-z][a-z0-9_-]*", c) and c not in (name, name[len("module_"):])]
+        # An example that starts with the module name is one call with arguments
+        # ("module_desktop_supported xfce"): it names no commands.
+        if cmds and cmds[0] == name:
+            cmds = []
+        cmds = [c for c in cmds if re.fullmatch(r"[a-z][a-z0-9_-]*", c) and c != name[len("module_"):]]
         desc = " ".join(m.get("desc", "").split())
         if not cmds:
             rows.append([name, "", desc])

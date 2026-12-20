@@ -76,7 +76,8 @@ mkdir -p "$D"
 openssl req -new -newkey rsa:4096 -days 720 -nodes -x509 -subj "/CN=$(hostname)" -out "$D/tls.crt" -keyout "$D/tls.key"
 grdctl rdp set-tls-key "$D/tls.key"
 grdctl rdp set-tls-cert "$D/tls.crt"
-grdctl rdp set-credentials <rdp-user> '<password>'
+read -r -s -p 'RDP password: ' P; echo
+grdctl rdp set-credentials <rdp-user> "$P"; unset P
 grdctl rdp disable-view-only
 grdctl rdp enable
 systemctl --user enable --now gnome-remote-desktop.service
@@ -107,7 +108,8 @@ sudo -u gnome-remote-desktop mkdir -p "$D"
 sudo -u gnome-remote-desktop openssl req -new -newkey rsa:4096 -days 720 -nodes -x509 -subj "/CN=$(hostname)" -out "$D/tls.crt" -keyout "$D/tls.key"
 sudo grdctl --system rdp set-tls-key "$D/tls.key"
 sudo grdctl --system rdp set-tls-cert "$D/tls.crt"
-sudo grdctl --system rdp set-credentials <rdp-user> '<password>'
+read -r -s -p 'RDP password: ' P; echo
+sudo grdctl --system rdp set-credentials <rdp-user> "$P"; unset P
 sudo grdctl --system rdp enable
 sudo systemctl enable --now gnome-remote-desktop.service
 sudo grdctl --system status

@@ -79,7 +79,8 @@ The agent edits netplan files instead. That is safe with `netplan try`.
 2. Write one file, for example `/etc/netplan/50-agent.yaml`. Keep the `renderer` of the image.
 3. Check the syntax: `sudo netplan generate`.
 4. Apply with rollback: `sudo netplan try --timeout 120`. The user presses Enter to keep it.
-   Without Enter, netplan restores the old setting. `netplan try` needs a terminal:
+   Without Enter, netplan restores the running network. It does not restore the files: put the backup
+   back, as step 6 of `/usr/share/armbian-agent-skills/armbian-network/references/netplan.md` shows. `netplan try` needs a terminal:
    ask the user to run it, for example with `! sudo netplan try` in the agent prompt.
 5. Check: `ip -br addr`, `ip route`, `ping -c 3 <gateway>`, `resolvectl query armbian.com`.
 

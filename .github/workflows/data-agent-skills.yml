@@ -63,6 +63,7 @@ jobs:
       - name: Write the data and check the skills
         working-directory: ${{ env.PKG }}
         run: |
+          set -euo pipefail
           ./tools/gen-board-data "$RUNNER_TEMP/build" "$RUNNER_TEMP/site" | tee -a "$GITHUB_STEP_SUMMARY"
           ./tools/gen-config-data "$RUNNER_TEMP/configng" | tee -a "$GITHUB_STEP_SUMMARY"
           sh tests/check-skills skills

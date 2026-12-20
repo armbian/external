@@ -38,12 +38,12 @@ Steps:
    `git clone --depth=100 https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git`
 4. Make the fix. Build the changed parts. For device tree changes, also run `make dtbs_check`
    for the affected files.
-5. Check the style: `./scripts/checkpatch.pl --strict -g HEAD`
-6. Commit message: what is wrong, why, and how the patch fixes it. For a regression, add a
-   `Fixes:` line: `git log -1 --format='Fixes: %h ("%s")' --abbrev=12 <bad-commit>`.
+5. Commit the fix. Commit message: what is wrong, why, and how the patch fixes it. For a
+   regression, add a `Fixes:` line: `git log -1 --format='Fixes: %h ("%s")' --abbrev=12 <bad-commit>`.
    Subject: `<subsystem>: <driver>: <change>`, as `git log --oneline <file>` shows for that file.
-7. Find the recipients: `./scripts/get_maintainer.pl <patch-file>`
-8. Make the patch: `git format-patch -1` (or `-v2` for a new version of a series).
+6. Check the style of that commit: `./scripts/checkpatch.pl --strict -g HEAD`
+7. Make the patch: `git format-patch -1` (or `-v2` for a new version of a series).
+8. Find the recipients: `./scripts/get_maintainer.pl <patch-file>`
 9. Give the user the patch, the recipients and the send command. The user signs first
    (`git commit --amend -s --no-edit`, then `git format-patch` again) and sends with one of:
    - `b4 send` (package `b4`; it can send through the kernel.org web endpoint, no mail server):

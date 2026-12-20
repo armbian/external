@@ -82,8 +82,9 @@ GNOME, COSMIC and Plasma Mobile desktops install `flatpak` and add the system re
 
 ```
 flatpak remotes
-flatpak remote-info --arch=aarch64 flathub <app-id>
-flatpak remote-ls flathub --app --arch=aarch64 --columns=application
+arch=$(flatpak --default-arch)          # aarch64 or x86_64
+flatpak remote-info --arch="$arch" flathub <app-id>
+flatpak remote-ls flathub --app --arch="$arch" --columns=application
 ```
 
 - `remote-info` fails when the app has no build for that architecture.

@@ -62,7 +62,9 @@ table inet filter {
 ```
 
 1. Check: `sudo nft -c -f /etc/nftables.conf`.
-2. Safety net: start a timer that removes the rules: `sudo systemd-run --on-active=300 nft flush ruleset`.
+2. Safety net: save the rules of now, and start a timer that loads them again:
+   `sudo sh -c 'umask 077; nft list ruleset > /root/nft-before.nft'`, then
+   `sudo systemd-run --on-active=300 sh -c 'nft flush ruleset; nft -f /root/nft-before.nft'`.
 3. Load: `sudo nft -f /etc/nftables.conf`. Ask the user to test a new SSH login.
 4. Works: stop the timer. Find it with `systemctl list-timers 'run-*'`, then `sudo systemctl stop <timer>`.
 5. Enable at boot: `sudo systemctl enable nftables`.

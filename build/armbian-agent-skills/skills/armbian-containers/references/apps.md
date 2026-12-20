@@ -79,11 +79,12 @@ Ask first. Containers stop during the move.
 
 1. Mount the target disk with its UUID in `/etc/fstab` (see the `armbian-storage` skill). Not on an overlay root.
 2. Find the storage paths: `sudo docker info --format '{{.DockerRootDir}} {{.Driver}}'`.
-3. Stop and copy:
+3. Stop and copy the detected root. Stop the procedure if the copy fails:
 
 ```
+root=$(sudo docker info --format '{{.DockerRootDir}}')
 sudo systemctl stop docker docker.socket containerd
-sudo rsync -aHAX /var/lib/docker/ /mnt/data/docker/
+sudo rsync -aHAX "$root/" /mnt/data/docker/ || echo "copy failed: do not change data-root"
 ```
 
 4. Set the new path in `/etc/docker/daemon.json` (keep other keys in the file):
@@ -106,3 +107,14 @@ Remove the old folder only after the user confirms that the apps work. Ask first
 
 App data in `/armbian/` is a separate folder. To move it, stop the containers, copy it, and bind-mount
 the new place on `/armbian` in `/etc/fstab` (`/mnt/data/armbian /armbian none bind,nofail 0 0`).
+
+Docker must not start without that mount. If it does, the apps write to the old folder, and the
+mount hides those files later. Make Docker need the mount:
+
+```
+sudo mkdir -p /etc/systemd/system/docker.service.d
+printf '[Unit]\nRequiresMountsFor=/armbian\n' | sudo tee /etc/systemd/system/docker.service.d/armbian-data.conf
+sudo systemctl daemon-reload
+```
+
+With `nofail`, the board still boots when the disk is absent. Docker then stays stopped.

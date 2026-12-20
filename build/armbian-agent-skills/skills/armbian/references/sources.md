@@ -13,7 +13,7 @@ Network sources need a connection. Tell the user which source an answer comes fr
 ## 2. Armbian documentation
 
 Site: https://docs.armbian.com. Read the Markdown source, it is smaller than the HTML:
-`https://raw.githubusercontent.com/armbian/documentation/main/docs/<page>.md`
+`https://raw.githubusercontent.com/armbian/documentation/main/docs/<page>`. The page names below include `.md`.
 
 | Topic | Page |
 |---|---|

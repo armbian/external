@@ -16,11 +16,16 @@ gpioinfo -c gpiochip3            # one chip, v2
 gpioinfo gpiochip3               # one chip, v1
 ```
 
+`gpioget` makes the line an input. Do not read a line that drives a device (a relay, a reset pin, a
+power switch): its state can change. On v2, `gpioget --as-is` keeps the direction. v1 has no such option:
+on v1, read only lines that `gpioinfo` shows as input or unused.
+
 v2 commands:
 
 ```
 gpioinfo PIN_7                                  # find a line by name (if the device tree names lines)
-gpioget -c gpiochip3 17                         # read; prints "17"=active or inactive
+gpioget -c gpiochip3 17                         # read; prints "17"=active or inactive; sets input
+gpioget --as-is -c gpiochip3 17                 # read, keep the direction
 gpioget --numeric -c gpiochip3 17               # prints 0 or 1
 gpioset -c gpiochip3 17=1                       # set; holds until Ctrl+C
 gpioset -z -c gpiochip3 17=1                    # set and detach; kill the process to release
@@ -48,7 +53,7 @@ service that runs `gpioset` (v2 without `-z`), or a device tree overlay (`gpio-h
 
 | SoC family | Pin name | Chip | Line |
 |---|---|---|---|
-| Rockchip | `GPIO3_C1` | `gpiochip3` | group A=0, B=1, C=2, D=3: `2*8 + 1 = 17` |
+| Rockchip | `GPIO3_C1` | the chip with label `gpio3` in `gpiodetect` (often `gpiochip3`, not always) | group A=0, B=1, C=2, D=3: `2*8 + 1 = 17` |
 | Allwinner | `PH12` | main `pio` chip (often `gpiochip0`; check the label with `gpiodetect`) | letter A=0, B=1, ... H=7: `7*32 + 12 = 236` |
 | Allwinner | `PL5` | `r_pio` chip (separate) | L is the first bank of that chip: `0*32 + 5 = 5` |
 | Raspberry Pi | `GPIO17` | `gpiochip0` (Pi 5: `gpiochip4` on older kernels, check `gpiodetect`) | 17 |

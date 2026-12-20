@@ -42,7 +42,7 @@ Keys that the boot scripts read:
 Not every boot script reads every key. Check: `grep -o '\${[a-z_]*}' /boot/boot.cmd | sort -u`.
 Some boards (Odroid with `boot.ini`) have no `armbianEnv.txt`. Raspberry Pi images use `/boot/firmware/config.txt`.
 
-After a change: keep a backup (`sudo cp /boot/armbianEnv.txt /boot/armbianEnv.txt.bak`). A reboot applies it. Ask first.
+Before a change: make a backup (`sudo cp /boot/armbianEnv.txt /boot/armbianEnv.txt.bak`). A reboot applies the change. Ask first.
 If the board does not boot, the user mounts the SD card on another computer and restores the backup.
 
 ## Root resize at first boot

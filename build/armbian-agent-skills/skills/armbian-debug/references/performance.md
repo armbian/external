@@ -53,8 +53,10 @@ armbian-config has tuning profiles for swappiness, writeback and the CPU energy 
 ```
 sudo armbian-config --api module_tuning_profile status
 sudo armbian-config --api module_tuning_profile list
-sudo armbian-config --api module_tuning_profile apply sbc|balanced|desktop|builder|nas
+sudo armbian-config --api module_tuning_profile apply nas
 ```
+
+Profiles: `sbc`, `balanced`, `desktop`, `builder`, `nas`. `list` shows the profiles of this version.
 
 Tell the user what a profile changes before you apply it. `module_tuning_profile reset`
 returns to the distribution defaults.

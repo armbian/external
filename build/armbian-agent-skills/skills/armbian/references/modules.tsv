@@ -85,11 +85,11 @@ module_deluge	remove	Install deluge container
 module_deluge	purge	Install deluge container
 module_deluge	status	Install deluge container
 module_deluge	help	Install deluge container
-module_desktop_branding	xfce	Install Armbian desktop branding assets
+module_desktop_branding		Install Armbian desktop branding assets
 module_desktop_getuser		Detect first regular user for desktop setup
-module_desktop_repo	cutefish	Set up custom APT repository for desktop environments
-module_desktop_supported	xfce	Check if a desktop is supported on this system
-module_desktop_yamlparse	xfce	Parse desktop YAML definitions
+module_desktop_repo		Set up custom APT repository for desktop environments
+module_desktop_supported		Check if a desktop is supported on this system
+module_desktop_yamlparse		Parse desktop YAML definitions
 module_desktops	install	Install desktop (de=name tier=minimal|mid|full [mode=build])
 module_desktops	remove	Remove desktop (de=name)
 module_desktops	disable	Disable display manager
@@ -377,7 +377,7 @@ module_qbittorrent	remove	Install qbittorrent container
 module_qbittorrent	purge	Install qbittorrent container
 module_qbittorrent	status	Install qbittorrent container
 module_qbittorrent	help	Install qbittorrent container
-module_qr_code	generate	Show or generate QR code for Google OTP
+module_qr_code		Show or generate QR code for Google OTP
 module_radarr	install	Install radarr container
 module_radarr	remove	Install radarr container
 module_radarr	purge	Install radarr container

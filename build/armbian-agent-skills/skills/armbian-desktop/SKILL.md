@@ -117,13 +117,18 @@ The `armbian` skill describes `armbian-config` in full.
 | Task | Command |
 |---|---|
 | Desktops for this system (JSON) | `sudo armbian-config --api module_desktops supported` |
-| Install | `sudo armbian-config --api module_desktops install de=<name> tier=minimal\|mid\|full` |
+| Install | `sudo armbian-config --api module_desktops install de=<name> tier=<tier>` |
 | Replace the current desktop | `sudo armbian-config --api module_desktops switch de=<name> tier=<tier>` |
-| Tier: show, change | `module_desktops tier de=<name>`, `module_desktops set-tier de=<name> tier=<tier>` |
-| Auto-login: on, off | `module_desktops auto de=<name>`, `module_desktops manual de=<name>` |
-| Auto-login status (exit code 0 = on) | `module_desktops login de=<name>` |
-| Display manager: off, on | `module_desktops disable`, `module_desktops enable` |
-| Translations of the system language | `module_desktops translations` |
+| Tier: show | `sudo armbian-config --api module_desktops tier de=<name>` |
+| Tier: change | `sudo armbian-config --api module_desktops set-tier de=<name> tier=<tier>` |
+| Auto-login: on | `sudo armbian-config --api module_desktops auto de=<name>` |
+| Auto-login: off | `sudo armbian-config --api module_desktops manual de=<name>` |
+| Auto-login status (exit code 0 = on) | `sudo armbian-config --api module_desktops login de=<name>` |
+| Display manager: off | `sudo armbian-config --api module_desktops disable` |
+| Display manager: on | `sudo armbian-config --api module_desktops enable` |
+| Translations of the system language | `sudo armbian-config --api module_desktops translations` |
+
+`<tier>` is one of `minimal`, `mid`, `full`.
 
 - `auto` and `manual` restart the display manager. This ends the running desktop session. Ask first.
 - Do not edit `/etc/gdm3/*.conf`, `/etc/sddm.conf.d/autologin.conf` or `/etc/lightdm/lightdm.conf.d/22-armbian-autologin.conf` by hand. `module_desktops` owns these files.
@@ -146,12 +151,13 @@ Make a backup before a reset or a change to many keys. Keep it in the home folde
 | Desktop | Back up | Restore |
 |---|---|---|
 | GNOME, Cinnamon (dconf) | `dconf dump / > ~/dconf-backup-$(date +%F).ini` | `dconf load / < ~/dconf-backup-<date>.ini` |
-| KDE Plasma, Plasma Mobile | `tar czf ~/kde-config-$(date +%F).tgz -C ~ .config/kdeglobals .config/kwinrc .config/kcminputrc .config/kxkbrc .config/plasma-org.kde.plasma.desktop-appletsrc .config/plasmashellrc .config/powerdevilrc .config/kscreenlockerrc` | log out, `tar xzf <file> -C ~`, log in |
+| KDE Plasma, Plasma Mobile | `tar czf ~/kde-config-$(date +%F).tgz --ignore-failed-read -C ~ .config/kdeglobals .config/kwinrc .config/kcminputrc .config/kxkbrc .config/plasma-org.kde.plasma.desktop-appletsrc .config/plasmashellrc .config/powerdevilrc .config/kscreenlockerrc` | log out, `tar xzf <file> -C ~`, log in |
 | Xfce | `tar czf ~/xfce-config-$(date +%F).tgz -C ~ .config/xfce4` | log out, `tar xzf <file> -C ~`, log in |
 | COSMIC | `tar czf ~/cosmic-config-$(date +%F).tgz -C ~ .config/cosmic` | log out, `tar xzf <file> -C ~`, log in |
 | Hyprland | `tar czf ~/hypr-config-$(date +%F).tgz -C ~ .config/hypr` | `tar xzf <file> -C ~`, `hyprctl reload` |
 
-`tar` warns about files that do not exist. That is no error. Remove missing names from the list if you want a clean run.
+A fresh KDE account does not have all these files. With `--ignore-failed-read`, `tar` warns about a missing file and still exits with 0.
+Check the archive before a reset: `tar tzf <file>` must list the files.
 
 Armbian defaults come from system files, not from the home folder:
 

@@ -68,10 +68,15 @@ Install the key again (back up the old file first):
 
 ```
 sudo cp -a /usr/share/keyrings/armbian-archive-keyring.gpg /usr/share/keyrings/armbian-archive-keyring.gpg.bak
-wget -qO- https://apt.armbian.com/armbian.key | gpg --dearmor | sudo tee /usr/share/keyrings/armbian-archive-keyring.gpg > /dev/null
-sudo chmod go+r /usr/share/keyrings/armbian-archive-keyring.gpg
+t=$(mktemp -d)
+wget -qO "$t/armbian.key" https://apt.armbian.com/armbian.key && gpg --dearmor -o "$t/armbian.gpg" "$t/armbian.key" &&
+	gpg --show-keys "$t/armbian.gpg" &&
+	sudo install -m 644 "$t/armbian.gpg" /usr/share/keyrings/armbian-archive-keyring.gpg
+rm -r "$t"
 sudo apt-get update
 ```
+
+The keyring changes only if the download and the conversion pass. `gpg --show-keys` must print one Armbian key.
 
 ## 5. Mirror problems
 

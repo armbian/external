@@ -58,6 +58,8 @@ Add a share at the end of `/etc/samba/smb.conf`:
 Then:
 
 ```
+sudo mkdir -p /srv/share
+sudo chown <user>: /srv/share     # the Samba user must be able to write
 testparm -s                       # checks the configuration
 sudo smbpasswd -a <user>          # Samba password; the user types it
 sudo systemctl restart smbd

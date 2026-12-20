@@ -172,7 +172,12 @@ sudo -u postgres createuser --pwprompt app
 sudo -u postgres createdb -O app app
 ```
 
-The user chooses the passwords. Backups: `sudo mariadb-dump --all-databases > all.sql`, `sudo -u postgres pg_dumpall > all.sql`.
+The user chooses the passwords. Backups, readable by root or `postgres` only:
+
+```
+sudo sh -c 'umask 077; mariadb-dump --all-databases > /root/all-mariadb.sql'
+sudo -u postgres sh -c 'umask 077; pg_dumpall > /var/lib/postgresql/all-postgres.sql'
+```
 
 ## 9. Web apps from armbian-config
 

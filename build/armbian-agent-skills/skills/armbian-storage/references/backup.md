@@ -54,6 +54,8 @@ sudo btrfs send -p /.snaps/root-1 /.snaps/root-2 | sudo btrfs receive /mnt/backu
 ```
 
 The target must be btrfs. Keep the parent snapshot on both sides.
+A snapshot does not contain nested subvolumes. List them: `sudo btrfs subvolume list /`. If `/home` or another
+path is a subvolume of its own, make a snapshot of it and send it too. Else the backup has no files from it.
 On a root with `armbian-snapshots`, use `armbian-snapshot` for system snapshots. See `layout.md` in this directory:
 `/usr/share/armbian-agent-skills/armbian-storage/references/layout.md`.
 
@@ -63,14 +65,20 @@ Copies every block, also the boot loader. The source must not be in use: boot th
 or read the SD card in another computer.
 
 ```
-sudo dd if=/dev/mmcblk1 bs=4M status=progress conv=fsync | gzip > /mnt/backup/board.img.gz
+sudo bash -o pipefail -c 'dd if=/dev/mmcblk1 bs=4M status=progress | gzip > /mnt/backup/board.img.gz' &&
+	gzip -t /mnt/backup/board.img.gz && echo "image OK"
 ```
+
+Accept the image only when the command prints `image OK`. With `pipefail`, a read error of `dd` fails the command.
 
 Restore writes over the whole target disk. Ask first, check the device name twice:
 
 ```
-gunzip -c /mnt/backup/board.img.gz | sudo dd of=/dev/sdX bs=4M status=progress conv=fsync
+gzip -t /mnt/backup/board.img.gz &&
+	sudo bash -o pipefail -c 'gunzip -c /mnt/backup/board.img.gz | dd of=/dev/sdX bs=4M status=progress conv=fsync'
 ```
+
+`gzip -t` checks the image first: a damaged image must not reach the disk.
 
 Armbian also ships `ddbr`: an interactive tool that backs up and restores the eMMC to `/ddbr`.
 The user runs it in a terminal.

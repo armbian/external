@@ -85,7 +85,8 @@ after logout from the desktop:
 | XFCE | `mv ~/.config/xfce4 ~/.config/xfce4.bak` |
 | Cinnamon | `dconf dump /org/cinnamon/ > ~/cinnamon-backup.ini && dconf reset -f /org/cinnamon/` |
 
-Undo: GNOME `dconf load / < ~/dconf-backup.ini`, the others move the directory back.
+Undo: GNOME `dconf load / < ~/dconf-backup.ini`, Cinnamon `dconf load /org/cinnamon/ < ~/cinnamon-backup.ini`.
+KDE Plasma and XFCE: move the files back.
 
 ## 6. Start without the desktop
 

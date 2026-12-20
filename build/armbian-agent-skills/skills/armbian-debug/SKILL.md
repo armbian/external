@@ -81,8 +81,11 @@ Use `armbian-debug` locally first. When you run it without a terminal, it prints
 report and does not upload:
 
 ```
-sudo armbian-debug < /dev/null > /tmp/armbian-debug.txt 2>&1
+f=$(mktemp)
+sudo armbian-debug < /dev/null > "$f" 2>&1
 ```
+
+`mktemp` makes a file that only this user can read. Remove it after the review: `rm "$f"`.
 
 Read the report yourself. Upload it only after the user agrees, because it contains
 system details: package list, hardware, logs, partial IP addresses. To upload, ask

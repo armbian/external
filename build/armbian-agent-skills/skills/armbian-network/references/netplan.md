@@ -10,6 +10,9 @@ Procedure for each example:
 3. `sudo netplan generate` (syntax check).
 4. The user runs `sudo netplan try --timeout 120` and presses Enter to keep it.
 5. Check with `ip -br addr`, `ip route`, `resolvectl status`.
+6. Not kept (timeout or rejected): `netplan try` restores the running network only. The new files stay
+   in `/etc/netplan` and return at the next boot. Restore the backup of step 1, also files you moved away:
+   `sudo rm -r /etc/netplan && sudo cp -a /root/netplan.bak.<stamp> /etc/netplan && sudo netplan generate`.
 
 Rules:
 
@@ -136,7 +139,7 @@ network:
           keepalive: 25
 ```
 
-Make keys: `wg genkey | tee privatekey | wg pubkey > publickey`. Keep `privatekey` mode `600`.
+Make keys: `(umask 077; wg genkey | tee privatekey | wg pubkey > publickey)`. The umask makes `privatekey` mode `600` from the start.
 `allowed-ips: [0.0.0.0/0]` sends all traffic through the tunnel. That can cut the agent connection.
 
 ## Status and differences

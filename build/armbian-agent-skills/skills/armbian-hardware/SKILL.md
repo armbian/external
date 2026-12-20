@@ -96,6 +96,8 @@ GPIO tool syntax differs between releases. Check the version first: `gpiodetect 
 Other commands, chip and line numbers, I2C, SPI, UART, PWM and 1-Wire details:
 `/usr/share/armbian-agent-skills/armbian-hardware/references/buses.md`.
 
+`gpioget` makes the line an input. Do not read a line that drives a device. v2: `gpioget --as-is` keeps the direction.
+Chip numbers depend on the driver order. Find the chip by its label in `gpiodetect`.
 `/sys/class/gpio` is deprecated and often disabled. Use libgpiod.
 Access without root: the first-login user is in the groups `gpio`, `i2c`, `spi`, `dialout` if they exist.
 If `/dev/gpiochip*` belongs to `root` only, use `sudo`.
@@ -105,7 +107,8 @@ If `/dev/gpiochip*` belongs to `root` only, use `sudo`.
 - The serial console of the board uses one UART. Find it: `grep -o 'console=[^ ]*' /proc/cmdline`.
   Examples: `ttyS2,1500000` (many Rockchip boards), `ttyS0,115200` (Allwinner), `ttyAML0,115200` (Amlogic).
 - To use that UART for a device, stop the console: set `console=display` in `/boot/armbianEnv.txt` and
-  disable the login on it: `sudo systemctl disable --now serial-getty@ttyS2.service`. Ask first, reboot.
+  disable the login on it: `sudo systemctl disable --now serial-getty@<tty>.service`. `<tty>` is the device
+  from `/proc/cmdline`, for example `ttyS2`. Ask first, reboot.
 - Other UARTs need an overlay, for example `uart3`.
 - USB serial adapters: `/dev/ttyUSB0` or `/dev/ttyACM0`. Check `dmesg | tail` after plugging.
 

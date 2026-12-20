@@ -17,8 +17,7 @@ sudo wg show
 Keys:
 
 ```
-umask 077
-wg genkey | tee /root/wg-private.key | wg pubkey > /root/wg-public.key
+sudo sh -c 'umask 077; wg genkey | tee /root/wg-private.key | wg pubkey > /root/wg-public.key'
 ```
 
 Option A, `wg-quick`: write `/etc/wireguard/wg0.conf` (mode `600`), then:

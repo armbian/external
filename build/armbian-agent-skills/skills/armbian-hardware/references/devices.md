@@ -74,7 +74,11 @@ The `watchdog` package is a second, older method. Do not use both.
 
 - `lsusb -t` shows the speed of each port: `480M` is USB 2, `5000M` and more is USB 3.
 - A USB 3 device on a USB 2 speed: cable, port, or a board that shares the lane with PCIe.
-- Disable USB autosuspend for one device: kernel option `usbcore.autosuspend=-1` in `extraargs=` of `/boot/armbianEnv.txt`. Ask first.
+- Disable USB autosuspend for one device: find its path with `lsusb -t` and `ls /sys/bus/usb/devices/`, then
+  `echo on | sudo tee /sys/bus/usb/devices/<port>/power/control`. This lasts until reboot or unplug.
+- Keep it after reboot with a udev rule in `/etc/udev/rules.d/50-usb-power.rules` (IDs from `lsusb`):
+  `ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="<vid>", ATTR{idProduct}=="<pid>", TEST=="power/control", ATTR{power/control}="on"`
+- For all USB devices: kernel option `usbcore.autosuspend=-1` in `extraargs=` of `/boot/armbianEnv.txt`. Ask first.
 - PCIe link: `sudo lspci -vv | grep -E 'LnkCap|LnkSta'`. `LnkSta` lower than `LnkCap` means a slower link than possible.
 
 ## Sources
