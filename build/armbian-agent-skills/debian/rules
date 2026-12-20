@@ -1,0 +1,25 @@
+#!/usr/bin/make -f
+PKG = debian/armbian-agent-skills
+SKILLS = armbian armbian-build
+
+%:
+	dh $@
+
+override_dh_auto_install:
+	for s in $(SKILLS); do \
+		install -D -m644 skills/$$s/SKILL.md $(PKG)/usr/share/armbian-agent-skills/$$s/SKILL.md || exit 1; \
+	done
+
+# Claude Code and OpenCode read machine-wide skills from /etc.
+override_dh_link:
+	for s in $(SKILLS); do \
+		dh_link usr/share/armbian-agent-skills/$$s etc/claude-code/.claude/skills/$$s \
+			usr/share/armbian-agent-skills/$$s etc/opencode/skills/$$s || exit 1; \
+	done
+	dh_link
+
+override_dh_auto_test:
+	for s in $(SKILLS); do \
+		head -n 4 skills/$$s/SKILL.md | grep -q "^name: $$s$$" || exit 1; \
+		head -n 4 skills/$$s/SKILL.md | grep -q "^description: ." || exit 1; \
+	done
