@@ -13,7 +13,11 @@ makes one image.
 A build needs:
 
 - An x86_64 or arm64 machine (riscv64 works too). A fast PC or server is best. A small board is very slow.
-- Docker. `compile.sh` runs the build in a container. Check with `docker info`.
+- Docker, or a native build host. Check with `docker info`.
+  - With a working Docker, `compile.sh` runs the build in a container. This is the default.
+  - Without Docker, `compile.sh` builds natively with `sudo`. The documented native host is
+    Armbian or Debian 13 (trixie). Other Debian and Ubuntu releases give a warning.
+  - To build natively when Docker also works, add `PREFER_DOCKER=no`.
 - At least 8 GB RAM, about 50 GB of free disk, and a network connection.
 - Time: 30 minutes to several hours. The first build downloads toolchains and caches.
 

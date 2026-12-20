@@ -97,7 +97,10 @@ For a plain package without a module, use `apt`.
 `armbian-install` copies this system to eMMC, NVMe, SATA, USB or UFS.
 It erases the target disk.
 
-- Targets and boot modes (JSON): `sudo armbian-install --api detect`
+- Target disks (one line per disk, tab-separated): `sudo armbian-install --api detect`
+  Fields: name, role (`nvme`, `mmc`, `ufs`, `usb`, `sata`, `disk`), size in bytes, sector size,
+  bus, rotational (`1` for a hard disk), model. An empty field is `-`. The disk of the running
+  system is not listed.
 - Options for one disk (JSON): `sudo armbian-install --api options --target /dev/<disk>`
 - Install: `sudo armbian-install --target /dev/<disk> --boot <mode> --fs ext4|btrfs --yes`
   - Encrypted root: add `--encrypt` and `--passphrase-file <file>`.
