@@ -135,6 +135,7 @@ Load the skill that fits the task. Each one is in `/usr/share/armbian-agent-skil
 | `armbian-web` | Web servers, reverse proxies, TLS certificates |
 | `armbian-hardware` | Overlays, GPIO, I2C, SPI, UART, PWM, LEDs, fans |
 | `armbian-build` | Build images, kernels and u-boot |
+| `armbian-contribute` | Turn a found problem into a pull request or an upstream patch |
 
 ## Image builds
 

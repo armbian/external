@@ -70,7 +70,7 @@ writes them again and opens a bump pull request when they change.
 
 | Files | Tool | Source |
 |---|---|---|
-| `skills/armbian-boards/references/boards.tsv`, `skills/armbian-boards/references/instructions/` | `tools/gen-board-data <build> <armbian.github.io>` | armbian/build `config/boards`, armbian/armbian.github.io `board-*` |
+| `skills/armbian-boards/references/boards.tsv` | `tools/gen-board-data <build> <armbian.github.io>` | armbian/build `config/boards`; armbian/armbian.github.io `board-*` file names (the files stay online) |
 | `skills/armbian/references/modules.tsv` | `tools/gen-config-data <configng>` | armbian/configng `tools/modules` |
 
 `tests/check-modules` fails when a skill names an armbian-config module or command that

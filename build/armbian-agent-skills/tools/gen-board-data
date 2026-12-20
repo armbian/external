@@ -3,13 +3,13 @@
 
 Usage: tools/gen-board-data <armbian/build checkout> <armbian/armbian.github.io checkout>
 
-Writes skills/armbian-boards/references/boards.tsv and copies the board
-instructions to skills/armbian-boards/references/instructions/.
+Writes skills/armbian-boards/references/boards.tsv. The board instructions,
+pinouts and schematics stay online: the catalog only marks which exist.
+Only their file names in the armbian.github.io checkout count.
 Run it from the package directory. Commit the result.
 """
 import os
 import re
-import shutil
 import sys
 
 SUPPORT = {"conf": "supported", "csc": "community", "wip": "wip", "tvb": "tvbox", "eos": "eos"}
@@ -28,9 +28,6 @@ def clean(s):
 def main():
     build, site = sys.argv[1], sys.argv[2]
     out = "skills/armbian-boards/references"
-    inst_dir = os.path.join(out, "instructions")
-    shutil.rmtree(inst_dir, ignore_errors=True)
-    os.makedirs(inst_dir)
     have = lambda d, n, ext: os.path.exists(os.path.join(site, d, n + ext))
     rows = []
     boards_dir = os.path.join(build, "config", "boards")
@@ -42,13 +39,10 @@ def main():
         first = text.splitlines()[0] if text else ""
         summary = clean(first.lstrip("#")) if first.startswith("#") else ""
         v = {k: clean(value(text, k)) for k in KEYS}
-        inst = os.path.join(site, "board-instructions", slug + ".md")
-        if os.path.exists(inst):
-            shutil.copy(inst, os.path.join(inst_dir, slug + ".md"))
         rows.append([
             slug, SUPPORT[ext], v["BOARD_NAME"], v["BOARD_VENDOR"], v["BOARDFAMILY"],
             v["KERNEL_TARGET"].replace(" ", ""), v["BOARD_MAINTAINER"], summary,
-            "yes" if os.path.exists(inst) else "no",
+            "yes" if have("board-instructions", slug, ".md") else "no",
             "yes" if have("board-pinouts", slug, ".png") else "no",
             "yes" if have("board-schematics", slug, ".pdf") else "no",
         ])
@@ -57,7 +51,7 @@ def main():
                            "maintainers", "hardware", "instructions", "pinout", "schematic"]) + "\n")
         for r in rows:
             o.write("\t".join(r) + "\n")
-    print(f"{len(rows)} boards, {len(os.listdir(inst_dir))} instruction files")
+    print(f"{len(rows)} boards, {sum(r[8] == 'yes' for r in rows)} with instructions")
 
 
 main()

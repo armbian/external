@@ -51,10 +51,9 @@ jobs:
           git -C "$src/configng" sparse-checkout set tools/modules
           git clone -q --depth 1 --filter=blob:none --sparse https://github.com/armbian/build "$src/build"
           git -C "$src/build" sparse-checkout set config/boards
-          git clone -q --depth 1 --filter=blob:none --sparse https://github.com/armbian/armbian.github.io "$src/site"
-          git -C "$src/site" sparse-checkout set board-instructions
-          # Pinouts and schematics: only their names count. Do not download them.
-          for d in board-pinouts board-schematics; do
+          git clone -q --depth 1 --filter=blob:none --no-checkout https://github.com/armbian/armbian.github.io "$src/site"
+          # Instructions, pinouts and schematics stay online: only their names count.
+          for d in board-instructions board-pinouts board-schematics; do
             mkdir -p "$src/site/$d"
             git -C "$src/site" ls-tree --name-only HEAD "$d/" | while read -r f; do
               touch "$src/site/$f"
@@ -108,9 +107,8 @@ jobs:
           set -uo pipefail
           bad=0
           # Only plain addresses: no placeholders such as <board>, no local examples.
-          # The board instructions are copies: armbian.github.io checks them.
           # Only 404 and 410 fail. Other errors (rate limits, bot blocks) are warnings.
-          for u in $(grep -rhoE --exclude-dir=instructions 'https?://[A-Za-z0-9./_?=&%:+~<>-]+' skills | sed 's/[.)]*$//' \
+          for u in $(grep -rhoE 'https?://[A-Za-z0-9./_?=&%:+~<>-]+' skills | sed 's/[.)]*$//' \
               | grep -v '[<>]' | grep -vE '^https?://(localhost|127\.|192\.168\.|10\.|example\.)' | sort -u); do
             code=$(curl -s -o /dev/null -w '%{http_code}' -L --max-time 30 -A "Mozilla/5.0" "$u")
             case "$code" in

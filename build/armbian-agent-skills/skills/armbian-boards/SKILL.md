@@ -5,8 +5,8 @@ description: Facts about every board that Armbian supports - name, vendor, SoC a
 
 # Armbian boards
 
-Armbian runs on more than 450 boards. This skill has a catalog of all of them and the
-install notes of many. Network sources add images, test results and forum topics.
+Armbian runs on more than 450 boards. This skill has a catalog of all of them. Network sources
+add install notes, images, test results and forum topics.
 
 Data in this skill comes from the Armbian build framework and https://github.armbian.com.
 It can be some weeks old. For the newest state, use the network sources below.
@@ -41,12 +41,14 @@ On an Armbian machine, the board of this machine is `BOARD=` in `/etc/armbian-re
 
 ## 2. Install notes
 
-If `instructions` is `yes`, read the notes for the board. They tell how to install to
+If `instructions` is `yes`, read the install notes of the board. They tell how to install to
 NVMe, eMMC, SATA or SPI flash, and board-specific steps and problems:
 
-`/usr/share/armbian-agent-skills/armbian-boards/references/instructions/<board>.md`
+```
+curl -sL https://cache.armbian.com/board-instructions/<board>.md
+```
 
-The newest version: `curl -sL https://cache.armbian.com/board-instructions/<board>.md` (the address redirects to a mirror).
+The address redirects to a mirror: keep `-L`.
 
 ## 3. Images and downloads
 
