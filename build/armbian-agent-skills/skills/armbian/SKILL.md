@@ -36,8 +36,10 @@ Root and passwords:
 
 Find a command:
 
-- List the modules: `grep -ho '\["module_[a-z0-9_-]*,desc"\]="[^"]*"' /usr/lib/armbian-config/*.sh`
-- Commands of one module: `grep -ho '\["<module>,\(example\|help_[a-z_-]*\)"\]="[^"]*"' /usr/lib/armbian-config/*.sh`
+- The catalog of all modules and commands, with help text (tab-separated: module, command, help):
+  `/usr/share/armbian-agent-skills/armbian/references/modules.tsv`. Search it: `grep -i docker <file>`.
+- The installed armbian-config can be newer. Its own list: `grep -ho '\["module_[a-z0-9_-]*,desc"\]="[^"]*"' /usr/lib/armbian-config/*.sh`
+- Commands of one installed module: `grep -ho '\["<module>,\(example\|help_[a-z_-]*\)"\]="[^"]*"' /usr/lib/armbian-config/*.sh`
 - Do not run `<module> help`. It opens a dialog box that you cannot read.
 - Commands without arguments, such as `select` or `edit`, open dialog boxes. Use the commands with arguments.
 
@@ -106,9 +108,30 @@ For an interactive install, the user runs `sudo armbian-install` without argumen
 
 ### Network
 
-Armbian uses netplan. The network modules of armbian-config are interactive.
-For a static address or Wi-Fi, edit a file in `/etc/netplan/`, then run
-`sudo netplan try`. `netplan try` restores the old setting if the user loses access.
+Armbian uses netplan. For static addresses, Wi-Fi, VPN and DNS, use the `armbian-network` skill.
+
+## Other Armbian skills
+
+Load the skill that fits the task. Each one is in `/usr/share/armbian-agent-skills/<name>/SKILL.md`.
+
+| Skill | Use it for |
+|---|---|
+| `armbian-boards` | Facts about any supported board: hardware, support level, kernels, images, install notes |
+| `armbian-debug` | Something is broken, slow, crashes or does not boot |
+| `armbian-desktop` | Desktop session and settings: displays, input, appearance, power, per desktop |
+| `armbian-desktop-media` | Audio, Bluetooth, GPU and video acceleration, cameras, screenshots |
+| `armbian-desktop-apps` | Install apps, browsers, default apps, autostart, fonts, language |
+| `armbian-printing` | Printers and scanners |
+| `armbian-remote-desktop` | RDP, VNC and remote access to a desktop |
+| `armbian-network` | Static IP, Wi-Fi, hotspot, VPN, DNS, time sync |
+| `armbian-security` | SSH, users, sudo, firewall, fail2ban, updates, encryption |
+| `armbian-services` | systemd services, logs, timers, apt maintenance |
+| `armbian-monitoring` | Temperatures, CPU frequency, memory, disks, load |
+| `armbian-storage` | Disks, partitions, filesystems, RAID, ZFS, shares, backups |
+| `armbian-containers` | Docker, Podman, container apps from armbian-config |
+| `armbian-web` | Web servers, reverse proxies, TLS certificates |
+| `armbian-hardware` | Overlays, GPIO, I2C, SPI, UART, PWM, LEDs, fans |
+| `armbian-build` | Build images, kernels and u-boot |
 
 ## Image builds
 
@@ -118,6 +141,7 @@ and much CPU time.
 
 ## Reference
 
+- Where to find answers (documentation, forum, issues): `/usr/share/armbian-agent-skills/armbian/references/sources.md`
 - Documentation: https://docs.armbian.com
 - armbian-config source: https://github.com/armbian/configng
 - Forum: https://forum.armbian.com

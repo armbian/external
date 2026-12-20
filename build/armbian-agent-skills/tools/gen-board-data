@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+"""Write the board data of the armbian-boards skill.
+
+Usage: tools/gen-board-data <armbian/build checkout> <armbian/armbian.github.io checkout>
+
+Writes skills/armbian-boards/references/boards.tsv and copies the board
+instructions to skills/armbian-boards/references/instructions/.
+Run it from the package directory. Commit the result.
+"""
+import os
+import re
+import shutil
+import sys
+
+SUPPORT = {"conf": "supported", "csc": "community", "wip": "wip", "tvb": "tvbox", "eos": "eos"}
+KEYS = ["BOARD_NAME", "BOARD_VENDOR", "BOARDFAMILY", "KERNEL_TARGET", "BOARD_MAINTAINER"]
+
+
+def value(text, key):
+    m = re.search(r'^\s*(?:declare -g\s+|export\s+)?' + key + r'=(["\']?)(.*?)\1\s*(?:#.*)?$', text, re.M)
+    return m.group(2).strip() if m else ""
+
+
+def clean(s):
+    return " ".join(s.replace("\t", " ").split())
+
+
+def main():
+    build, site = sys.argv[1], sys.argv[2]
+    out = "skills/armbian-boards/references"
+    inst_dir = os.path.join(out, "instructions")
+    shutil.rmtree(inst_dir, ignore_errors=True)
+    os.makedirs(inst_dir)
+    have = lambda d, n, ext: os.path.exists(os.path.join(site, d, n + ext))
+    rows = []
+    boards_dir = os.path.join(build, "config", "boards")
+    for f in sorted(os.listdir(boards_dir)):
+        slug, _, ext = f.rpartition(".")
+        if ext not in SUPPORT:
+            continue
+        text = open(os.path.join(boards_dir, f), errors="replace").read()
+        first = text.splitlines()[0] if text else ""
+        summary = clean(first.lstrip("#")) if first.startswith("#") else ""
+        v = {k: clean(value(text, k)) for k in KEYS}
+        inst = os.path.join(site, "board-instructions", slug + ".md")
+        if os.path.exists(inst):
+            shutil.copy(inst, os.path.join(inst_dir, slug + ".md"))
+        rows.append([
+            slug, SUPPORT[ext], v["BOARD_NAME"], v["BOARD_VENDOR"], v["BOARDFAMILY"],
+            v["KERNEL_TARGET"].replace(" ", ""), v["BOARD_MAINTAINER"], summary,
+            "yes" if os.path.exists(inst) else "no",
+            "yes" if have("board-pinouts", slug, ".png") else "no",
+            "yes" if have("board-schematics", slug, ".pdf") else "no",
+        ])
+    with open(os.path.join(out, "boards.tsv"), "w") as o:
+        o.write("\t".join(["board", "support", "name", "vendor", "family", "kernel_branches",
+                           "maintainers", "hardware", "instructions", "pinout", "schematic"]) + "\n")
+        for r in rows:
+            o.write("\t".join(r) + "\n")
+    print(f"{len(rows)} boards, {len(os.listdir(inst_dir))} instruction files")
+
+
+main()
