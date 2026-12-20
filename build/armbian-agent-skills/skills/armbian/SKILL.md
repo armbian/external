@@ -51,10 +51,11 @@ Never install a desktop with plain `apt install`. `module_desktops` adds the
 display manager, branding and settings, and it can remove them again.
 
 - Desktops for this system (JSON): `sudo armbian-config --api module_desktops supported`
-- Install: `sudo armbian-config --api module_desktops install de=<name> tier=minimal|mid|full`
+- Install: `sudo armbian-config --api module_desktops install de=<name> tier=<tier>` (`<tier>` is `minimal`, `mid` or `full`)
 - Replace the current desktop: `module_desktops switch de=<name> tier=<tier>`
 - Change the tier: `module_desktops set-tier de=<name> tier=<tier>`
-- Status: `module_desktops status de=<name>`, `module_desktops tier de=<name>`
+- Status: `module_desktops status de=<name>`, `module_desktops tier de=<name>`.
+  `status` prints nothing: exit code 0 means installed. `tier` prints the tier.
 - Auto-login: `module_desktops auto de=<name>`, `module_desktops manual de=<name>`
 - Remove: `module_desktops remove de=<name>`
 
@@ -99,10 +100,10 @@ It erases the target disk.
 
 - Target disks (one line per disk, tab-separated): `sudo armbian-install --api detect`
   Fields: name, role (`nvme`, `mmc`, `ufs`, `usb`, `sata`, `disk`), size in bytes, sector size,
-  bus, rotational (`1` for a hard disk), model. An empty field is `-`. The disk of the running
+  bus, rotational (`true` for a hard disk), model. An empty field is `-`. The disk of the running
   system is not listed.
 - Options for one disk (JSON): `sudo armbian-install --api options --target /dev/<disk>`
-- Install: `sudo armbian-install --target /dev/<disk> --boot <mode> --fs ext4|btrfs --yes`
+- Install: `sudo armbian-install --target /dev/<disk> --boot <mode> --fs <fs> --yes` (`<fs>` is `ext4` or `btrfs`)
   - Encrypted root: add `--encrypt` and `--passphrase-file <file>`.
   - Unlock with a FIDO2 key: add `--encrypt --security-key`.
 
@@ -134,6 +135,14 @@ Load the skill that fits the task. Each one is in `/usr/share/armbian-agent-skil
 | `armbian-containers` | Docker, Podman, container apps from armbian-config |
 | `armbian-web` | Web servers, reverse proxies, TLS certificates |
 | `armbian-hardware` | Overlays, GPIO, I2C, SPI, UART, PWM, LEDs, fans |
+| `armbian-camera` | USB and CSI cameras, capture, streaming |
+| `armbian-router` | Router, Wi-Fi access point, NAT, DHCP, DNS filter |
+| `armbian-virtualization` | Virtual machines: KVM, libvirt, Cockpit, Proxmox |
+| `armbian-smart-home` | Home Assistant, openHAB, MQTT, Zigbee |
+| `armbian-3d-printing` | Klipper and OctoPrint printer hosts |
+| `armbian-kiosk` | Single-app kiosk, signage, read-only root |
+| `armbian-ai` | Local AI models: Ollama, llama.cpp, Open WebUI |
+| `armbian-development` | Toolchains, kernel headers, DKMS, Python, Node.js, Rust, cross-compile |
 | `armbian-build` | Build images, kernels and u-boot |
 | `armbian-contribute` | Turn a found problem into a pull request or an upstream patch |
 

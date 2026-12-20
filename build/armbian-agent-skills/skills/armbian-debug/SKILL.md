@@ -69,8 +69,8 @@ journal. Armbian keeps `/var/log` in RAM (`armbian-ramlog`) and copies it to
 | `sudo armbian-debug` | Collects dmesg, the hardware monitor log, packages, modules, lsusb, lspci, install logs, vm settings, interrupts. On a terminal it uploads the result to `paste.armbian.com` and prints a URL. IPv4 addresses are partly masked, IPv6 addresses fully. |
 | `armbianmonitor -m` | CPU frequency, load, CPU use and SoC temperature, one line per interval. Runs until Ctrl-C: use `timeout 30 armbianmonitor -m`. `-M`: fixed-line output. |
 | `armbianmonitor -n` | Network traffic per interval (`-N`: fixed-line). |
-| `sudo armbianmonitor -c <dir>` | SD card or disk test with `f3write`/`f3read` and `iozone` in `<dir>`. Needs packages `f3` and `iozone3`. Takes long. |
-| `sudo armbianmonitor -d <device>` | Shows writes to a disk, for example `mmcblk0`. |
+| `armbianmonitor -c <dir>` | SD card or disk test with `f3write`/`f3read` and `iozone` in `<dir>`. Needs packages `f3` and `iozone3`. Takes long. It refuses to run as root: do not use `sudo`. |
+| `sudo armbianmonitor -d <device>` | Shows writes to a disk, for example `mmcblk0`. Runs until Ctrl-C: use `timeout`. |
 | `sudo armbianmonitor -v` | `dpkg --verify` of all packages. Changed files point to a corrupt card or a bad image write. |
 | `/var/log/armbian-hardware-monitor.log` | Boot-time facts of each boot, written by `armbian-hardware-monitor.service`. |
 

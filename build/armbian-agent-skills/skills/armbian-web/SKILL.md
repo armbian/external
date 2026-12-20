@@ -145,7 +145,7 @@ Logs: `/var/log/nginx/error.log`, `journalctl -u nginx -b`, `journalctl -u caddy
 The public address of a home connection can change. A dynamic DNS service maps a name to it.
 
 - Package `ddclient`. Config: `/etc/ddclient.conf`. The package asks for the provider at install.
-  Option names differ between versions: check `man ddclient.conf` or `/usr/share/doc/ddclient/` first.
+  Option names differ between versions: check `man ddclient` or `/usr/share/doc/ddclient/` first.
 - Many providers (DuckDNS, deSEC, Cloudflare) also give a URL that a cron job or systemd timer calls.
 - The public address: `curl -s https://ifconfig.me`. Compare it with the router WAN address to detect CGNAT.
 
@@ -167,9 +167,18 @@ Ports and data folders: `/usr/share/armbian-agent-skills/armbian-containers/refe
 Database basics with the packages:
 
 ```
-sudo mariadb -e "CREATE DATABASE app; CREATE USER 'app'@'localhost' IDENTIFIED BY '<password>'; GRANT ALL ON app.* TO 'app'@'localhost';"
+install -m 600 /dev/null app.sql      # then write the SQL below into this file
+sudo mariadb < app.sql && rm app.sql
 sudo -u postgres createuser --pwprompt app
 sudo -u postgres createdb -O app app
+```
+
+SQL for `app.sql`. The password stays in a file with mode 600, not on a command line:
+
+```
+CREATE DATABASE app;
+CREATE USER 'app'@'localhost' IDENTIFIED BY '<password>';
+GRANT ALL ON app.* TO 'app'@'localhost';
 ```
 
 The user chooses the passwords. Backups, readable by root or `postgres` only:

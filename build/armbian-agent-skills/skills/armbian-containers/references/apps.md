@@ -6,7 +6,7 @@ list does not have, for the common apps. Values come from the armbian-config mod
 armbian-config can change them. Check the installed module when a value matters:
 
 ```
-grep -n -- '-p \|-v \|-e ' /usr/lib/armbian-config/*.sh | grep -i '<app>'
+sed -n '/^function module_<app> *()/,/^}/p' /usr/lib/armbian-config/*.sh | grep -- '-p \|-v \|-e \|base_dir='
 sudo docker port <container>
 sudo docker inspect --format '{{range .Mounts}}{{.Source}} -> {{.Destination}}{{"\n"}}{{end}}' <container>
 ```

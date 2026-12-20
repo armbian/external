@@ -43,13 +43,13 @@ apt-cache policy <package>         # where it comes from (apt.armbian.com or the
 |---|---|---|
 | `linux-image-*`, `linux-dtb-*`, `linux-headers-*` (kernel, device tree, kernel config) | Armbian build framework, and upstream Linux | https://github.com/armbian/build |
 | `linux-u-boot-*` (bootloader) | Armbian build framework, and upstream U-Boot | https://github.com/armbian/build |
-| `armbian-bsp-cli-*`, `armbian-bsp-desktop-*`, `armbian-firmware*`, `armbian-zsh`, `armbian-plymouth-theme`, boot scripts, `/boot/armbianEnv.txt` defaults, Armbian systemd services | Armbian build framework | https://github.com/armbian/build |
+| `armbian-bsp-cli-*`, `armbian-firmware*`, `armbian-zsh`, `armbian-plymouth-theme`, boot scripts, `/boot/armbianEnv.txt` defaults, Armbian systemd services | Armbian build framework | https://github.com/armbian/build |
 | Board config, image contents, build failure | Armbian build framework | https://github.com/armbian/build |
 | `armbian-config`, `armbian-install`, desktop install and branding (`module_desktops`), software modules | armbian-config | https://github.com/armbian/configng |
 | Other packages from apt.armbian.com, for example `armbian-firstrun-gui`, `armbian-agents`, this package, third-party apps | Armbian external packages | https://github.com/armbian/external |
 | Documentation page on docs.armbian.com | Armbian documentation | https://github.com/armbian/documentation |
 | Board install notes, pinouts, schematics, board images | Armbian website data | https://github.com/armbian/armbian.github.io |
-| Package from Debian or Ubuntu, unchanged by Armbian | The distribution, then the upstream project | See `references/upstream.md` |
+| Package from Debian or Ubuntu, unchanged by Armbian | The distribution, then the upstream project | See `/usr/share/armbian-agent-skills/armbian-contribute/references/upstream.md` |
 
 For an external package, check that it is there:
 `https://raw.githubusercontent.com/armbian/external/main/build/<package>.yaml` or `mirror/<package>.yaml`.
@@ -87,7 +87,7 @@ Test before you publish:
 | Project | Test |
 |---|---|
 | build | Build the affected artifact: `./compile.sh kernel`, `uboot` or `build` for the board. Boot the result on the board when possible. Kernel and U-Boot patches: see `/usr/share/armbian-agent-skills/armbian-build/references/kernel-uboot.md` (`kernel-patch`, `rewrite-kernel-patches`). |
-| configng | Run the changed module on the machine: copy the changed file over the installed one in `/usr/lib/armbian-config/` (back it up first), run it, then restore. Run the repository tests if they exist (`tests/`). |
+| configng | Assemble the checkout: `tools/config-assemble.sh -p`. Then run the changed module from the checkout: `sudo bin/armbian-config --api <module> <command>`. The installed files in `/usr/lib/armbian-config/` are assembled bundles: do not copy source files there. Run the repository tests if they exist (`tests/`). |
 | external | `python3 -m extpkg validate` and `python3 -m unittest discover -s tests -t .`. Read the repository `CLAUDE.md`. |
 | documentation | Check the Markdown and the links. The page list is in `mkdocs.yml`. |
 

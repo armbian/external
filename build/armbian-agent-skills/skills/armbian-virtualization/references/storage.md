@@ -39,6 +39,8 @@ Ask first. Show `sudo virsh domblklist <vm>` to the user and keep the list of pa
 | Keep the disk images | `sudo virsh undefine <vm> --nvram` |
 | Delete the disk images that the user approves | `sudo virsh undefine <vm> --nvram --storage <target>,<target>` |
 
+- `undefine` fails when the VM has snapshots. List them with `sudo virsh snapshot-list <vm>`.
+  Ask the user, then delete each one first: `sudo virsh snapshot-delete <vm> <name>`.
 - `<target>` is the first column of `domblklist`, for example `vda`. Name only the disks that the user approves.
 - Do not use `--remove-all-storage`: it also deletes a volume that another VM uses, for example a shared ISO.
   Check each path against the other VMs first: `sudo virsh domblklist <other-vm>`.

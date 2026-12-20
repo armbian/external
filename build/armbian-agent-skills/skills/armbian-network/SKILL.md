@@ -79,7 +79,8 @@ The agent edits netplan files instead. That is safe with `netplan try`.
 2. Write one file, for example `/etc/netplan/50-agent.yaml`. Keep the `renderer` of the image.
 3. Check the syntax on a copy. Do not run plain `sudo netplan generate` before `netplan try`: it writes the new
    setting to `/run`, and `netplan try` then takes that as the state to restore.
-   `t=$(sudo mktemp -d); sudo mkdir "$t/etc"; sudo cp -a /etc/netplan "$t/etc/"; sudo netplan generate --root-dir "$t"; sudo rm -r "$t"`
+   `t=$(sudo mktemp -d); sudo mkdir "$t/etc"; sudo cp -a /etc/netplan "$t/etc/"; sudo netplan generate --root-dir "$t" && echo "syntax OK"; sudo ls "$t/run/systemd/network/" 2>/dev/null; sudo rm -r "$t"`
+   Continue only when it prints `syntax OK`. The file list shows what systemd-networkd will get.
 4. Apply with rollback: `sudo netplan try --timeout 120`. The user presses Enter to keep it.
    Without Enter, netplan restores the running network. It does not restore the files: put the backup
    back, as step 6 of `/usr/share/armbian-agent-skills/armbian-network/references/netplan.md` shows. `netplan try` needs a terminal:
@@ -102,8 +103,11 @@ On NetworkManager images, `nmcli` is an alternative to netplan files.
 nmcli device status
 nmcli connection show
 nmcli device wifi list --rescan yes
-sudo nmcli device wifi connect "<SSID>" password "<password>" ifname wlan0
+sudo nmcli --ask device wifi connect "<SSID>" ifname wlan0
 ```
+
+`--ask` asks for the Wi-Fi password: no password goes to the command line or the shell history.
+It needs a terminal. Ask the user to run it.
 
 Static IP on a profile:
 
@@ -115,9 +119,12 @@ sudo nmcli connection up "<profile>"
 Hotspot (access point with DHCP for clients):
 
 ```
-sudo nmcli device wifi hotspot ifname wlan0 con-name agent-hotspot ssid "<name>" password "<min-8-chars>"
+sudo nmcli device wifi hotspot ifname wlan0 con-name agent-hotspot ssid "<name>"
 sudo nmcli connection down agent-hotspot
 ```
+
+Without a `password` argument, `nmcli` makes a passphrase itself. The user reads it with
+`sudo nmcli device wifi show-password ifname wlan0`. Details: the `armbian-router` skill.
 
 A hotspot on `wlan0` ends the Wi-Fi client connection on `wlan0`.
 
@@ -203,7 +210,7 @@ For WireGuard and ZeroTier, read
 | Reachability, IPv4 and IPv6 | `ping -4 -c 3 <host>`, `ping -6 -c 3 <host>` | iputils-ping (installed) |
 | Path and loss | `mtr -r -c 20 <host>` | mtr-tiny |
 | Throughput | `iperf3 -s` on one host, `iperf3 -c <server>` on the other | iperf3 (standard images) |
-| Port scan of own network | `nmap -sn 192.168.1.0/24` | nmap |
+| Hosts in own network (no port scan) | `nmap -sn 192.168.1.0/24` | nmap |
 | Link speed, duplex | `sudo ethtool <iface>` | ethtool (standard images) |
 | Traffic per day | `vnstat`, `vnstat -d` | vnstat (standard images) |
 

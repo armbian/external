@@ -140,7 +140,7 @@ sudo virt-install \
   --name armbian-vm \
   --memory 2048 \
   --vcpus 2 \
-  --boot uefi \
+  --boot uefi,firmware.feature0.name=secure-boot,firmware.feature0.enabled=no \
   --import \
   --disk /var/lib/libvirt/images/armbian-vm.qcow2,bus=virtio \
   --osinfo linux2022 \
@@ -152,6 +152,7 @@ sudo virt-install \
 - `--import` boots the existing disk. No installer runs.
 - `--boot uefi` selects the UEFI firmware. It is the default on an arm64 host.
   On an amd64 host the default is BIOS: keep `--boot uefi` for UEFI images.
+- The `firmware.feature0` keys turn Secure Boot off. With plain `--boot uefi`, an Armbian image can stop at "Access Denied".
 - `--graphics vnc` listens on localhost of the host. `sudo virsh domdisplay armbian-vm` shows the address.
   Use `--graphics none` for a guest with a serial console.
 - Add `--autostart` to start the VM at host boot.
@@ -199,8 +200,8 @@ sudo virsh snapshot-delete <vm> before-upgrade      # ask first
 ```
 
 - Snapshots need qcow2 disk images.
-- A snapshot of a UEFI guest can fail with a message about pflash firmware, mainly on older libvirt (noble).
-  Then shut the VM down and copy the disk image as a backup.
+- A snapshot of a running UEFI guest can fail with a message about pflash firmware.
+  Then shut the VM down and take the snapshot again, or copy the disk image as a backup.
 - Remove a VM (`virsh undefine`): ask first, then read `/usr/share/armbian-agent-skills/armbian-virtualization/references/storage.md`.
 
 A VM does not start: `sudo virsh start <vm>` prints the error. Logs: `/var/log/libvirt/qemu/<vm>.log`,

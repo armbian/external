@@ -68,8 +68,7 @@ ls /lib/firmware/<path from dmesg> 2>/dev/null
 
 ## 5. Static address or Wi-Fi
 
-Use the netplan steps in `/usr/share/armbian-agent-skills/armbian/SKILL.md` (section Network).
-For more, read `/usr/share/armbian-agent-skills/armbian-network/SKILL.md`.
+Use the netplan steps in `/usr/share/armbian-agent-skills/armbian-network/SKILL.md`.
 
 ## Sources
 

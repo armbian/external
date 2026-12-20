@@ -66,9 +66,11 @@ sudo systemctl restart systemd-journald
 
 All logs then go to disk directly. More writes to the SD card. Ask the user first.
 
-1. Set `ENABLED=false` in `/etc/default/armbian-ramlog`.
-2. Reboot (ask first). The shutdown saves the RAM logs to disk.
-3. Check: `findmnt /var/log` shows no zram or tmpfs.
+1. Save the RAM logs to disk: `sudo /usr/lib/armbian/armbian-ramlog write`.
+   With `ENABLED=false`, the shutdown does not save them.
+2. Set `ENABLED=false` in `/etc/default/armbian-ramlog`.
+3. Reboot (ask first).
+4. Check: `findmnt /var/log` shows no zram or tmpfs.
 
 Other settings in `/etc/default/armbian-ramlog`:
 

@@ -48,7 +48,7 @@ loginctl lock-sessions           # all sessions
 ```
 
 This works for GNOME, KDE Plasma, Cinnamon, COSMIC and the Armbian Hyprland session.
-Xfce: `xfce4-screensaver-command --lock`, or `xflock4`. LightDM seats: `dm-tool lock`.
+Xfce: `xflock4`, or `light-locker-command -l` (Armbian installs `light-locker`). LightDM seats: `dm-tool lock`.
 
 ## Idle: blank, lock, suspend
 
@@ -56,7 +56,7 @@ Xfce: `xfce4-screensaver-command --lock`, or `xflock4`. LightDM seats: `dm-tool 
 |---|---|---|---|
 | GNOME | `org.gnome.desktop.session idle-delay` (s, 0 = never) | `org.gnome.desktop.screensaver lock-enabled`, `lock-delay` | `org.gnome.settings-daemon.plugins.power sleep-inactive-ac-type`, `sleep-inactive-ac-timeout` (also `battery`) |
 | KDE Plasma | `~/.config/powerdevilrc`, or System Settings > Power Management | `~/.config/kscreenlockerrc`, or System Settings > Screen Locking | `~/.config/powerdevilrc` |
-| Xfce | channel `xfce4-power-manager` (`dpms-on-ac-sleep`, `dpms-on-ac-off`, `blank-on-ac`) | channel `xfce4-screensaver` (`/lock/enabled`, `/saver/idle-activation/delay`) | channel `xfce4-power-manager` (`inactivity-on-ac`) |
+| Xfce | channel `xfce4-power-manager` (`dpms-on-ac-sleep`, `dpms-on-ac-off`, `blank-on-ac`) | channel `xfce4-screensaver` (`/lock/enabled`, `/saver/idle-activation/delay`), only with package `xfce4-screensaver` | channel `xfce4-power-manager` (`inactivity-on-ac`) |
 | Cinnamon | `org.cinnamon.desktop.session idle-delay`, `org.cinnamon.settings-daemon.plugins.power sleep-display-ac` | `org.cinnamon.desktop.screensaver lock-enabled`, `lock-delay` | `org.cinnamon.settings-daemon.plugins.power sleep-inactive-ac-timeout` |
 | COSMIC | `~/.config/cosmic/com.system76.CosmicIdle/v1/screen_off_time` (ms) | COSMIC Settings | `suspend_on_ac_time`, `suspend_on_battery_time` (ms) |
 | Hyprland | the `idle` part of the shell settings file (see `hyprland.md`) | same | same |

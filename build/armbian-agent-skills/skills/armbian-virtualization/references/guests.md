@@ -25,8 +25,9 @@ sudo virt-install \
 
 ## Cloud-init and Secure Boot
 
-An unsigned guest system does not boot with Secure Boot firmware. `man virt-install` shows the
-`--boot uefi,firmware.feature0.name=secure-boot,firmware.feature0.enabled=no` form. Check it there first.
+An unsigned guest system does not boot with Secure Boot firmware. Plain `--boot uefi` can select that firmware.
+An Armbian UEFI image then stops at "Access Denied". For such a guest use the form from `man virt-install`:
+`--boot uefi,firmware.feature0.name=secure-boot,firmware.feature0.enabled=no`.
 
 Cloud images of Debian and Ubuntu need cloud-init data for the first login.
 `virt-install --cloud-init=?` lists the keys, for example `root-ssh-key=<public key file>`.
@@ -53,7 +54,8 @@ Then run the `--import` command of section 5 of the parent skill with that file 
 - The console of these images is `tty1`, the screen. `virsh console` shows no login prompt. Use VNC or SSH.
 - Find the address: `sudo virsh net-dhcp-leases default`. Then `ssh root@<address>`.
 - The first login is the same as on a board: user `root`, password `1234`, then a new password and a user.
-- The root file system grows to the image size at first boot. Resize the image before the first boot.
+- The root file system does not grow at the first boot: the image defers the resize until the first login.
+  Resize the image before the first boot.
 - A VM test proves the image, not the hardware of a board.
 
 Images from your own build: add `ENABLE_EXTENSIONS=image-output-qcow2` to the build command.
@@ -62,12 +64,12 @@ Read `/usr/share/armbian-agent-skills/armbian-build/SKILL.md`.
 ## Armbian test VMs (module_armbian_kvmtest)
 
 Armbian test VMs, for developers, x86 host. The module downloads Armbian cloud images and creates VMs
-named with the prefix `kvmtest`:
+with `kvmtest` in the name, for example `01-kvmtest-Forky_cloud_minimal`:
 
 ```
 sudo armbian-config --api module_armbian_kvmtest help
 sudo armbian-config --api module_armbian_kvmtest list
 ```
 
-`install` gives the guests a known default password: test use only. `remove` deletes all VMs with the
-prefix and their disks: ask first. `save`, `restore` and `drop` handle a snapshot named `initial-state`.
+`install` gives the guests a known default password: test use only. `remove` deletes all VMs with
+`kvmtest` in the name and their disks: ask first. `save`, `restore` and `drop` handle a snapshot named `initial-state`.

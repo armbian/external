@@ -20,7 +20,7 @@ Site: https://docs.armbian.com. Read the Markdown source, it is smaller than the
 | First steps, update, troubleshooting | `getting-started/first-steps.md`, `getting-started/updating.md`, `getting-started/troubleshooting.md` |
 | Install to eMMC/NVMe | `getting-started/install-to-internal-storage.md` |
 | Networking, first boot config | `user-guide/networking.md`, `user-guide/autoconfig.md` |
-| Troubleshooting, recovery, FAQ | `user-guide/troubleshooting.md`, `User-Guide_Recovery.md`, `user-guide/faq.md` |
+| Troubleshooting, recovery, FAQ | `user-guide/troubleshooting.md` (section Recovery), `user-guide/faq.md` |
 | Releases and support model | `releases/index.md`, `releases/release-model.md` |
 | armbian-config: kernel, desktops, storage, access, user, updates, network, language | `config/kernel.md`, `config/desktops.md`, `config/storage.md`, `config/access.md`, `config/user.md`, `config/updates.md`, `config/network.md`, `config/localisation.md` |
 | armbian-config software modules | `software/<name>.md`, for example `software/docker.md`. The list is in `mkdocs.yml`. |

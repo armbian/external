@@ -33,7 +33,7 @@ timeout 12 armbianmonitor -m 5
 | `armbianmonitor -m [seconds]` | Scrolling lines: load, CPU use, CPU frequency, SoC temperature, PMIC temperature, DC-IN voltage | Runs until stopped. Use `timeout`. Default interval 5 s. |
 | `armbianmonitor -M` | Same, fixed-line output | For a terminal, not for the agent |
 | `armbianmonitor -d <disk>` | Writes to one disk, for example `mmcblk0` | Runs until stopped. Wrong name: lists valid disks. |
-| `armbianmonitor -c <dir>` | SD card or disk test with `f3` and `iozone` | Not as root. Fills the free space of that filesystem. Needs packages `f3` and `iozone3` (Debian `non-free`, Ubuntu `multiverse`). Ask first. |
+| `armbianmonitor -c <dir>` | SD card or disk test with `f3` and `iozone` | Not as root. Fills the free space of that filesystem. Needs packages `f3` and `iozone3` (`iozone3`: Debian `non-free`, Ubuntu `multiverse`). Ask first. |
 | `sudo armbianmonitor -v` | Checks installed package files | Changed files can mean a failing SD card |
 | `armbianmonitor -n` | Network traffic | Interactive, can install `net-tools`. Use `vnstat` or `ip -s link`. |
 
@@ -131,7 +131,7 @@ armbian-config:
 ```
 sudo armbian-config --api module_memory status; echo $?   # 0: zram swap on
 sudo armbian-config --api module_memory install           # turn zram swap on
-sudo armbian-config --api module_memory remove            # turn it off
+sudo armbian-config --api module_memory remove            # turn it off: disables the armbian-zram-config service
 ```
 
 `module_memory tune` opens a dialog box. The user runs it in a terminal.
@@ -153,12 +153,16 @@ sudo iotop-c -o -b -n 3
 
 ## Processes
 
-| Tool | Command | Package |
+```
+ps -eo pid,user,comm,%cpu,%mem --sort=-%cpu | head -15
+top -b -n 1 | head -25
+```
+
+| Tool | Use | Package |
 |---|---|---|
-| Top consumers once | `ps -eo pid,user,comm,%cpu,%mem --sort=-%cpu \| head -15` | procps |
-| Batch snapshot | `top -b -n 1 \| head -25` | procps |
-| Interactive | `htop` | htop (all images) |
-| Interactive, graphs | `btop` | btop |
+| `ps`, `top -b` | Top consumers once, batch snapshot | procps |
+| `htop` | Interactive | htop (all images) |
+| `btop` | Interactive, graphs | btop |
 
 `htop` and `btop` are for the user's terminal. The agent uses `ps` and `top -b`.
 

@@ -10,7 +10,8 @@ Procedure for each example:
 2. Write the file, then `sudo chmod 600 <file>`.
 3. Syntax check on a copy. Do not run plain `sudo netplan generate` before `netplan try`: it writes the new
    setting to `/run`, and `netplan try` then takes that as the state to restore.
-   `t=$(sudo mktemp -d); sudo mkdir "$t/etc"; sudo cp -a /etc/netplan "$t/etc/"; sudo netplan generate --root-dir "$t"; sudo rm -r "$t"`
+   `t=$(sudo mktemp -d); sudo mkdir "$t/etc"; sudo cp -a /etc/netplan "$t/etc/"; sudo netplan generate --root-dir "$t" && echo "syntax OK"; sudo ls "$t/run/systemd/network/" 2>/dev/null; sudo rm -r "$t"`
+   Continue only when it prints `syntax OK`. The file list shows what systemd-networkd will get.
 4. The user runs `sudo netplan try --timeout 120` and presses Enter to keep it.
 5. Check with `ip -br addr`, `ip route`, `resolvectl status`.
 6. Not kept (timeout or rejected): `netplan try` restores the running network only. The new files stay
@@ -30,9 +31,10 @@ Rules:
   `sudo mv /etc/netplan/10-dhcp-all-interfaces.yaml /root/`.
   The armbian-config item "Remove Fallback DHCP Configuration" deletes the same file.
   Then define every wired interface that needs DHCP in your own file.
-  Check the result in the copy of step 3: `ls "$t/run/systemd/network/"` before you remove `$t`.
+  Check the result in the file list that step 3 prints.
 - `netplan set` can also change a value: `sudo netplan set --origin-hint armbian ethernets.end0.dhcp4=true`.
-  It moves the interface into `armbian.yaml`. It fails when another file refers to that interface.
+  It writes the value to `armbian.yaml`. Another file that defines the interface keeps its settings.
+  It fails when another file refers to that interface.
 
 ## Static IPv4
 

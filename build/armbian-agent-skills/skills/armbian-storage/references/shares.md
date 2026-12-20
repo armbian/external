@@ -26,6 +26,7 @@ fstab line (mount at first access, do not block the boot):
 
 ```
 sudo apt install nfs-kernel-server
+sudo mkdir -p /etc/exports.d                        # the package does not make it
 echo '/srv/share 192.168.1.0/24(rw,sync,no_subtree_check)' | sudo tee -a /etc/exports.d/armbian.exports
 sudo mkdir -p /srv/share
 sudo exportfs -ra

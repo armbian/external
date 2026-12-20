@@ -8,13 +8,17 @@ board device tree `fdtfile`, then applies overlays in this order:
 1. Each name in `overlays=`. Names are separated by spaces in the file. (The armbian-config command takes commas.)
    For each prefix in `overlay_prefix`, the script tries `/boot/dtb/<vendor>/overlay/<prefix>-<name>.dtbo`.
    The first match wins. Then it tries `<name>.dtbo` without a prefix.
+   32-bit ARM boards have no `<vendor>` part: `/boot/dtb/overlay/`.
 2. Each name in `user_overlays=`: `/boot/overlay-user/<name>.dtbo`.
 3. If one overlay fails, U-Boot drops all overlays and boots the plain device tree.
 4. If all overlays apply: the fixup script `<prefix>-fixup.scr` of the vendor, then `/boot/fixup.scr` if it exists.
    Fixup scripts read the `param_*` keys.
 
 Some images boot with extlinux (`/boot/extlinux/extlinux.conf`, line `fdtoverlays`) or with GRUB and a device tree
-(file `/etc/armbian-grub-with-dtb`). `module_devicetree_overlays` handles both. Check which one this machine uses:
+(file `/etc/armbian-grub-with-dtb`). `module_devicetree_overlays` handles GRUB with a device tree.
+It does not handle extlinux: such an image has no `/boot/armbianEnv.txt`. There, the `fdtoverlays` line
+lists the overlay files with their full path, separated by spaces. Ask the user before you edit that line.
+Check which one this machine uses:
 
 ```
 ls /boot/boot.scr /boot/extlinux/extlinux.conf /etc/armbian-grub-with-dtb 2>/dev/null
@@ -24,8 +28,8 @@ ls /boot/boot.scr /boot/extlinux/extlinux.conf /etc/armbian-grub-with-dtb 2>/dev
 
 ```
 grep overlay_prefix /boot/armbianEnv.txt
-ls /boot/dtb/*/overlay/*.dtbo | sed 's|.*/||; s|\.dtbo$||' | sort | head -100
-ls /boot/dtb/*/overlay/README* 2>/dev/null
+ls /boot/dtb/overlay/*.dtbo /boot/dtb/*/overlay/*.dtbo 2>/dev/null | sed 's|.*/||; s|\.dtbo$||' | sort | head -100
+ls /boot/dtb/overlay/README* /boot/dtb/*/overlay/README* 2>/dev/null
 ```
 
 The README files (some families) list each overlay and its parameters, for example

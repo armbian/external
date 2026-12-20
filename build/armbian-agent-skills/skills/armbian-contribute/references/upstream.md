@@ -43,7 +43,7 @@ Steps:
    Subject: `<subsystem>: <driver>: <change>`, as `git log --oneline <file>` shows for that file.
 6. Check the style of that commit: `./scripts/checkpatch.pl --strict --no-signoff -g HEAD`.
    The commit has no sign-off yet: the user adds it in step 9.
-7. Make the patch: `git format-patch -1` (or `-v2` for a new version of a series).
+7. Make the patch: `git format-patch -1`. For a new version, add the version: `git format-patch -v2 -1`.
 8. Find the recipients: `./scripts/get_maintainer.pl <patch-file>`
 9. Give the user the patch, the recipients and the send command. The user signs first
    (`git commit --amend -s --no-edit`, then `git format-patch` again) and sends with one of:
@@ -59,7 +59,8 @@ Rules: https://docs.u-boot.org/en/latest/develop/sending_patches.html
 Source: https://source.denx.de/u-boot/u-boot
 
 The tools are in the U-Boot tree: `./scripts/checkpatch.pl` and `./scripts/get_maintainer.pl`.
-The mailing list is `u-boot@lists.denx.de`. `patman` (in `tools/patman`) prepares series.
+The mailing list is `u-boot@lists.u-boot-project.org`. `patman` prepares series. It is not in the
+U-Boot tree anymore: the rules page says how to install it.
 The same rules apply: the user signs and sends.
 
 ## Debian and Ubuntu packages

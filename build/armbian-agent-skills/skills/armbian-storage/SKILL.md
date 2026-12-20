@@ -144,7 +144,7 @@ sudo nvme smart-log /dev/nvme0
 - SD cards and eMMC have no SMART. Check the kernel log: `dmesg | grep -iE 'mmc|i/o error|ext4-fs error|btrfs'`.
 - SD card speed and fake capacity: `armbianmonitor -c /path/on/card` (needs packages `f3` and `iozone3`).
   `f3write` and `f3read` test free space without data loss. `f3probe --destructive` erases the card: ask first.
-- Write activity to a disk: `sudo armbianmonitor -d mmcblk0`.
+- Write activity to a disk: `sudo timeout 60 armbianmonitor -d mmcblk0`. It runs until Ctrl+C: `timeout` stops it.
 - Armbian keeps `/var/log` in RAM (`armbian-ramlog`, settings in `/etc/default/armbian-ramlog`) to reduce SD card wear.
 
 ## 8. Move the system to another disk

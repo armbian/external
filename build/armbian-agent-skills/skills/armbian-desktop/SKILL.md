@@ -125,12 +125,13 @@ The `armbian` skill describes `armbian-config` in full.
 | Auto-login: off | `sudo armbian-config --api module_desktops manual de=<name>` |
 | Auto-login status (exit code 0 = on) | `sudo armbian-config --api module_desktops login de=<name>` |
 | Display manager: off | `sudo armbian-config --api module_desktops disable` |
-| Display manager: on | `sudo armbian-config --api module_desktops enable` |
+| Display manager: on | `sudo armbian-config --api module_desktops enable`, then check `systemctl is-active display-manager`. If it fails: the `armbian-kiosk` skill, part "Leave the kiosk and undo" |
 | Translations of the system language | `sudo armbian-config --api module_desktops translations` |
 
 `<tier>` is one of `minimal`, `mid`, `full`.
 
 - `auto` and `manual` restart the display manager. This ends the running desktop session. Ask first.
+- `disable` stops the display manager. `switch` removes the other desktops. Both can end the running desktop session. Ask first.
 - Do not edit `/etc/gdm3/*.conf`, `/etc/sddm.conf.d/autologin.conf` or `/etc/lightdm/lightdm.conf.d/22-armbian-autologin.conf` by hand. `module_desktops` owns these files.
 - Never install a desktop with plain `apt install`. `module_desktops` adds the display manager, branding and defaults.
 
@@ -168,9 +169,9 @@ Armbian defaults come from system files, not from the home folder:
 
 | Symptom | Check |
 |---|---|
-| Black screen or back at the login screen | `journalctl -b -u $(systemctl show -p Id --value display-manager) --no-pager \| tail -50`, `journalctl --user -b --no-pager \| tail -100` |
+| Black screen or back at the login screen | `journalctl -b -u $(systemctl show -p Id --value display-manager) --no-pager -n 50`, `journalctl --user -b --no-pager -n 100` |
 | X11 session errors | `~/.xsession-errors` |
-| No Wayland session offered | `ls /usr/share/wayland-sessions`; the GPU driver: `ls /dev/dri`, `journalctl -b -k \| grep -iE 'drm\|gpu'` |
+| No Wayland session offered | `ls /usr/share/wayland-sessions`; the GPU driver: `ls /dev/dri`, `journalctl -b -k --no-pager -g drm` |
 | A setting does not stay | It has a system default or lock: `gsettings writable <schema> <key>`; for Xfce, `xfconf-query -c <channel> -l -v` |
 | The desktop is slow on a board | Check `uname -r` and the kernel branch in `/etc/armbian-release`. Some boards have GPU acceleration only on a `vendor` or `edge` kernel. Ask on the forum (see Sources). |
 

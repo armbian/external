@@ -7,7 +7,7 @@ Open WebUI is not a Debian or Ubuntu package. Upstream documents a Docker image 
 
 - Docker must work. Install it with armbian-config: `/usr/share/armbian-agent-skills/armbian-containers/SKILL.md`.
 - Ollama must answer: `curl -s http://127.0.0.1:11434/api/version`.
-- The image is a download. Tag `slim` is about 0.2 GB. Tag `main` is about 1.6 GB. Ask first.
+- The image is a download. Tag `slim` is about 0.3 GB. Tag `main` is about 1.6 GB. Ask first.
 - Open WebUI needs RAM too (about 0.3 GB idle for `slim`, per upstream). Count it on a 4 GB board.
 
 | Tag | Use |
@@ -36,9 +36,9 @@ sudo docker run -d --name open-webui --network=host --restart always \
 Check the result:
 
 ```
-sudo docker ps --filter name=open-webui
-sudo docker logs --tail 30 open-webui       # ready at "Uvicorn running on http://127.0.0.1:8080"
-sudo ss -tlnp | grep 8080
+sudo docker ps --filter name=open-webui      # ready when STATUS shows "(healthy)"
+sudo docker logs --tail 30 open-webui       # errors
+sudo ss -tlnp | grep 8080                   # must show 127.0.0.1:8080
 ```
 
 The first account that someone creates is the administrator. For that reason the first start listens on this machine only (`HOST=127.0.0.1`).

@@ -183,7 +183,7 @@ ls -la /root/.no_rootfs_resize /root/.rootfs_resize 2>/dev/null
 ## 9. Bootloader
 
 - Write the bootloader of the running system again. This overwrites the bootloader. Ask first:
-  `sudo armbian-install bootloader --target <mtd|ufs|/dev/mmcblkN> --yes`
+  `sudo armbian-install bootloader --target <target> --yes`. `<target>` is `mtd`, `ufs` or a disk such as `/dev/mmcblk1`.
 - The bootloader package is `linux-u-boot-<BOARD>-<BRANCH>`. Its files are in
   `/usr/lib/linux-u-boot-*` and `/usr/lib/u-boot/platform_install.sh`.
 - Some boards boot from SPI flash before the SD card. An old bootloader in SPI flash can then

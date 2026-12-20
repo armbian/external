@@ -24,7 +24,7 @@ kwriteconfig6 --file <file> --group <group> --key <key> --delete      # back to 
 
 - Read the old value first and keep it.
 - Nested groups: repeat `--group`, for example `--group Containments --group 1`.
-- `--notify` tells running programs about the change. Not all programs listen.
+- `--notify` (Plasma 6 only) tells running programs about the change. Not all programs listen.
 - Apply KWin settings: `qdbus6 org.kde.KWin /KWin reconfigure`.
 - Restart the panel and desktop shell: `systemctl --user restart plasma-plasmashell` (Plasma 6).
 - Some changes need a new login. Tell the user.
@@ -38,7 +38,7 @@ kwriteconfig6 --file <file> --group <group> --key <key> --delete      # back to 
 | Global theme | `plasma-apply-lookandfeel -a org.kde.breezedark.desktop` (list: `plasma-apply-lookandfeel --list`). This can change the panel layout. Ask first. |
 | Accent colour (Plasma 6) | `plasma-apply-colorscheme --accent-color '#f26522' BreezeDark` (SVG colour names or hex) |
 | Plasma style | `plasma-apply-desktoptheme breeze-dark` (list: `--list-themes`) |
-| Wallpaper | `plasma-apply-wallpaperimage /usr/share/backgrounds/armbian/<file>`; fill: `-f preserveAspectCrop` |
+| Wallpaper | `plasma-apply-wallpaperimage /usr/share/backgrounds/armbian/<file>`; fill (Plasma 6 only): `-f preserveAspectCrop` |
 | Cursor | `plasma-apply-cursortheme <name> --size 24` (list: `--list-themes`); stored in `kcminputrc` group `Mouse` |
 | Icons | `kwriteconfig6 --file kdeglobals --group Icons --key Theme breeze-dark`, then log out and in |
 | Fonts | `kdeglobals` group `General`, keys `font`, `fixed`, `menuFont`, `toolBarFont`, `smallestReadableFont`; or System Settings > Fonts |
@@ -100,11 +100,11 @@ kwriteconfig6 --file powerdevilrc --group AC --group SuspendAndShutdown --key Au
 - Wallpaper: `/usr/share/backgrounds/armbian/armbian03-Dre0x-Minum-dark-3840x2160.jpg`, set by a Plasma update script in `/usr/share/plasma/shells/org.kde.plasma.desktop/contents/updates/armbian-branding.js`.
 - Lock screen wallpaper: `/etc/xdg/kscreenlockerrc`. Splash screen off: `/etc/xdg/ksplashrc`.
 - SDDM theme background: `/usr/share/sddm/themes/breeze/theme.conf.user`.
-- KWallet PAM unlock is off (`pam-auth-update`). The GNOME keyring is used.
+- The KWallet PAM module is off in the common PAM files (`pam-auth-update`). The SDDM login still unlocks the wallet.
 
 ## Reset safely
 
-1. Back up: `tar czf ~/kde-config-$(date +%F).tgz -C ~ .config/kdeglobals .config/kwinrc .config/kcminputrc .config/kxkbrc .config/plasma-org.kde.plasma.desktop-appletsrc .config/plasmashellrc .config/powerdevilrc .config/kscreenlockerrc`
+1. Back up: `tar czf ~/kde-config-$(date +%F).tgz --ignore-failed-read -C ~ .config/kdeglobals .config/kwinrc .config/kcminputrc .config/kxkbrc .config/plasma-org.kde.plasma.desktop-appletsrc .config/plasmashellrc .config/powerdevilrc .config/kscreenlockerrc`
 2. Reset one key: `kwriteconfig6 --file <file> --group <group> --key <key> --delete`.
 3. Reset the panel layout (ask first, it removes custom widgets): `plasma-apply-lookandfeel -a org.kde.breeze.desktop --resetLayout`.
 4. A full reset: log out first. Move the files away from a text console or SSH, then log in. Do not delete them while Plasma runs.

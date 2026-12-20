@@ -40,6 +40,7 @@ sudo stat -c '%a %U' /etc/hostapd/hostapd.conf
   Read the options in `/usr/share/doc/hostapd/examples/` or `man hostapd` before a change.
 
 Remove the access point: `module_default_wireless_network_config`. It has no commands.
+It acts on `wlan0`. For another interface, add the arguments `armbian <interface>`.
 It stops `hostapd`, removes the packages and the hook, and runs `netplan apply`. Ask first.
 
 ```

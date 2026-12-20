@@ -196,6 +196,7 @@ What the source shows:
   The source lists Unbound for x86-64 only. On arm64, check that the `unbound` container runs after the install.
 - Pi-hole `password` opens a dialog box. The user runs it in a terminal:
   `sudo armbian-config --api module_pi_hole password`.
+  `install` calls `password` at its end. If the install waits for input, ask the user to run the install in a terminal.
 - AdGuard Home: the user finishes the setup in a browser at `http://<board-ip>:3000`.
   The container uses the host network, so ports 80 and 443 must be free: check `sudo ss -tulpn`.
 - Unbound: the config allows queries from every address (`access-control: 0.0.0.0/0 allow`).

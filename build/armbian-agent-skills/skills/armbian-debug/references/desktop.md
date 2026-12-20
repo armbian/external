@@ -15,12 +15,14 @@ Run these over SSH or on a text console (Ctrl-Alt-F3):
 systemctl status display-manager --no-pager
 cat /etc/X11/default-display-manager 2>/dev/null
 journalctl -b -u display-manager --no-pager | tail -n 50
-loginctl list-sessions; loginctl show-session <id> -p Type -p Desktop -p State
+loginctl list-sessions
 ls -la /dev/dri/
 lsmod | grep -E 'panfrost|panthor|lima|etnaviv|msm|i915|xe|amdgpu|radeon|nouveau|nvidia|rockchipdrm|sun4i_drm|meson_drm|v3d|vc4'
 { dmesg 2>/dev/null || sudo -n dmesg; } | grep -iE 'drm|hdmi|edid|panfrost|panthor|gpu' | tail -n 30
 df -h /home /tmp
 ```
+
+Details of one session, with `<id>` from the list: `loginctl show-session <id> -p Type -p Desktop -p State`.
 
 As the desktop user:
 
@@ -71,7 +73,8 @@ sudo chown -R <user>:<user> /home/<user>
 - On many boards, the `vendor` kernel has better video and GPU support. Read the kernel part of
   `/usr/share/armbian-agent-skills/armbian/SKILL.md` for a branch switch.
 - Test X11 instead of Wayland: choose the X11 session at the login screen (gear icon).
-  With GDM, `WaylandEnable=false` in `/etc/gdm3/custom.conf` forces X11. Back up the file first.
+  With GDM, `WaylandEnable=false` forces X11. The file is `/etc/gdm3/daemon.conf` on Debian and
+  `/etc/gdm3/custom.conf` on Ubuntu. Back up the file first.
 
 ## 5. Reset desktop config of one user
 
@@ -90,8 +93,8 @@ KDE Plasma and XFCE: move the files back.
 
 ## 6. Start without the desktop
 
-- For this boot only, add `systemd.unit=multi-user.target` to the kernel command line
-  (`extraargs=` in `/boot/armbianEnv.txt`, or `e` in the GRUB menu).
+- Add `systemd.unit=multi-user.target` to the kernel command line. `e` in the GRUB menu changes one boot only.
+  `extraargs=` in `/boot/armbianEnv.txt` stays until you remove it.
 - Stop the desktop now (closes the session, ask first): `sudo systemctl stop display-manager`.
 - Change or reinstall the desktop with armbian-config `module_desktops`.
   Read `/usr/share/armbian-agent-skills/armbian/SKILL.md`. For more desktop work, read

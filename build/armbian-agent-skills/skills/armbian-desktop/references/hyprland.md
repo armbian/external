@@ -61,7 +61,7 @@ or export `HYPRLAND_INSTANCE_SIGNATURE` (SKILL.md, Step 2).
 | Task | How |
 |---|---|
 | Show monitors | `hyprctl monitors all` |
-| Resolution, scale, rotation | `~/.config/hypr/monitors.lua`, see `displays.md` |
+| Resolution, scale, rotation | The monitor panel in the top bar, or `~/.config/hypr/monitors.lua` (see `displays.md`). A choice saved in the panel wins over the file for that monitor. |
 | Keyboard layout | From `/etc/default/keyboard` by default. Own layouts: `kb_layout = "us,de"`, `kb_variant`, `kb_options` in `input.lua`. |
 | Switch layout now | `hyprctl devices` (keyboard names), `hyprctl switchxkblayout <keyboard> next` |
 | Touchpad | `touchpad = { natural_scroll = true, clickfinger_behavior = true, disable_while_typing = false }` inside `input` in `input.lua` |

@@ -92,8 +92,10 @@ Printers without IPP Everywhere need a driver or a PPD.
 
 ```
 lpinfo -m | grep -i <model>
-sudo lpadmin -p Old -E -v usb://<uri-from-lpinfo> -m <model-from-lpinfo-m>
+sudo lpadmin -p Old -E -v '<uri-from-lpinfo-v>' -m '<first-column-from-lpinfo-m>'
 ```
+
+The URI from `lpinfo -v` starts with `usb://`. `-m` takes the first column of `lpinfo -m`.
 
 | Packages | Printers |
 |---|---|

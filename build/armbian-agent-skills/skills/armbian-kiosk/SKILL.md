@@ -181,7 +181,8 @@ sudo armbian-config --api module_overlayfs remove
 - Data that must stay (measurements, uploads, application state): put it on a separate partition.
   With `overlayroot="tmpfs"`, overlayroot also makes the other file systems of `/etc/fstab` read-only (parameter `recurse`, default 1).
   For a writable data partition, set `overlayroot="tmpfs:recurse=0"` in `/etc/overlayroot.conf` on the real root.
-  Read the comments in `/etc/overlayroot.conf` first. Reboot, then test a write and a second reboot.
+  `install` writes a short file without the comments of the package. To read them: `cd /tmp && apt-get download overlayroot`,
+  then `dpkg-deb --fsys-tarfile /tmp/overlayroot_*.deb | tar -xO ./etc/overlayroot.conf`. Reboot, then test a write and a second reboot.
   A new `install` writes the file again: after each `install`, set `recurse=0` again before the reboot, then test a write.
   Data partitions and fstab: `/usr/share/armbian-agent-skills/armbian-storage/SKILL.md`.
 - Docker and other limits: `/usr/share/armbian-agent-skills/armbian-storage/references/shares.md`, part "Read-only root".
@@ -217,6 +218,10 @@ UEFI images use GRUB: the kernel options are in `/etc/default/grub`.
 | Autostart off (method B) | Remove `~/.config/autostart/kiosk.desktop` as that user |
 | Writable root again | `sudo armbian-config --api module_overlayfs remove`, then reboot |
 
+- After `enable`, check: `systemctl is-active display-manager`. `disable` removes the link `/etc/systemd/system/display-manager.service`
+  and `enable` does not make it again. If the unit is not found, make the link, then run `enable` again:
+  `sudo ln -sf /usr/lib/systemd/system/<dm>.service /etc/systemd/system/display-manager.service`, `sudo systemctl daemon-reload`.
+  `<dm>` is `gdm3`, `sddm` or `lightdm`: `cat /etc/X11/default-display-manager` shows it.
 - For a public kiosk, remove `-s` from the unit after the tests. The keyboard then cannot leave the kiosk. SSH is the way back.
 - A public kiosk also needs: no USB keyboard access if possible, SSH with keys only, a firewall.
   See `/usr/share/armbian-agent-skills/armbian-security/SKILL.md`.
@@ -231,7 +236,7 @@ Shared list: `/usr/share/armbian-agent-skills/armbian/references/sources.md`.
 - Forum, software and userspace: https://forum.armbian.com/forum/203-software-applications-userspace/ (RSS: add `.xml/`)
 - cage: https://github.com/cage-kiosk/cage/wiki, `man cage`
 - GNOME Kiosk: https://gitlab.gnome.org/GNOME/gnome-kiosk
-- overlayroot: comments in `/etc/overlayroot.conf`, `man overlayroot-chroot`
+- overlayroot: comments in `/etc/overlayroot.conf` of the package `overlayroot`, `man overlayroot-chroot`
 - XDG autostart: https://specifications.freedesktop.org/autostart-spec/latest/
 - systemd: `man systemd.service`, `man systemd.exec`
 - Chromium options: https://github.com/chromium/chromium/blob/main/chrome/common/chrome_switches.h

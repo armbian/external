@@ -158,13 +158,13 @@ A held kernel gets no security fixes. Tell the user.
 | `sudo armbian-security-key remove-login <user>` | Remove the login keys of the user |
 | `sudo armbian-security-key enroll-ssh <user>` | An `ed25519-sk` SSH key on the security key |
 | `sudo armbian-security-key enroll-disk` | The key unlocks the encrypted root at boot. Prints a recovery key. |
-| `sudo armbian-security-key lock-on-removal on\|off` | Removing the key locks all sessions |
+| `sudo armbian-security-key lock-on-removal on` | Removing the key locks all sessions. `off` turns it off. |
 
 - Enroll commands need a key touch. The user must be at the machine.
 - `enroll-disk` prints a recovery key. Tell the user to store it. Without it, a lost key means a lost disk.
 - Images with automatic unlock share one LUKS key. `module_luks_rekey status` returns 0 when the root still uses it.
   `module_luks_rekey run` re-encrypts the root with new keys. It opens a dialog box: the user runs it.
-  `module_luks_rekey progress` shows the progress.
+  `module_luks_rekey progress` shows the progress in a message box: the user runs it too.
 
 ## Two-factor login with TOTP
 

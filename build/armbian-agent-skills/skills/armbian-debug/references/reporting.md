@@ -43,7 +43,8 @@ The user posts the report. You prepare the text. Do not post for the user.
 `armbian-debug` collects the system facts that maintainers need.
 
 1. Make the report locally. It does not upload when it runs without a terminal:
-   `sudo armbian-debug < /dev/null > /tmp/armbian-debug.txt 2>&1`
+   `f=$(mktemp); sudo armbian-debug < /dev/null > "$f" 2>&1`
+   `mktemp` makes a file that only this user can read. Remove it after the review: `rm "$f"`.
 2. Read it. Tell the user what it contains: dmesg, hardware monitor log, installed Armbian
    and kernel packages, loaded modules, USB and PCI devices, install logs, vm settings.
    IPv4 addresses keep only the last two parts. IPv6 addresses are removed.

@@ -115,7 +115,7 @@ driver in the kernel, and for many SoCs an ISP with its user space.
 2. List the camera overlays that this image has:
 
 ```
-ls /boot/dtb/*/overlay/ 2>/dev/null | grep -i -E 'cam|csi|imx|ov[0-9]|gc[0-9]'
+ls /boot/dtb/overlay/ /boot/dtb/*/overlay/ 2>/dev/null | grep -i -E 'cam|csi|imx|ov[0-9]|gc[0-9]'
 sudo armbian-config --api module_devicetree_overlays show
 ```
 
@@ -188,12 +188,15 @@ sudo apt install ustreamer
 ustreamer --device /dev/video0 --format MJPEG --encoder HW --resolution 1280x720 --host 127.0.0.1 --port 8080
 ```
 
-Test on this machine first: `curl -s http://127.0.0.1:8080/state`. For the network, after the user's yes, use `--host 0.0.0.0`.
+Test on this machine first: `curl -s http://127.0.0.1:8080/state`. The answer must show `"online": true`.
+`"online": false` means that ustreamer runs but gets no frames from the camera.
+For the network, after the user's yes, use `--host 0.0.0.0`.
 
 - Pages: `http://<address>:8080/` (index), `/stream` (MJPEG), `/snapshot` (one JPEG), `/state` (JSON).
 - The default host is `127.0.0.1`: this machine only. `--host 0.0.0.0` opens it to the network.
 - `--format MJPEG --encoder HW` passes the camera JPEG frames on. For a camera without MJPEG, omit both options.
 - Password: `--user <name> --passwd <password>` (HTTP basic authentication, not encrypted).
+  ustreamer has no password file option: other users of this machine can read the password in the process list.
 - The package has no systemd service. To run it at boot, write a unit:
   `/usr/share/armbian-agent-skills/armbian-services/SKILL.md`.
 - Firewall: `/usr/share/armbian-agent-skills/armbian-security/SKILL.md`.

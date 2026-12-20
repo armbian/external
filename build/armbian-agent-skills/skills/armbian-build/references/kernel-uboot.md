@@ -55,7 +55,8 @@ sudo apt install ./linux-image-<BRANCH>-<LINUXFAMILY>_*.deb ./linux-dtb-<BRANCH>
   replace it. Hold it: `sudo apt-mark hold linux-image-<BRANCH>-<LINUXFAMILY> linux-dtb-<BRANCH>-<LINUXFAMILY>`.
 - A new U-Boot package does not write the bootloader by itself (except boards with
   `FORCE_UBOOT_UPDATE=yes`). After the install, write it with
-  `sudo armbian-install bootloader --target <mtd|ufs|/dev/mmcblkN> --yes`. Ask first.
+  `sudo armbian-install bootloader --target <target> --yes`. `<target>` is `mtd`, `ufs` or a
+  disk such as `/dev/mmcblk1`. Ask first.
 - A reboot loads the new kernel. Ask first.
 
 ## Change the kernel configuration

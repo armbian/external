@@ -16,10 +16,11 @@ for p in /sys/devices/system/cpu/cpufreq/policy*; do echo "$p: cur $(cat $p/scal
 ls /sys/class/power_supply/ 2>/dev/null
 cat /sys/class/power_supply/*/uevent 2>/dev/null
 grep -c '^### df:' /var/log/armbian-hardware-monitor.log 2>/dev/null
-last -x reboot shutdown | head
+last -x 2>/dev/null | grep -E 'reboot|shutdown' | head
 ```
 
 `sensors` (package `lm-sensors`) shows more sensors on some boards and on x86.
+On trixie and resolute, `last` is in the package `wtmpdb`.
 
 ## 2. Read the facts
 
@@ -55,7 +56,8 @@ For a full benchmark, use `sbc-bench` from https://github.com/ThomasKaiser/sbc-b
 - Cooling: heatsink, fan, case with air flow. Check that the fan runs.
 - CPU limits: use armbian-config. It writes `/etc/default/cpufrequtils`.
   - Show: `sudo armbian-config --api module_tuning_profile cpu status`
-  - Change: `sudo armbian-config --api module_tuning_profile cpu set <all|policy<list>> <governor|min|max|boost|clear> [value]`
+  - Change: `sudo armbian-config --api module_tuning_profile cpu set all governor schedutil`
+    First word: `all` or a policy list. Second word: `governor`, `min`, `max`, `boost` or `clear`. Then the value.
   - Remove the limits: `sudo armbian-config --api module_tuning_profile cpu reset`
   - The file has `GOVERNOR`, `MIN_SPEED`, `MAX_SPEED` and `POLICY<n>_*` keys.
     `armbian-hardware-optimize.service` applies it at boot.

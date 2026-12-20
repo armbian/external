@@ -77,8 +77,8 @@ The desktop tier `mid` installs a browser. arm64 and armhf get `chromium`, amd64
 
 ## Flatpak and Flathub
 
-GNOME, COSMIC and Plasma Mobile desktops install `flatpak` and add the system remote
-`flathub`. Other desktops: `sudo apt install flatpak`.
+GNOME and COSMIC (tiers `mid` and `full`) and Plasma Mobile install `flatpak` and add the
+system remote `flathub`. Other desktops and tier `minimal`: `sudo apt install flatpak`.
 
 ```
 flatpak remotes

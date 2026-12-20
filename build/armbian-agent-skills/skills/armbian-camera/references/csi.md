@@ -11,8 +11,8 @@ Ask the user before an overlay change, a kernel branch change and a reboot.
 3. List the camera overlays that this image has:
 
 ```
-ls /boot/dtb/*/overlay/ 2>/dev/null | grep -i -E 'cam|csi|imx|ov[0-9]|gc[0-9]'
-ls /boot/dtb/*/overlay/README* 2>/dev/null
+ls /boot/dtb/overlay/ /boot/dtb/*/overlay/ 2>/dev/null | grep -i -E 'cam|csi|imx|ov[0-9]|gc[0-9]'
+ls /boot/dtb/overlay/README* /boot/dtb/*/overlay/README* 2>/dev/null
 sudo armbian-config --api module_devicetree_overlays show
 ```
 
@@ -28,6 +28,8 @@ sudo armbian-config --api module_devicetree_overlays install overlays=<name>
   recovery, read `/usr/share/armbian-agent-skills/armbian-hardware/references/overlays.md`.
 - No overlay for the sensor: do not write one by guess. A sensor overlay needs the I2C bus, address,
   clock, regulators, reset pin and CSI lanes of that board. Tell the user that this image has no support.
+- Images that boot with extlinux (for example family `imx8m`) have no `/boot/armbianEnv.txt`. The module fails there.
+  Read "How the boot loads overlays" in the same `overlays.md`.
 - Raspberry Pi images use `dtoverlay=` lines in `/boot/firmware/config.txt`; see the `armbian-hardware` skill.
 
 Camera overlays in the Armbian kernel patches (mainline based kernels). The list changes; the files on

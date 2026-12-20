@@ -19,7 +19,7 @@ Check this machine:
 
 ```
 lsblk -o NAME,SIZE,FSTYPE,LABEL,MOUNTPOINTS
-findmnt -o TARGET,SOURCE,FSTYPE,OPTIONS / /boot /boot/efi
+for m in / /boot /boot/efi; do findmnt -o TARGET,SOURCE,FSTYPE,OPTIONS "$m"; done
 ```
 
 ## armbianEnv.txt (U-Boot boards)
@@ -80,8 +80,8 @@ lsblk -o NAME,SIZE,FSTYPE,MOUNTPOINTS
 
 Images built with `ROOTFS_TYPE=btrfs`:
 
-- Root is the subvolume `@`, set as default subvolume. fstab mounts it with `subvol=@`.
-- Mount options in fstab: `commit=120`, often `compress=lzo` or another `compress=`. Check: `findmnt -o OPTIONS /`.
+- Root is the subvolume `@`, set as default subvolume. A copy made by `armbian-install` also has `subvol=@` in fstab.
+- Mount options in fstab: `commit=120`. A copy made by `armbian-install` adds `compress=lzo`. Check: `findmnt -o OPTIONS /`.
 - Metadata has two copies (`-m dup`).
 - Extra subvolumes (`@home`, `@var`, ...) exist only if the image adds them. Check:
 

@@ -52,6 +52,8 @@ KbdInteractiveAuthentication no
 
 Root with key only: `PermitRootLogin prohibit-password`. Use `module_ssh_root_login` for
 `yes` or `no`: `sudo armbian-config --api module_ssh_root_login disable`.
+If `01-armbian-root-ssh.conf` exists, change the line in that file: its value wins over `10-agent.conf`.
+Check: `sudo sshd -T | grep permitrootlogin`.
 
 ## Change the port
 

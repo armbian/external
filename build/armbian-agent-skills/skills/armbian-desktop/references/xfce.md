@@ -43,7 +43,7 @@ xfconf-query -c <channel> -m                     # watch changes, then change it
 | Fonts | `xsettings` | `/Gtk/FontName 'Sans 10'`, `/Gtk/MonospaceFontName` |
 | Font DPI (text size) | `xsettings` | `/Xft/DPI` (96 = 100 %) |
 | Scale (integer) | `xsettings` | `/Gdk/WindowScalingFactor` (1 or 2) |
-| Wallpaper | `xfce4-desktop` | `/backdrop/screen0/monitor<OUTPUT>/workspace<N>/last-image`. List them: `xfconf-query -c xfce4-desktop -l \| grep last-image`. Then `xfdesktop --reload`. |
+| Wallpaper | `xfce4-desktop` | `/backdrop/screen0/monitor<OUTPUT>/workspace<N>/last-image`. List the channel: `xfconf-query -c xfce4-desktop -l`. Set each property that ends in `last-image`. Then `xfdesktop --reload`. |
 | Keyboard layouts | `keyboard-layout` | `/Default/XkbDisable false`, `/Default/XkbLayout 'us,de'`, `/Default/XkbVariant ','`, `/Default/XkbOptions/Group 'grp:alt_shift_toggle'` |
 | Key repeat, Num Lock | `keyboards` | `/Default/KeyRepeat/Delay`, `/Default/KeyRepeat/Rate`, `/Default/Numlock` |
 | Touchpad, mouse | `pointers` | one folder per device; list with `xfconf-query -c pointers -l -v` |
@@ -52,7 +52,7 @@ xfconf-query -c <channel> -m                     # watch changes, then change it
 | Screen blank and off | `xfce4-power-manager` | `/xfce4-power-manager/blank-on-ac`, `dpms-on-ac-sleep`, `dpms-on-ac-off` (minutes) |
 | Suspend after idle | `xfce4-power-manager` | `/xfce4-power-manager/inactivity-on-ac`, `inactivity-on-battery` |
 | Lock before suspend | `xfce4-power-manager` | `/xfce4-power-manager/lock-screen-suspend-hibernate` |
-| Screensaver and lock | `xfce4-screensaver` | `/saver/enabled`, `/saver/idle-activation/delay` (minutes), `/lock/enabled`, `/lock/saver-activation/delay` |
+| Screensaver and lock (only with package `xfce4-screensaver`; Armbian installs `light-locker`) | `xfce4-screensaver` | `/saver/enabled`, `/saver/idle-activation/delay` (minutes), `/lock/enabled`, `/lock/saver-activation/delay` |
 
 Properties that do not exist yet need `-n -t <type>`. Values in the power manager are minutes.
 Read the current value first. Some values mean "never" (for example 0). Check in the power manager dialog.
@@ -82,7 +82,7 @@ Xfce has no night light. Use `redshift` (X11) if the user agrees to install it.
 
 | Task | Command |
 |---|---|
-| Lock | `xflock4`, or `xfce4-screensaver-command --lock` |
+| Lock | `xflock4`, or `light-locker-command -l` (Armbian installs `light-locker`) |
 | Log out (ask first) | `xfce4-session-logout --logout` |
 | Switch user | `xfce4-session-logout --switch-user`, or `dm-tool switch-to-greeter` |
 | Autostart programs | `~/.config/autostart/*.desktop` |

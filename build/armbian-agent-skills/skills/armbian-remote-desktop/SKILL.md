@@ -86,6 +86,8 @@ ss -ltn | grep 3389
 ```
 
 - The RDP user name and password are separate from the Linux account.
+- The `read` line asks for the password and needs a terminal. The user runs this block in a terminal
+  of the desktop session: `set-credentials` stores the password in the login keyring of that session.
 - `disable-view-only` allows remote keyboard and mouse. Without it the client can only watch.
 - A warning "RDP server certificate is invalid" before the key is set is harmless.
 - The session must stay logged in. If the screen locks, the remote user sees the lock screen.

@@ -42,7 +42,7 @@ Disk activity: `iostat -x 2 5` (package `sysstat`), `sudo iotop-c -o -b -n 3` (p
 ## 4. Disk speed
 
 - Simple read test: `sudo hdparm -t /dev/<disk>` (package `hdparm`).
-- Full SD card test: `sudo armbianmonitor -c <dir>` (needs `f3` and `iozone3`).
+- Full SD card test: `armbianmonitor -c <dir>` (needs `f3` and `iozone3`; it refuses to run as root).
 - An SD card is much slower than eMMC, NVMe or SSD. Move the system with `armbian-install`.
   Read `/usr/share/armbian-agent-skills/armbian/SKILL.md` (section Install to another disk).
 

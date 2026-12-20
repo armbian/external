@@ -32,10 +32,10 @@ Run all commands as the desktop user, never with `sudo`.
 | Text scale | `org.cinnamon.desktop.interface text-scaling-factor` |
 | User interface scale | `org.cinnamon.desktop.interface scaling-factor` (0 = auto, 1, 2) |
 | Clock | `org.cinnamon.desktop.interface clock-use-24h`, `clock-show-date`, `clock-show-seconds` |
-| Keyboard layouts | `gsettings set org.cinnamon.desktop.input-sources sources "[('xkb', 'us'), ('xkb', 'de')]"`, options: `xkb-options` |
+| Keyboard layouts | `gsettings set org.gnome.libgnomekbd.keyboard layouts "['us', 'de']"`; switch keys: `gsettings set org.gnome.libgnomekbd.keyboard options "['grp\tgrp:alt_shift_toggle']"`. The X11 session does not use `org.cinnamon.desktop.input-sources`. |
 | Touchpad | `org.cinnamon.desktop.peripherals.touchpad`: `tap-to-click`, `natural-scroll`, `speed`, `click-method`, `disable-while-typing`, `two-finger-scrolling-enabled`, `send-events` |
 | Mouse | `org.cinnamon.desktop.peripherals.mouse`: `speed`, `left-handed`, `natural-scroll`, `accel-profile` |
-| Night light | `org.cinnamon.settings-daemon.plugins.color`: `night-light-enabled`, `night-light-temperature`, `night-light-schedule-mode` (`auto`, `manual`), `night-light-schedule-from`, `night-light-schedule-to` |
+| Night light (Cinnamon 6.4, not noble) | `org.cinnamon.settings-daemon.plugins.color`: `night-light-enabled`, `night-light-temperature`, `night-light-schedule-mode` (`auto`, `manual`), `night-light-schedule-from`, `night-light-schedule-to` |
 | Notifications | `org.cinnamon.desktop.notifications display-notifications false` turns them off; `notification-duration`, `bottom-notifications` |
 | Screen blank | `org.cinnamon.desktop.session idle-delay` (s); `org.cinnamon.settings-daemon.plugins.power sleep-display-ac`, `sleep-display-battery` (s) |
 | Lock | `org.cinnamon.desktop.screensaver lock-enabled`, `lock-delay` |

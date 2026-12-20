@@ -21,7 +21,7 @@ If one app stays light on a non-GNOME desktop, set that key too.
 
 | Desktop | Command |
 |---|---|
-| GNOME 47 and later | `gsettings set org.gnome.desktop.interface accent-color orange` (`blue teal green yellow orange red pink purple slate brown`) |
+| GNOME 47 and later | `gsettings set org.gnome.desktop.interface accent-color orange` (`blue teal green yellow orange red pink purple slate`; GNOME 50 also `brown`) |
 | KDE Plasma 6 | `plasma-apply-colorscheme --accent-color '#f26522' BreezeDark` (SVG colour names or hex) |
 | COSMIC | `~/.config/cosmic/com.system76.CosmicTheme.Dark.Builder/v2/accent` (and `Light.Builder`). See `cosmic.md`. |
 | Xfce, Cinnamon | part of the GTK theme. No separate key. |

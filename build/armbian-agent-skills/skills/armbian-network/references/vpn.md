@@ -42,7 +42,7 @@ It installs Docker if needed. Data: `/armbian/wireguard/config/`. Port: 51820/UD
 
 | Task | Command |
 |---|---|
-| Server with peers | `sudo armbian-config --api module_wireguard server laptop,phone` |
+| Server with peers | `sudo armbian-config --api module_wireguard server laptop,phone` (ends with a peer menu: the user runs it in a terminal) |
 | Status | `sudo armbian-config --api module_wireguard status` |
 | Remove | `sudo armbian-config --api module_wireguard remove` |
 | Remove with data | `sudo armbian-config --api module_wireguard purge` (ask first) |
@@ -68,6 +68,7 @@ The usual command is `sudo zerotier-cli join <network-id>`. The network owner th
 authorizes the node in the ZeroTier web console.
 
 Other commands: `module_zerotier start`, `stop`, `enable`, `disable`, `status`, `remove`.
+`remove` also deletes `/var/lib/zerotier-one` with the node identity. Ask first.
 
 ## Sources
 

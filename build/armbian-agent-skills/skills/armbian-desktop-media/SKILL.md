@@ -89,11 +89,11 @@ Index `0` is `off`. Use the device ID from the `Devices:` list, not a sink ID.
 
 ```
 speaker-test -c 2 -t wav -l 1
-pw-record --target <source-ID-or-name> /tmp/mic.wav
+pw-record --target <source-name> /tmp/mic.wav
 pw-play /tmp/mic.wav
 ```
 
-Stop `pw-record` with Ctrl+C after some seconds. `speaker-test` plays through
+`<source-name>` is a node name from `wpctl status -n`. Stop `pw-record` with Ctrl+C after some seconds. `speaker-test` plays through
 the default ALSA device, which is PipeWire on a desktop.
 
 ### No sound: steps
@@ -217,7 +217,7 @@ Files go to the user picture and video folders: `xdg-user-dir PICTURES`, `xdg-us
 
 - Check the key bindings on the machine: they can differ by version. GNOME:
   `gsettings list-recursively org.gnome.shell.keybindings | grep -i screen`.
-- `wf-recorder` and `xfce4-screenshooter` are not installed by default. Install them with `apt`.
+- `wf-recorder` is not installed by default. Install it with `apt`. Armbian Xfce has `xfce4-screenshooter`.
 - On Wayland, X11 tools (`scrot`, `import`) capture nothing or only X11 windows.
 - OBS Studio: `sudo armbian-config --api module_obs install`. It picks the Rockchip
   hardware encoder build where it exists. Check support first:

@@ -125,6 +125,7 @@ hl.monitor({ output = "DP-2", mode = "preferred", position = "auto", scale = 1, 
 - `transform`: 0 normal, 1 = 90°, 2 = 180°, 3 = 270°.
 - `output = ""` is the rule for all other monitors.
 - Apply: `hyprctl reload`. Check: `hyprctl configerrors` prints nothing when the file is good.
+- The monitor panel in the top bar saves a choice per monitor. That choice wins over this file.
 - More options (mirror, bit depth): https://wiki.hypr.land
 
 ## Wayland and X11 differences

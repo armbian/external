@@ -155,7 +155,8 @@ sudo docker compose up -d
 sudo docker compose logs --tail 50
 ```
 
-- First start: the setup page (onboarding) opens on `http://<ip>:8080`. Zigbee2MQTT starts after the user completes it.
+- First start: the setup page (onboarding) opens on port 8080: `http://127.0.0.1:8080` on the board or through the SSH tunnel.
+  Zigbee2MQTT starts after the user completes it.
 - Broker address in the setup: the LAN address of the board, with the user from the password file. The container is on a bridge.
 - Settings and the network database are in `/armbian/zigbee2mqtt/data`. Back it up before each update: without it, pair all devices again.
 - The web page on port 8080 controls all devices. Check in the upstream documentation how to protect it. Keep it on the LAN.

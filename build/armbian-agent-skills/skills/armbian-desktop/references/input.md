@@ -33,7 +33,7 @@ sudo localectl set-x11-keymap us,de pc105 "" grp:alt_shift_toggle
 | Desktop | Read | Set |
 |---|---|---|
 | GNOME | `gsettings get org.gnome.desktop.input-sources sources` | `gsettings set org.gnome.desktop.input-sources sources "[('xkb', 'us'), ('xkb', 'de')]"`; switch keys: `xkb-options "['grp:alt_shift_toggle']"` |
-| Cinnamon | `gsettings get org.cinnamon.desktop.input-sources sources` | as GNOME, schema `org.cinnamon.desktop.input-sources` |
+| Cinnamon | `gsettings get org.gnome.libgnomekbd.keyboard layouts` | `gsettings set org.gnome.libgnomekbd.keyboard layouts "['us', 'de']"`. See `cinnamon.md`. |
 | KDE Plasma | `kreadconfig6 --file kxkbrc --group Layout --key LayoutList` | System Settings > Keyboard > Layouts. See `kde-plasma.md`. |
 | Xfce | `xfconf-query -c keyboard-layout -l -v` | see `xfce.md` |
 | COSMIC | `cat ~/.config/cosmic/com.system76.CosmicComp/v1/xkb_config` | see `cosmic.md` |

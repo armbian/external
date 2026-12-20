@@ -27,7 +27,7 @@ journalctl -u <unit> -b --no-pager -n 100
 
 | Task | Command |
 |---|---|
-| Start, stop, restart | `sudo systemctl start\|stop\|restart <unit>` |
+| Start, stop, restart | `sudo systemctl start <unit>`, `sudo systemctl stop <unit>`, `sudo systemctl restart <unit>` |
 | On at boot and now | `sudo systemctl enable --now <unit>` |
 | Off at boot and now | `sudo systemctl disable --now <unit>` |
 | Block it fully | `sudo systemctl mask <unit>` (ask first) |

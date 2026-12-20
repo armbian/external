@@ -45,8 +45,13 @@ An overlay switches one on at boot.
 
 ```
 sudo armbian-config --api module_devicetree_overlays show                      # enabled now
-ls /boot/dtb/*/overlay/ 2>/dev/null | head -50                                 # available files
+ls /boot/dtb/overlay/ /boot/dtb/*/overlay/ 2>/dev/null | head -50              # available files
 grep -E '^(overlay_prefix|overlays|user_overlays|fdtfile)=' /boot/armbianEnv.txt
+```
+
+Enable or disable overlays only after the user's yes. `i2c1` and `uart3` are example names:
+
+```
 sudo armbian-config --api module_devicetree_overlays install overlays=i2c1,uart3
 sudo armbian-config --api module_devicetree_overlays remove overlays=uart3
 ```
@@ -84,7 +89,7 @@ Then no overlay is active. Check the names and the `overlay_prefix`.
 | SPI | `/dev/spidevB.C`, `spi-config`, `spi-pipe` | `spi-tools` |
 | UART | `picocom`, `minicom`, `tio` | same names |
 | PWM | `/sys/class/pwm/pwmchipN/` | - |
-| Python | `gpiod`, `smbus2`, `spidev` modules | `python3-libgpiod` (others from pip) |
+| Python | `gpiod`, `smbus2`, `spidev` modules | `python3-libgpiod`, `python3-smbus2`, `python3-spidev` |
 
 GPIO tool syntax differs between releases. Check the version first: `gpiodetect --version`.
 

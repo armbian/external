@@ -36,7 +36,7 @@ gsettings writable <schema> <key>       # false: locked by the administrator
 | Task | Command |
 |---|---|
 | Dark mode | `gsettings set org.gnome.desktop.interface color-scheme prefer-dark` (light: `default` or `prefer-light`) |
-| Accent colour (GNOME 47 and later) | `gsettings set org.gnome.desktop.interface accent-color orange`. Values: `blue teal green yellow orange red pink purple slate brown`. |
+| Accent colour (GNOME 47 and later) | `gsettings set org.gnome.desktop.interface accent-color orange`. Values: `blue teal green yellow orange red pink purple slate`. GNOME 50 also has `brown`. |
 | GTK 3 theme (legacy apps) | `gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita-dark'` |
 | Icon theme | `gsettings set org.gnome.desktop.interface icon-theme 'Numix'` (Armbian default) |
 | Cursor | `gsettings set org.gnome.desktop.interface cursor-theme 'Adwaita'`, `cursor-size 24` |

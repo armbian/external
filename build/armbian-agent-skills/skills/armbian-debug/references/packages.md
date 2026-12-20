@@ -31,7 +31,7 @@ df -h / /boot
 | `NO_PUBKEY` or `not signed` for apt.armbian.com | Old or missing Armbian key | Section 4. |
 | `404 Not Found`, `Release file ... not valid yet` | Mirror out of sync, wrong clock | Retry later, `timedatectl` (clock must be right), section 5. |
 | `No space left on device` | Full root or full `/boot` | `/usr/share/armbian-agent-skills/armbian-debug/references/storage.md`, section Full disk. |
-| Kernel packages kept back | Hold set by armbian-config or `BSPFREEZE` | `sudo armbian-config --api module_armbian_firmware hold status`, then `unhold` if the user wants upgrades. |
+| Kernel packages kept back | Hold set by armbian-config or `BSPFREEZE` | `sudo armbian-config --api module_armbian_firmware hold status; echo $?` (it prints nothing: `0` means on hold), then `unhold` if the user wants upgrades. |
 | `dpkg: error processing package` | Script of that package failed | Read the lines above the error in `/var/log/apt/term.log`. |
 
 Use `apt full-upgrade` for Armbian upgrades. Plain `apt upgrade` can keep back the new kernel.
@@ -62,7 +62,7 @@ Signed-By: /usr/share/keyrings/armbian-archive-keyring.gpg
 
 `/usr/share/keyrings/armbian.gpg` is a link to the same key. Nightly images use
 `beta.armbian.com` instead of `apt.armbian.com`. Switch between them with
-`sudo armbian-config --api module_armbian_firmware repository stable|rolling`.
+`sudo armbian-config --api module_armbian_firmware repository <name>`. `<name>` is `stable` or `rolling`.
 
 Install the key again (back up the old file first):
 

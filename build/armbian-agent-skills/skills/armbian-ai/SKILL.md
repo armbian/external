@@ -155,10 +155,10 @@ Short form on Ubuntu resolute:
 
 ```
 sudo apt install llama.cpp-tools
-llama-cli -hf ggml-org/gemma-3-1b-it-GGUF -t 4 -c 4096 -p "Say hello."
+llama-cli -hf ggml-org/gemma-3-1b-it-GGUF -t 4 -c 4096 -st -p "Say hello."
 ```
 
-`-hf` downloads the file from huggingface.co (here about 0.8 GB). Ask first.
+`-hf` downloads the file from huggingface.co (here about 0.8 GB). Ask first. `-st` exits after one answer.
 
 ## 5. Web chat page and OpenCode
 

@@ -18,8 +18,11 @@ sudo rsync -aAXH --delete /home/ /mnt/backup/home/
 Whole root to a backup disk (the system runs):
 
 ```
-sudo rsync -aAXH --delete --exclude={/dev/*,/proc/*,/sys/*,/run/*,/tmp/*,/mnt/*,/media/*,/lost+found} / /mnt/backup/root/
+sudo rsync -aAXH --delete --exclude='/dev/*' --exclude='/proc/*' --exclude='/sys/*' --exclude='/run/*' \
+  --exclude='/tmp/*' --exclude='/mnt/*' --exclude='/media/*' --exclude='/lost+found' / /mnt/backup/root/
 ```
+
+Each path has its own `--exclude`: this works in every shell.
 
 To copy the system to a new boot disk, use `armbian-install`, not rsync: it also writes the boot loader.
 

@@ -57,7 +57,7 @@ Download with the built-in option. `-hf <user>/<model>` takes the `Q4_K_M` file 
 Add `:Q8_0` to the name for another quantization. Ask the user before a download of many GB.
 
 ```
-llama-cli -hf ggml-org/gemma-3-1b-it-GGUF -p "Say hello."
+llama-cli -hf ggml-org/gemma-3-1b-it-GGUF -st -p "Say hello."
 ```
 
 Or give a file that is on the disk: `-m /path/to/model.gguf`.
@@ -65,7 +65,7 @@ Or give a file that is on the disk: `-m /path/to/model.gguf`.
 ## 3. Run
 
 ```
-llama-cli -m /path/to/model.gguf -t 4 -c 4096 -p "Say hello."
+llama-cli -m /path/to/model.gguf -t 4 -c 4096 -st -p "Say hello."
 llama-bench -m /path/to/model.gguf
 ```
 
@@ -77,6 +77,7 @@ llama-bench -m /path/to/model.gguf
 | `-n <n>` | Maximum number of tokens in the answer. |
 | `-ngl <n>` | Layers on the GPU. Only with a GPU build. |
 | `-sys <text>` | System prompt. |
+| `-st` | Exit after one answer. Without it, `llama-cli` stays in chat mode and waits for input. |
 
 Options change between versions. Check `llama-cli --help` and `llama-server --help` of the installed version.
 
@@ -86,7 +87,7 @@ Boards such as RK3588 have 4 fast and 4 slow cores. Slow cores in the thread set
 
 ```
 lscpu -e=CPU,MAXMHZ                        # the fast cores have the highest MAXMHZ
-taskset -c 4-7 llama-cli -m /path/to/model.gguf -t 4 -c 4096 -p "Say hello."
+taskset -c 4-7 llama-cli -m /path/to/model.gguf -t 4 -c 4096 -st -p "Say hello."
 ```
 
 `4-7` is an example. Take the CPU numbers from the `lscpu` output.

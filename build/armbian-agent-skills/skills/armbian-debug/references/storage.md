@@ -44,8 +44,8 @@ After a repair, look for package damage: `sudo armbianmonitor -v`.
 
 A fake card reports more space than it has. Data written after the real size is lost.
 
-- Full test: `sudo armbianmonitor -c <directory on the card>`. It runs `f3write`, `f3read`
-  and `iozone`. Install `f3` and `iozone3` first. It takes long. iozone3 is in Debian
+- Full test: `armbianmonitor -c <directory on the card>`. It refuses to run as root: do not use `sudo`.
+  It runs `f3write`, `f3read` and `iozone`. Install `f3` and `iozone3` first. It takes long. iozone3 is in Debian
   `non-free` and Ubuntu `multiverse`.
 - Only f3: `f3write <dir>` then `f3read <dir>` (package `f3`).
 - Both tests fill all free space of that filesystem with test files. Ask first. Do not run them on the
@@ -54,7 +54,7 @@ A fake card reports more space than it has. Data written after the real size is 
 - Health of SATA, USB and NVMe disks: `sudo smartctl -a /dev/<disk>` (package `smartmontools`),
   `sudo nvme smart-log /dev/nvme0` (package `nvme-cli`).
 - eMMC wear: `cat /sys/block/mmcblk*/device/life_time 2>/dev/null` (if the driver shows it).
-- Writes to the card: `sudo armbianmonitor -d mmcblk0` shows which processes write.
+- Writes to the card: `sudo timeout 60 armbianmonitor -d mmcblk0` prints the number of pages written to the card.
 
 Armbian reduces writes to flash: `armbian-ramlog` keeps `/var/log` in RAM and
 `armbian-zram-config` puts swap in compressed RAM. Their settings are in

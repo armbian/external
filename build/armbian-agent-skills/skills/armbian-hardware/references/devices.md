@@ -46,7 +46,7 @@ sudo hwclock -w                           # system time to RTC
 
 - Many boards have an RTC without a battery: it loses the time at power off. NTP sets the clock at boot.
 - An external I2C RTC (DS1307, DS3231, PCF8563) needs an overlay, for example `ds1307` on Rockchip (`rockchip-ds1307.dtbo`).
-  Check the overlay names on this machine (`overlays.md` in this directory).
+  Check the overlay names on this machine: `/usr/share/armbian-agent-skills/armbian-hardware/references/overlays.md`.
 - With two RTCs, `rtc0` is the first that registered. Check `name` of each.
 
 ## Watchdog

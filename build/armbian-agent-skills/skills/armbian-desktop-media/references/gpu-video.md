@@ -55,7 +55,7 @@ The SoC of a board: `/usr/share/armbian-agent-skills/armbian-boards/references/b
 - Vendor kernels can use the closed Mali driver (`mali_kbase`, `bifrost_kbase`) with a
   `libmali` user space instead of Mesa. Mesa does not work with that driver.
 - Rockchip RK3588 and RK35xx with the `vendor` branch: an Armbian desktop install at tier
-  `mid` or `full` enables the device tree overlay `panthor-gpu`. Wayland desktops only, not Xfce.
+  `mid` or `full` enables the device tree overlay `panthor-gpu`. Not for Xfce and i3-wm.
   Then the Mesa `panfrost` driver renders. Check:
 
   ```

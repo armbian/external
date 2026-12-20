@@ -1,6 +1,6 @@
 # GPIO, I2C, SPI, UART, PWM and 1-Wire on Armbian
 
-Enable the bus with an overlay first (`overlays.md` in this directory). Then check the device node.
+Enable the bus with an overlay first: `/usr/share/armbian-agent-skills/armbian-hardware/references/overlays.md`. Then check the device node.
 Ask the user before you drive an output pin or write to a device.
 
 ## GPIO with libgpiod
@@ -89,7 +89,7 @@ ls /dev/spidev*                  # spidevB.C: bus B, chip select C
 - `/dev/spidev*` appears only with a spidev overlay (for example `spidev0`, or `spi-spidev` with `param_spidev_spi_bus`).
 - A display or other SPI device with a kernel driver needs its own overlay, not spidev.
 - Test loopback: connect MOSI to MISO, then `echo -n abc | spi-pipe -d /dev/spidev0.0 | od -c` (package `spi-tools`).
-- Python: `pip install spidev` in a virtual environment.
+- Python: package `python3-spidev`.
 
 ## UART
 

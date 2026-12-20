@@ -36,14 +36,15 @@ What it does:
 | Release | Packages |
 |---|---|
 | Debian (bookworm, trixie) | Docker repository `download.docker.com`: `docker-ce`, `docker-ce-cli`, `containerd.io`, `docker-buildx-plugin`, `docker-compose-plugin` |
-| Ubuntu (noble, resolute) | Ubuntu packages: `docker.io`, `docker-buildx`, `docker-compose-v2` |
+| Ubuntu (noble, resolute) | Ubuntu packages: `docker.io`, `docker-buildx`, `docker-compose` |
 
 - It adds the calling user (`SUDO_USER`) to the group `docker`.
 - It creates the Docker network `lsio`. The armbian-config container apps use it.
 - `module_docker remove` removes the packages and keeps images and data.
   `module_docker purge` also deletes `/var/lib/docker` and `/var/lib/containerd`: all images, containers and volumes. Ask first.
 
-Use `docker compose` (with a space): the compose plugin. On Ubuntu noble the package `docker-compose` is the old v1: do not install it.
+Use `docker compose` (with a space): the compose plugin. On Ubuntu noble the package `docker-compose` is the old v1, without the plugin.
+If `docker compose version` fails there, run `sudo apt install docker-compose-v2`.
 
 ## 3. armbian-config container apps
 
@@ -60,7 +61,8 @@ The installed armbian-config can be newer than the catalog. Check it too:
 
 Common facts of these apps:
 
-- Data folder: `/armbian/<app>/` (for example `/armbian/jellyfin/config`). `remove` keeps it. `purge` deletes the configuration.
+- Data folder: `/armbian/<app>/` (for example `/armbian/jellyfin/config`). `remove` keeps it.
+  `purge` deletes the whole folder, with the user data in it (Jellyfin: only `config`).
 - Container name: the app name, for example `jellyfin`, `portainer`, `pihole`.
 - They run as the user who called `sudo` (`PUID`/`PGID`) with the time zone of the host.
 - They restart at boot (`--restart always` or `unless-stopped`).
