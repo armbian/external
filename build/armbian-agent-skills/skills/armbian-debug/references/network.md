@@ -12,7 +12,7 @@ It does not restore the files in `/etc/netplan`. Restore them from the backup. S
 ip -br link; ip -br addr; ip route
 if resolvectl status > /dev/null 2>&1; then resolvectl status | head -n 30; else cat /etc/resolv.conf; fi
 ls /etc/netplan/
-sudo -n cat /etc/netplan/*.yaml 2>/dev/null | sed -E 's/^([[:space:]]*(password|psk|private|key):[[:space:]]*).+/\1<hidden>/'
+sudo -n cat /etc/netplan/*.yaml 2>/dev/null | sed -E 's/^([[:space:]]*(password|psk|private|shared|key):[[:space:]]*).+/\1<hidden>/'
 systemctl is-active NetworkManager systemd-networkd systemd-resolved
 nmcli -t device 2>/dev/null
 rfkill list 2>/dev/null

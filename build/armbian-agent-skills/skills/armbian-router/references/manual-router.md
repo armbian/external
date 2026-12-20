@@ -29,7 +29,7 @@ network:
 - Minimal images: `10-dhcp-all-interfaces.yaml` makes every wired interface a DHCP client.
   It wins over this file. Read the rule about it in
   `/usr/share/armbian-agent-skills/armbian-network/references/netplan.md` first.
-- Follow the procedure of that reference: backup, `sudo netplan generate`, then the user runs `sudo netplan try --timeout 120`.
+- Follow the procedure of that reference: backup, syntax check on a copy, then the user runs `sudo netplan try --timeout 120`.
 - Check: `ip -br addr show end1`.
 
 ## 2. IPv4 forwarding
@@ -171,6 +171,13 @@ bind-interfaces
 ```
 
 Keep `dhcp-option=option:dns-server,192.168.50.1`. The clients then ask the filter on the board.
+Do this before you install the filter: the running dnsmasq holds port 53 until a restart.
+
+```
+dnsmasq --test --conf-file=/etc/dnsmasq.d/agent-lan.conf
+sudo systemctl restart dnsmasq
+sudo ss -tulpn | grep ':53 '          # no dnsmasq line now
+```
 
 ## 5. Docker on a router
 
@@ -179,7 +186,9 @@ Then the board does not route for LAN clients.
 
 - Step 2 prevents this: the sysctl file switches forwarding on at boot, before Docker starts.
 - Read the state: `sudo iptables -S FORWARD | head -n 1` and `sudo nft list ruleset`. `-P FORWARD DROP` shows the drop policy.
-- After step 2, restart the machine or Docker to get a clean state. Ask first: a restart stops the containers.
+- A Docker restart does not remove the drop policy. A reboot does: step 2 then switches forwarding on before Docker starts.
+  Ask first: a reboot stops the containers.
+- Accept rules in the `agent_router` table do not help: a drop in one forward chain is final.
 - Docker also has the daemon option `ip-forward-no-drop`. Check `dockerd --help | grep ip-forward` before you use it.
 - Details: https://docs.docker.com/engine/network/packet-filtering-firewalls/ (part "Docker on a router").
 

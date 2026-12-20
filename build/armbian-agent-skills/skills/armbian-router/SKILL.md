@@ -108,7 +108,7 @@ No secret goes to the shell history.
 sudo nmcli device wifi hotspot ifname wlan0 con-name agent-hotspot ssid "<name>"
 ```
 
-- Optional arguments: `band bg` (2.4 GHz) or `band a` (5 GHz), and `channel <number>`.
+- Optional arguments: `band bg` (2.4 GHz) or `band a` (5 GHz). `channel <number>` works only together with `band`.
 - To set a passphrase, add `password "<8 to 63 characters>"`. Ask the user to run that command.
 - The user reads the passphrase with `sudo nmcli device wifi show-password ifname wlan0`. Do not run it yourself.
 - A hotspot on `wlan0` ends the Wi-Fi client connection on `wlan0`. Ask first if the session uses it.
@@ -148,6 +148,10 @@ NetworkManager way (needs `dnsmasq-base`, see "Wi-Fi hotspot"):
 sudo nmcli connection add type ethernet ifname end1 con-name agent-lan ipv4.method shared ipv4.addresses 192.168.50.1/24 ipv6.method disabled
 sudo nmcli connection up agent-lan
 ```
+
+A shared profile starts its own dnsmasq on port 53 of the LAN address. Pi-hole and AdGuard Home need that port.
+For a DNS filter on the same board, do not use the shared profile. Remove it (`sudo nmcli connection delete agent-lan`),
+then use the manual way with dnsmasq for DHCP only.
 
 Undo: `sudo nmcli connection delete agent-lan`.
 

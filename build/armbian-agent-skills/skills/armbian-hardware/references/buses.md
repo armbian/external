@@ -18,7 +18,7 @@ gpioinfo gpiochip3               # one chip, v1
 
 `gpioget` makes the line an input. Do not read a line that drives a device (a relay, a reset pin, a
 power switch): its state can change. On v2, `gpioget --as-is` keeps the direction. v1 has no such option:
-on v1, read only lines that `gpioinfo` shows as input or unused.
+on v1, read only lines that `gpioinfo` shows as `input`. An unused line can still be an output.
 
 v2 commands:
 

@@ -41,7 +41,8 @@ Steps:
 5. Commit the fix. Commit message: what is wrong, why, and how the patch fixes it. For a
    regression, add a `Fixes:` line: `git log -1 --format='Fixes: %h ("%s")' --abbrev=12 <bad-commit>`.
    Subject: `<subsystem>: <driver>: <change>`, as `git log --oneline <file>` shows for that file.
-6. Check the style of that commit: `./scripts/checkpatch.pl --strict -g HEAD`
+6. Check the style of that commit: `./scripts/checkpatch.pl --strict --no-signoff -g HEAD`.
+   The commit has no sign-off yet: the user adds it in step 9.
 7. Make the patch: `git format-patch -1` (or `-v2` for a new version of a series).
 8. Find the recipients: `./scripts/get_maintainer.pl <patch-file>`
 9. Give the user the patch, the recipients and the send command. The user signs first

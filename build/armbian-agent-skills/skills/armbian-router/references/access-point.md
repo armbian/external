@@ -72,7 +72,7 @@ network:
 - It needs the package `dnsmasq-base`.
 - Optional keys under the SSID: `band` with value `2.4GHz` or `5GHz`, and `channel`.
 - Apply with the procedure of `/usr/share/armbian-agent-skills/armbian-network/references/netplan.md`:
-  backup, `sudo netplan generate`, then the user runs `sudo netplan try --timeout 120`.
+  backup, syntax check on a copy, then the user runs `sudo netplan try --timeout 120`.
 
 ## Sources
 

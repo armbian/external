@@ -65,17 +65,17 @@ Copies every block, also the boot loader. The source must not be in use: boot th
 or read the SD card in another computer.
 
 ```
-sudo bash -o pipefail -c 'dd if=/dev/mmcblk1 bs=4M status=progress | gzip > /mnt/backup/board.img.gz' &&
+bash -o pipefail -c 'sudo dd if=/dev/mmcblk1 bs=4M status=progress | gzip > /mnt/backup/board.img.gz' &&
 	gzip -t /mnt/backup/board.img.gz && echo "image OK"
 ```
 
-Accept the image only when the command prints `image OK`. With `pipefail`, a read error of `dd` fails the command.
+Only `dd` runs as root. The user's shell writes the image file. Accept the image only when the command prints `image OK`. With `pipefail`, a read error of `dd` fails the command.
 
 Restore writes over the whole target disk. Ask first, check the device name twice:
 
 ```
 gzip -t /mnt/backup/board.img.gz &&
-	sudo bash -o pipefail -c 'gunzip -c /mnt/backup/board.img.gz | dd of=/dev/sdX bs=4M status=progress conv=fsync'
+	bash -o pipefail -c 'gunzip -c /mnt/backup/board.img.gz | sudo dd of=/dev/sdX bs=4M status=progress conv=fsync'
 ```
 
 `gzip -t` checks the image first: a damaged image must not reach the disk.

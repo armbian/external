@@ -76,8 +76,11 @@ The `watchdog` package is a second, older method. Do not use both.
 - A USB 3 device on a USB 2 speed: cable, port, or a board that shares the lane with PCIe.
 - Disable USB autosuspend for one device: find its path with `lsusb -t` and `ls /sys/bus/usb/devices/`, then
   `echo on | sudo tee /sys/bus/usb/devices/<port>/power/control`. This lasts until reboot or unplug.
-- Keep it after reboot with a udev rule in `/etc/udev/rules.d/50-usb-power.rules` (IDs from `lsusb`):
+- Keep it after reboot with a udev rule in `/etc/udev/rules.d/70-usb-power.rules` (IDs from `lsusb`):
   `ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="<vid>", ATTR{idProduct}=="<pid>", TEST=="power/control", ATTR{power/control}="on"`
+  The number 70 is necessary: the systemd rule `60-autosuspend.rules` can set `auto` again after a lower number.
+  The rule matches all devices with these IDs. For one of two equal devices, add `ATTR{serial}=="<serial>"`.
+  Read the serial with `udevadm info -a -p /sys/bus/usb/devices/<port> | grep serial`.
 - For all USB devices: kernel option `usbcore.autosuspend=-1` in `extraargs=` of `/boot/armbianEnv.txt`. Ask first.
 - PCIe link: `sudo lspci -vv | grep -E 'LnkCap|LnkSta'`. `LnkSta` lower than `LnkCap` means a slower link than possible.
 

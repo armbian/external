@@ -50,7 +50,7 @@ A fake card reports more space than it has. Data written after the real size is 
 - Only f3: `f3write <dir>` then `f3read <dir>` (package `f3`).
 - Both tests fill all free space of that filesystem with test files. Ask first. Do not run them on the
   root filesystem of a running system: services fail without space. Use an empty directory on the card.
-  Remove the test files after the test: `rm <dir>/*.h2w`.
+  Remove the test files after the test: `sudo sh -c 'rm <dir>/*.h2w'`.
 - Health of SATA, USB and NVMe disks: `sudo smartctl -a /dev/<disk>` (package `smartmontools`),
   `sudo nvme smart-log /dev/nvme0` (package `nvme-cli`).
 - eMMC wear: `cat /sys/block/mmcblk*/device/life_time 2>/dev/null` (if the driver shows it).

@@ -75,9 +75,11 @@ The agent edits netplan files instead. That is safe with `netplan try`.
 
 ## Change the network with netplan
 
-1. Back up: `sudo cp -a /etc/netplan /root/netplan.bak.$(date +%F-%H%M)`.
+1. Back up to a new directory, and keep its path: `b=$(sudo mktemp -d /root/netplan.bak.XXXXXX); sudo cp -a /etc/netplan/. "$b/"; echo "$b"`.
 2. Write one file, for example `/etc/netplan/50-agent.yaml`. Keep the `renderer` of the image.
-3. Check the syntax: `sudo netplan generate`.
+3. Check the syntax on a copy. Do not run plain `sudo netplan generate` before `netplan try`: it writes the new
+   setting to `/run`, and `netplan try` then takes that as the state to restore.
+   `t=$(sudo mktemp -d); sudo mkdir "$t/etc"; sudo cp -a /etc/netplan "$t/etc/"; sudo netplan generate --root-dir "$t"; sudo rm -r "$t"`
 4. Apply with rollback: `sudo netplan try --timeout 120`. The user presses Enter to keep it.
    Without Enter, netplan restores the running network. It does not restore the files: put the backup
    back, as step 6 of `/usr/share/armbian-agent-skills/armbian-network/references/netplan.md` shows. `netplan try` needs a terminal:

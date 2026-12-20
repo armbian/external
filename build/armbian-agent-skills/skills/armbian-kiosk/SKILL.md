@@ -84,10 +84,11 @@ sudo armbian-config --api module_desktops login de=<name>; echo $?
 - Exit code 0 of `login` means auto-login is on. `manual` turns it off.
 - `auto` logs in the user who runs `sudo`. From a root shell, it logs in the first user with UID 1000 or higher.
   It has no option for another user. Do not edit the display manager files by hand.
-- That user is the kiosk account of this method. For a locked-down account without `sudo`, use method A.
+- So this method logs in an administrator account that has `sudo`. The `kiosk` user without `sudo` cannot be selected.
+  Tell the user. For a locked-down account, use method A.
 - Files and details: `/usr/share/armbian-agent-skills/armbian-desktop/references/session-power.md`.
 
-Autostart entry of that user, without `sudo`. File `~/.config/autostart/kiosk.desktop`:
+Autostart entry in the home of the auto-login user, written without `sudo`. File `~/.config/autostart/kiosk.desktop`:
 
 ```
 [Desktop Entry]
@@ -114,14 +115,18 @@ ls /usr/share/wayland-sessions/gnome-kiosk-script-wayland.desktop
 
 ```
 #!/bin/sh
-firefox-esr --kiosk https://example.org
+browser=$(command -v firefox-esr || command -v firefox)
+"$browser" --kiosk https://example.org
 sleep 1
 exec "$0" "$@"
 ```
 
+- The command is `firefox-esr` on Debian and `firefox` on Ubuntu. The script takes the one that is installed.
+
 - The last line starts the script again when the application exits.
 - Select the session once in the gdm login screen: "Kiosk Script Session". Ask the user to do this.
-  Then enable auto-login as in method B. Reboot and check that the kiosk session starts.
+  Then enable auto-login as in method B. It logs in the `sudo` caller: write the script in the home of that user.
+  Reboot and check that the kiosk session starts.
 - trixie and noble also have an X11 session file in `/usr/share/xsessions`. resolute does not.
 - GNOME settings (`gsettings`) apply to this session too.
 
@@ -177,7 +182,8 @@ sudo armbian-config --api module_overlayfs remove
   With `overlayroot="tmpfs"`, overlayroot also makes the other file systems of `/etc/fstab` read-only (parameter `recurse`, default 1).
   For a writable data partition, set `overlayroot="tmpfs:recurse=0"` in `/etc/overlayroot.conf` on the real root.
   Read the comments in `/etc/overlayroot.conf` first. Reboot, then test a write and a second reboot.
-  A new `install` writes the file again. Data partitions and fstab: `/usr/share/armbian-agent-skills/armbian-storage/SKILL.md`.
+  A new `install` writes the file again: after each `install`, set `recurse=0` again before the reboot, then test a write.
+  Data partitions and fstab: `/usr/share/armbian-agent-skills/armbian-storage/SKILL.md`.
 - Docker and other limits: `/usr/share/armbian-agent-skills/armbian-storage/references/shares.md`, part "Read-only root".
 
 ### Updates: automatic or frozen
@@ -185,7 +191,7 @@ sudo armbian-config --api module_overlayfs remove
 | Choice | Use it when | How |
 |---|---|---|
 | Automatic security updates | Writable root, the machine has network access | `module_armbian_upgrades`: `/usr/share/armbian-agent-skills/armbian-security/SKILL.md`, part "Automatic updates" |
-| Frozen appliance | Read-only root, or the application must not change | Planned maintenance: `remove`, reboot, `sudo apt update`, `sudo apt upgrade`, `install`, reboot |
+| Frozen appliance | Read-only root, or the application must not change | Planned maintenance: `remove`, reboot, `sudo apt update`, `sudo apt upgrade`, `install`, `recurse=0` again if used, reboot |
 
 On an overlay root, updates go to RAM and a reboot drops them. Do not enable automatic updates there.
 A frozen machine gets no security fixes: keep it behind a firewall and plan the maintenance.

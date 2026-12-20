@@ -5,14 +5,19 @@ Replace interface names, addresses and the renderer with the values of this mach
 
 Procedure for each example:
 
-1. Back up: `sudo cp -a /etc/netplan /root/netplan.bak.$(date +%F-%H%M)`.
+1. Back up to a new directory, and keep its path:
+   `b=$(sudo mktemp -d /root/netplan.bak.XXXXXX); sudo cp -a /etc/netplan/. "$b/"; echo "$b"`.
 2. Write the file, then `sudo chmod 600 <file>`.
-3. `sudo netplan generate` (syntax check).
+3. Syntax check on a copy. Do not run plain `sudo netplan generate` before `netplan try`: it writes the new
+   setting to `/run`, and `netplan try` then takes that as the state to restore.
+   `t=$(sudo mktemp -d); sudo mkdir "$t/etc"; sudo cp -a /etc/netplan "$t/etc/"; sudo netplan generate --root-dir "$t"; sudo rm -r "$t"`
 4. The user runs `sudo netplan try --timeout 120` and presses Enter to keep it.
 5. Check with `ip -br addr`, `ip route`, `resolvectl status`.
 6. Not kept (timeout or rejected): `netplan try` restores the running network only. The new files stay
-   in `/etc/netplan` and return at the next boot. Restore the backup of step 1, also files you moved away:
-   `sudo rm -r /etc/netplan && sudo cp -a /root/netplan.bak.<stamp> /etc/netplan && sudo netplan generate`.
+   in `/etc/netplan` and return at the next boot. Restore the backup of step 1, also files you moved away.
+   Copy first, replace the directory only when the copy passes (`<backup>` is the path of step 1):
+   `sudo cp -a <backup> /etc/netplan.new && sudo mv /etc/netplan /etc/netplan.failed && sudo mv /etc/netplan.new /etc/netplan && sudo netplan generate`.
+   Then check the files and remove `/etc/netplan.failed`.
 
 Rules:
 
@@ -25,7 +30,7 @@ Rules:
   `sudo mv /etc/netplan/10-dhcp-all-interfaces.yaml /root/`.
   The armbian-config item "Remove Fallback DHCP Configuration" deletes the same file.
   Then define every wired interface that needs DHCP in your own file.
-  Check the result: `ls /run/systemd/network/` after `sudo netplan generate`.
+  Check the result in the copy of step 3: `ls "$t/run/systemd/network/"` before you remove `$t`.
 - `netplan set` can also change a value: `sudo netplan set --origin-hint armbian ethernets.end0.dhcp4=true`.
   It moves the interface into `armbian.yaml`. It fails when another file refers to that interface.
 
@@ -139,7 +144,8 @@ network:
           keepalive: 25
 ```
 
-Make keys: `(umask 077; wg genkey | tee privatekey | wg pubkey > publickey)`. The umask makes `privatekey` mode `600` from the start.
+Make keys: `(umask 077; set -C; wg genkey > privatekey) && wg pubkey < privatekey > publickey`.
+The umask makes `privatekey` mode `600` from the start. `set -C` refuses to write over a file that exists.
 `allowed-ips: [0.0.0.0/0]` sends all traffic through the tunnel. That can cut the agent connection.
 
 ## Status and differences
