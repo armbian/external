@@ -75,7 +75,8 @@ The agent edits netplan files instead. That is safe with `netplan try`.
 
 ## Change the network with netplan
 
-1. Back up to a new directory, and keep its path: `b=$(sudo mktemp -d /root/netplan.bak.XXXXXX); sudo cp -a /etc/netplan/. "$b/"; echo "$b"`.
+1. Back up to a new directory, and keep its path: `b=$(sudo mktemp -d /root/netplan.bak.XXXXXX) && sudo cp -a /etc/netplan/. "$b/" && echo "backup: $b"`.
+   Continue only when it prints `backup:`.
 2. Write one file, for example `/etc/netplan/50-agent.yaml`. Keep the `renderer` of the image.
 3. Check the syntax on a copy. Do not run plain `sudo netplan generate` before `netplan try`: it writes the new
    setting to `/run`, and `netplan try` then takes that as the state to restore.

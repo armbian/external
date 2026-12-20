@@ -92,7 +92,7 @@ services:
     image: nginx:stable
     restart: unless-stopped
     ports:
-      - "127.0.0.1:8080:80"          # localhost only; a reverse proxy publishes it
+      - "127.0.0.1:8080:80"          # localhost only (Docker Engine 28.0.0 or newer); a reverse proxy publishes it
     volumes:
       - ./data:/usr/share/nginx/html
     mem_limit: 256m

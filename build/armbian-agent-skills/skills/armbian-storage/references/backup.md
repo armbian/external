@@ -67,9 +67,12 @@ On a root with `armbian-snapshots`, use `armbian-snapshot` for system snapshots.
 Copies every block, also the boot loader. The source must not be in use: boot the board from another medium,
 or read the SD card in another computer.
 
+The user must be able to write the target directory. On a root-owned disk, make a private one first:
+`sudo install -d -m 700 -o "$USER" /mnt/backup/$USER`.
+
 ```
-bash -o pipefail -c 'sudo dd if=/dev/mmcblk1 bs=4M status=progress | gzip > /mnt/backup/board.img.gz' &&
-	sudo gzip -t /mnt/backup/board.img.gz && echo "image OK"
+bash -o pipefail -c 'sudo dd if=/dev/mmcblk1 bs=4M status=progress | gzip > /mnt/backup/$USER/board.img.gz' &&
+	gzip -t /mnt/backup/$USER/board.img.gz && echo "image OK"
 ```
 
 Only `dd` runs as root. The user's shell writes the image file. Accept the image only when the command prints `image OK`. With `pipefail`, a read error of `dd` fails the command.
@@ -77,8 +80,8 @@ Only `dd` runs as root. The user's shell writes the image file. Accept the image
 Restore writes over the whole target disk. Ask first, check the device name twice:
 
 ```
-sudo gzip -t /mnt/backup/board.img.gz &&
-	bash -o pipefail -c 'gunzip -c /mnt/backup/board.img.gz | sudo dd of=/dev/sdX bs=4M status=progress conv=fsync'
+sudo gzip -t /mnt/backup/$USER/board.img.gz &&
+	bash -o pipefail -c 'sudo gunzip -c /mnt/backup/$USER/board.img.gz | sudo dd of=/dev/sdX bs=4M status=progress conv=fsync'
 ```
 
 `gzip -t` checks the image first: a damaged image must not reach the disk.

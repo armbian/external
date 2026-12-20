@@ -18,13 +18,16 @@ sudo ufw default deny incoming
 sudo ufw default allow outgoing
 sudo ufw allow 22/tcp                 # use the SSH port of this machine
 sudo ufw allow from 192.168.1.0/24 to any port 445 proto tcp
-sudo systemd-run --on-active=300 ufw disable      # safety net: turns ufw off again after 5 minutes
+sudo systemd-run --on-active=300 ufw disable      # safety net, ufw inactive before: turns it off again after 5 minutes
 sudo ufw --force enable
 sudo ufw status verbose
 ```
 
 - Add the SSH rule before `enable`.
 - The safety net must start before `enable`, as in the block. Ask the user to test a new SSH login.
+- If `sudo ufw status` shows `Status: active` before the change, the safety net must restore the old rules, not turn
+  the firewall off. Back up first, and use this safety net in place of the `ufw disable` line, before the first new rule:
+  `b=$(sudo mktemp -d /root/ufw.bak.XXXXXX) && sudo cp -a /etc/ufw/. "$b/" && sudo systemd-run --on-active=300 sh -c "cp -a $b/. /etc/ufw/ && ufw reload"`.
   When it works, stop the timer: find it with `systemctl list-timers 'run-*'`, then `sudo systemctl stop <timer>`.
 - `ufw enable` without `--force` asks a question. The agent shell cannot answer it.
 - `sudo ufw limit 22/tcp` blocks an address with many new connections in a short time.

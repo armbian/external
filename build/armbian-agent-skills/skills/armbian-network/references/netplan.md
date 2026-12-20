@@ -6,7 +6,8 @@ Replace interface names, addresses and the renderer with the values of this mach
 Procedure for each example:
 
 1. Back up to a new directory, and keep its path:
-   `b=$(sudo mktemp -d /root/netplan.bak.XXXXXX); sudo cp -a /etc/netplan/. "$b/"; echo "$b"`.
+   `b=$(sudo mktemp -d /root/netplan.bak.XXXXXX) && sudo cp -a /etc/netplan/. "$b/" && echo "backup: $b"`.
+   Continue only when it prints `backup:`.
 2. Write the file, then `sudo chmod 600 <file>`.
 3. Syntax check on a copy. Do not run plain `sudo netplan generate` before `netplan try`: it writes the new
    setting to `/run`, and `netplan try` then takes that as the state to restore.

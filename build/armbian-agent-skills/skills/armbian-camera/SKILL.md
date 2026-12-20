@@ -144,8 +144,9 @@ Ask first. Replace the node, the size and the format with values from `--list-fo
   List what ffmpeg sees: `ffmpeg -f v4l2 -list_formats all -i /dev/video0`.
 - `fswebcam -S 10` skips 10 frames. The first frames are often dark because auto exposure is not ready.
 - The `v4l2-ctl` line gives a JPEG file only with pixel format `MJPG`. With other formats the file is raw data.
-- With libcamera: replace `v4l2src device=/dev/video0 num-buffers=1` with `libcamerasrc` (package `gstreamer1.0-libcamera`).
-  `libcamerasrc` has no `num-buffers` property: the pipeline runs until Ctrl+C, and `-e` then closes the file.
+- With libcamera: replace `v4l2src device=/dev/video0 num-buffers=1` with `libcamerasrc` (package `gstreamer1.0-libcamera`),
+  and `jpegenc` with `jpegenc snapshot=true`. `libcamerasrc` has no `num-buffers` property: `snapshot=true` ends
+  the pipeline after one frame.
   For one photo with libcamera, use `cam`: `/usr/share/armbian-agent-skills/armbian-camera/references/csi.md`.
   Camera names for its `camera-name` property come from `cam -l`.
 

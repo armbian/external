@@ -150,8 +150,16 @@ sudo nmcli connection up agent-lan
 ```
 
 A shared profile starts its own dnsmasq on port 53 of the LAN address. Pi-hole and AdGuard Home need that port.
-For a DNS filter on the same board, do not use the shared profile. Remove it (`sudo nmcli connection delete agent-lan`),
-then use the manual way with dnsmasq for DHCP only.
+For a DNS filter on the same board, do not use the shared profile. Save it, then remove it, then use the manual way
+with dnsmasq for DHCP only:
+
+```
+b=$(sudo mktemp -d /root/agent-lan.bak.XXXXXX) && sudo cp -a /etc/NetworkManager/system-connections/agent-lan.nmconnection "$b/" &&
+	echo "backup: $b" && sudo nmcli connection delete agent-lan
+```
+
+Continue only when it prints `backup:`. To go back, undo the manual way, then restore the profile:
+`sudo install -m 600 "$b/agent-lan.nmconnection" /etc/NetworkManager/system-connections/ && sudo nmcli connection reload && sudo nmcli connection up agent-lan`.
 
 Undo: `sudo nmcli connection delete agent-lan`.
 

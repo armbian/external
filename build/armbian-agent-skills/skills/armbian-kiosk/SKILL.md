@@ -88,7 +88,10 @@ sudo armbian-config --api module_desktops login de=<name>; echo $?
   Tell the user. For a locked-down account, use method A.
 - Files and details: `/usr/share/armbian-agent-skills/armbian-desktop/references/session-power.md`.
 
-Autostart entry in the home of the auto-login user, written without `sudo`. File `~/.config/autostart/kiosk.desktop`:
+Autostart entry in the home of the auto-login user, written without `sudo`. File `~/.config/autostart/kiosk.desktop`.
+From a root shell, `~` is the home of root: find the user first with
+`getent passwd | awk -F: '$3 >= 1000 && $3 < 65534 {print $1; exit}'`, then write the file as that user (`sudo -u <user>`).
+Write the script of method B in the same home.
 
 ```
 [Desktop Entry]

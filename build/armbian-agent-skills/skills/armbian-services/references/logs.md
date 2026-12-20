@@ -70,6 +70,8 @@ All logs then go to disk directly. More writes to the SD card. Ask the user firs
    With `ENABLED=false`, the shutdown does not save them.
 2. Set `ENABLED=false` in `/etc/default/armbian-ramlog`.
 3. Reboot (ask first).
+   Entries written between step 1 and the reboot can still be lost: with `ENABLED=false` the shutdown does not save
+   them. Keep that window short: reboot right after step 2.
 4. Check: `findmnt /var/log` shows no zram or tmpfs.
 
 Other settings in `/etc/default/armbian-ramlog`:

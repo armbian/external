@@ -43,8 +43,10 @@ A password belongs in a file with mode 600 (`root-password-file=`), never on the
   Use `uefi-x86` for an amd64 host. Check that the link answers before you use it.
 
 ```
-sudo test -e /var/lib/libvirt/images/armbian-vm.qcow2 && echo "file exists: use another name" ||
-	sudo curl -fL -o /var/lib/libvirt/images/armbian-vm.qcow2 https://dl.armbian.com/uefi-arm64/Trixie_cloud_minimal-qcow2
+f=/var/lib/libvirt/images/armbian-vm.qcow2
+sudo test -e "$f" && echo "file exists: use another name" ||
+	{ t=$(sudo mktemp "$f.XXXXXX") && sudo curl -fL -o "$t" https://dl.armbian.com/uefi-arm64/Trixie_cloud_minimal-qcow2 &&
+		sudo ln "$t" "$f" && echo "download OK"; sudo rm -f "$t"; }
 sudo qemu-img info /var/lib/libvirt/images/armbian-vm.qcow2      # file format must be qcow2
 ```
 

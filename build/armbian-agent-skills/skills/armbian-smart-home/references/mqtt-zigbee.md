@@ -147,6 +147,8 @@ services:
 ```
 
 The page controls devices. `127.0.0.1:8080:8080` keeps it on this board: use an SSH tunnel to open it.
+This holds from Docker Engine 28.0.0. Older engines let hosts on the same LAN reach a port published to `127.0.0.1`.
+Check before the start: `sudo docker version --format '{{.Server.Version}}'`. Older than 28.0.0: update Docker first.
 For the LAN, after the user's yes, replace `127.0.0.1` with the LAN address of the board. Never use a public address.
 
 ```

@@ -64,7 +64,9 @@ sudo docker pull ghcr.io/open-webui/open-webui:slim
 sudo docker rm -f open-webui
 ```
 
-Then run the `docker run` command from "Start it" again.
+Then run the `docker run` command from "Start it" again, with the binding that the container had.
+Check it before `docker rm`: `sudo docker inspect -f '{{range .Config.Env}}{{println .}}{{end}}' open-webui | grep '^HOST='`.
+`HOST=127.0.0.1`: run the command as it is. No `HOST` line: LAN access is on, run it without `-e HOST=127.0.0.1`.
 
 ## Remove
 

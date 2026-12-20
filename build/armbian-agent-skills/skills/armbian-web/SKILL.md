@@ -167,13 +167,13 @@ Ports and data folders: `/usr/share/armbian-agent-skills/armbian-containers/refe
 Database basics with the packages:
 
 ```
-install -m 600 /dev/null app.sql      # then write the SQL below into this file
-sudo mariadb < app.sql && rm app.sql
+f=$(mktemp --suffix=.sql); echo "$f"  # a new file, mode 600: write the SQL below into it
+sudo mariadb < "$f"; rm -f "$f"
 sudo -u postgres createuser --pwprompt app
 sudo -u postgres createdb -O app app
 ```
 
-SQL for `app.sql`. The password stays in a file with mode 600, not on a command line:
+SQL for that file. The password stays in a file with mode 600, not on a command line:
 
 ```
 CREATE DATABASE app;
@@ -184,11 +184,11 @@ GRANT ALL ON app.* TO 'app'@'localhost';
 The user chooses the passwords. Backups, readable by root or `postgres` only:
 
 ```
-sudo sh -c 'umask 077; f=$(mktemp /root/all-mariadb.XXXXXX) && mariadb-dump --all-databases > "$f" && mv "$f" /root/all-mariadb.sql'
-sudo -u postgres sh -c 'umask 077; f=$(mktemp /var/lib/postgresql/all-postgres.XXXXXX) && pg_dumpall > "$f" && mv "$f" /var/lib/postgresql/all-postgres.sql'
+sudo sh -c 'umask 077; f=$(mktemp /root/all-mariadb.XXXXXX) && { mariadb-dump --all-databases > "$f" && mv "$f" /root/all-mariadb.sql || { rm -f "$f"; exit 1; }; }'
+sudo -u postgres sh -c 'umask 077; f=$(mktemp /var/lib/postgresql/all-postgres.XXXXXX) && { pg_dumpall > "$f" && mv "$f" /var/lib/postgresql/all-postgres.sql || { rm -f "$f"; exit 1; }; }'
 ```
 
-Each dump goes to a new file with mode 600. It replaces the old dump only when the dump passes.
+Each dump goes to a new file with mode 600. It replaces the old dump only when the dump passes. A failed dump removes its file.
 
 ## 9. Web apps from armbian-config
 

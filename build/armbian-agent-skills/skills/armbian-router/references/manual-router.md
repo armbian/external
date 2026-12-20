@@ -26,6 +26,7 @@ network:
 ```
 
 - The LAN interface has no default route and no gateway.
+- Keep the `renderer` of the image. On a NetworkManager image, write `renderer: NetworkManager`, not `networkd`.
 - Minimal images: `10-dhcp-all-interfaces.yaml` makes every wired interface a DHCP client.
   It wins over this file. Read the rule about it in
   `/usr/share/armbian-agent-skills/armbian-network/references/netplan.md` first.

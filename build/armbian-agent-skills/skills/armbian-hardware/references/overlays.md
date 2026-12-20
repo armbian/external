@@ -24,6 +24,10 @@ Check which one this machine uses:
 ls /boot/boot.scr /boot/extlinux/extlinux.conf /etc/armbian-grub-with-dtb 2>/dev/null
 ```
 
+More than one can exist. `/etc/armbian-grub-with-dtb` means GRUB. U-Boot looks for `extlinux/extlinux.conf`
+before `boot.scr` in its standard boot order, so with both files it reads extlinux. A board can change that order:
+when both exist, tell the user and ask before you edit.
+
 ## Find overlay names
 
 ```
