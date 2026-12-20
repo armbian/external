@@ -77,7 +77,16 @@ A change of passwords needs `sudo systemctl reload mosquitto`.
 
 ## Test
 
-Do not put a password on the command line. Put the login in an options file of your user. One option per line:
+Do not put a password on the command line. Put the login in an options file of your user.
+Create the files with mode 600 before you write the password:
+
+```
+mkdir -p ~/.config
+(umask 077; touch ~/.config/mosquitto_sub ~/.config/mosquitto_pub)
+chmod 600 ~/.config/mosquitto_sub ~/.config/mosquitto_pub
+```
+
+One option per line:
 
 ```
 # ~/.config/mosquitto_sub  and  ~/.config/mosquitto_pub
@@ -87,7 +96,6 @@ Do not put a password on the command line. Put the login in an options file of y
 ```
 
 ```
-chmod 600 ~/.config/mosquitto_sub ~/.config/mosquitto_pub
 mosquitto_sub -t 'test/#' -v -C 1 -W 10 &
 mosquitto_pub -t test/hello -m 1
 ```
@@ -131,12 +139,15 @@ services:
       - ./data:/app/data
       - /run/udev:/run/udev:ro
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"
     environment:
       - TZ=Europe/Berlin
     devices:
       - /dev/serial/by-id/<id-of-your-stick>:/dev/ttyACM0
 ```
+
+The page controls devices. `127.0.0.1:8080:8080` keeps it on this board: use an SSH tunnel to open it.
+For the LAN, after the user's yes, replace `127.0.0.1` with the LAN address of the board. Never use a public address.
 
 ```
 cd /armbian/zigbee2mqtt

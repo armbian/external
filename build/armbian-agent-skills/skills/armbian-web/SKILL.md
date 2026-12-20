@@ -175,9 +175,11 @@ sudo -u postgres createdb -O app app
 The user chooses the passwords. Backups, readable by root or `postgres` only:
 
 ```
-sudo sh -c 'umask 077; mariadb-dump --all-databases > /root/all-mariadb.sql'
-sudo -u postgres sh -c 'umask 077; pg_dumpall > /var/lib/postgresql/all-postgres.sql'
+sudo sh -c 'umask 077; f=$(mktemp /root/all-mariadb.XXXXXX) && mariadb-dump --all-databases > "$f" && mv "$f" /root/all-mariadb.sql'
+sudo -u postgres sh -c 'umask 077; f=$(mktemp /var/lib/postgresql/all-postgres.XXXXXX) && pg_dumpall > "$f" && mv "$f" /var/lib/postgresql/all-postgres.sql'
 ```
+
+Each dump goes to a new file with mode 600. It replaces the old dump only when the dump passes.
 
 ## 9. Web apps from armbian-config
 

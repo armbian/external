@@ -27,7 +27,7 @@ Keep the session key in a file that only root can read. Do not put it on the com
 sudo install -d -m 700 /etc/open-webui
 sudo sh -c 'umask 077; printf "WEBUI_SECRET_KEY=%s\n" "$(openssl rand -hex 32)" > /etc/open-webui/env'
 sudo docker run -d --name open-webui --network=host --restart always \
-  --env-file /etc/open-webui/env \
+  --env-file /etc/open-webui/env -e HOST=127.0.0.1 \
   -e OLLAMA_BASE_URL=http://127.0.0.1:11434 \
   -v open-webui:/app/backend/data \
   ghcr.io/open-webui/open-webui:slim
@@ -37,13 +37,18 @@ Check the result:
 
 ```
 sudo docker ps --filter name=open-webui
-sudo docker logs --tail 30 open-webui       # ready at "Uvicorn running on http://0.0.0.0:8080"
+sudo docker logs --tail 30 open-webui       # ready at "Uvicorn running on http://127.0.0.1:8080"
 sudo ss -tlnp | grep 8080
 ```
 
-Then the user opens `http://<ip-of-the-machine>:8080`.
+The first account that someone creates is the administrator. For that reason the first start listens on this machine only (`HOST=127.0.0.1`).
 
-- The first account that someone creates is the administrator. The user must create it at once.
+1. The user opens `http://127.0.0.1:8080` on the machine and creates the account.
+   From another computer: `ssh -L 8080:127.0.0.1:8080 <user>@<ip-of-the-machine>`, then the same address there.
+2. After the account exists, ask the user. Then create the container again with the same command without `-e HOST=127.0.0.1`:
+   `sudo docker rm -f open-webui`, then `docker run`. The account stays in the volume.
+3. Then the page is at `http://<ip-of-the-machine>:8080`.
+
 - Port 8080 is a common port. If `ss` shows another service on it before the start, stop and ask the user.
 - Chats, users and settings are in the Docker volume `open-webui`.
 - For access from outside the LAN, use a VPN or a reverse proxy with TLS:

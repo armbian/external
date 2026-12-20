@@ -34,13 +34,16 @@ sudo systemctl stop ollama
 sudo mkdir -p /mnt/data/ollama
 sudo cp -a /usr/share/ollama/.ollama/models /mnt/data/ollama/
 sudo chown -R ollama:ollama /mnt/data/ollama
+sudo mkdir -p /etc/systemd/system/ollama.service.d
 printf '[Service]\nEnvironment="OLLAMA_MODELS=/mnt/data/ollama/models"\n' | sudo tee /etc/systemd/system/ollama.service.d/models.conf
 sudo systemctl daemon-reload
 sudo systemctl start ollama
+systemctl show ollama -p Environment       # must contain OLLAMA_MODELS=/mnt/data/ollama/models
 ollama list                                # the same models as before
 ```
 
-Only when `ollama list` is correct: ask the user, then remove `/usr/share/ollama/.ollama/models`.
+Only when the service shows the new path and `ollama list` is correct: ask the user, then remove `/usr/share/ollama/.ollama/models`.
+Without the new path in the service, Ollama still uses the old folder: do not remove it.
 The disk must be mounted before the service starts. Disk and mount help: `/usr/share/armbian-agent-skills/armbian-storage/SKILL.md`.
 
 ## Remove a setting

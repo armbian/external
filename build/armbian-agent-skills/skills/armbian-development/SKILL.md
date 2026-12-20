@@ -17,7 +17,7 @@ Ask the user before you:
 - reboot,
 - download and run an install script from the Internet,
 - install Python packages outside a virtual environment,
-- open a development server to the network.
+- open a development server to the network. This includes the code-server install of section 8: it has no login.
 
 To build Armbian images, kernels or U-Boot, read `/usr/share/armbian-agent-skills/armbian-build/SKILL.md`.
 To send a fix to a project, read `/usr/share/armbian-agent-skills/armbian-contribute/SKILL.md`.
@@ -193,6 +193,9 @@ read `/usr/share/armbian-agent-skills/armbian-development/references/cross.md`.
 |---|---|
 | Editor on the PC, files over SSH (VS Code Remote SSH and others) | A working SSH login on the board. SSH setup and keys: `/usr/share/armbian-agent-skills/armbian-security/references/ssh.md`. Board requirements: the VS Code documentation in "Sources". |
 | VS Code in a browser (code-server) | Docker. arm64 or x86-64 only. |
+
+The install opens port 8443 on all interfaces with no login. Each person who reaches the port gets a shell in the container.
+Tell the user this and get a yes before the install. The module has no option for a password.
 
 ```
 sudo armbian-config --api module_code-server install

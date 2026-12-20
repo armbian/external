@@ -20,7 +20,8 @@ Facts of the module:
 | `purge` | Also deletes `/armbian/octoprint`. Ask first. |
 
 The module does not pass the printer serial port to the container. OctoPrint then finds no port.
-Fix: create the container again with the serial device. Ask first. The data folder stays.
+Fix: create the container again with the serial device. The data folder stays.
+This stops OctoPrint: a print that runs fails. Ask the user, and continue only when the user confirms that the printer is idle.
 Replace `/dev/ttyACM0` with the device from section 6 of the skill. Add `--device /dev/video0:/dev/video0` for a webcam.
 
 ```
@@ -32,6 +33,6 @@ sudo docker run -d --name=octoprint --restart=always \
   -p 7981:80 octoprint/octoprint:latest
 ```
 
-Connect the printer before the container starts. After a new USB connection, restart it: `sudo docker restart octoprint`.
+Connect the printer before the container starts. After a new USB connection, restart it: `sudo docker restart octoprint`. The same rule applies: first ask, and only when no print runs.
 Before a later `module_octoprint install`, run `module_octoprint remove`. The name `octoprint` must be free.
 Image options: https://github.com/OctoPrint/octoprint-docker.

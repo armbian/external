@@ -42,11 +42,13 @@ A password belongs in a file with mode 600 (`root-password-file=`), never on the
   Use `uefi-x86` for an amd64 host. Check that the link answers before you use it.
 
 ```
-sudo curl -fL -o /var/lib/libvirt/images/armbian-vm.qcow2 https://dl.armbian.com/uefi-arm64/Trixie_cloud_minimal-qcow2
+sudo test -e /var/lib/libvirt/images/armbian-vm.qcow2 && echo "file exists: use another name" ||
+	sudo curl -fL -o /var/lib/libvirt/images/armbian-vm.qcow2 https://dl.armbian.com/uefi-arm64/Trixie_cloud_minimal-qcow2
 sudo qemu-img info /var/lib/libvirt/images/armbian-vm.qcow2      # file format must be qcow2
 ```
 
-Then run the `--import` command of section 5 of the parent skill.
+The file can be the disk of a VM that exists: a download over it destroys that VM. Use one file name for each VM.
+Then run the `--import` command of section 5 of the parent skill with that file name.
 
 - The console of these images is `tty1`, the screen. `virsh console` shows no login prompt. Use VNC or SSH.
 - Find the address: `sudo virsh net-dhcp-leases default`. Then `ssh root@<address>`.

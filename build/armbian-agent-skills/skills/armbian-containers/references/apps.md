@@ -79,13 +79,16 @@ Ask first. Containers stop during the move.
 
 1. Mount the target disk with its UUID in `/etc/fstab` (see the `armbian-storage` skill). Not on an overlay root.
 2. Find the storage paths: `sudo docker info --format '{{.DockerRootDir}} {{.Driver}}'`.
-3. Stop and copy the detected root. Stop the procedure if the copy fails:
+3. Stop and copy the detected root. Continue only when the command prints `copy OK`:
 
 ```
 root=$(sudo docker info --format '{{.DockerRootDir}}')
-sudo systemctl stop docker docker.socket containerd
-sudo rsync -aHAX "$root/" /mnt/data/docker/ || echo "copy failed: do not change data-root"
+[ -n "$root" ] && [ "$root" != / ] && sudo test -d "$root" &&
+	sudo systemctl stop docker docker.socket containerd &&
+	sudo rsync -aHAX "$root/" /mnt/data/docker/ && echo "copy OK"
 ```
+
+An empty `root` means that `docker info` failed. The checks then stop the command before it copies anything.
 
 4. Set the new path in `/etc/docker/daemon.json` (keep other keys in the file):
 

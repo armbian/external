@@ -66,7 +66,7 @@ or read the SD card in another computer.
 
 ```
 bash -o pipefail -c 'sudo dd if=/dev/mmcblk1 bs=4M status=progress | gzip > /mnt/backup/board.img.gz' &&
-	gzip -t /mnt/backup/board.img.gz && echo "image OK"
+	sudo gzip -t /mnt/backup/board.img.gz && echo "image OK"
 ```
 
 Only `dd` runs as root. The user's shell writes the image file. Accept the image only when the command prints `image OK`. With `pipefail`, a read error of `dd` fails the command.
@@ -74,7 +74,7 @@ Only `dd` runs as root. The user's shell writes the image file. Accept the image
 Restore writes over the whole target disk. Ask first, check the device name twice:
 
 ```
-gzip -t /mnt/backup/board.img.gz &&
+sudo gzip -t /mnt/backup/board.img.gz &&
 	bash -o pipefail -c 'gunzip -c /mnt/backup/board.img.gz | sudo dd of=/dev/sdX bs=4M status=progress conv=fsync'
 ```
 
