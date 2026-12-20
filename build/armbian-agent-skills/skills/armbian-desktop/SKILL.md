@@ -152,12 +152,18 @@ Make a backup before a reset or a change to many keys. Keep it in the home folde
 | Desktop | Back up | Restore |
 |---|---|---|
 | GNOME, Cinnamon (dconf) | `dconf dump / > ~/dconf-backup-$(date +%F).ini` | `dconf load / < ~/dconf-backup-<date>.ini` |
-| KDE Plasma, Plasma Mobile | `tar czf ~/kde-config-$(date +%F).tgz --ignore-failed-read -C ~ .config/kdeglobals .config/kwinrc .config/kcminputrc .config/kxkbrc .config/plasma-org.kde.plasma.desktop-appletsrc .config/plasmashellrc .config/powerdevilrc .config/kscreenlockerrc` | log out, `tar xzf <file> -C ~`, log in |
+| KDE Plasma, Plasma Mobile | the command below the table | log out, `tar xzf <file> -C ~`, log in |
 | Xfce | `tar czf ~/xfce-config-$(date +%F).tgz -C ~ .config/xfce4` | log out, `tar xzf <file> -C ~`, log in |
 | COSMIC | `tar czf ~/cosmic-config-$(date +%F).tgz -C ~ .config/cosmic` | log out, `tar xzf <file> -C ~`, log in |
 | Hyprland | `tar czf ~/hypr-config-$(date +%F).tgz -C ~ .config/hypr` | `tar xzf <file> -C ~`, `hyprctl reload` |
 
-A fresh KDE account does not have all these files. With `--ignore-failed-read`, `tar` warns about a missing file and still exits with 0.
+KDE backup:
+
+```
+(cd ~ && ls -d .config/kdeglobals .config/kwinrc .config/kcminputrc .config/kxkbrc .config/plasma-org.kde.plasma.desktop-appletsrc .config/plasmashellrc .config/powerdevilrc .config/kscreenlockerrc 2>/dev/null | tar czf ~/kde-config-$(date +%F).tgz -T -)
+```
+
+A fresh KDE account does not have all these files. `ls -d` gives `tar` only the files that exist. A file that exists and cannot be read fails the backup.
 Check the archive before a reset: `tar tzf <file>` must list the files.
 
 Armbian defaults come from system files, not from the home folder:

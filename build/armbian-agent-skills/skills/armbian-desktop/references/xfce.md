@@ -43,7 +43,7 @@ xfconf-query -c <channel> -m                     # watch changes, then change it
 | Fonts | `xsettings` | `/Gtk/FontName 'Sans 10'`, `/Gtk/MonospaceFontName` |
 | Font DPI (text size) | `xsettings` | `/Xft/DPI` (96 = 100 %) |
 | Scale (integer) | `xsettings` | `/Gdk/WindowScalingFactor` (1 or 2) |
-| Wallpaper | `xfce4-desktop` | `/backdrop/screen0/monitor<OUTPUT>/workspace<N>/last-image`. List the channel: `xfconf-query -c xfce4-desktop -l`. Set each property that ends in `last-image`. Then `xfdesktop --reload`. |
+| Wallpaper | `xfce4-desktop` | `/backdrop/screen0/monitor<OUTPUT>/workspace<N>/last-image`. List the channel: `xfconf-query -c xfce4-desktop -l`. Set the `last-image` property of the monitor and workspace that the user names. Set all of them only when the user asks for one wallpaper everywhere. Then `xfdesktop --reload`. |
 | Keyboard layouts | `keyboard-layout` | `/Default/XkbDisable false`, `/Default/XkbLayout 'us,de'`, `/Default/XkbVariant ','`, `/Default/XkbOptions/Group 'grp:alt_shift_toggle'` |
 | Key repeat, Num Lock | `keyboards` | `/Default/KeyRepeat/Delay`, `/Default/KeyRepeat/Rate`, `/Default/Numlock` |
 | Touchpad, mouse | `pointers` | one folder per device; list with `xfconf-query -c pointers -l -v` |

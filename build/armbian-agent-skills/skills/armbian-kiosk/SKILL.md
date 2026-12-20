@@ -125,7 +125,8 @@ exec "$0" "$@"
 
 - The last line starts the script again when the application exits.
 - Select the session once in the gdm login screen: "Kiosk Script Session". Ask the user to do this.
-  Then enable auto-login as in method B. It logs in the `sudo` caller: write the script in the home of that user.
+  Then enable auto-login as in method B. It logs in the `sudo` caller, or from a root shell the first user with UID 1000 or higher.
+  Write the script in the home of that user.
   Reboot and check that the kiosk session starts.
 - trixie and noble also have an X11 session file in `/usr/share/xsessions`. resolute does not.
 - GNOME settings (`gsettings`) apply to this session too.
@@ -221,7 +222,8 @@ UEFI images use GRUB: the kernel options are in `/etc/default/grub`.
 - After `enable`, check: `systemctl is-active display-manager`. `disable` removes the link `/etc/systemd/system/display-manager.service`
   and `enable` does not make it again. If the unit is not found, make the link, then run `enable` again:
   `sudo ln -sf /usr/lib/systemd/system/<dm>.service /etc/systemd/system/display-manager.service`, `sudo systemctl daemon-reload`.
-  `<dm>` is `gdm3`, `sddm` or `lightdm`: `cat /etc/X11/default-display-manager` shows it.
+  `<dm>` is `gdm3`, `sddm`, `lightdm` or `cosmic-greeter`. Find the installed one:
+  `systemctl list-unit-files 'gdm*' 'sddm*' 'lightdm*' 'cosmic-greeter*'`.
 - For a public kiosk, remove `-s` from the unit after the tests. The keyboard then cannot leave the kiosk. SSH is the way back.
 - A public kiosk also needs: no USB keyboard access if possible, SSH with keys only, a firewall.
   See `/usr/share/armbian-agent-skills/armbian-security/SKILL.md`.

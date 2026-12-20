@@ -27,7 +27,8 @@ Browser packages per release: `/usr/share/armbian-agent-skills/armbian-desktop-a
   The others are from the Chromium source file `chrome/common/chrome_switches.h`. Test each option on the machine.
 - Put the address last on the command line.
 - A page that needs the network at boot can fail once. The browser then stays open on the error page, so `Restart=always` does not help.
-  Start the browser from a script that waits for the page first: `until curl -sf -o /dev/null <url>; do sleep 5; done` (package `curl`).
+  Start the browser from a script that waits for the page first: `for i in $(seq 60); do curl -s -o /dev/null <url> && break; sleep 5; done` (package `curl`).
+  The loop ends when the server answers, also with an error page, and after 5 minutes at the latest. Then the browser starts.
 - Video and GPU acceleration in browsers: `/usr/share/armbian-agent-skills/armbian-desktop-media/SKILL.md`.
 
 

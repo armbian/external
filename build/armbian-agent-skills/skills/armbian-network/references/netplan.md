@@ -17,8 +17,8 @@ Procedure for each example:
 6. Not kept (timeout or rejected): `netplan try` restores the running network only. The new files stay
    in `/etc/netplan` and return at the next boot. Restore the backup of step 1, also files you moved away.
    Copy first, replace the directory only when the copy passes (`<backup>` is the path of step 1):
-   `sudo cp -a <backup> /etc/netplan.new && sudo mv /etc/netplan /etc/netplan.failed && sudo mv /etc/netplan.new /etc/netplan && sudo netplan generate`.
-   Then check the files and remove `/etc/netplan.failed`.
+   `n=$(sudo mktemp -d /etc/netplan.new.XXXXXX) && sudo cp -a <backup>/. "$n/" && sudo chmod 755 "$n" && sudo mv /etc/netplan "$n.failed" && sudo mv "$n" /etc/netplan && sudo netplan generate`
+   Each restore uses a new directory. Then check the files and remove the `/etc/netplan.new.*.failed` directory.
 
 Rules:
 
@@ -146,8 +146,8 @@ network:
           keepalive: 25
 ```
 
-Make keys: `(umask 077; set -C; wg genkey > privatekey) && wg pubkey < privatekey > publickey`.
-The umask makes `privatekey` mode `600` from the start. `set -C` refuses to write over a file that exists.
+Make keys: `[ ! -e privatekey ] && [ ! -e publickey ] && (umask 077; wg genkey > privatekey) && wg pubkey < privatekey > publickey`.
+The umask makes `privatekey` mode `600` from the start. The command does nothing when one of the two files exists.
 `allowed-ips: [0.0.0.0/0]` sends all traffic through the tunnel. That can cut the agent connection.
 
 ## Status and differences

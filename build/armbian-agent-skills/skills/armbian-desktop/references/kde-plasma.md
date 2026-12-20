@@ -104,7 +104,8 @@ kwriteconfig6 --file powerdevilrc --group AC --group SuspendAndShutdown --key Au
 
 ## Reset safely
 
-1. Back up: `tar czf ~/kde-config-$(date +%F).tgz --ignore-failed-read -C ~ .config/kdeglobals .config/kwinrc .config/kcminputrc .config/kxkbrc .config/plasma-org.kde.plasma.desktop-appletsrc .config/plasmashellrc .config/powerdevilrc .config/kscreenlockerrc`
+1. Back up (only the files that exist; a read error fails the command):
+   `(cd ~ && ls -d .config/kdeglobals .config/kwinrc .config/kcminputrc .config/kxkbrc .config/plasma-org.kde.plasma.desktop-appletsrc .config/plasmashellrc .config/powerdevilrc .config/kscreenlockerrc 2>/dev/null | tar czf ~/kde-config-$(date +%F).tgz -T -)`
 2. Reset one key: `kwriteconfig6 --file <file> --group <group> --key <key> --delete`.
 3. Reset the panel layout (ask first, it removes custom widgets): `plasma-apply-lookandfeel -a org.kde.breeze.desktop --resetLayout`.
 4. A full reset: log out first. Move the files away from a text console or SSH, then log in. Do not delete them while Plasma runs.

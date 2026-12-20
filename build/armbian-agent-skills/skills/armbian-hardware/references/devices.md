@@ -80,7 +80,8 @@ The `watchdog` package is a second, older method. Do not use both.
   `ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="<vid>", ATTR{idProduct}=="<pid>", TEST=="power/control", ATTR{power/control}="on"`
   The number 70 is necessary: the systemd rule `60-autosuspend.rules` can set `auto` again after a lower number.
   The rule matches all devices with these IDs. For one of two equal devices, add `ATTR{serial}=="<serial>"`.
-  Read the serial with `udevadm info -a -p /sys/bus/usb/devices/<port> | grep serial`.
+  Read the serial of the device itself: `cat /sys/bus/usb/devices/<port>/serial`.
+  If that file is missing or empty, match the port in place of the serial: `KERNELS=="<port>"`.
 - For all USB devices: kernel option `usbcore.autosuspend=-1` in `extraargs=` of `/boot/armbianEnv.txt`. Ask first.
 - PCIe link: `sudo lspci -vv | grep -E 'LnkCap|LnkSta'`. `LnkSta` lower than `LnkCap` means a slower link than possible.
 
