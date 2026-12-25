@@ -12,7 +12,8 @@ architectures:
 target: utils
 install:
 - nvidia-open
-filter: Name (= nvidia-open)
+- nvidia-container-toolkit
+filter: Name (= nvidia-open) | Name (= nvidia-container-toolkit)
 with_deps: true
 # The release dkms is new enough (>= 3.1.8). Do not replace it.
 exclude:
