@@ -10,7 +10,6 @@ upstream:
   bump: releases
 releases:
 - forky
-- sid
 architectures:
 - amd64
 - arm64
