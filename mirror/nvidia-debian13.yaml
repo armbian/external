@@ -16,7 +16,10 @@ architectures:
 target: utils
 install:
 - nvidia-open
-filter: Name (= nvidia-open)
+- nvidia-container-toolkit
+# No CUDA toolkit: its arch all packages differ from the arm64 ones with the
+# same name, and they share one directory. CUDA is in the arm64 config only.
+filter: Name (= nvidia-open) | Name (= nvidia-container-toolkit)
 with_deps: true
 # The release dkms is new enough (>= 3.1.8). Do not replace it.
 exclude:
