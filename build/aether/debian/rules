@@ -18,7 +18,7 @@ override_dh_auto_configure:
 
 override_dh_auto_build:
 	cd frontend && npm ci --no-audit --no-fund && npm run build
-	go build -trimpath -buildmode=pie -tags desktop,production,webkit2_41 \
+	go build -trimpath -buildmode=pie -tags desktop,production \
 		-ldflags="-s -w" -o aether .
 
 override_dh_auto_install:
