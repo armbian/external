@@ -18,7 +18,8 @@ use std::os::unix::process::CommandExt;
 use std::path::Path;
 use std::process::{Command, Stdio};
 use std::sync::atomic::{AtomicBool, AtomicU8, Ordering};
-use std::sync::{Mutex, OnceLock};
+use std::sync::{mpsc, Mutex, OnceLock};
+use std::time::Duration;
 
 use crate::i18n::{fill, tr};
 
@@ -386,9 +387,34 @@ pub fn parse_targets(
     out
 }
 
+/// The longest wait for an armbian-install question. A command that hangs, such as a
+/// download without a timeout, must not stop the wizard: no answer, as for an error.
+const QUERY_LIMIT: Duration = Duration::from_secs(120);
+
 fn output(args: &[&str]) -> Option<String> {
-    let o = Command::new(INSTALL).args(args).stdin(Stdio::null()).stderr(Stdio::null()).output().ok()?;
-    o.status.success().then(|| String::from_utf8_lossy(&o.stdout).into_owned())
+    limited(Command::new(INSTALL).args(args), QUERY_LIMIT)
+}
+
+/// The output of `cmd` if it ends with success before `limit`. After `limit`, kill its
+/// process group: a child that still holds the output pipe also stops.
+fn limited(cmd: &mut Command, limit: Duration) -> Option<String> {
+    let mut child = cmd.stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::null()).process_group(0).spawn().ok()?;
+    let mut out = child.stdout.take()?;
+    let (tx, rx) = mpsc::channel();
+    std::thread::spawn(move || {
+        let mut text = Vec::new();
+        let _ = out.read_to_end(&mut text);
+        let _ = tx.send(text);
+    });
+    let text = match rx.recv_timeout(limit) {
+        Ok(text) => text,
+        Err(_) => {
+            unsafe { nix::libc::kill(-(child.id() as i32), nix::libc::SIGKILL) };
+            let _ = child.wait();
+            return None;
+        }
+    };
+    child.wait().ok()?.success().then(|| String::from_utf8_lossy(&text).into_owned())
 }
 
 fn scan() -> Vec<Target> {
@@ -755,6 +781,21 @@ pub fn poweroff() -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn limited_answers() {
+        assert_eq!(limited(Command::new("sh").args(["-c", "echo 42"]), Duration::from_secs(5)).as_deref(), Some("42\n"));
+        assert_eq!(limited(Command::new("sh").args(["-c", "echo 42; exit 1"]), Duration::from_secs(5)), None);
+    }
+
+    #[test]
+    fn limited_stops_a_hang() {
+        // The child of the shell holds the output pipe, as wget under armbian-config.
+        let start = std::time::Instant::now();
+        let r = limited(Command::new("sh").args(["-c", "echo 1; sleep 30; echo 2"]), Duration::from_millis(500));
+        assert_eq!(r, None);
+        assert!(start.elapsed() < Duration::from_secs(5));
+    }
 
     #[test]
     fn touch_from_install() {
