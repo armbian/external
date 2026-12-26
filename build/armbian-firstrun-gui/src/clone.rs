@@ -18,7 +18,8 @@ use std::os::unix::process::CommandExt;
 use std::path::Path;
 use std::process::{Command, Stdio};
 use std::sync::atomic::{AtomicBool, AtomicU8, Ordering};
-use std::sync::{Mutex, OnceLock};
+use std::sync::{mpsc, Mutex, OnceLock};
+use std::time::{Duration, Instant};
 
 use crate::i18n::{fill, tr};
 
@@ -386,9 +387,57 @@ pub fn parse_targets(
     out
 }
 
+/// The longest wait for an armbian-install question. A command that hangs, such as a
+/// download without a timeout, must not stop the wizard.
+const QUERY_LIMIT: Duration = Duration::from_secs(120);
+
+/// An armbian-install question ran past QUERY_LIMIT.
+#[derive(Debug, PartialEq)]
+struct TimedOut;
+
+/// The answer of armbian-install. None: an error or a timeout.
 fn output(args: &[&str]) -> Option<String> {
-    let o = Command::new(INSTALL).args(args).stdin(Stdio::null()).stderr(Stdio::null()).output().ok()?;
-    o.status.success().then(|| String::from_utf8_lossy(&o.stdout).into_owned())
+    query(args).ok().flatten()
+}
+
+/// The answer of armbian-install. Ok(None): an error, for example an older armbian-install
+/// without this question.
+fn query(args: &[&str]) -> Result<Option<String>, TimedOut> {
+    limited(Command::new(INSTALL).args(args), QUERY_LIMIT)
+}
+
+/// The output of `cmd` if it ends with success. Both the output and the exit must come
+/// before `limit`. Else kill its process group: a child that holds the output pipe also
+/// stops.
+fn limited(cmd: &mut Command, limit: Duration) -> Result<Option<String>, TimedOut> {
+    let deadline = Instant::now() + limit;
+    let Ok(mut child) = cmd.stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::null()).process_group(0).spawn() else {
+        return Ok(None);
+    };
+    let Some(mut out) = child.stdout.take() else { return Ok(None) };
+    let (tx, rx) = mpsc::channel();
+    std::thread::spawn(move || {
+        let mut text = Vec::new();
+        let _ = out.read_to_end(&mut text);
+        let _ = tx.send(text);
+    });
+    let stop = |child: &mut std::process::Child| {
+        unsafe { nix::libc::kill(-(child.id() as i32), nix::libc::SIGKILL) };
+        let _ = child.wait();
+        Err(TimedOut)
+    };
+    let Ok(text) = rx.recv_timeout(deadline.saturating_duration_since(Instant::now())) else {
+        return stop(&mut child);
+    };
+    // The command can close its output and still run.
+    loop {
+        match child.try_wait() {
+            Ok(Some(status)) => return Ok(status.success().then(|| String::from_utf8_lossy(&text).into_owned())),
+            Ok(None) if Instant::now() < deadline => std::thread::sleep(Duration::from_millis(50)),
+            Ok(None) => return stop(&mut child),
+            Err(_) => return Ok(None),
+        }
+    }
 }
 
 fn scan() -> Vec<Target> {
@@ -412,7 +461,14 @@ fn scan() -> Vec<Target> {
     let options = |dev: &str| if dual { output(&["--api", "options", "--target", dev]) } else { None };
     // A live ISO installs: no clone to check.
     let live = live();
-    let clone_boot = |dev: &str| if live { None } else { output(&["--api", "clone-boot", "--target", dev]) };
+    // No answer in time: drop the copy, the board may not start from it.
+    let clone_boot = |dev: &str| {
+        if live {
+            None
+        } else {
+            query(&["--api", "clone-boot", "--target", dev]).unwrap_or_else(|TimedOut| Some("no".to_string()))
+        }
+    };
     output(&["--api", "detect"]).map(|d| parse_targets(&d, need.unwrap_or(0), options, clone_boot)).unwrap_or_default()
 }
 
@@ -755,6 +811,32 @@ pub fn poweroff() -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn limited_answers() {
+        let sec = Duration::from_secs(5);
+        assert_eq!(limited(Command::new("sh").args(["-c", "echo 42"]), sec), Ok(Some("42\n".to_string())));
+        assert_eq!(limited(Command::new("sh").args(["-c", "echo 42; exit 1"]), sec), Ok(None));
+        assert_eq!(limited(&mut Command::new("/nonexistent/armbian-install"), sec), Ok(None));
+    }
+
+    #[test]
+    fn limited_stops_a_hang() {
+        // The child of the shell holds the output pipe, as wget under armbian-config.
+        let start = Instant::now();
+        let r = limited(Command::new("sh").args(["-c", "echo 1; sleep 30; echo 2"]), Duration::from_millis(500));
+        assert_eq!(r, Err(TimedOut));
+        assert!(start.elapsed() < Duration::from_secs(5));
+    }
+
+    #[test]
+    fn limited_stops_a_hang_after_the_output() {
+        // The output closes, the command still runs.
+        let start = Instant::now();
+        let r = limited(Command::new("sh").args(["-c", "printf 42; exec 1>&-; sleep 30"]), Duration::from_millis(500));
+        assert_eq!(r, Err(TimedOut));
+        assert!(start.elapsed() < Duration::from_secs(5));
+    }
 
     #[test]
     fn touch_from_install() {
