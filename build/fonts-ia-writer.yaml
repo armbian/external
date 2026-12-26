@@ -10,7 +10,6 @@ upstream:
   version: '20261002'
 releases:
 - forky
-- sid
 architectures:
 - amd64
 - arm64

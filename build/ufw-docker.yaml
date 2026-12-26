@@ -7,7 +7,6 @@ upstream:
   ref: '251123'
 releases:
 - forky
-- sid
 architectures:
 - amd64
 - arm64

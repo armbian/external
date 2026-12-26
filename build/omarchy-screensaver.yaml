@@ -10,7 +10,6 @@ upstream:
   bump_group: omarchy
 releases:
 - forky
-- sid
 architectures:
 - amd64
 - arm64

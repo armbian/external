@@ -8,7 +8,6 @@ upstream:
   ref: v0.9.5
 releases:
 - forky
-- sid
 architectures:
 - amd64
 - arm64
