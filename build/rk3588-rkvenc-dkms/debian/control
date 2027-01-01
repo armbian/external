@@ -12,8 +12,8 @@ Architecture: arm64
 Depends: ${misc:Depends}, linux-headers-current-rockchip64 | linux-headers-edge-rockchip64
 Conflicts: rockchip-mpp-dkms
 Description: Rockchip RK3588 VEPU580 encoder module for Armbian Rockchip kernels
- Build the external rkvenc module for arm64 6.18 current-rockchip64
- and 7.3 edge-rockchip64 kernels.
+ Build the external rkvenc module for arm64 6.18 and 7.3 current-rockchip64
+ and 7.3 and 7.4 edge-rockchip64 kernels.
  It exposes the MPP character device when the board firmware describes the
  encoder. An enabled device tree and compatible Rockchip MPP userspace are
  needed for encoding.
