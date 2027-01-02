@@ -1,0 +1,39 @@
+Source: armbian-config
+Section: admin
+Priority: optional
+Maintainer: Armbian <info@armbian.com>
+Build-Depends: debhelper-compat (= 13),
+ jq,
+ python3
+Standards-Version: 4.7.0
+Homepage: https://github.com/armbian/configng
+
+Package: armbian-config
+Architecture: all
+Depends: ${misc:Depends},
+ bash,
+ jq,
+ whiptail,
+ sudo,
+ procps,
+ systemd,
+ lsb-release,
+ iproute2,
+ debconf,
+ libtext-iconv-perl,
+ gpg,
+ xz-utils,
+ pv,
+ python3-yaml,
+ expect-dev,
+ rsync,
+ parted,
+ dosfstools,
+ e2fsprogs,
+ btrfs-progs,
+ f2fs-tools,
+ ntfs-3g
+Replaces: armbian-configng
+Description: Armbian config: The Next Generation
+ Configure an Armbian system: software, network, desktops, kernel and
+ system settings, from a menu or from the command line.

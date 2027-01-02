@@ -1,0 +1,21 @@
+#!/usr/bin/make -f
+# armbian/configng main. The install layout comes from its debian.conf.
+# The apt source of github.armbian.com/configng is left out: the package
+# comes from the Armbian repository. dpkg removes the old file on upgrade.
+PKG = debian/armbian-config
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	bash tools/config-assemble.sh -p
+
+override_dh_auto_install:
+	set -e; while IFS=: read -r src dst; do \
+		[ -n "$$src" ] && [ -n "$$dst" ] || continue; \
+		case "$$dst" in /etc/apt/*) continue ;; esac; \
+		mkdir -p "$(PKG)$$dst"; \
+		cp -R "$$src" "$(PKG)$$dst"; \
+	done < debian.conf
+
+override_dh_auto_test:
