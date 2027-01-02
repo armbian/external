@@ -1,0 +1,28 @@
+Source: armbian-install-gui
+Section: admin
+Priority: optional
+Maintainer: Armbian <info@armbian.com>
+Build-Depends: debhelper-compat (= 13),
+ cargo (>= 1.85) | cargo-1.85,
+ rustc (>= 1.85) | rustc-1.85,
+ ca-certificates
+Standards-Version: 4.7.0
+Homepage: https://github.com/armbian/external
+
+Package: armbian-install-gui
+Architecture: any
+Depends: ${shlibs:Depends},
+ ${misc:Depends},
+ armbian-config,
+ pkexec | policykit-1,
+ fonts-dejavu-core,
+ libfontconfig1,
+ libwayland-client0,
+ libwayland-cursor0,
+ libxkbcommon0,
+ libxkbcommon-x11-0
+Description: Armbian desktop installer
+ A graphical frontend for armbian-install. It copies the running system to
+ eMMC, NVMe, SATA or USB storage, optionally with an encrypted root, or next
+ to Windows (dual-boot). armbian-install does the work. The frontend asks for
+ the administrator password through polkit.

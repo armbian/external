@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<!-- armbian-install-gui runs armbian-install as root through pkexec.
+     auth_admin_keep: one password prompt for the disk list, the options and the install. -->
+<policyconfig>
+  <vendor>Armbian</vendor>
+  <vendor_url>https://www.armbian.com</vendor_url>
+  <action id="com.armbian.install-gui">
+    <description>Install Armbian to a disk</description>
+    <message>Authentication is required to install Armbian to a disk</message>
+    <icon_name>armbian-install-gui</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/bin/armbian-install</annotate>
+  </action>
+</policyconfig>
