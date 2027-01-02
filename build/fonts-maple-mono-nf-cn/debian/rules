@@ -6,7 +6,7 @@ include /usr/share/dpkg/pkg-info.mk
 
 DIR = debian/fonts-maple-mono-nf-cn/usr/share/fonts/truetype/maple-mono-nf-cn
 ZIP = MapleMono-NF-CN.zip
-SHA256 = 3ff18467f0ffe727c93771256db8d8cd0a1a32984a78feeb83a5e112f6a141a0
+SHA256 = 34a1cd03048c3a6f9e388e0ee34fdbb4c29fb466d33cf9864e90c71775ee3265
 
 %:
 	dh $@
